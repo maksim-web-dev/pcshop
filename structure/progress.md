@@ -30,7 +30,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Task 1.9 | prompt19 | Shared Design System specification: component inventory, token architecture, multi-theme architecture, AI rules | **Completed** |
 | Task 1.10 | prompt20 | Theme-specific design tokens: primitive + semantic + component tokens, 3 theme tables, WCAG contrast validation, TailwindCSS mapping | **Completed** |
 | Task 1.11 | prompt21 | Component catalog, states, variants, dependencies, showcase spec; token corrections (programmatic validation); steps directory reorganization; contrast-validation.md v2.0 | **Completed** |
-| Task 1.12 | prompt22 | Final design review: §3 muted text, §4 interactive borders, §5 pricing features removed, §6 disabled docs, §7 token resolver, §8 expanded validation (87 pairs, 67 PASS, 0 FAIL), §9 catalog consistency, §10 arch decisions, §11–12 baseline+review docs, §13 Phase 2 sequence, §14 approval form | **Completed — awaiting human approval** |
+| Task 1.12 | prompt22 | Final design review: §3 muted text, §4 interactive borders, §5 pricing features removed, §6 disabled docs, §7 token resolver, §8 expanded validation (87 pairs, 67 PASS, 0 FAIL), §9 catalog consistency, §10 arch decisions, §11–12 baseline+review docs, §13 Phase 2 sequence, §14 approval form | **Completed** |
 
 ### Task 1.2 — Review Findings Addressed (in Task 1.3)
 
@@ -59,7 +59,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Step 9 | Define theme-specific design tokens | **Specified** — `structure/design/tokens/` (9 files created/updated 2026-12-02; token corrections applied 2026-12-02) |
 | Step 10 | Define shared components and presentation variants | **Specified** — `structure/design/components/` (5 catalog files; 43 components; CSS-token-first principle) |
 | Step 11 | Define component states | **Specified** — `structure/design/components/component-states.md` |
-| Step 12 | Review and approve designs before implementation | **Reviewed** (prompt22) — human final pre-implementation approval gate pending |
+| Step 12 | Review and approve designs before implementation | **Approved** — Phase 1 closed 2026-12-02 |
 
 ---
 
@@ -77,7 +77,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 
 | Phase | Description | Status |
 |-------|-------------|--------|
-| Roadmap Phase 1 | Specification & AI Design | In progress — Step 12 final review completed (prompt22); corrections applied; human approval awaiting; Phase 1 close pending |
+| Roadmap Phase 1 | Specification & AI Design | **Closed** — Phase 1 approved 2026-12-02; all 12 steps complete |
 | Roadmap Phase 2 | AI Development Environment | In progress — Playwright MCP configured; Firefox browser installed; MCP docs created |
 | Roadmap Phase 3 | Frontend Foundation | Pending |
 | Roadmap Phase 4 | Shared UI Components | Pending |
@@ -90,6 +90,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 ## Human Approval Record
 
 **Visual baseline approval received: 2026-12-02**
+**Final pre-implementation approval received: 2026-12-02 — Phase 1 CLOSED**
 
 | Item | Approval status | Date |
 |------|----------------|------|
@@ -98,10 +99,24 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | ProductPage V1 — Premium, Gaming, Professional | **Approved** (visual baseline) | 2026-12-02 |
 | Design decisions D1–D7 | **Approved** | 2026-12-02 |
 | NotFoundPage and responsive design strategy | **Approved** | 2026-12-02 |
-| Currency convention D8 | **Unresolved** | — |
-| Final pre-implementation approval (Step 12 gate) | **Pending** | — |
+| Shared Design System + 91 semantic tokens | **Approved** | 2026-12-02 |
+| Component catalog (43 components) | **Approved** | 2026-12-02 |
+| Token corrections (11 values, 3 themes) | **Approved** | 2026-12-02 |
+| TailwindCSS 3.4.x | **Approved** | 2026-12-02 |
+| Custom dev-only component showcase | **Approved** | 2026-12-02 |
+| Currency convention D8 | **Unresolved** (acknowledged) | — |
+| Final pre-implementation approval (Step 12 gate) | **APPROVED** | 2026-12-02 |
 
-This is visual baseline approval only. Final pre-implementation approval (Design Step 12) is required before any React frontend code is written.
+**Phase 1 is closed.** Phase 2 (AI Development Environment — Steps 23–30) is authorized.
+Proceed to Step 23 only when explicitly instructed.
+
+**Deferred items acknowledged (do not block Phase 2):**
+- Currency D8 unresolved — confirm at implementation
+- Playwright MCP browser launch unverified — verify in Step 29
+- Full accessibility/responsive verification deferred to Phase 3–6
+- 7 IMPL_VERIFY contrast pairs deferred to Phase 3–6 Playwright verification
+- Token validation technical debt (resolve by name, not hex) — address in Step 25
+- Component token completeness validation — address in Step 25
 
 ---
 
@@ -109,11 +124,10 @@ This is visual baseline approval only. Final pre-implementation approval (Design
 
 | Item | Blocks | Action required |
 |------|--------|----------------|
-| Final pre-implementation design approval (prompt22) | Frontend Phase 3 implementation | Human review of `prompt22_human_approval.md` and sign-off — required before Phase 2 begins |
 | Currency convention D8 unresolved | Price formatting in frontend | Confirm locale and format (`Intl.NumberFormat`) at implementation |
-| TailwindCSS version unresolved | Frontend Foundation setup | Confirm v3 vs v4 before `tailwind.config.ts` setup (assumed v3 based on project.md reference) |
-| Playwright MCP browser config needs new session | MCP tools in future sessions | `.mcp.json` updated to `--browser firefox`; takes effect on next Claude Code restart; MCP is configured but browser launch not verified in current session |
-| Component showcase implementation technology | Phase 4 component development | Decision on custom showcase vs Storybook vs alternative (prompt21 component-showcase.md) |
+| Playwright MCP browser launch unverified | Phase 2 Step 29 | Verify browser launch with `--browser firefox` in first session that uses MCP |
+| Token validator technical debt | Phase 2 Step 25 | Improve `token_resolver.py` to validate by semantic name, not hardcoded hex |
+| Component token completeness validation | Phase 2 Step 25 | Extend resolver to cover ~10 component tokens in table form |
 
 ---
 
