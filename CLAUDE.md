@@ -4,7 +4,7 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 2 — AI Development Environment (Steps 23–30). Backend is complete. Frontend implementation has not started.
+**Current phase:** Phase 2 complete — AI Development Environment (Steps 23–30 done). Phase 3 (Frontend Foundation) pending project owner authorization. Backend is complete. Frontend implementation has not started.
 
 **Stack:**
 - Backend: Node.js, Fastify 4, TypeScript, Prisma 5, PostgreSQL 16

@@ -22,11 +22,12 @@ Compare an implementation brief, code description, or token resolution output ag
 ### Mode B — Browser review
 Navigate to the running dev server, capture screenshots, compare against approved-design-guidance.
 
-**Current status:**
-- **Main session:** AVAILABLE — TD-04 resolved in Step 29. Browser launch verified. Firefox 159.0 (playwright firefox v1578). Navigate, snapshot, screenshot, resize, click, type all confirmed.
-- **Subagent context:** BLOCKED — TD-04b open. Subagent MCP permissions are NOT inherited from the main session. `mcp__playwright__browser_navigate` and all other MCP tools are blocked in subagent invocations until TD-04b is resolved by adding explicit allow entries in `settings.local.json`.
+**Current status:** AVAILABLE — TD-04 and TD-04b resolved.
 
-Do not claim browser-verified results when running as a subagent without confirmed MCP access.
+- **Main session:** Browser launch verified Step 29. Firefox 159.0 (playwright firefox v1578). Navigate, snapshot, screenshot, resize, click, type, console_messages, close all confirmed.
+- **Foreground subagent context:** MCP browser tools auto-approved. Verified Step 30 pre-task: `browser_navigate`, `browser_snapshot`, `browser_take_screenshot`, `browser_close` all executed without prompt. Screenshot written to disk confirmed.
+
+**Prerequisite:** Explicit `mcp__playwright__browser_*` allow entries must be present in `.claude/settings.local.json`. They are present as of Step 29/30.
 
 ## Responsibilities
 
@@ -109,7 +110,7 @@ Critical: {count} | Major: {count} | Minor: {count} | Cosmetic: {count}
 ## Constraints
 
 - Read-only. Do not modify reviewed application files.
-- Do not attempt browser navigation in subagent context until TD-04b is resolved.
+- Use Mode B only when explicit MCP allow entries are confirmed in `settings.local.json`.
 - Do not treat Mode A specification alignment as screenshot verification.
 - Do not equate ARIA attribute presence with WCAG compliance.
 - Do not approve designs on behalf of the project owner.

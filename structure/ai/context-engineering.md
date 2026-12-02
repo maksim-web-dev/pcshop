@@ -1,7 +1,7 @@
 # PCShop — Context Engineering Strategy
 
-**Version:** 1.4 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Steps 24–29)
+**Version:** 1.5 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–30)
 
 ---
 
@@ -305,7 +305,7 @@ The five planned skills in `plan_ai_workflow.md` are of different types:
 | Design System Skill | Custom project skill | `.claude/skills/design-system/SKILL.md` | 25 — **CREATED** (session reload required to discover) |
 | React Component Skill | Custom project skill | `.claude/skills/react-component/SKILL.md` | 26 — **CREATED** (corrected Step 28; session reload required) |
 | Visual Review Skill | Custom project skill | `.claude/skills/visual-review/SKILL.md` | 27 — **CREATED** (corrected Step 28; session reload required) |
-| Implement Page Skill | Custom project skill | `.claude/skills/implement-page/SKILL.md` | future — Pending |
+| Implement Page Skill | Custom project skill | `.claude/skills/implement-page/SKILL.md` | 30 — **CREATED** (auto-discovered in Step 30 session) |
 
 **Validation availability for design-system skill:**
 - Token resolver: `python3 token_resolver.py` — exits 0, 11 component tokens
@@ -315,6 +315,8 @@ The five planned skills in `plan_ai_workflow.md` are of different types:
 **Step 28:** Seven custom subagents created in `.claude/agents/`. See `structure/ai/agents/` for documentation.
 
 **Step 29:** Playwright MCP browser launch verified. All 7 subagents confirmed discovered and invoked in a live session. `tools:` frontmatter added to all 7 agent definitions. Firefox updated from v1572 to v1578. `.mcp.json` pinned to `@playwright/mcp@0.0.86` with `--headless` flag. Key finding: subagent permission isolation — session-level Bash and MCP permissions do NOT propagate to subagents (TD-04b open). See `structure/ai/mcp/smoke-test/` for full evidence.
+
+**Step 30:** TD-04b resolved — foreground subagent Bash and MCP access confirmed with explicit allow entries in `settings.local.json`. `implement-page` orchestration skill created. WORKFLOW-SMOKE-A (Button — small-component, 5 agent invocations, correction loop PASS) and WORKFLOW-SMOKE-B (CatalogPage — full-page, planning-only, all 7 agents, architecture plan + test plan produced) executed. Browser handoff smoke test CONFIRMED [mediated: orchestrator → visual-reviewer]. Phase 2 closure pending project owner approval. See `structure/ai/phase02-summary.md` for full summary.
 
 ---
 

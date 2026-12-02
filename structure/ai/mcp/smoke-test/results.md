@@ -18,7 +18,7 @@
 | Browser | Firefox 159.0 (playwright firefox v1578) |
 | Browser path | `~/.cache/ms-playwright/firefox-1578` |
 | MCP server status | Connected (confirmed via `claude mcp list` at session start) |
-| Headless mode | Not explicitly set for current session (session started before `--headless` was added to config); next session will run headless |
+| Headless mode | Step 29 session: not headless (session started before `--headless` was added). Step 30 session and later: headless (`--headless` now in .mcp.json). |
 | Fixture URL | http://127.0.0.1:18765/ |
 | HTTP server | python3 -m http.server 18765 --bind 127.0.0.1 |
 

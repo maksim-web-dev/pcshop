@@ -51,6 +51,8 @@ Discovery is not confirmed until the agent appears in a session-start system-rem
 
 **Step 29 status:** All 7 agents discovered and successfully invoked in the Step 29 session. See `smoke-tests.md` for invocation evidence.
 
+**Step 30 status:** All 7 agents re-invoked in WORKFLOW-SMOKE-A and WORKFLOW-SMOKE-B; full multi-agent orchestration workflow validated. See `structure/ai/workflows/smoke-tests.md` for execution evidence.
+
 ---
 
 ## Agent Invocation
@@ -131,9 +133,13 @@ Session-level permissions in `settings.local.json` do NOT automatically propagat
 
 **`tools:` frontmatter vs. permission system:** The `tools:` field restricts which tool categories an agent is offered. This is enforced at the tool-offering layer. The Claude Code permission system (settings.local.json allow/deny rules) applies on top — specific tool calls are still subject to those rules even if the tool is listed in `tools:` frontmatter. These are independent mechanisms.
 
-**Fix for subagent Bash (TD-04b):** Add explicit allow entries in `settings.local.json` for the specific Bash commands, or accept that validators run in the main session and results are passed via prompt context.
+**TD-04b status: ✅ RESOLVED** (Step 30 pre-task, 2026-12-02)
 
-**Fix for subagent MCP (TD-04b):** Add all required `mcp__playwright__browser_*` entries to `settings.local.json`. See `structure/ai/mcp/smoke-test/tool-evidence.md` for the full list.
+Both fixes confirmed applied and verified by foreground subagent invocation:
+- `design-system-architect` Bash: specific allow entries in `settings.local.json` → all 3 validators auto-approved
+- `visual-reviewer` MCP: `mcp__playwright__browser_*` allow entries in `settings.local.json` → all 4 MCP calls auto-approved; screenshot written to disk
+
+**Key rule:** Use foreground subagents (default, no `run_in_background: true`) for tasks requiring Bash validators or MCP browser tools. Background subagents have not been re-tested after the fix.
 
 ---
 

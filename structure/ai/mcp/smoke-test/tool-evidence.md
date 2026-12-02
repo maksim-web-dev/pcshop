@@ -95,23 +95,22 @@ The `visual-reviewer` subagent was delegated a controlled browser task (Step 10 
 - Claude Code permission system applies on top — specific tool calls are still subject to `allow`/`deny` rules
 - Session-level permissions are NOT automatically inherited by subagents
 
-**Required fix:** Add explicit MCP tool permissions to `.claude/settings.local.json`:
-```json
-"mcp__playwright__browser_navigate",
-"mcp__playwright__browser_snapshot",
-"mcp__playwright__browser_take_screenshot",
-"mcp__playwright__browser_resize",
-"mcp__playwright__browser_find",
-"mcp__playwright__browser_console_messages",
-"mcp__playwright__browser_close",
-"mcp__playwright__browser_tabs",
-"mcp__playwright__browser_wait_for",
-"mcp__playwright__browser_evaluate",
-"mcp__playwright__browser_hover",
-"mcp__playwright__browser_click"
-```
+**Fix applied:** Explicit MCP tool permissions present in `.claude/settings.local.json` (confirmed effective).
 
-**Current status:** Visual Reviewer subagent MCP access — **BLOCKED**. Direct subagent browser execution is not yet available. Fallback: main session captures browser evidence and passes screenshots/snapshots to Visual Reviewer for static analysis.
+**Current status:** Visual Reviewer subagent MCP access — **RESOLVED** (Step 30 pre-task, 2026-12-02).
+
+**TD-04b verification result:**
+
+| Step | Tool | Result |
+|------|------|--------|
+| 1 — Navigate | `mcp__playwright__browser_navigate` | **AUTO-APPROVED** — page title: PCShop MCP Smoke Test |
+| 2 — Snapshot | `mcp__playwright__browser_snapshot` | **AUTO-APPROVED** — accessibility tree returned |
+| 3 — Screenshot | `mcp__playwright__browser_take_screenshot` | **AUTO-APPROVED** — `td04b-verification.png` written (44 KB, confirmed on disk) |
+| 4 — Close | `mcp__playwright__browser_close` | **AUTO-APPROVED** |
+
+**Root cause of Step 29 failure:** explicit `mcp__playwright__browser_*` allow entries were absent from `settings.local.json` at the time. After adding them, foreground subagents auto-approve all listed MCP tools.
+
+**Foreground vs background distinction:** Foreground subagents inherit explicit allow entries. Background subagents (`run_in_background: true`) have not been re-tested; use foreground for all interactive workflows.
 
 ---
 
@@ -126,9 +125,15 @@ The `design-system-architect` subagent was delegated a token resolution task req
 
 **Root cause:** Same mechanism as MCP tool blocking. Session-level Bash patterns (`Bash(python3 *)`) in `settings.local.json` are NOT automatically inherited by subagents. The `design-system-architect` agent has `Bash` in its `tools:` frontmatter (correctly listed), but the per-command permission gate still blocks execution without explicit approval.
 
-**Required fix:** Add validator command patterns to `settings.local.json` in a form that grants them to subagents (or accept that validators must run in the main session).
+**Fix applied:** Specific Bash command allow entries present in `.claude/settings.local.json`:
+- `Bash(python3 token_resolver.py --report)`
+- `Bash(python3 token_resolver.py)`
+- `Bash(python3 validate_contrast.py)`
+- `Bash(python3 test_validation.py -q)`
 
-**Workaround:** Validators can be run in the main session and results passed to the subagent's prompt context. Recorded in Step 29: token_resolver.py exit 0, validate_contrast.py exit 0 (67 PASS / 13 ADVISORY / 7 IMPL_VERIFY), test_validation.py 25/25 PASS.
+**TD-04b verification result (Step 30 pre-task):** All three validator commands auto-approved in foreground subagent context. Exit 0 for all three. No permission prompt shown.
+
+**Note:** These are specific command allow rules, not wildcards. Arbitrary `python3` commands are not pre-approved.
 
 ---
 

@@ -1,7 +1,7 @@
 # PCShop — Technical Debt Register
 
-**Version:** 1.3 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Steps 23–28)
+**Version:** 1.4 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 23–30)
 
 ---
 
@@ -173,7 +173,7 @@ a running browser environment to verify. Static analysis of hex values cannot as
 | premium-card-shadow-boundary | Card shadow provides sufficient boundary on white bg | Premium |
 | professional-card-shadow-boundary | Card shadow provides sufficient boundary on white bg | Professional |
 | gaming-footer-gradient | Footer gradient overlay text legibility | Gaming |
-| focus-ring-geometry | 2px ring + 2px offset WCAG 2.4.11 compliance | All themes |
+| focus-ring-geometry | 2px ring + 2px offset WCAG 2.4.13 (Focus Appearance, AAA) geometry verification | All themes |
 | hero-banner-overlay | Hero text over rgba overlay over image | All themes |
 | gaming-search-overlay | SearchOverlay text over dark bg overlay | Gaming |
 
@@ -203,9 +203,20 @@ Main-session MCP browser execution confirmed:
 - Screenshots captured: 5 PNG files at 3 viewports (see `structure/ai/mcp/smoke-test/screenshots/`)
 - 0 browser console errors
 
-### Remaining Limitation (TD-04b)
+### TD-04b Resolution (Step 30 pre-task, 2026-12-02)
 
-The `visual-reviewer` subagent cannot access Playwright MCP browser tools. The main session's permission allowlist does NOT propagate to subagents. Required fix: add `mcp__playwright__browser_*` entries to `.claude/settings.local.json` for subagent use. See `structure/ai/mcp/smoke-test/tool-evidence.md §Subagent MCP Access`.
+Controlled foreground subagent verification confirmed both Bash and MCP browser tools are auto-approved:
+
+- `design-system-architect` (foreground): `python3 token_resolver.py`, `validate_contrast.py`, `test_validation.py -q` — all auto-approved, exit 0
+- `visual-reviewer` (foreground): `browser_navigate`, `browser_snapshot`, `browser_take_screenshot`, `browser_close` — all auto-approved; screenshot written to `structure/ai/mcp/smoke-test/screenshots/td04b-verification.png` (44 KB, confirmed on disk)
+
+**Root cause of Step 29 blocking:** In Step 29, subagents were invoked without explicit allow entries present in `settings.local.json`. The fix (adding explicit `mcp__playwright__browser_*` and specific Bash command entries) was applied to `settings.local.json`. Foreground subagents DO inherit these explicit allow entries.
+
+**Important distinction — foreground vs background:**
+- Foreground subagents: explicit `settings.local.json` allow entries ARE applied → auto-approved
+- Background subagents (`run_in_background: true`): permission propagation untested; use foreground for interactive workflows
+
+**Status: ✅ RESOLVED** for foreground subagent workflows (primary use case).
 
 ### Configuration Change (Step 29)
 
@@ -251,12 +262,16 @@ before implementing `ProductPrice` component. Record the decision in `structure/
 |----|-------------|-------------|------|
 | TD-01 | Exact token reference validation — mandatory pair validation by token name; contrast resolved from tokens (Step 26) | Steps 25–26 | 2026-12-02 |
 | TD-04 (main session) | Playwright MCP browser launch — navigation, snapshot, screenshot, resize, interaction all verified | Step 29 | 2026-12-02 |
+| TD-04b | Subagent MCP + Bash permission isolation — foreground subagent execution confirmed auto-approved; screenshot written to disk | Step 30 pre-task | 2026-12-02 |
 
-## Open Post-Step-29 Items
+## Open Items
 
 | ID | Description | Severity | Target |
 |----|-------------|----------|--------|
-| TD-04b | Subagent Playwright MCP access — permission entries not propagated to subagent context; `visual-reviewer` blocked | Medium | Step 30 or Phase 3 |
 | TD-02 | Component token reference validation in catalog specs (catalog cross-reference unimplemented) | Low | Phase 3+ |
 | TD-03 | 7 IMPL_VERIFY browser-dependent contrast pairs | Low | Phase 3–6 |
 | TD-05 | Currency convention D8 unresolved | Medium | Phase 3 |
+| TD-06 | CatalogPage BLOCKER-1: Gaming ProductGrid column count conflict (3 vs 4 col at ≥1280px — catalog.md §9 vs responsive-design.md §4) | Medium | Before Phase 3 CatalogPage work |
+| TD-07 | CatalogPage BLOCKER-2: FilterSection `selected: string[]` (catalog spec) vs `string | null` (page behavioral spec — radio semantics) | Medium | Before Phase 3 FilterSection |
+| TD-08 | CatalogPage OPEN-6: 8 FilterChip token conflicts; Professional may need new semantic token `--color-bg-action-tint` | Medium | Before Phase 3 FilterChip |
+| TD-09 | CatalogPage VR-3: Professional sidebar width conflict (260px in approved-design-guidance vs 280px in component spec) | Low | Before Phase 3 FilterPanel |

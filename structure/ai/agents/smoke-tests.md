@@ -394,14 +394,55 @@ All 7 agents were invoked via `Agent({ subagent_type: "...", ... })` tool calls.
 
 ---
 
+## TD-04b Verification (Step 30 pre-task, 2026-12-02)
+
+Controlled foreground subagent verification — both blocking categories from Step 29 tested.
+
+### design-system-architect — Bash verification
+
+**Invocation:** Agent tool, subagent_type: "design-system-architect", foreground
+**Task:** Run token_resolver.py, validate_contrast.py, test_validation.py -q via Bash
+
+| Command | Permission outcome | Exit code | Result |
+|---------|-------------------|-----------|--------|
+| `python3 token_resolver.py` | Auto-approved | 0 | 159 primitives, 91 semantic, 11 component, 0 fatal |
+| `python3 validate_contrast.py` | Auto-approved | 0 | 67 PASS, 0 FAIL, 13 ADVISORY, 7 IMPL_VERIFY |
+| `python3 test_validation.py -q` | Auto-approved | 0 | 25/25 PASS |
+
+**Status: RESOLVED ✅** — Bash auto-approved for all three validators. No prompt shown.
+
+---
+
+### visual-reviewer — Playwright MCP verification
+
+**Invocation:** Agent tool, subagent_type: "visual-reviewer", foreground
+**Task:** Navigate to http://127.0.0.1:18765/, snapshot, screenshot, close
+
+| Step | Tool | Permission outcome | Result |
+|------|------|-------------------|--------|
+| 1 | `browser_navigate` | Auto-approved | Page title: PCShop MCP Smoke Test |
+| 2 | `browser_snapshot` | Auto-approved | Full accessibility tree returned |
+| 3 | `browser_take_screenshot` | Auto-approved | `td04b-verification.png` written, 44 KB (confirmed on disk) |
+| 4 | `browser_close` | Auto-approved | Browser closed |
+
+**Status: RESOLVED ✅** — MCP auto-approved for all 4 tool calls. Screenshot on disk confirmed.
+
+---
+
+**Root cause:** `settings.local.json` explicit allow entries propagate to foreground subagents. Step 29 failure was due to absent allow entries at the time. After adding them, foreground subagents auto-approve all listed tools.
+
+**Key distinction:** Foreground vs background subagents — only foreground tested here.
+
+---
+
 ## Runtime Verification Summary
 
 | Agent | File | Discovered | Invoked | Completed | Limitation |
 |-------|------|-----------|---------|-----------|-----------|
 | ui-designer | ✅ | ✅ | ✅ | ✅ | None |
-| design-system-architect | ✅ | ✅ | ✅ | PARTIAL | Bash blocked in subagent context |
+| design-system-architect | ✅ | ✅ | ✅ | ✅ | None — Bash auto-approved (TD-04b resolved) |
 | frontend-architect | ✅ | ✅ | ✅ | ✅ | None |
 | frontend-developer | ✅ | ✅ | ✅ | ✅ | None |
-| visual-reviewer | ✅ | ✅ | ✅ | BLOCKED | MCP permissions not propagated |
+| visual-reviewer | ✅ | ✅ | ✅ | ✅ | None — MCP auto-approved (TD-04b resolved) |
 | code-reviewer | ✅ | ✅ | ✅ | ✅ | None |
 | qa-engineer | ✅ | ✅ | ✅ | ✅ | None |

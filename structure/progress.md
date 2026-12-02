@@ -38,6 +38,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Task 2.5 | prompt27 | Custom Visual Review Skill: `.claude/skills/visual-review/SKILL.md` created with 3 reference docs (context-map, review-criteria, deviation-report-template); two operating modes (Mode A static — always available; Mode B browser — blocked by TD-04); review workflow, severity taxonomy (critical/major/minor/cosmetic/IMPL_VERIFY), Playwright MCP integration instructions, approval thresholds; Button static smoke test (PASS: 0 critical, 0 major, 1 minor, 1 cosmetic, 2 IMPL_VERIFY); four-skill cooperation analysis; all tracking files updated | **Completed** |
 | Task 2.6 | prompt28 | Custom Subagents and Agent Responsibility Architecture: 7 agent definitions created in `.claude/agents/` (ui-designer, design-system-architect, frontend-architect, frontend-developer, visual-reviewer, code-reviewer, qa-engineer); `structure/ai/agents/` documentation (README, agent-matrix, handoff-contract, smoke-tests); skill instruction corrections applied (react-component: CSS-first, catalog names; visual-review: IMPL_VERIFY as status, Mode A limitations, structural variants, context-map catalog corrected); CLAUDE.md CSS-first fix + .claude/ description; validators confirmed: token_resolver exit 0, validate_contrast exit 0 (67 PASS / 13 ADVISORY / 7 IMPL_VERIFY), test_validation 25/25; TD-02 reclassified as PARTIAL (catalog ref validation unimplemented); all tracking files updated | **Completed** |
 | Task 2.7 | prompt29 | Playwright MCP and Agent Runtime Validation: `tools:` frontmatter added to all 7 agent definitions; .mcp.json pinned to @0.0.86 + --headless; Firefox updated to v1578; smoke-test fixture (index.html) + 5 screenshots captured; all 7 agents discovered + invoked in live session; key finding: session permissions not propagated to subagents (TD-04b); TD-04 main-session resolved; smoke-test docs created (README, results.md, tool-evidence.md); all tracking files updated | **Completed** |
+| Task 2.8 | prompt30 | Multi-Agent Workflow and Phase 2 Closure: TD-04b resolved (foreground subagent Bash+MCP confirmed); documentation inconsistencies fixed; `implement-page` skill created with 4 reference docs; WORKFLOW-SMOKE-A (Button, 5 agents, correction loop PASS); WORKFLOW-SMOKE-B (CatalogPage, all 7 agents, full architecture plan + test plan, 3 blockers documented); browser handoff smoke test CONFIRMED; workflow documentation created (5 files); phase02-summary.md created; all tracking files updated | **Completed** |
 
 ### Task 1.2 — Review Findings Addressed (in Task 1.3)
 
@@ -85,7 +86,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Phase | Description | Status |
 |-------|-------------|--------|
 | Roadmap Phase 1 | Specification & AI Design | **Closed** — Phase 1 approved 2026-12-02; all 12 steps complete |
-| Roadmap Phase 2 | AI Development Environment | **In progress** — Steps 23–29 complete; Frontend Design plugin installed; three custom skills active; seven custom subagents discovered + invoked; Playwright MCP verified; Step 30 pending |
+| Roadmap Phase 2 | AI Development Environment | **Complete** — Steps 23–30 done; Frontend Design plugin installed; four custom skills active/discovered; seven custom subagents invoked; Playwright MCP verified (main + foreground subagents); `implement-page` orchestration skill created; full workflow smoke-tested; Phase 2 closure awaiting project owner approval |
 | Roadmap Phase 3 | Frontend Foundation | Pending |
 | Roadmap Phase 4 | Shared UI Components | Pending |
 | Roadmap Phase 5 | Page Development using AI Agents | Pending |
@@ -132,7 +133,10 @@ Proceed to Step 23 only when explicitly instructed.
 | Item | Blocks | Action required |
 |------|--------|----------------|
 | Currency convention D8 unresolved | Price formatting in frontend | Confirm locale and format (`Intl.NumberFormat`) at implementation |
-| Subagent MCP + Bash permission isolation (TD-04b) | Phase 3+ visual-reviewer and design-system-architect subagent use | Add explicit `mcp__playwright__browser_*` and Bash command allow entries to `settings.local.json` |
+| ~~TD-04b subagent permission isolation~~ | ~~Phase 3+~~ | RESOLVED — explicit allow entries in settings.local.json propagate to foreground subagents |
+| CatalogPage BLOCKER-1: Gaming column count conflict (3 vs 4 col ≥1280px) | CatalogPage Phase 3 | Confirm canonical column count with project owner |
+| CatalogPage BLOCKER-2: FilterSection type conflict (string[] vs string\|null) | CatalogPage Phase 3 | Confirm single-select radio semantics with project owner |
+| CatalogPage OPEN-6: 8 FilterChip token conflicts; Professional may need new token | CatalogPage Phase 3 | Resolve correct tokens; add `--color-bg-action-tint` if confirmed |
 | Token validator technical debt | Phase 2 Step 25 | Improve `token_resolver.py` to validate by semantic name, not hardcoded hex |
 | Component token completeness validation | Phase 2 Step 25 | Extend resolver to cover ~10 component tokens in table form |
 
@@ -222,3 +226,10 @@ Proceed to Step 23 only when explicitly instructed.
 - 9 primary desktop designs selected as baselines; additional Stitch generation requests may have occurred during V1→V2 iteration for HomePag — exact total request count is not tracked
 - Currency format (e.g., "$1,799") used in mock data for design purposes; actual formatting convention to be confirmed against backend `price decimal(10,2)` field and locale requirements at implementation
 - Playwright MCP browser launch verified Step 29: Firefox 159.0 (v1578), @playwright/mcp@0.0.86, --headless flag added; 5 screenshots captured; see `structure/ai/mcp/smoke-test/`
+- TD-04b resolved Step 30: foreground subagent Bash (validators) and MCP (browser tools) confirmed auto-approved with explicit allow entries in settings.local.json
+- implement-page orchestration skill created Step 30: `.claude/skills/implement-page/SKILL.md` + 4 reference docs
+- Workflow documentation created Step 30: `structure/ai/workflows/` (5 files)
+- Phase 2 summary created Step 30: `structure/ai/phase02-summary.md`
+- WORKFLOW-SMOKE-A and SMOKE-B executed Step 30: full multi-agent orchestration validated end-to-end in planning-only mode
+- CatalogPage architecture plan complete (pending 3 blockers resolved by project owner)
+- CatalogPage test plan complete: 55 unit + 18 integration + 22 E2E scenarios ready

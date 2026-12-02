@@ -1,8 +1,8 @@
 # PCShop — AI Environment Inventory
 
-**Version:** 1.6 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Steps 24–29)
-**Status:** Steps 24–29 complete — Frontend Design plugin installed; three custom skills active; seven custom subagents discovered and invoked; `tools:` frontmatter added to all agents; Playwright MCP browser launch verified; Step 30 pending
+**Version:** 1.7 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–30)
+**Status:** Steps 24–30 complete — Frontend Design plugin installed; four custom skills active/discovered; seven custom subagents discovered and invoked; `tools:` frontmatter added to all agents; Playwright MCP verified (main session + foreground subagents); multi-agent workflow smoke-tested (WORKFLOW-SMOKE-A, WORKFLOW-SMOKE-B, browser handoff); Phase 2 closure pending project owner approval
 
 ---
 
@@ -47,6 +47,11 @@
 | `.claude/skills/visual-review/references/review-criteria.md` | Component/page review checklists by subject type; domain component names corrected Step 28 |
 | `.claude/skills/visual-review/references/deviation-report-template.md` | Structured deviation report format and field definitions |
 | `.claude/agents/` | Seven custom subagent definitions — created Step 28 (session reload required) |
+| `.claude/skills/implement-page/SKILL.md` | Implement Page Orchestration Skill — created Step 30; auto-discovered in Step 30 session |
+| `.claude/skills/implement-page/references/routing.md` | Task classification and agent selection rules |
+| `.claude/skills/implement-page/references/execution-workflow.md` | 14-stage execution sequence, fallback model, provenance labeling |
+| `.claude/skills/implement-page/references/quality-gates.md` | 5 quality gates and human approval boundaries |
+| `.claude/skills/implement-page/references/handoff-examples.md` | 4 concrete agent handoff examples |
 
 **Plugin configuration distinction:**
 - **Installation scope (user):** Plugin files live at `~/.claude/plugins/` — installed per user, not version-controlled.
@@ -78,8 +83,9 @@ Smoke test: `structure/ai/skills/frontend-design-smoke-test.md`
 | Step | Skill | Location | Activation identifier | Status |
 |------|-------|----------|-----------------------|--------|
 | Step 25 | Design System Skill | `.claude/skills/design-system/SKILL.md` | `design-system` | **Active** — confirmed via `/design-system` invocation (Step 25) |
-| Step 26 | React Component Skill | `.claude/skills/react-component/SKILL.md` | `react-component` | **Created** (session reload required to discover) |
-| Step 27 | Visual Review Skill | `.claude/skills/visual-review/SKILL.md` | `visual-review` | **Created** (session reload required to discover) |
+| Step 26 | React Component Skill | `.claude/skills/react-component/SKILL.md` | `react-component` | **Discovered** — SKILL.md read by agents; explicit `/react-component` invocation not yet recorded |
+| Step 27 | Visual Review Skill | `.claude/skills/visual-review/SKILL.md` | `visual-review` | **Discovered** — SKILL.md read by agents; explicit `/visual-review` invocation not yet recorded |
+| Step 30 | Implement Page Skill | `.claude/skills/implement-page/SKILL.md` | `implement-page` | **Discovered** — appeared in system-reminder after creation; explicit `/implement-page` invocation not yet recorded |
 
 Skills are invoked via `/skill-name` or the `Skill` tool (`skill: "design-system"`) once discovered by Claude Code. Custom project skills use a simple identifier (not namespaced). They appear in the session system-reminder after a session started from this project root (or session reload after creation).
 
@@ -112,7 +118,7 @@ Agent definition files are located in `.claude/agents/`.
 
 Documentation: `structure/ai/agents/README.md`, `structure/ai/agents/agent-matrix.md`, `structure/ai/agents/handoff-contract.md`, `structure/ai/agents/smoke-tests.md`
 
-**Permission isolation finding (Step 29):** Session-level Bash and MCP permissions do NOT propagate to background subagents. This is tracked as TD-04b. See `structure/ai/agents/README.md §Subagent Permission Isolation` for details and fix options.
+**Permission finding (Step 29/30):** Explicit allow entries in `settings.local.json` DO propagate to foreground subagents. TD-04b resolved — both Bash validators and MCP browser tools auto-approved in foreground subagent context. See `structure/ai/agents/README.md §Subagent Permission Isolation` for details.
 
 ---
 
@@ -150,7 +156,7 @@ Documentation: `structure/ai/agents/README.md`, `structure/ai/agents/agent-matri
 | MCP server enabled | Yes (via settings.local.json) |
 | Actual browser launch | **VERIFIED** — Step 29 (2026-12-02); 5 screenshots captured, 0 console errors |
 | Main session tools verified | 17 tool calls executed — navigate, snapshot, click, type, resize, screenshot, console_messages, close |
-| Subagent MCP access | **BLOCKED** — TD-04b open; session permissions not propagated to subagents |
+| Subagent MCP access | **RESOLVED** — TD-04b resolved Step 30 pre-task; foreground subagent auto-approved, screenshot confirmed on disk |
 | Documentation | `structure/ai/mcp/playwright.md` |
 | Smoke-test evidence | `structure/ai/mcp/smoke-test/` (README, results.md, tool-evidence.md, 5 screenshots) |
 

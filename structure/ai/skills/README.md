@@ -1,7 +1,7 @@
 # PCShop — Claude Code Skills
 
-**Version:** 1.5 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Steps 24–29)
+**Version:** 1.6 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–30)
 
 ---
 
@@ -32,8 +32,9 @@ Discovery requires a session started from this project root (or session reload a
 | Skill | File | Step | Status |
 |-------|------|------|--------|
 | `design-system` | `.claude/skills/design-system/SKILL.md` | Step 25 | **Active** — confirmed `/design-system` invocation |
-| `react-component` | `.claude/skills/react-component/SKILL.md` | Step 26 | **Active** — instruction corrections applied Step 28; invoked in Step 29 session |
-| `visual-review` | `.claude/skills/visual-review/SKILL.md` | Step 27 | **Active** — instruction corrections applied Step 28; invoked in Step 29 session |
+| `react-component` | `.claude/skills/react-component/SKILL.md` | Step 26 | **Discovered** — instruction corrections applied Step 28; SKILL.md read by agents in Step 29 session; explicit `/react-component` invocation not yet recorded |
+| `visual-review` | `.claude/skills/visual-review/SKILL.md` | Step 27 | **Discovered** — instruction corrections applied Step 28; SKILL.md read by agents in Step 29 session; explicit `/visual-review` invocation not yet recorded |
+| `implement-page` | `.claude/skills/implement-page/SKILL.md` | Step 30 | **Discovered** — appeared in session system-reminder after creation; explicit `/implement-page` invocation not yet recorded; WORKFLOW-SMOKE-A and SMOKE-B executed as manual orchestration |
 
 ---
 
@@ -76,6 +77,7 @@ configuration files. The plugin registry lives under `~/.claude/plugins/`.
 - `.claude/skills/design-system/` — Custom Design System Skill (created Step 25)
 - `.claude/skills/react-component/` — Custom React Component Skill (created Step 26)
 - `.claude/skills/visual-review/` — Custom Visual Review Skill (created Step 27)
+- `.claude/skills/implement-page/` — Implementation Orchestration Skill (created Step 30)
 
 **NOT version-controlled:**
 - `~/.claude/plugins/` — user-specific plugin cache (machine-local)
