@@ -1,8 +1,8 @@
 # PCShop Design Phase Summary
 
-**Version:** 1.3 (2026-12-02)  
-**Status:** Design phase in progress — visual baseline approved 2026-12-02; Design System specified; design tokens in progress (Step 9)  
-**Covers:** Design Steps 1–9 (visual requirements through Design Token specification)
+**Version:** 1.4 (2026-12-02)  
+**Status:** Design phase in progress — visual baseline approved 2026-12-02; Steps 1–11 complete; Step 12 (final pre-implementation approval) pending  
+**Covers:** Design Steps 1–11 (visual requirements through Component States specification)
 
 ---
 
@@ -175,12 +175,12 @@ Responsive design is **not generated in Stitch**. It is specified in writing and
 | Step 6 | NotFoundPage design | **Done** — `structure/design/pages/not-found.md` | 2026-11-27 |
 | Step 7 | Responsive design specification | **Done** — `responsive-design.md`, `responsive-component-matrix.md` | 2026-11-27 |
 | Step 8 | Shared Design System specification | **Done** — `structure/design/design-system.md` | 2026-12-02 |
-| Step 9 | Theme-specific design tokens (CSS custom properties) | **Done** — `structure/design/tokens/` (8 files, 2026-12-02) | 2026-12-02 |
-| Step 10 | Shared component catalog + presentation variants | Pending | After Step 9 |
-| Step 11 | Component states (loading, error, hover, focus, disabled) | Pending | After Step 10 |
-| Step 12 | Final pre-implementation design review | Pending | Before frontend Phase 3 |
+| Step 9 | Theme-specific design tokens (CSS custom properties) | **Done** — `structure/design/tokens/` (9 files, corrected 2026-12-02) | 2026-12-02 |
+| Step 10 | Shared component catalog + presentation variants | **Done** — `structure/design/components/` (5 catalog files, 43 components) | 2026-12-02 |
+| Step 11 | Component states (loading, error, hover, focus, disabled) | **Done** — `structure/design/components/component-states.md` | 2026-12-02 |
+| Step 12 | Final pre-implementation design review | **Pending** | Before frontend Phase 3 |
 
-**Steps 6–9 are complete.** Steps 10–12 require final pre-implementation approval (Step 12 gate) before implementation. Note: Design Steps 8–9 proceeded after visual baseline approval (2026-12-02); final pre-implementation approval (Step 12) required before frontend code is written.
+**Steps 6–11 are complete.** Step 12 (final pre-implementation approval) is the remaining gate before implementation. All proposed token values, component specs, and design decisions are draft until Step 12 sign-off.
 
 ---
 

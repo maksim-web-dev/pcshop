@@ -47,8 +47,8 @@ catalog/
 | Modern Technology Store | ✓ Ready | ✓ V1 | ✓ Conditionally approved | ☐ Awaiting human |
 
 **Review report:** `review-v1.md`  
-**Step 13 execution report:** `structure/steps/result13.md`  
-**Step 14 execution report:** `structure/steps/result14.md`
+**Step 13 execution report:** `structure/steps/phase01-specification-ai-design/result13.md`  
+**Step 14 execution report:** `structure/steps/phase01-specification-ai-design/result14.md`
 
 ---
 

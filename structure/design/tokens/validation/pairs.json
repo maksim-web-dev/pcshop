@@ -1,0 +1,593 @@
+{
+  "description": "PCShop design token contrast pairs for WCAG AA validation",
+  "version": "1.1",
+  "thresholds": {
+    "normal_text": 4.5,
+    "large_text": 3.0,
+    "non_text": 3.0
+  },
+  "pairs": [
+    {
+      "id": "premium-text-primary-on-page",
+      "theme": "premium",
+      "label": "text-primary on bg-page",
+      "fg": "#1A1A1A",
+      "bg": "#FAFAF8",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "premium-text-secondary-on-page",
+      "theme": "premium",
+      "label": "text-secondary on bg-page",
+      "fg": "#5C5C5C",
+      "bg": "#FAFAF8",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "premium-text-muted-on-page",
+      "theme": "premium",
+      "label": "text-muted on bg-page (decoration only)",
+      "fg": "#9E9E9E",
+      "bg": "#FAFAF8",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "note": "Decoration only — must not be used for readable text"
+    },
+    {
+      "id": "premium-text-primary-on-card",
+      "theme": "premium",
+      "label": "text-primary on bg-card",
+      "fg": "#1A1A1A",
+      "bg": "#FFFFFF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "premium-text-secondary-on-card",
+      "theme": "premium",
+      "label": "text-secondary on bg-card",
+      "fg": "#5C5C5C",
+      "bg": "#FFFFFF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "premium-action-fg-on-primary",
+      "theme": "premium",
+      "label": "action-primary-fg on action-primary-bg",
+      "fg": "#FAFAF8",
+      "bg": "#1A1A1A",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "premium-action-fg-on-hover",
+      "theme": "premium",
+      "label": "action-primary-fg on action-hover",
+      "fg": "#FAFAF8",
+      "bg": "#333333",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "premium-status-success-on-card",
+      "theme": "premium",
+      "label": "status-success-fg on bg-card",
+      "fg": "#2D7A4F",
+      "bg": "#FFFFFF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "premium-status-error-on-card",
+      "theme": "premium",
+      "label": "status-error-fg on bg-card",
+      "fg": "#B91C1C",
+      "bg": "#FFFFFF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "premium-footer-text-on-footer",
+      "theme": "premium",
+      "label": "text-footer on bg-footer",
+      "fg": "#FAFAF8",
+      "bg": "#1A1A1A",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "premium-footer-muted-on-footer",
+      "theme": "premium",
+      "label": "text-footer-muted on bg-footer",
+      "fg": "#B0B0B0",
+      "bg": "#1A1A1A",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "premium-focus-on-page",
+      "theme": "premium",
+      "label": "focus-ring on bg-page (non-text)",
+      "fg": "#1A1A1A",
+      "bg": "#FAFAF8",
+      "threshold": 3.0,
+      "text_size": "non-text",
+      "mandatory": true
+    },
+    {
+      "id": "premium-border-card-on-page",
+      "theme": "premium",
+      "label": "border-default on bg-page (non-text)",
+      "fg": "#E5E0DB",
+      "bg": "#FAFAF8",
+      "threshold": 3.0,
+      "text_size": "non-text",
+      "mandatory": false,
+      "note": "Card boundary via shadow mitigation; border alone fails 3:1"
+    },
+    {
+      "id": "gaming-text-primary-on-page",
+      "theme": "gaming",
+      "label": "text-primary on bg-page",
+      "fg": "#F0F0FF",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-text-primary-on-card",
+      "theme": "gaming",
+      "label": "text-primary on bg-card",
+      "fg": "#F0F0FF",
+      "bg": "#16161E",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-text-secondary-on-page",
+      "theme": "gaming",
+      "label": "text-secondary on bg-page",
+      "fg": "#B0B0CC",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-text-muted-orig-on-page",
+      "theme": "gaming",
+      "label": "text-muted ORIGINAL #707090 on bg-page",
+      "fg": "#707090",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "note": "Original value — checking if it passes"
+    },
+    {
+      "id": "gaming-text-muted-corrected-on-page",
+      "theme": "gaming",
+      "label": "text-muted CORRECTED #8989A5 on bg-page",
+      "fg": "#8989A5",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true,
+      "note": "Proposed correction per prompt21"
+    },
+    {
+      "id": "gaming-text-muted-corrected-on-card",
+      "theme": "gaming",
+      "label": "text-muted CORRECTED #8989A5 on bg-card",
+      "fg": "#8989A5",
+      "bg": "#16161E",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-cta-orig-on-purple",
+      "theme": "gaming",
+      "label": "action-fg #F0F0FF on CTA ORIGINAL #8B5CF6",
+      "fg": "#F0F0FF",
+      "bg": "#8B5CF6",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "note": "Original — fails 4.5:1 normal text"
+    },
+    {
+      "id": "gaming-cta-corrected-on-purple",
+      "theme": "gaming",
+      "label": "action-fg #F0F0FF on CTA CORRECTED #7C3AED",
+      "fg": "#F0F0FF",
+      "bg": "#7C3AED",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true,
+      "note": "Proposed correction: use #7C3AED as CTA light end"
+    },
+    {
+      "id": "gaming-cta-on-dark-end",
+      "theme": "gaming",
+      "label": "action-fg on CTA dark gradient end #3B0764",
+      "fg": "#F0F0FF",
+      "bg": "#3B0764",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-cta-hover",
+      "theme": "gaming",
+      "label": "action-fg on action-hover #6D28D9",
+      "fg": "#F0F0FF",
+      "bg": "#6D28D9",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-cyan-on-page",
+      "theme": "gaming",
+      "label": "cyan text #22D3EE on bg-page",
+      "fg": "#22D3EE",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-cyan-on-card",
+      "theme": "gaming",
+      "label": "cyan text #22D3EE on bg-card",
+      "fg": "#22D3EE",
+      "bg": "#16161E",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-status-error-on-page",
+      "theme": "gaming",
+      "label": "status-error-fg on bg-page",
+      "fg": "#F87171",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-status-warning-on-page",
+      "theme": "gaming",
+      "label": "status-warning-fg on bg-page",
+      "fg": "#FCD34D",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-footer-text-on-footer",
+      "theme": "gaming",
+      "label": "text-footer on bg-footer",
+      "fg": "#B0B0CC",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-footer-muted-orig-on-footer",
+      "theme": "gaming",
+      "label": "footer-muted ORIGINAL #707090 on bg-footer",
+      "fg": "#707090",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "note": "Original — checking against footer bg"
+    },
+    {
+      "id": "gaming-focus-on-page",
+      "theme": "gaming",
+      "label": "focus-ring #22D3EE on bg-page (non-text)",
+      "fg": "#22D3EE",
+      "bg": "#0A0A0F",
+      "threshold": 3.0,
+      "text_size": "non-text",
+      "mandatory": true
+    },
+    {
+      "id": "professional-text-primary-on-page",
+      "theme": "professional",
+      "label": "text-primary on bg-page",
+      "fg": "#111827",
+      "bg": "#F9FAFB",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-text-secondary-on-page",
+      "theme": "professional",
+      "label": "text-secondary on bg-page",
+      "fg": "#374151",
+      "bg": "#F9FAFB",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-text-muted-on-page",
+      "theme": "professional",
+      "label": "text-muted ORIGINAL #6B7280 on bg-page",
+      "fg": "#6B7280",
+      "bg": "#F9FAFB",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "note": "Marginal on page bg — check precise value"
+    },
+    {
+      "id": "professional-text-muted-on-secondary",
+      "theme": "professional",
+      "label": "text-muted ORIGINAL #6B7280 on bg-secondary",
+      "fg": "#6B7280",
+      "bg": "#F3F4F6",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "note": "Expected to fail on secondary bg"
+    },
+    {
+      "id": "professional-text-muted-on-card",
+      "theme": "professional",
+      "label": "text-muted ORIGINAL #6B7280 on bg-card",
+      "fg": "#6B7280",
+      "bg": "#FFFFFF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "note": "Expected to pass on white card"
+    },
+    {
+      "id": "professional-text-muted-corrected-on-page",
+      "theme": "professional",
+      "label": "text-muted CORRECTED #4B5563 on bg-page",
+      "fg": "#4B5563",
+      "bg": "#F9FAFB",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true,
+      "note": "Proposed correction per prompt21"
+    },
+    {
+      "id": "professional-text-muted-corrected-on-secondary",
+      "theme": "professional",
+      "label": "text-muted CORRECTED #4B5563 on bg-secondary",
+      "fg": "#4B5563",
+      "bg": "#F3F4F6",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-text-muted-corrected-on-card",
+      "theme": "professional",
+      "label": "text-muted CORRECTED #4B5563 on bg-card",
+      "fg": "#4B5563",
+      "bg": "#FFFFFF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-action-fg-on-primary",
+      "theme": "professional",
+      "label": "action-fg on action-primary-bg",
+      "fg": "#FFFFFF",
+      "bg": "#2563EB",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-action-fg-on-hover",
+      "theme": "professional",
+      "label": "action-fg on action-hover",
+      "fg": "#FFFFFF",
+      "bg": "#1D4ED8",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-link-on-page",
+      "theme": "professional",
+      "label": "text-link on bg-page",
+      "fg": "#2563EB",
+      "bg": "#F9FAFB",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-link-on-card",
+      "theme": "professional",
+      "label": "text-link on bg-card",
+      "fg": "#2563EB",
+      "bg": "#FFFFFF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-status-instock-orig-on-card",
+      "theme": "professional",
+      "label": "status-instock ORIGINAL #16A34A on bg-card",
+      "fg": "#16A34A",
+      "bg": "#FFFFFF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "note": "Original — expected to fail"
+    },
+    {
+      "id": "professional-status-instock-corrected-on-card",
+      "theme": "professional",
+      "label": "status-instock CORRECTED #166534 on bg-card",
+      "fg": "#166534",
+      "bg": "#FFFFFF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true,
+      "note": "Corrected per prompt20"
+    },
+    {
+      "id": "professional-status-outofstock-on-card",
+      "theme": "professional",
+      "label": "status-outofstock on bg-card",
+      "fg": "#B91C1C",
+      "bg": "#FFFFFF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-footer-text-on-footer",
+      "theme": "professional",
+      "label": "text-footer on bg-footer",
+      "fg": "#D1D5DB",
+      "bg": "#111827",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-footer-muted-orig-on-footer",
+      "theme": "professional",
+      "label": "footer-muted ORIGINAL #6B7280 on bg-footer",
+      "fg": "#6B7280",
+      "bg": "#111827",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "note": "Original — checking against dark footer"
+    },
+    {
+      "id": "professional-footer-muted-corrected-on-footer",
+      "theme": "professional",
+      "label": "footer-muted CORRECTED #9CA3AF on bg-footer",
+      "fg": "#9CA3AF",
+      "bg": "#111827",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true,
+      "note": "Proposed correction per prompt21"
+    },
+    {
+      "id": "professional-focus-on-page",
+      "theme": "professional",
+      "label": "focus-ring on bg-page (non-text)",
+      "fg": "#2563EB",
+      "bg": "#F9FAFB",
+      "threshold": 3.0,
+      "text_size": "non-text",
+      "mandatory": true
+    },
+    {
+      "id": "professional-border-card-on-card",
+      "theme": "professional",
+      "label": "border-default on bg-card (non-text)",
+      "fg": "#E5E7EB",
+      "bg": "#FFFFFF",
+      "threshold": 3.0,
+      "text_size": "non-text",
+      "mandatory": false,
+      "note": "Card boundary via shadow; border alone fails non-text 3:1"
+    },
+    {
+      "id": "independently-identified-1",
+      "theme": "gaming",
+      "label": "#707090 on #0A0A0F (prompt21 reference)",
+      "fg": "#707090",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "note": "Reference value from prompt21: expected ~4.15:1"
+    },
+    {
+      "id": "independently-identified-2",
+      "theme": "professional",
+      "label": "#6B7280 on #111827 (prompt21 reference)",
+      "fg": "#6B7280",
+      "bg": "#111827",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "note": "Reference value from prompt21: expected ~3.67:1 (footer muted issue)"
+    },
+    {
+      "id": "independently-identified-3",
+      "theme": "gaming",
+      "label": "#22D3EE on #0A0A0F (prompt21 reference)",
+      "fg": "#22D3EE",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true,
+      "note": "Reference value from prompt21: expected ~10.93:1"
+    },
+    {
+      "id": "independently-identified-4",
+      "theme": "gaming",
+      "label": "#F0F0FF on #16161E (prompt21 reference)",
+      "fg": "#F0F0FF",
+      "bg": "#16161E",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true,
+      "note": "Reference value from prompt21: expected ~15.94:1"
+    },
+    {
+      "id": "independently-identified-5",
+      "theme": "gaming",
+      "label": "#F0F0FF on #8B5CF6 (prompt21 reference)",
+      "fg": "#F0F0FF",
+      "bg": "#8B5CF6",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "note": "Reference value from prompt21: expected ~3.75:1; original CTA issue"
+    },
+    {
+      "id": "independently-identified-6",
+      "theme": "professional",
+      "label": "#6B7280 on #F3F4F6 (prompt21 reference)",
+      "fg": "#6B7280",
+      "bg": "#F3F4F6",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "note": "Reference value from prompt21: expected ~4.39:1"
+    }
+  ]
+}

@@ -29,6 +29,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Task 1.8 | prompt18 | Responsive design specification: breakpoints, components, pages, acceptance criteria | **Completed** |
 | Task 1.9 | prompt19 | Shared Design System specification: component inventory, token architecture, multi-theme architecture, AI rules | **Completed** |
 | Task 1.10 | prompt20 | Theme-specific design tokens: primitive + semantic + component tokens, 3 theme tables, WCAG contrast validation, TailwindCSS mapping | **Completed** |
+| Task 1.11 | prompt21 | Component catalog, states, variants, dependencies, showcase spec; token corrections (programmatic validation); steps directory reorganization; contrast-validation.md v2.0 | **Completed** |
 
 ### Task 1.2 — Review Findings Addressed (in Task 1.3)
 
@@ -54,10 +55,10 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Step 6 | Define NotFoundPage design | **Specified** — `structure/design/pages/not-found.md` created; no Stitch generation required |
 | Step 7 | Generate responsive design variants | **Specified** — `structure/design/responsive-design.md` and `responsive-component-matrix.md` created; no Stitch generation required; validate at implementation |
 | Step 8 | Create shared Design System specification | **Specified** — `structure/design/design-system.md` created 2026-12-02 |
-| Step 9 | Define theme-specific design tokens | **Specified** — `structure/design/tokens/` (8 files created 2026-12-02) |
-| Step 10 | Define shared components and presentation variants | Pending |
-| Step 11 | Define component states (loading, empty, error, hover, focus, disabled) | Pending |
-| Step 12 | Review and approve designs before implementation | Pending — human design approval gate before frontend implementation |
+| Step 9 | Define theme-specific design tokens | **Specified** — `structure/design/tokens/` (9 files created/updated 2026-12-02; token corrections applied 2026-12-02) |
+| Step 10 | Define shared components and presentation variants | **Specified** — `structure/design/components/` (5 catalog files; 43 components; CSS-token-first principle) |
+| Step 11 | Define component states | **Specified** — `structure/design/components/component-states.md` |
+| Step 12 | Review and approve designs before implementation | **Pending** — human final pre-implementation approval gate |
 
 ---
 
@@ -75,7 +76,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 
 | Phase | Description | Status |
 |-------|-------------|--------|
-| Roadmap Phase 1 | Specification & AI Design | In progress — visual baseline approved 2026-12-02 (Steps 3–5); NotFoundPage specified (Step 6); responsive strategy specified (Step 7); Shared Design System specified (Step 8); Design Tokens specified (Step 9); Steps 10–12 pending |
+| Roadmap Phase 1 | Specification & AI Design | In progress — visual baseline approved 2026-12-02 (Steps 3–5); NotFoundPage specified (Step 6); responsive strategy specified (Step 7); Shared Design System specified (Step 8); Design Tokens specified (Step 9); Component catalog + states specified (Steps 10–11); Step 12 (final approval) pending |
 | Roadmap Phase 2 | AI Development Environment | In progress — Playwright MCP configured; Firefox browser installed; MCP docs created |
 | Roadmap Phase 3 | Frontend Foundation | Pending |
 | Roadmap Phase 4 | Shared UI Components | Pending |
@@ -107,12 +108,11 @@ This is visual baseline approval only. Final pre-implementation approval (Design
 
 | Item | Blocks | Action required |
 |------|--------|----------------|
-| Final pre-implementation design approval (Step 12) | Frontend Phase 3 implementation | Complete Design Steps 10–11 (component catalog, component states), then human final review and sign-off |
+| Final pre-implementation design approval (Step 12) | Frontend Phase 3 implementation | Human final review and sign-off on all design docs — required before any React code is written |
 | Currency convention D8 unresolved | Price formatting in frontend | Confirm locale and format (`Intl.NumberFormat`) at implementation |
-| Component catalog (Step 10) not yet defined | Frontend Phase 4 (components) | Execute Task 1.11 (Component Catalog) |
-| Component states (Step 11) not yet defined | Frontend Phase 4 (components) | Execute Task 1.12 (Component States) after Step 10 |
 | TailwindCSS version unresolved | Frontend Foundation setup | Confirm v3 vs v4 before `tailwind.config.ts` setup (assumed v3 based on project.md reference) |
 | Playwright MCP browser config needs new session | MCP tools in future sessions | `.mcp.json` updated to `--browser firefox`; takes effect on next Claude Code restart; MCP is configured but browser launch not verified in current session |
+| Component showcase implementation technology | Phase 4 component development | Decision on custom showcase vs Storybook vs alternative (prompt21 component-showcase.md) |
 
 ---
 
@@ -155,6 +155,32 @@ This is visual baseline approval only. Final pre-implementation approval (Design
   - `tokens/component-tokens.md` — component-specific tokens
   - `tokens/contrast-validation.md` — WCAG contrast calculations
   - `tokens/tailwind-mapping.md` — TailwindCSS v3 mapping
+- Component catalog: `structure/design/components/` (8 files created 2026-12-02)
+  - `components/README.md` — catalog overview, 43-component inventory, AI workflow
+  - `components/ui-primitives.md` — Components 1–11
+  - `components/application-shell.md` — Components 12–20
+  - `components/product-and-catalog.md` — Components 21–36
+  - `components/page-sections.md` — Components 37–43
+  - `components/component-states.md` — All states, transitions, accessibility announcements
+  - `components/component-variants.md` — Visual, size, responsive, theme variants; CSS-token-first principle
+  - `components/component-dependencies.md` — Dependency hierarchy; recommended implementation order (6 stages)
+  - `components/component-showcase.md` — Internal development showcase specification
+- Token contrast validation script: `structure/design/tokens/validation/validate_contrast.py`
+  - Input: `tokens/validation/pairs.json` (56 pairs)
+  - Output: `tokens/validation/results.txt` (43 PASS, 0 FAIL, 13 ADVISORY_FAIL)
+  - contrast-validation.md updated to v2.0 with script-computed values
+- Token corrections applied 2026-12-02 (programmatic validation, not LLM estimates):
+  - Gaming `--color-text-muted`: #707090 (4.15:1 ✗) → #8989A5 (5.82:1 ✓)
+  - Gaming `--color-text-footer-muted`: same correction
+  - Gaming CTA gradient start: #8B5CF6 (3.75:1 ✗) → #7C3AED (5.05:1 ✓)
+  - Gaming CTA hover: #7C3AED → #6D28D9 (6.30:1 ✓); active: #5B21B6 (7.96:1 ✓)
+  - Professional `--color-text-muted`: #6B7280 (4.63:1 marginal) → #4B5563 (7.23:1 ✓)
+  - Professional `--color-text-footer-muted`: #6B7280 (3.67:1 ✗) → #9CA3AF (6.99:1 ✓)
+  - Premium `--color-border-interactive`: #B8B4AA (2.07:1 ✗) → #7A7A7A (4.30:1 ✓)
+- Steps directory reorganization: `structure/steps/README.md` created; obsolete paths fixed in playwright.md, stitch/catalog/README.md, stitch/catalog/review-v1.md
+- plan_frontend_testing.md conflicts resolved:
+  - Gaming 4-col: corrected to context-specific (CatalogPage only, not universal)
+  - FilterDrawer staged state: corrected to "preserved on resize" (not discarded)
 - ¹ Professional CatalogPage score: §12 of `result14.md` incorrectly shows 56/65; correct total per individual scores is 62/65 (see correction note in `result14.md §16` and authoritative `review-v1.md`)
 - All proposed color, font, and spacing values remain **draft — requiring final pre-implementation approval (Step 12)**
 - No frontend code has been written

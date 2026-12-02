@@ -178,7 +178,7 @@ Additional checks beyond the visual regression screenshots:
 | FilterDrawer Apply commits selections | Select filter in drawer → tap Apply → product list updates |
 | Navigation collapses to hamburger on mobile | Assert hamburger visible, nav links hidden |
 | NavigationDrawer opens and closes | Tap hamburger → drawer opens; Escape → closes; links usable |
-| Product grid adapts columns per theme per breakpoint | Gaming: 4 col at 1440px → 2 col at 768px → 2 col at 390px |
+| Product grid adapts columns per viewport and context | CatalogPage baseline: 3 col at 1440px → 2–3 col at 768px → 2 col at 390px (all themes); Gaming CatalogPage wide-desktop: 4 col at 1440px (context-specific, not universal) |
 | Primary CTA buttons ≥ 44px tap target on mobile | Assert `clientHeight >= 44` for all primary CTA buttons |
 | SearchInput visible at desktop and tablet | Assert input visible at 1440px and 768px |
 | SearchOverlay opens on mobile | Tap search icon → overlay opens; input receives focus |
@@ -213,7 +213,7 @@ Additional checks beyond the visual regression screenshots:
 | Cart contents | Yes — from Zustand; not affected by resize |
 | URL-encoded state (search, filters, sort, page) | Yes — in URL; not affected by resize |
 | FilterPanel selections (desktop) | Yes — applied immediately to URL |
-| FilterDrawer staged selections (mobile) | **Discarded** if Apply not pressed before resize to desktop |
+| FilterDrawer staged selections (mobile) | **Preserved** in memory on resize to desktop; discarded only on explicit Cancel or Escape (responsive-design.md correction) |
 | Selected product image (ProductPage) | Yes — local component state |
 | Quantity (ProductPage) | Yes — local component state |
 

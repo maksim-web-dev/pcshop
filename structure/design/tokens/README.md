@@ -1,8 +1,8 @@
 # PCShop Design Token Documentation
 
-**Version:** 1.0 (2026-12-02)
+**Version:** 1.1 (2026-12-02)
 **Status:** Specification — tokens are draft values pending final pre-implementation design approval (Step 12)
-**Phase:** Design Step 9
+**Phase:** Design Step 9 (token corrections applied 2026-12-02 by programmatic validation)
 
 ---
 
@@ -19,8 +19,11 @@ Tokens are defined in three layers:
 | Theme — Premium | `premium.md` | Semantic token values for the Premium Minimalism theme |
 | Theme — Gaming | `gaming.md` | Semantic token values for the Gaming & Technology theme |
 | Theme — Professional | `professional.md` | Semantic token values for the Modern Technology Store theme |
-| Contrast validation | `contrast-validation.md` | WCAG contrast calculations and corrections |
+| Contrast validation | `contrast-validation.md` | WCAG contrast calculations and corrections (v2.0 — programmatic values) |
 | Tailwind mapping | `tailwind-mapping.md` | Documentation-only mapping of tokens to TailwindCSS utilities |
+| Validation script | `validation/validate_contrast.py` | Deterministic WCAG contrast validator (Python stdlib) |
+| Validation input | `validation/pairs.json` | Machine-readable foreground/background pairs |
+| Validation output | `validation/results.txt` | Last script run: 43 PASS, 0 FAIL, 13 ADVISORY_FAIL |
 
 ---
 
@@ -100,7 +103,7 @@ Every required semantic token **must** resolve in all three themes. If a theme d
 | Gaming theme tokens | Defined — draft values pending approval |
 | Professional theme tokens | Defined — draft values pending approval |
 | Component tokens | Defined |
-| Contrast validation | Completed with corrections |
+| Contrast validation | Completed with programmatic corrections (v2.0) — 43 PASS, 0 FAIL |
 | Tailwind mapping | Defined (documentation only) |
 
 **All token values are draft.** Final pre-implementation approval (Step 12) is required before values are used in CSS implementation.

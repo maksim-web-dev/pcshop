@@ -307,7 +307,7 @@ node /home/max/.npm/_npx/.../node_modules/playwright-core/cli.js install firefox
 - Playwright version bundled: determined at download time (see `~/.npm/_npx/*/node_modules/playwright/package.json`)
 - Firefox browser version used for Task 1.3.1: **159.0** (playwright firefox v1572)
   installed at `~/.cache/ms-playwright/firefox-1572`
-- Capture script: `structure/steps/capture_screenshots.js`
+- Capture script: `structure/steps/phase01-specification-ai-design/capture_screenshots.js`
 - Task 1.3.1 capture date: **2026-11-26**
 - Viewport used: **1440 × 900**
 - Screenshots: 24 captured (24/24 HTTP success; content quality varies — see result05.md)

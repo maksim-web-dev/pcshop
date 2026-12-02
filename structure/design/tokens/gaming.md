@@ -28,24 +28,22 @@ Theme identity: Dark atmospheric backgrounds · Purple primary actions · Cyan a
   /* ── Text ────────────────────────────────────────── */
   --color-text-primary:          #F0F0FF;                           /* 17.5:1 on page bg ✓ */
   --color-text-secondary:        #B0B0CC;                           /* ≈ 9.0:1 on page bg ✓ */
-  --color-text-muted:            #707090;                           /* ≈ 4.5:1 on page bg — verify at impl */
+  --color-text-muted:            #8989A5;                           /* 5.82:1 on page bg ✓ (corrected from #707090 = 4.15:1) */
   --color-text-inverse:          var(--primitive-gaming-void);      /* #0A0A0F — on light bg */
   --color-text-link:             var(--primitive-cyan-400);         /* #22D3EE — 9.0:1+ on dark bg ✓ */
   --color-text-disabled:         #505070;                           /* ≈ 2.5:1 — decoration level */
   --color-text-footer:           #B0B0CC;                           /* ≈ 9.0:1 on footer bg ✓ */
-  --color-text-footer-muted:     #707090;                           /* ≈ 4.5:1 on footer bg — verify */
+  --color-text-footer-muted:     #8989A5;                           /* 5.82:1 on footer bg ✓ (corrected from #707090 = 4.15:1) */
   --color-text-heading:          #F0F0FF;                           /* matches primary */
 
   /* ── Actions ─────────────────────────────────────── */
-  /* CORRECTION: Gaming CTA uses gradient #8B5CF6 → #5516BE.
-     #F0F0FF text on #8B5CF6 = 3.76:1; qualifies as large text at 20px Rajdhani 700.
-     Rajdhani 700 at 20px ≥ 18.67px bold → large text threshold (3:1) → 3.76:1 passes.
-     CTA button text must be set at 20px Rajdhani 700, not smaller. */
-  --color-action-primary-bg:     var(--primitive-purple-500);       /* #8B5CF6 — gradient start */
-  --color-action-primary-bg-end: var(--primitive-purple-900);       /* #3B0764 — gradient end (approx) */
-  --color-action-primary-fg:     #F0F0FF;                           /* 3.76:1 on #8B5CF6 — large text only */
-  --color-action-primary-hover:  var(--primitive-purple-600);       /* #7C3AED — 5.05:1 on #F0F0FF ✓ */
-  --color-action-primary-active: var(--primitive-purple-700);       /* #6D28D9 */
+  /* Gaming CTA gradient light end #7C3AED → dark end #3B0764.
+     #F0F0FF on #7C3AED = 5.05:1 ✓ — no minimum text size required. */
+  --color-action-primary-bg:     var(--primitive-purple-600);       /* #7C3AED — gradient start (corrected from #8B5CF6 = 3.75:1) */
+  --color-action-primary-bg-end: var(--primitive-purple-900);       /* #3B0764 — gradient end */
+  --color-action-primary-fg:     #F0F0FF;                           /* 5.05:1 on #7C3AED ✓ */
+  --color-action-primary-hover:  var(--primitive-purple-700);       /* #6D28D9 — 6.30:1 on #F0F0FF ✓ */
+  --color-action-primary-active: #5B21B6;                           /* 7.96:1 on #F0F0FF ✓ */
   --color-action-secondary-bg:   transparent;
   --color-action-secondary-fg:   var(--primitive-cyan-400);         /* #22D3EE */
   --color-action-secondary-border: var(--primitive-purple-500);     /* #8B5CF6 */
@@ -147,20 +145,15 @@ Theme identity: Dark atmospheric backgrounds · Purple primary actions · Cyan a
 
 | Pair | Contrast | Threshold | Status |
 |------|----------|-----------|--------|
-| `--color-text-primary` (#F0F0FF) on `--color-bg-page` (#0A0A0F) | 17.5:1 | 4.5:1 | ✓ Pass |
-| `--color-text-secondary` (#B0B0CC) on `--color-bg-page` (#0A0A0F) | ≈ 9.0:1 | 4.5:1 | ✓ Pass |
-| `--color-action-primary-fg` (#F0F0FF) on CTA gradient start (#8B5CF6) | 3.76:1 | 3:1 (large text) | ✓ Pass at 20px Rajdhani 700 |
-| `--color-action-primary-fg` (#F0F0FF) on CTA gradient start (#8B5CF6) | 3.76:1 | 4.5:1 (normal) | ✗ Fail at <18.67px bold |
-| CTA hover (#F0F0FF) on (#7C3AED) | 5.05:1 | 4.5:1 | ✓ Pass |
-| `--color-status-instock-fg` (#22D3EE) on `--color-bg-card` (#16161E) | 9.96:1 | 4.5:1 | ✓ Pass |
-| `--color-status-success-fg` (#22D3EE) on card bg (#16161E) | 9.96:1 | 4.5:1 | ✓ Pass |
-| `--color-status-error-fg` (#F87171) on page bg (#0A0A0F) | ≈ 7.0:1 | 4.5:1 | ✓ Pass |
-
-### CTA button text size requirement
-
-Gaming primary CTA button text (#F0F0FF on #8B5CF6 gradient start = 3.76:1) only meets WCAG AA at the **large text** threshold (3:1). This requires the CTA button text to be **20px Rajdhani 700 minimum**. Rajdhani 700 at 20px qualifies as large text (≥18.67px bold). Do not use smaller text on the primary CTA button in Gaming.
-
-The hover state (#F0F0FF on #7C3AED = 5.05:1) passes 4.5:1 for all text sizes.
+| `--color-text-primary` (#F0F0FF) on `--color-bg-page` (#0A0A0F) | **17.51:1** | 4.5:1 | ✓ Pass |
+| `--color-text-secondary` (#B0B0CC) on `--color-bg-page` (#0A0A0F) | **9.34:1** | 4.5:1 | ✓ Pass |
+| `--color-text-muted` (#8989A5) on `--color-bg-page` (#0A0A0F) | **5.82:1** | 4.5:1 | ✓ Pass (corrected from #707090 = 4.15:1) |
+| `--color-text-muted` (#8989A5) on `--color-bg-card` (#16161E) | **5.30:1** | 4.5:1 | ✓ Pass |
+| `--color-action-primary-fg` (#F0F0FF) on CTA gradient start (#7C3AED) | **5.05:1** | 4.5:1 | ✓ Pass (corrected from #8B5CF6 = 3.75:1) |
+| CTA hover (#F0F0FF) on (#6D28D9) | **6.30:1** | 4.5:1 | ✓ Pass |
+| CTA active (#F0F0FF) on (#5B21B6) | **7.96:1** | 4.5:1 | ✓ Pass |
+| `--color-status-instock-fg` (#22D3EE) on `--color-bg-card` (#16161E) | **9.95:1** | 4.5:1 | ✓ Pass |
+| `--color-status-error-fg` (#F87171) on page bg (#0A0A0F) | **7.14:1** | 4.5:1 | ✓ Pass |
 
 ### Heading text transform
 

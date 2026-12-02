@@ -4,7 +4,7 @@
 **Reviewer:** Claude (AI review — awaiting human sign-off)  
 **Review scope:** Three CatalogPage V1 designs (Premium, Gaming, Professional)  
 **Reference checklist:** `structure/design/stitch/catalog/review-checklist.md`  
-**Artifact inventory source:** `structure/steps/result13.md`
+**Artifact inventory source:** `structure/steps/phase01-specification-ai-design/result13.md`
 
 ---
 
@@ -510,7 +510,7 @@ From existing documentation (`backend-capabilities.md`):
 
 | File | Status |
 |------|--------|
-| `structure/steps/result13.md` | Created — Step 13 execution report |
+| `structure/steps/phase01-specification-ai-design/result13.md` | Created — Step 13 execution report |
 | `structure/design/stitch/catalog/premium/approved-design-guidance.md` | Created |
 | `structure/design/stitch/catalog/gaming/approved-design-guidance.md` | Created |
 | `structure/design/stitch/catalog/professional/approved-design-guidance.md` | Created |
@@ -526,4 +526,4 @@ From existing documentation (`backend-capabilities.md`):
 | `structure/design/stitch/catalog/gaming/README.md` | Artifact inventory, approval status |
 | `structure/design/stitch/catalog/professional/README.md` | Artifact inventory, approval status |
 | `structure/progress.md` | Step 13 complete; Step 14 complete; human approval pending; Step 15 pending |
-| `structure/steps/result14.md` | Full Task 1.5.3 execution report |
+| `structure/steps/phase01-specification-ai-design/result14.md` | Full Task 1.5.3 execution report |

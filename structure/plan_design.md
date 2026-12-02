@@ -214,57 +214,40 @@ required. Responsive design is specified in writing and validated at implementat
 
 ---
 
-## Step 10 — Define Shared Components and Presentation Variants
+## Step 10 — Define Shared Components and Presentation Variants `[done]`
 
-**Objective:** Decide for each component: pure CSS tokens vs. theme-specific layout variant required.
+**Completed:** 2026-12-02
 
-**Deliverables:**
-- Component classification table:
+**Deliverables created:**
+- `structure/design/components/README.md` — Catalog overview: 43 components in 4 categories, AI workflow, format spec
+- `structure/design/components/ui-primitives.md` — Components 1–11: Button, IconButton, Input, Radio, Select, Badge, Card, Skeleton, Spinner, Dialog, Drawer
+- `structure/design/components/application-shell.md` — Components 12–20: Header, Navigation, NavigationDrawer, Footer, SearchInput, SearchOverlay, ThemeSwitcher, CartBadge, Breadcrumbs
+- `structure/design/components/product-and-catalog.md` — Components 21–36: ProductCard through RelatedProducts
+- `structure/design/components/page-sections.md` — Components 37–43: HeroBanner through NotFoundContent
+- `structure/design/components/component-variants.md` — Visual, size, responsive, and theme presentation variants; CSS-token-first principle
 
-  | Component      | Implementation | Notes |
-  |----------------|----------------|-------|
-  | Button         | CSS tokens only | Radius + color change per theme |
-  | ProductCard    | Variant per theme | Gaming uses full-bleed image, premium uses white card |
-  | FilterPanel    | CSS tokens only | — |
-  | ...            | ...             | ... |
-
-- Variant file structure defined for components requiring layout variants
-- Shared props interface for each component finalized
-
-**Acceptance Criteria:**
-- Decision rationale documented for every variant decision
-- Variant count is minimal — default is CSS tokens only
-- Interface for variants is type-safe and exhaustive
+**Key decisions:**
+- ProductCard: CSS token approach preferred; no `ProductCard.gaming.tsx` without confirmed structural need
+- Gaming CTA: Gradient via CSS `background-image`; no separate JSX variant
+- HeroBanner: Named presentation variants (editorial, atmospheric, commercial) justified by structural layout differences
+- SearchInput vs SearchOverlay: distinct components (not variants); Header decides which to render based on theme + viewport
+- FilterPanel vs FilterDrawer: separate components for viewport contexts; share same filter state
 
 ---
 
-## Step 11 — Define Component States
+## Step 11 — Define Component States `[done]`
 
-**Objective:** Specify the visual appearance of every component state across all themes.
+**Completed:** 2026-12-02
 
-**States to cover for every interactive component:**
+**Deliverables created:**
+- `structure/design/components/component-states.md` — All states per component with visual changes, accessibility behavior, transitions, announcements
 
-| State    | Description |
-|----------|-------------|
-| Default  | Normal rest state |
-| Hover    | Mouse over |
-| Active   | Mouse pressed / touch |
-| Focus    | Keyboard focus (must be visible — accessibility) |
-| Disabled | Non-interactive |
-| Loading  | Skeleton / spinner variant |
-| Empty    | No data to display |
-| Error    | Failed state |
-
-**Deliverables:**
-- State specification table per component (can be text-only if design language is clear)
-- Loading skeleton design per component
-- Empty state illustrations or copy (ProductGrid empty, search no results)
-- Error state messaging and visual treatment
-
-**Acceptance Criteria:**
-- No component has an undefined state — all 8 states covered or explicitly marked as N/A
-- Focus rings are visible in all 3 themes (accessibility requirement)
-- Reduced-motion variant specified where animations are present
+**Key decisions:**
+- States categorized as: visual interaction, application, server request, business domain
+- `prefers-reduced-motion`: transitions disabled; immediate show/hide for dialogs/drawers
+- FilterDrawer staged state: **preserved** in memory on resize (corrected from earlier conflict); discarded only on explicit Cancel or Escape
+- `aria-disabled` preferred over HTML `disabled` for buttons (keeps element focusable)
+- All animation durations reference motion tokens; shimmer respects reduced-motion
 
 ---
 

@@ -51,7 +51,7 @@ Theme identity: Warm neutral backgrounds · Graphite primary actions · Playfair
 
   /* ── Borders and Focus ──────────────────────────── */
   --color-border-default:        #E5E0DB;                           /* 1.26:1 non-text — card identity via shadow (see note) */
-  --color-border-interactive:    var(--primitive-warm-300);         /* #B8B4AA — input hover */
+  --color-border-interactive:    var(--primitive-warm-secondary);   /* #7A7A7A — input hover — 4.30:1 on white ✓ WCAG 1.4.11 (corrected from #B8B4AA = 2.07:1) */
   --color-border-active:         var(--primitive-warm-graphite);    /* #1A1A1A — focused input */
   --color-focus-ring:            var(--primitive-warm-graphite);    /* #1A1A1A */
   --focus-ring-width:            2px;
@@ -152,14 +152,19 @@ Theme identity: Warm neutral backgrounds · Graphite primary actions · Playfair
 
 | Pair | Contrast | Threshold | Status |
 |------|----------|-----------|--------|
-| `--color-text-primary` (#1A1A1A) on `--color-bg-page` (#FAFAF8) | 16.6:1 | 4.5:1 | ✓ Pass |
-| `--color-text-secondary` (#5C5C5C) on `--color-bg-page` (#FAFAF8) | 6.4:1 | 4.5:1 | ✓ Pass |
-| `--color-text-muted` (#9E9E9E) on `--color-bg-page` (#FAFAF8) | **2.6:1** | 4.5:1 | ✗ Fail — decoration only |
-| `--color-action-primary-fg` (#FAFAF8) on `--color-action-primary-bg` (#1A1A1A) | 16.6:1 | 4.5:1 | ✓ Pass |
-| `--color-border-default` (#E5E0DB) on `--color-bg-page` (#FAFAF8) | 1.26:1 | 3:1 (WCAG 1.4.11) | ✗ Fail — mitigated by shadow |
-| `--color-status-success-fg` (#2D7A4F) on white | 5.0:1 | 4.5:1 | ✓ Pass |
-| `--color-status-error-fg` (#B91C1C) on white | 5.1:1 | 4.5:1 | ✓ Pass |
-| Footer text (#FAFAF8) on footer bg (#1A1A1A) | 16.6:1 | 4.5:1 | ✓ Pass |
+| `--color-text-primary` (#1A1A1A) on `--color-bg-page` (#FAFAF8) | **16.65:1** | 4.5:1 | ✓ Pass |
+| `--color-text-secondary` (#5C5C5C) on `--color-bg-page` (#FAFAF8) | **6.40:1** | 4.5:1 | ✓ Pass |
+| `--color-text-muted` (#9E9E9E) on `--color-bg-page` (#FAFAF8) | **2.56:1** | 4.5:1 | ✗ Advisory — decoration only |
+| `--color-text-primary` (#1A1A1A) on card bg (#FFFFFF) | **17.40:1** | 4.5:1 | ✓ Pass |
+| `--color-text-secondary` (#5C5C5C) on card bg (#FFFFFF) | **6.69:1** | 4.5:1 | ✓ Pass |
+| `--color-action-primary-fg` (#FAFAF8) on `--color-action-primary-bg` (#1A1A1A) | **16.65:1** | 4.5:1 | ✓ Pass |
+| Primary fg (#FAFAF8) on hover bg (#333333) | **12.09:1** | 4.5:1 | ✓ Pass |
+| `--color-border-default` (#E5E0DB) on `--color-bg-page` (#FAFAF8) | **1.25:1** | 3:1 (WCAG 1.4.11) | ✗ Advisory — shadow boundary mitigation |
+| `--color-border-interactive` (#7A7A7A) on card bg (#FFFFFF) | **4.30:1** | 3:1 (WCAG 1.4.11) | ✓ Pass (corrected from #B8B4AA = 2.07:1) |
+| `--color-status-success-fg` (#2D7A4F) on card bg (#FFFFFF) | **5.24:1** | 4.5:1 | ✓ Pass |
+| `--color-status-error-fg` (#B91C1C) on card bg (#FFFFFF) | **6.47:1** | 4.5:1 | ✓ Pass |
+| Footer text (#FAFAF8) on footer bg (#1A1A1A) | **16.65:1** | 4.5:1 | ✓ Pass |
+| Footer muted (#B0B0B0) on footer bg (#1A1A1A) | **8.03:1** | 4.5:1 | ✓ Pass |
 
 ### `--color-text-muted` restriction
 
@@ -172,7 +177,11 @@ For any secondary/helper text that must be readable, use `--color-text-secondary
 
 ### `--color-border-default` mitigation
 
-The Premium card border `#E5E0DB` does not meet WCAG 1.4.11 (3:1 for non-text contrast) against the `#FAFAF8` background. The card boundary is established by `--shadow-card` (default ambient shadow), not the border alone. The border adds visual refinement but the shadow provides the accessible boundary identification. This mitigation applies to all cards with this background combination.
+The Premium card border `#E5E0DB` does not meet WCAG 1.4.11 (3:1 for non-text contrast) against the `#FAFAF8` background (1.25:1). Card boundary is established by `--shadow-card` (ambient shadow). The border adds visual refinement but the shadow provides accessible boundary identification. This applies to decorative card boundaries only.
+
+### `--color-border-interactive` correction
+
+The original `--color-border-interactive` value `#B8B4AA` (2.07:1 on white) was insufficient for identifying interactive input controls (WCAG 1.4.11, 3:1). The corrected value `#7A7A7A` (`--primitive-warm-secondary`) achieves 4.30:1 on white ✓. This is a proposed design decision pending final approval. The active/focus state border remains `#1A1A1A` (16.65:1 ✓) via `--color-border-active`.
 
 ### Responsive token overrides
 

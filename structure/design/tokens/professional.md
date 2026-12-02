@@ -33,12 +33,12 @@ Both `:root` and `[data-theme="professional"]` apply the same values. The `:root
   /* ── Text ────────────────────────────────────────── */
   --color-text-primary:          var(--primitive-neutral-900);      /* #111827 — 17.0:1 on page bg ✓ */
   --color-text-secondary:        var(--primitive-neutral-700);      /* #374151 — 9.9:1 on page bg ✓ */
-  --color-text-muted:            var(--primitive-neutral-500);      /* #6B7280 — see note below */
+  --color-text-muted:            var(--primitive-neutral-600);      /* #4B5563 — 7.23:1 on page bg ✓ (corrected from #6B7280 = 4.63:1 marginal) */
   --color-text-inverse:          var(--primitive-white);            /* #FFFFFF — on blue/dark bg */
   --color-text-link:             var(--primitive-blue-600);         /* #2563EB — 5.17:1 on white ✓ */
   --color-text-disabled:         var(--primitive-neutral-400);      /* #9CA3AF — 4.5:1+ on white — see note */
   --color-text-footer:           var(--primitive-neutral-300);      /* #D1D5DB — on #111827: ≈12.0:1 ✓ */
-  --color-text-footer-muted:     var(--primitive-neutral-500);      /* #6B7280 — on #111827: ≈ 7.0:1 ✓ */
+  --color-text-footer-muted:     var(--primitive-neutral-400);      /* #9CA3AF — on #111827: 6.99:1 ✓ (corrected from #6B7280 = 3.67:1) */
   --color-text-heading:          var(--primitive-neutral-900);      /* #111827 */
 
   /* ── Actions ─────────────────────────────────────── */
@@ -151,20 +151,26 @@ Both `:root` and `[data-theme="professional"]` apply the same values. The `:root
 
 | Pair | Contrast | Threshold | Status |
 |------|----------|-----------|--------|
-| `--color-text-primary` (#111827) on `--color-bg-page` (#F9FAFB) | 17.0:1 | 4.5:1 | ✓ Pass |
-| `--color-text-secondary` (#374151) on `--color-bg-page` (#F9FAFB) | 9.9:1 | 4.5:1 | ✓ Pass |
-| `--color-text-muted` (#6B7280) on `--color-bg-page` (#F9FAFB) | 4.6:1 | 4.5:1 | ✓ Pass (marginal) |
-| `--color-text-muted` (#6B7280) on `--color-bg-secondary` (#F3F4F6) | 4.4:1 | 4.5:1 | ✗ Fail — normal text |
-| `--color-text-muted` (#6B7280) on card bg (#FFFFFF) | 4.8:1 | 4.5:1 | ✓ Pass |
-| `--color-action-primary-fg` (#FFFFFF) on `--color-action-primary-bg` (#2563EB) | 5.17:1 | 4.5:1 | ✓ Pass |
-| `--color-status-instock-fg` (#166534) on card bg (#FFFFFF) | 7.12:1 | 4.5:1 | ✓ Pass |
-| `--color-status-outofstock-fg` (#B91C1C) on card bg (#FFFFFF) | 5.1:1 | 4.5:1 | ✓ Pass |
-| Footer text (#D1D5DB) on footer bg (#111827) | ≈12.0:1 | 4.5:1 | ✓ Pass |
-| `--color-text-link` (#2563EB) on white | 5.17:1 | 4.5:1 | ✓ Pass |
+| `--color-text-primary` (#111827) on `--color-bg-page` (#F9FAFB) | **16.98:1** | 4.5:1 | ✓ Pass |
+| `--color-text-secondary` (#374151) on `--color-bg-page` (#F9FAFB) | **9.86:1** | 4.5:1 | ✓ Pass |
+| `--color-text-muted` (#4B5563) on `--color-bg-page` (#F9FAFB) | **7.23:1** | 4.5:1 | ✓ Pass (corrected from #6B7280 = 4.63:1) |
+| `--color-text-muted` (#4B5563) on `--color-bg-secondary` (#F3F4F6) | **6.87:1** | 4.5:1 | ✓ Pass (corrected from #6B7280 = 4.39:1) |
+| `--color-text-muted` (#4B5563) on card bg (#FFFFFF) | **7.56:1** | 4.5:1 | ✓ Pass (corrected from #6B7280 = 4.83:1) |
+| `--color-action-primary-fg` (#FFFFFF) on `--color-action-primary-bg` (#2563EB) | **5.17:1** | 4.5:1 | ✓ Pass |
+| `--color-status-instock-fg` (#166534) on card bg (#FFFFFF) | **7.13:1** | 4.5:1 | ✓ Pass |
+| `--color-status-outofstock-fg` (#B91C1C) on card bg (#FFFFFF) | **6.47:1** | 4.5:1 | ✓ Pass |
+| Footer text (#D1D5DB) on footer bg (#111827) | **12.04:1** | 4.5:1 | ✓ Pass |
+| `--color-text-link` (#2563EB) on page bg (#F9FAFB) | **4.95:1** | 4.5:1 | ✓ Pass |
+| `--color-text-footer-muted` (#9CA3AF) on footer bg (#111827) | **6.99:1** | 4.5:1 | ✓ Pass (corrected from #6B7280 = 3.67:1) |
 
-### `--color-text-muted` restriction
+### `--color-text-muted` correction
 
-`#6B7280` passes 4.5:1 on the page background (`#F9FAFB` = 4.6:1) and on white card surfaces (`#FFFFFF` = 4.8:1) but **fails** on the secondary background (`#F3F4F6` = 4.4:1). Restrict `--color-text-muted` to white card surfaces and the page background. Do not use it directly on `--color-bg-secondary` for small readable text.
+The original `--color-text-muted` value `#6B7280` was marginal at best (4.63:1 on page bg) and failed on the secondary background (4.39:1). It also failed on the dark footer background at 3.67:1. All three failures are corrected:
+
+- `--color-text-muted`: #4B5563 (7.23:1 on page bg, 6.87:1 on secondary, 7.56:1 on card white) ✓
+- `--color-text-footer-muted`: #9CA3AF (6.99:1 on dark footer #111827) ✓
+
+The `--color-text-disabled` token retains `#9CA3AF` (4.5:1+ on white) because WCAG 1.4.3 exempts disabled controls from contrast requirements.
 
 ### In-stock availability text correction
 
