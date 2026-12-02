@@ -1,8 +1,8 @@
 # PCShop Design Phase Summary
 
-**Version:** 1.4 (2026-12-02)  
-**Status:** Design phase in progress — visual baseline approved 2026-12-02; Steps 1–11 complete; Step 12 (final pre-implementation approval) pending  
-**Covers:** Design Steps 1–11 (visual requirements through Component States specification)
+**Version:** 1.5 (2026-12-02)  
+**Status:** AI review complete — visual baseline approved 2026-12-02; Steps 1–12 AI review complete; human approval pending (prompt22_human_approval.md)  
+**Covers:** Design Steps 1–12 (visual requirements through Final Design Review)
 
 ---
 
@@ -178,9 +178,9 @@ Responsive design is **not generated in Stitch**. It is specified in writing and
 | Step 9 | Theme-specific design tokens (CSS custom properties) | **Done** — `structure/design/tokens/` (9 files, corrected 2026-12-02) | 2026-12-02 |
 | Step 10 | Shared component catalog + presentation variants | **Done** — `structure/design/components/` (5 catalog files, 43 components) | 2026-12-02 |
 | Step 11 | Component states (loading, error, hover, focus, disabled) | **Done** — `structure/design/components/component-states.md` | 2026-12-02 |
-| Step 12 | Final pre-implementation design review | **Pending** | Before frontend Phase 3 |
+| Step 12 | Final pre-implementation design review | **AI review done — human approval pending** | 2026-12-02 |
 
-**Steps 6–11 are complete.** Step 12 (final pre-implementation approval) is the remaining gate before implementation. All proposed token values, component specs, and design decisions are draft until Step 12 sign-off.
+**Steps 6–12 AI review are complete.** Final human approval is the remaining gate before Phase 2 begins. All proposed token values, component specs, and design decisions are confirmed by AI review and pending human sign-off via `steps/phase01-specification-ai-design/prompt22_human_approval.md`.
 
 ---
 
@@ -239,3 +239,50 @@ The following decisions apply to all pages and all themes. Visual baseline appro
 - Out-of-stock, inactive product, missing image states
 
 **Total primary desktop designs selected as baselines:** 9 (3 themes × 3 pages: HomePage V2, CatalogPage V1, ProductPage V1). Additional Stitch requests may have occurred during the V1→V2 iteration for HomePage — exact total is not tracked. No further Stitch generation is required for the core design phase.
+
+---
+
+## 13. Prompt22 Design Review Findings (2026-12-02)
+
+Task 1.12 — Final Design Review and Phase 1 Closure Preparation. AI review complete; human approval pending.
+
+### Specification Inconsistencies Corrected
+
+| ID | Issue | Resolution |
+|----|-------|-----------|
+| §3 | Premium `--color-text-muted` = #9E9E9E (2.56:1) used for readable content (Breadcrumbs, ProductCard) | Corrected to #5C5C5C (6.40:1 ✓); `--color-text-disabled` retains #9E9E9E decoration-only |
+| §4a | Input default border uses `--color-border-default` (decorative, 1.24–1.26:1) | `--color-border-interactive` now used for INPUT DEFAULT state across all themes and all component specs |
+| §4b | Gaming `--color-border-interactive` = #3A3A5C (1.53:1 on input bg) | Corrected to #7070B0 (3.66:1 ✓ WCAG 1.4.11) |
+| §4c | Professional `--color-border-interactive` = #9CA3AF (2.54:1 on white) | Corrected to #6B7280 (4.83:1 ✓ WCAG 1.4.11) |
+| §5 | ProductCard, ProductPrice, PurchaseSection included `salePrice?` and strikethrough pricing | Removed — not in current project scope |
+| §5b | Badge described as "New / Sale indicator" | Removed "Sale" — not in scope |
+| §6 | Disabled state documentation incomplete | Added "Disabled and Loading Behavior" section to component-states.md |
+
+### Validation Improvements
+
+| Metric | Before | After |
+|--------|--------|-------|
+| Contrast pairs evaluated | 56 | 87 |
+| PASS | 43 | 67 |
+| FAIL | 0 | 0 |
+| IMPL_VERIFY (browser-only) | 0 | 7 |
+| Token resolver script | None | `token_resolver.py` exits 0 |
+| Token fatal errors | — | 0 |
+
+### New Files Created (prompt22)
+
+| File | Purpose |
+|------|---------|
+| `structure/design/tokens/validation/token_resolver.py` | Deterministic token resolver — validates 91 required semantic tokens across 3 themes |
+| `structure/design/design-baseline.md` | Authoritative index of all approved design artifacts |
+| `structure/design/final-design-review.md` | Full AI design review report |
+| `structure/steps/phase01-specification-ai-design/prompt22_human_approval.md` | Human approval document (awaiting sign-off) |
+
+### Architectural Decisions Recorded
+
+| Decision | Preference | Status |
+|---------|-----------|--------|
+| TailwindCSS version | 3.4.x | Pending human approval |
+| Component showcase | Custom internal dev-only | Pending human approval |
+| Currency format D8 | `$1,799` mock; `Intl.NumberFormat` at implementation | Unresolved |
+| Playwright MCP browser | Configured `--browser firefox` | Configured, unverified — verify Phase 2 Step 29 |

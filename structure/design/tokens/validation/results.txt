@@ -21,6 +21,22 @@ text-footer-muted on bg-footer #B0B0B0   #1A1A1A   8.03:1     4.5:1       PASS
 focus-ring on bg-page (non-text) #1A1A1A   #FAFAF8   16.65:1    3.0:1       PASS
 border-default on bg-page (non-text) #E5E0DB   #FAFAF8   1.25:1     3.0:1       ADVISORY_FAIL
   NOTE: Card boundary via shadow mitigation; border alone fails 3:1
+text-muted CORRECTED #5C5C5C on bg-page #5C5C5C   #FAFAF8   6.40:1     4.5:1       PASS
+  NOTE: Corrected per prompt22 §3 — was #9E9E9E = 2.56:1 (decoration only)
+text-muted CORRECTED #5C5C5C on bg-card #5C5C5C   #FFFFFF   6.69:1     4.5:1       PASS
+border-interactive #7A7A7A on input bg #FFFFFF (non-text) #7A7A7A   #FFFFFF   4.29:1     3.0:1       PASS
+  NOTE: WCAG 1.4.11 — input default border must be ≥3:1 on adjacent surface
+action-primary-fg on action-active #000000 #FAFAF8   #000000   20.09:1    4.5:1       PASS
+action-secondary-fg #1A1A1A on bg-page #1A1A1A   #FAFAF8   16.65:1    4.5:1       PASS
+status-success-fg #2D7A4F on bg-page #2D7A4F   #FAFAF8   5.01:1     4.5:1       PASS
+status-error-fg #B91C1C on bg-page #B91C1C   #FAFAF8   6.19:1     4.5:1       PASS
+status-warning-fg #92400E on bg-page #92400E   #FAFAF8   6.78:1     4.5:1       PASS
+status-info-fg #1D4ED8 on bg-page #1D4ED8   #FAFAF8   6.41:1     4.5:1       PASS
+text-link #1A1A1A on bg-page   #1A1A1A   #FAFAF8   16.65:1    4.5:1       PASS
+Text legibility over Premium overlay rgba(26,26,26,0.5) #FFFFFF   #1A1A1A   N/A        4.5:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: rgba overlay blends with content underneath; actual contrast depends on rendered background
+Premium card boundary identification via shadow (non-text, 3:1) #E5E0DB   #FAFAF8   N/A        3.0:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: boundary identification depends on shadow rendering; border alone = 1.25:1; must verify shadow is visible in browser
 
 Theme: gaming
 ------------------------------------------------------------------------
@@ -56,6 +72,18 @@ focus-ring #22D3EE on bg-page (non-text) #22D3EE   #0A0A0F   10.93:1    3.0:1   
   NOTE: Reference value from prompt21: expected ~15.94:1
 #F0F0FF on #8B5CF6 (prompt21 reference) #F0F0FF   #8B5CF6   3.75:1     4.5:1       ADVISORY_FAIL
   NOTE: Reference value from prompt21: expected ~3.75:1; original CTA issue
+border-interactive #7070B0 on input bg #1D1D2E (non-text) #7070B0   #1D1D2E   3.66:1     3.0:1       PASS
+  NOTE: WCAG 1.4.11 — corrected from #3A3A5C = 1.53:1
+action-primary-fg on action-active #5B21B6 #F0F0FF   #5B21B6   7.96:1     4.5:1       PASS
+action-secondary-fg #22D3EE on bg-page #22D3EE   #0A0A0F   10.93:1    4.5:1       PASS
+status-instock #22D3EE on bg-card #22D3EE   #16161E   9.95:1     4.5:1       PASS
+status-info-fg #93C5FD on bg-page #93C5FD   #0A0A0F   10.95:1    4.5:1       PASS
+status-error-fg #F87171 on bg-card #F87171   #16161E   6.50:1     4.5:1       PASS
+text-link #22D3EE on bg-page   #22D3EE   #0A0A0F   10.93:1    4.5:1       PASS
+Gaming CTA gradient #7C3AED→#3B0764: text legibility mid-gradient #F0F0FF   #5A1FA5   N/A        4.5:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: gradient mid-point color is browser-rendered; worst-case solid colors already validated separately
+Text legibility over Gaming overlay rgba(10,10,15,0.8) #F0F0FF   #0A0A0F   N/A        4.5:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: rgba overlay blends with content underneath; actual contrast depends on rendered background
 
 Theme: professional
 ------------------------------------------------------------------------
@@ -94,11 +122,25 @@ border-default on bg-card (non-text) #E5E7EB   #FFFFFF   1.24:1     3.0:1       
   NOTE: Reference value from prompt21: expected ~3.67:1 (footer muted issue)
 #6B7280 on #F3F4F6 (prompt21 reference) #6B7280   #F3F4F6   4.39:1     4.5:1       ADVISORY_FAIL
   NOTE: Reference value from prompt21: expected ~4.39:1
+border-interactive #6B7280 on input bg #FFFFFF (non-text) #6B7280   #FFFFFF   4.83:1     3.0:1       PASS
+  NOTE: WCAG 1.4.11 — corrected from #9CA3AF = 2.54:1
+action-primary-fg on action-active #1E40AF #FFFFFF   #1E40AF   8.72:1     4.5:1       PASS
+action-secondary-fg #2563EB on bg-page #2563EB   #F9FAFB   4.95:1     4.5:1       PASS
+status-success-fg #166534 on bg-page #166534   #F9FAFB   6.82:1     4.5:1       PASS
+status-warning-fg #854D0E on bg-card #854D0E   #FFFFFF   6.85:1     4.5:1       PASS
+status-info-fg #1D4ED8 on bg-card #1D4ED8   #FFFFFF   6.70:1     4.5:1       PASS
+status-error-fg #B91C1C on bg-page #B91C1C   #F9FAFB   6.19:1     4.5:1       PASS
+Professional card boundary identification via shadow (non-text, 3:1) #E5E7EB   #FFFFFF   N/A        3.0:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: boundary identification depends on shadow rendering; border alone = 1.24:1; must verify shadow is visible in browser
+Focus ring geometry (2px width, 2px offset) — all themes #2563EB   #F9FAFB   N/A        3.0:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: focus ring pixel geometry (2px ring, 2px offset) requires browser rendering to verify WCAG 2.4.11 (Focus Appearance)
+Text over HeroBanner decorative image #FFFFFF   #2563EB   N/A        4.5:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: hero text sits over a decorative image; actual contrast depends on the image content at render time
 
 ========================================================================
 Summary
 ========================================================================
-  PASS:         43
+  PASS:         67
   FAIL:         0
   ADVISORY_FAIL:13  (non-mandatory — document restriction)
-  IMPL_VERIFY:  0  (requires browser rendering to verify)
+  IMPL_VERIFY:  7  (requires browser rendering to verify)

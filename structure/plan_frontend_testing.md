@@ -320,3 +320,26 @@ When visual regression baselines are captured for the first time (or intentional
 - Intentional design change → update affected baselines, document change in PR description
 - Unintentional visual regression → fix the code, do not update baseline
 - Never update baselines automatically in CI without human review
+
+---
+
+## Component Showcase (Phase 3 prerequisite)
+
+A **custom internal development-only component showcase** is the preferred approach for
+isolated component rendering during Phase 3 (Frontend Foundation).
+
+**Decision record (prompt22, 2026-12-02):** Custom internal showcase preferred over Storybook.
+Rationale: provides isolated rendering, theme switching, mock data, and visual regression targets
+without Storybook's configuration overhead. Not exposed through production routes.
+
+**Requirements for the component showcase:**
+- Render each of the 43 components in all visual states (default, hover, focus, disabled, loading, error)
+- Support runtime theme switching (premium / gaming / professional)
+- Accept mock data props matching the component's TypeScript interface
+- Serve as visual regression targets for Playwright baseline capture
+- Accessible via dev server only — not in production build
+
+**Contrast validation note (Phase 3):** The 7 IMPL_VERIFY pairs in
+`structure/design/tokens/validation/pairs.json` (gradients, overlays, shadows, focus geometry)
+require browser-stage verification. The component showcase is the primary environment for
+capturing these verifications before full page implementation begins.

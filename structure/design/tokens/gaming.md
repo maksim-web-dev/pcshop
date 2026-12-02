@@ -54,7 +54,7 @@ Theme identity: Dark atmospheric backgrounds · Purple primary actions · Cyan a
 
   /* ── Borders and Focus ──────────────────────────── */
   --color-border-default:        var(--primitive-gaming-border);    /* #2A2A3E */
-  --color-border-interactive:    var(--primitive-gaming-border-active); /* #3A3A5C — hover */
+  --color-border-interactive:    #7070B0;                           /* input default and hover — 3.66:1 on input bg ✓ WCAG 1.4.11 (corrected from #3A3A5C = 1.53:1) */
   --color-border-active:         var(--primitive-purple-500);       /* #8B5CF6 — focused input */
   --color-focus-ring:            var(--primitive-cyan-400);         /* #22D3EE */
   --focus-ring-width:            2px;
@@ -154,6 +154,7 @@ Theme identity: Dark atmospheric backgrounds · Purple primary actions · Cyan a
 | CTA active (#F0F0FF) on (#5B21B6) | **7.96:1** | 4.5:1 | ✓ Pass |
 | `--color-status-instock-fg` (#22D3EE) on `--color-bg-card` (#16161E) | **9.95:1** | 4.5:1 | ✓ Pass |
 | `--color-status-error-fg` (#F87171) on page bg (#0A0A0F) | **7.14:1** | 4.5:1 | ✓ Pass |
+| `--color-border-interactive` (#7070B0) on input bg (#1D1D2E) | **3.66:1** | 3.0:1 (WCAG 1.4.11) | ✓ Pass (corrected from #3A3A5C = 1.53:1) |
 
 ### Heading text transform
 

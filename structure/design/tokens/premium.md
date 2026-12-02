@@ -28,10 +28,10 @@ Theme identity: Warm neutral backgrounds · Graphite primary actions · Playfair
   /* ── Text ────────────────────────────────────────── */
   --color-text-primary:          var(--primitive-warm-graphite);    /* #1A1A1A — 16.6:1 on page bg ✓ */
   --color-text-secondary:        var(--primitive-warm-muted);       /* #5C5C5C — 6.4:1 on page bg ✓ */
-  --color-text-muted:            #9E9E9E;                           /* 2.6:1 — DECORATION ONLY; never body text */
+  --color-text-muted:            #5C5C5C;                           /* 6.40:1 on page bg ✓ (corrected from #9E9E9E = 2.56:1) */
   --color-text-inverse:          var(--primitive-warm-white);       /* #FAFAF8 — on graphite bg */
   --color-text-link:             var(--primitive-warm-graphite);    /* #1A1A1A — 16.6:1 ✓ */
-  --color-text-disabled:         #9E9E9E;                           /* decoration-level only */
+  --color-text-disabled:         #9E9E9E;                           /* 2.56:1 — decoration only; not for readable content */
   --color-text-footer:           var(--primitive-warm-white);       /* #FAFAF8 — on #1A1A1A footer ✓ */
   --color-text-footer-muted:     #B0B0B0;                           /* on #1A1A1A: ≈ 7.3:1 ✓ */
   --color-text-heading:          var(--primitive-warm-graphite);    /* #1A1A1A */
@@ -51,7 +51,7 @@ Theme identity: Warm neutral backgrounds · Graphite primary actions · Playfair
 
   /* ── Borders and Focus ──────────────────────────── */
   --color-border-default:        #E5E0DB;                           /* 1.26:1 non-text — card identity via shadow (see note) */
-  --color-border-interactive:    var(--primitive-warm-secondary);   /* #7A7A7A — input hover — 4.30:1 on white ✓ WCAG 1.4.11 (corrected from #B8B4AA = 2.07:1) */
+  --color-border-interactive:    var(--primitive-warm-secondary);   /* #7A7A7A — input default and hover — 4.30:1 on white ✓ WCAG 1.4.11 (corrected from #B8B4AA = 2.07:1) */
   --color-border-active:         var(--primitive-warm-graphite);    /* #1A1A1A — focused input */
   --color-focus-ring:            var(--primitive-warm-graphite);    /* #1A1A1A */
   --focus-ring-width:            2px;
@@ -154,9 +154,10 @@ Theme identity: Warm neutral backgrounds · Graphite primary actions · Playfair
 |------|----------|-----------|--------|
 | `--color-text-primary` (#1A1A1A) on `--color-bg-page` (#FAFAF8) | **16.65:1** | 4.5:1 | ✓ Pass |
 | `--color-text-secondary` (#5C5C5C) on `--color-bg-page` (#FAFAF8) | **6.40:1** | 4.5:1 | ✓ Pass |
-| `--color-text-muted` (#9E9E9E) on `--color-bg-page` (#FAFAF8) | **2.56:1** | 4.5:1 | ✗ Advisory — decoration only |
+| `--color-text-muted` (#5C5C5C) on `--color-bg-page` (#FAFAF8) | **6.40:1** | 4.5:1 | ✓ Pass (corrected from #9E9E9E = 2.56:1) |
 | `--color-text-primary` (#1A1A1A) on card bg (#FFFFFF) | **17.40:1** | 4.5:1 | ✓ Pass |
 | `--color-text-secondary` (#5C5C5C) on card bg (#FFFFFF) | **6.69:1** | 4.5:1 | ✓ Pass |
+| `--color-text-muted` (#5C5C5C) on card bg (#FFFFFF) | **6.69:1** | 4.5:1 | ✓ Pass |
 | `--color-action-primary-fg` (#FAFAF8) on `--color-action-primary-bg` (#1A1A1A) | **16.65:1** | 4.5:1 | ✓ Pass |
 | Primary fg (#FAFAF8) on hover bg (#333333) | **12.09:1** | 4.5:1 | ✓ Pass |
 | `--color-border-default` (#E5E0DB) on `--color-bg-page` (#FAFAF8) | **1.25:1** | 3:1 (WCAG 1.4.11) | ✗ Advisory — shadow boundary mitigation |
@@ -166,22 +167,23 @@ Theme identity: Warm neutral backgrounds · Graphite primary actions · Playfair
 | Footer text (#FAFAF8) on footer bg (#1A1A1A) | **16.65:1** | 4.5:1 | ✓ Pass |
 | Footer muted (#B0B0B0) on footer bg (#1A1A1A) | **8.03:1** | 4.5:1 | ✓ Pass |
 
-### `--color-text-muted` restriction
+### `--color-text-muted` correction
 
-`#9E9E9E` has only 2.6:1 contrast against the warm-white background — it fails both 4.5:1 (normal text) and 3:1 (large text). It **must not be used for any readable text content**. It is only permitted for:
-- Truly decorative separators
-- Placeholder text that disappears on focus (browsers handle this natively)
-- `aria-hidden` decorative elements
+The original `--color-text-muted` value `#9E9E9E` (2.56:1 on `#FAFAF8`) failed both 4.5:1 (normal text) and 3.0:1 (large text). Component specifications (Breadcrumbs non-active items, ProductCard secondary info) referenced this token for readable content — an inconsistency identified in the prompt22 review.
 
-For any secondary/helper text that must be readable, use `--color-text-secondary` (#5C5C5C, 6.4:1) instead.
+The corrected value is `#5C5C5C` (6.40:1 on `#FAFAF8`, 6.69:1 on `#FFFFFF`) — the same value as `--color-text-secondary` in this theme. Having both tokens share a value is valid: they retain distinct semantic roles (secondary = prominent secondary text; muted = de-emphasized tertiary text), and their values may differ in future theme revisions.
+
+`--color-text-disabled` retains `#9E9E9E` (2.56:1) for disabled-state text that is purely decorative. `--color-text-disabled` **must not be used for any readable content**.
 
 ### `--color-border-default` mitigation
 
 The Premium card border `#E5E0DB` does not meet WCAG 1.4.11 (3:1 for non-text contrast) against the `#FAFAF8` background (1.25:1). Card boundary is established by `--shadow-card` (ambient shadow). The border adds visual refinement but the shadow provides accessible boundary identification. This applies to decorative card boundaries only.
 
-### `--color-border-interactive` correction
+### `--color-border-interactive` correction and usage
 
-The original `--color-border-interactive` value `#B8B4AA` (2.07:1 on white) was insufficient for identifying interactive input controls (WCAG 1.4.11, 3:1). The corrected value `#7A7A7A` (`--primitive-warm-secondary`) achieves 4.30:1 on white ✓. This is a proposed design decision pending final approval. The active/focus state border remains `#1A1A1A` (16.65:1 ✓) via `--color-border-active`.
+The original value `#B8B4AA` (2.07:1 on white) was insufficient for identifying interactive input controls (WCAG 1.4.11 — 3:1 for non-text contrast). The corrected value `#7A7A7A` achieves 4.30:1 on white ✓.
+
+**Correct usage:** `--color-border-interactive` is used for the **default and hover** states of Input, Select, Radio, SearchInput, and QuantitySelector. `--color-border-default` is decorative-only (card edges, dividers) and must not be used as the border of interactive controls. The active/focus state border uses `--color-border-active` (#1A1A1A, 16.65:1 ✓) plus a focus ring.
 
 ### Responsive token overrides
 

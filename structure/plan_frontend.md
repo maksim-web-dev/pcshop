@@ -84,6 +84,13 @@ components/
 
 Variants are used sparingly — only when CSS-token differences alone are insufficient.
 
+**CSS-token-first principle (confirmed in design Phase 1):** All approved designs show that
+structural JSX variants are not required for any of the 43 specified components. All three themes
+differ only in CSS custom property values — not in layout or component structure. The variant
+file pattern above exists as a fallback; default to a single `ComponentName.tsx` serving all
+themes via `--token-name` references. Create a variant file only if a confirmed structural
+difference is discovered during implementation.
+
 
 ## Skills & Constraints
 
@@ -182,4 +189,31 @@ components/
 13. Compose pages from components and hooks
 14. Verify all pages in all 3 themes × 3 viewports (desktop / tablet / mobile)
 15. Write unit tests (Vitest + RTL) for all `ui/` components
-16. Write E2E + visual regression tests (Playwright) — hr 36 baseline screenshots
+16. Write E2E + visual regression tests (Playwright) — 36 baseline screenshots
+
+---
+
+## Phase 1 Design Completion Note (2026-12-02)
+
+Phase 1 (Specification and AI Design) is complete pending final human approval (see `structure/steps/phase01-specification-ai-design/prompt22_human_approval.md`).
+
+**Authoritative design sources for frontend implementation:**
+
+| Context | File |
+|---------|------|
+| Token values (all themes) | `structure/design/tokens/semantic-tokens.md` + per-theme files |
+| Component specifications | `structure/design/components/README.md` + catalog files |
+| Page design requirements | `structure/design/pages/{page}.md` |
+| Per-page visual baselines | `structure/design/stitch/{page}/{theme}/approved-design-guidance.md` |
+| Responsive behavior | `structure/design/responsive-design.md` |
+| Design system architecture | `structure/design/design-system.md` |
+| Final baseline index | `structure/design/design-baseline.md` |
+
+**Key implementation constraints confirmed in design review:**
+- TailwindCSS 3.4.x preferred — confirm and pin at Frontend Foundation setup (Phase 3)
+- Component showcase: custom internal dev-only showcase preferred over Storybook
+- Input default border state: use `--color-border-interactive` (not `--color-border-default`)
+- `--color-text-disabled` is decoration-only: never use for readable content
+- ThemeSwitcher: implement with `role="listbox"` / `role="option"` / `aria-selected`
+- Gaming desktop search: use `SearchOverlay`, do not render `SearchInput` in Header
+- 43 components specified; exact catalog in `structure/design/components/`

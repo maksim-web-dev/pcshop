@@ -37,11 +37,11 @@
 
 | State | Trigger | Visual | Accessibility |
 |-------|---------|--------|--------------|
-| default | — | `--color-bg-input` bg; `--color-border-default` border | — |
-| hover | `:hover` | `--color-border-interactive` border | — |
+| default | — | `--color-bg-input` bg; `--color-border-interactive` border | — |
+| hover | `:hover` | `--color-border-interactive` border (unchanged; focus ring distinguishes keyboard focus) | — |
 | focus | `:focus-visible` | `--color-border-active`; focus ring | — |
 | error | `error` prop non-null | Error border; `--color-status-error-fg` helper text | `aria-invalid="true"`; `aria-describedby` to error text |
-| disabled | `disabled` prop | `--color-action-disabled-*` | `disabled` attribute (native form elements can use HTML disabled) |
+| disabled | `disabled` prop | `--color-action-disabled-*` | HTML `disabled` attribute — native form semantics, removed from tab order |
 | filled | value non-empty | No visual change (unless clearable) | — |
 
 ---
@@ -232,6 +232,47 @@ Same states as Drawer (11). Additionally: nav item hover, focus, active states f
 | ErrorState | visible | API or network error |
 
 Both are static display — no interactive states beyond their optional retry button.
+
+---
+
+## Disabled and Loading Behavior
+
+### HTML `disabled` vs `aria-disabled`
+
+The correct mechanism depends on whether the element should remain in the focus order and whether the application needs to respond to attempted interaction.
+
+| Mechanism | When to use | Tab order | Interaction |
+|-----------|-------------|-----------|-------------|
+| HTML `disabled` attribute | Native form elements (Input, Select, Radio, Checkbox) where removal from focus order is acceptable and the control genuinely cannot be used | Removed | Browser prevents all interaction |
+| `aria-disabled="true"` | Interactive elements where remaining discoverable via keyboard is valuable (Button CTA with tooltip explaining why disabled; QuantitySelector at min/max) | Retained | JavaScript must suppress pointer events and keyboard activation |
+| Neither — visual only | Never acceptable for interactive elements | Varies | Interaction not suppressed |
+
+### Component-specific disabled behavior
+
+| Component | Mechanism | Rationale |
+|-----------|-----------|-----------|
+| Button (primary CTA) | `aria-disabled="true"` + JS suppression | Keeps button discoverable; tooltip can explain why disabled |
+| Button (form submit) | HTML `disabled` | Native form element; submit must be blocked at form level |
+| Input | HTML `disabled` | No value in retaining focus; native semantics correct |
+| Select | HTML `disabled` | Same as Input |
+| Radio | HTML `disabled` | Same as Input |
+| QuantitySelector (at min/max) | `aria-disabled="true"` on stepper buttons | User needs to discover why increment/decrement is unavailable |
+| AddToCartButton (out of stock) | `aria-disabled="true"` + JS suppression | Keeps button reachable; availability indicator explains state |
+
+### Loading — duplicate submission prevention
+
+Components that trigger async operations (AddToCartButton, form submit buttons) must:
+
+1. Set `aria-busy="true"` on the control when the operation starts.
+2. Suppress pointer and keyboard activation while `loading=true` — the button is `aria-disabled` for the duration.
+3. Restore to interactive state on completion (success, error, or timeout).
+4. Spinner is shown for the loading duration; Spinner has a visually hidden label ("Loading").
+
+### Keyboard navigation during disabled states
+
+- `aria-disabled` elements remain in tab order but Enter/Space must be suppressed via `event.preventDefault()` in the click handler.
+- HTML `disabled` elements are skipped by Tab — verify this is acceptable for the component before choosing HTML disabled.
+- Never suppress keyboard focus indicator during disabled states; the focus ring must still be visible.
 
 ---
 

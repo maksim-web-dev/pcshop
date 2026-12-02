@@ -187,15 +187,15 @@ interface InputProps {
 
 | State | Visual change |
 |-------|--------------|
-| default | `--color-bg-input` bg; `--color-border-default` border |
-| hover | `--color-border-interactive` border |
+| default | `--color-bg-input` bg; `--color-border-interactive` border |
+| hover | `--color-border-interactive` border (same visible level; focus ring distinguishes focus) |
 | focus | `--color-border-active` border; focus ring |
 | error | Error border color (theme-specific red); `--color-status-error-fg` helper text |
 | disabled | `--color-action-disabled-bg`; `--color-action-disabled-fg` text |
 
 ### Key Tokens
 
-`--color-bg-input`, `--color-border-default`, `--color-border-interactive`, `--color-border-active`, `--color-focus-ring`, `--color-status-error-fg`, `--color-action-disabled-bg`, `--color-action-disabled-fg`, `--radius-input`, `--font-body`, `--size-body-base`
+`--color-bg-input`, `--color-border-interactive`, `--color-border-active`, `--color-focus-ring`, `--color-status-error-fg`, `--color-action-disabled-bg`, `--color-action-disabled-fg`, `--radius-input`, `--font-body`, `--size-body-base`
 
 ### Accessibility
 
@@ -207,7 +207,8 @@ interface InputProps {
 ### Implementation Constraints
 
 - Gaming: visible search input is NOT rendered on desktop (`SearchOverlay` instead, responsive correction I9).
-- Input hover border uses `--color-border-interactive`. Premium: corrected to `#7A7A7A` (4.30:1 ✓).
+- Input default and hover border uses `--color-border-interactive` — not `--color-border-default` (decorative only). `--color-border-default` must never be used as the border of an interactive control.
+- Interactive border values (WCAG 1.4.11 ≥3:1 on input bg): Premium #7A7A7A (4.30:1 ✓); Gaming #7070B0 (3.66:1 ✓); Professional #6B7280 (4.83:1 ✓).
 
 ### Test Scenarios
 
@@ -239,7 +240,7 @@ interface RadioProps {
 
 ### Key Tokens
 
-`--color-action-primary-bg` for selected indicator; `--color-border-default` for unselected ring; `--color-focus-ring`.
+`--color-action-primary-bg` for selected indicator; `--color-border-interactive` for unselected ring (must meet WCAG 1.4.11 3:1 on adjacent bg); `--color-focus-ring`.
 
 ### Accessibility
 
@@ -281,7 +282,7 @@ Same as Input for border, focus, and error states.
 
 ## 6. Badge
 
-**Responsibility:** Small inline label — product category tag, status label, "New" / "Sale" indicator.
+**Responsibility:** Small inline label — product category tag, status label, "New" indicator. Sale badges are not supported in the current scope.
 
 ### Props
 

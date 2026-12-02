@@ -22,7 +22,6 @@ interface ProductCardProps {
     name: string;
     slug: string;
     price: number;
-    salePrice?: number;
     imageUrl?: string;
     imageAlt?: string;
     categoryName: string;
@@ -66,7 +65,7 @@ The Gaming presentation differences (glow, gradient CTA, dark surface) are handl
 
 ### Key Tokens
 
-`--color-bg-card`, `--shadow-card`, `--shadow-card-hover`, `--radius-card`, `--color-text-primary`, `--color-text-secondary`, `--color-text-muted`, `--product-card-image-aspect`
+`--color-bg-card`, `--shadow-card`, `--shadow-card-hover`, `--radius-card`, `--color-text-primary`, `--color-text-secondary`, `--product-card-image-aspect`
 
 ### Accessibility
 
@@ -153,31 +152,32 @@ Context-dependent overrides (not universal theme rules):
 
 ## 23. ProductPrice
 
-**Responsibility:** Formatted price display — regular, sale (strikethrough), or unavailable.
+**Responsibility:** Formatted price display for a single regular price, or unavailable state.
 
 **Usage locations:** ProductCard, PurchaseSection.
+
+**Out of scope:** Sale prices, strikethrough original prices, discounts, promotional pricing. These features are outside the current supported project scope and must not be implemented.
 
 ### Props
 
 ```typescript
 interface ProductPriceProps {
   price: number;
-  salePrice?: number;
   currency?: string;            // default: inferred from app config (D8 unresolved)
   size?: 'sm' | 'md' | 'lg';
   unavailable?: boolean;
 }
 ```
 
-**Data ownership:** Price from product data. Currency format per design decision D8 (unresolved — use `$1,799` mock format; confirm at implementation).
+**Data ownership:** `price` from product API data. Currency format per design decision D8 (unresolved — use `$1,799` mock format; confirm at implementation).
 
 ### Key Tokens
 
-`--color-text-primary` for current price; `--color-text-muted` for strikethrough original; `--color-status-error-fg` for sale price (optional — confirm per design); `--size-price`, `--size-body-sm`
+`--color-text-primary` for price display; `--size-price`, `--size-body-sm`
 
 ### Accessibility
 
-Sale price: provide visually hidden text "Original price: $X, Sale price: $Y" for screen readers.
+Price is rendered as plain text. Screen reader reads the formatted value directly.
 
 ---
 

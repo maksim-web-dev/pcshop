@@ -292,6 +292,62 @@ proceeds past these gates without explicit human sign-off.
 
 ---
 
+## Phase 2 Execution Sequence (AI Development Environment)
+
+**Directory:** `structure/steps/phase02-ai_development_environment/`
+
+| Step | Prompt | Description | Status |
+|------|--------|-------------|--------|
+| Step 23 | prompt23 | CLAUDE.md and Context Engineering — author the project-root CLAUDE.md, define per-task context-loading rules | Pending |
+| Step 24 | prompt24 | Anthropic Frontend Design Skill — configure the frontend design skill | Pending |
+| Step 25 | prompt25 | Custom Design System Skill — configure the design system skill | Pending |
+| Step 26 | prompt26 | Custom React Component Skill — configure the React component skill | Pending |
+| Step 27 | prompt27 | Custom Visual Review Skill — configure the visual review skill | Pending |
+| Step 28 | prompt28 | Custom Subagents — configure UI Designer, Design System Architect, Frontend Architect, Frontend Developer, Code Reviewer, QA Engineer agents | Pending |
+| Step 29 | prompt29 | Playwright MCP validation — verify browser launch, capture test screenshots | Pending |
+| Step 30 | prompt30 | Multi-Agent Workflow — assemble and test the full page-implementation orchestration chain | Pending |
+
+**Prerequisites:** Phase 1 must be fully closed (prompt22 human approval received) before Phase 2 begins.
+
+---
+
+## Authoritative Design Context Files
+
+The following files are the authoritative source for each context domain. Skills and agents must load only the files relevant to their specific task.
+
+| Context domain | Authoritative file(s) |
+|---------------|----------------------|
+| Design token values — all themes | `structure/design/tokens/semantic-tokens.md` + per-theme files |
+| Premium token values | `structure/design/tokens/premium.md` |
+| Gaming token values | `structure/design/tokens/gaming.md` |
+| Professional token values | `structure/design/tokens/professional.md` |
+| Component specifications | `structure/design/components/README.md` + specific catalog file |
+| Page design requirements | `structure/design/pages/{page}.md` |
+| Per-page per-theme visual baseline | `structure/design/stitch/{page}/{theme}/approved-design-guidance.md` |
+| Responsive behavior | `structure/design/responsive-design.md` |
+| Design system architecture rules | `structure/design/design-system.md` |
+| Component states | `structure/design/components/component-states.md` |
+| Final baseline index | `structure/design/design-baseline.md` |
+
+---
+
+## Minimal Context-Loading Strategy
+
+Do not load all design documents for every task. Use these rules:
+
+| Task type | Load these files |
+|-----------|-----------------|
+| Implement a single component | Component spec from one catalog file + semantic-tokens.md + relevant theme token file |
+| Implement a full page | Page spec + approved-design-guidance (page × theme) + design-system.md + semantic-tokens.md + relevant theme file |
+| Token review or update | semantic-tokens.md + affected theme file(s) only |
+| Responsive implementation | responsive-design.md + component spec + page spec |
+| Visual review | approved-design-guidance (page × theme × viewport) + screenshot |
+| CLAUDE.md authoring | plan.md + plan_frontend.md + plan_ai_workflow.md |
+
+**Anti-pattern:** Loading all 9 approved-design-guidance files, all 5 catalog files, and all token files for a single-component task. This saturates the context window with irrelevant detail.
+
+---
+
 ## Human Approval Gates
 
 | Gate | Trigger | What human reviews | Required before |

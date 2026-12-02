@@ -251,7 +251,7 @@ required. Responsive design is specified in writing and validated at implementat
 
 ---
 
-## Step 12 — Review and Approve Designs
+## Step 12 — Review and Approve Designs `[reviewed — awaiting human approval]`
 
 **Objective:** Final human review gate before implementation begins.
 
@@ -271,3 +271,17 @@ required. Responsive design is specified in writing and validated at implementat
 - Design token tables reviewed and approved
 - Written sign-off recorded before any frontend code is written
 - Any post-approval design changes go through a mini revision cycle (steps 3–12 scoped to the changed element)
+
+**AI review completed 2026-12-02 (prompt22 — Task 1.12):**
+- 9 specification inconsistencies identified and corrected
+- Token corrections: 11 values across 3 themes (muted text, interactive borders, action primary)
+- Pricing features (salePrice, strikethrough) removed from ProductCard, ProductPrice, PurchaseSection
+- Interactive border default-state fix across all 3 themes and all component specs
+- Disabled/loading behavior documented per component (HTML disabled vs aria-disabled)
+- Contrast validation expanded to 87 pairs (67 PASS, 0 FAIL, 7 IMPL_VERIFY)
+- Token resolver script created (`design/tokens/validation/token_resolver.py`) — exits 0
+- Final design baseline manifest: `design/design-baseline.md`
+- Final design review report: `design/final-design-review.md`
+- Human approval document prepared: `steps/phase01-specification-ai-design/prompt22_human_approval.md`
+
+**Human approval status:** AWAITING — see `steps/phase01-specification-ai-design/prompt22_human_approval.md`

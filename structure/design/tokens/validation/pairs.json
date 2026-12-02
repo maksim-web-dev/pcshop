@@ -588,6 +588,337 @@
       "text_size": "normal",
       "mandatory": false,
       "note": "Reference value from prompt21: expected ~4.39:1"
+    },
+
+
+    {
+      "id": "premium-text-muted-corrected-on-page",
+      "theme": "premium",
+      "label": "text-muted CORRECTED #5C5C5C on bg-page",
+      "fg": "#5C5C5C",
+      "bg": "#FAFAF8",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true,
+      "note": "Corrected per prompt22 §3 — was #9E9E9E = 2.56:1 (decoration only)"
+    },
+    {
+      "id": "premium-text-muted-corrected-on-card",
+      "theme": "premium",
+      "label": "text-muted CORRECTED #5C5C5C on bg-card",
+      "fg": "#5C5C5C",
+      "bg": "#FFFFFF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+
+    {
+      "id": "premium-border-interactive-on-input",
+      "theme": "premium",
+      "label": "border-interactive #7A7A7A on input bg #FFFFFF (non-text)",
+      "fg": "#7A7A7A",
+      "bg": "#FFFFFF",
+      "threshold": 3.0,
+      "text_size": "non-text",
+      "mandatory": true,
+      "note": "WCAG 1.4.11 — input default border must be ≥3:1 on adjacent surface"
+    },
+    {
+      "id": "gaming-border-interactive-on-input",
+      "theme": "gaming",
+      "label": "border-interactive #7070B0 on input bg #1D1D2E (non-text)",
+      "fg": "#7070B0",
+      "bg": "#1D1D2E",
+      "threshold": 3.0,
+      "text_size": "non-text",
+      "mandatory": true,
+      "note": "WCAG 1.4.11 — corrected from #3A3A5C = 1.53:1"
+    },
+    {
+      "id": "professional-border-interactive-on-input",
+      "theme": "professional",
+      "label": "border-interactive #6B7280 on input bg #FFFFFF (non-text)",
+      "fg": "#6B7280",
+      "bg": "#FFFFFF",
+      "threshold": 3.0,
+      "text_size": "non-text",
+      "mandatory": true,
+      "note": "WCAG 1.4.11 — corrected from #9CA3AF = 2.54:1"
+    },
+
+    {
+      "id": "premium-action-fg-on-active",
+      "theme": "premium",
+      "label": "action-primary-fg on action-active #000000",
+      "fg": "#FAFAF8",
+      "bg": "#000000",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-action-fg-on-active",
+      "theme": "gaming",
+      "label": "action-primary-fg on action-active #5B21B6",
+      "fg": "#F0F0FF",
+      "bg": "#5B21B6",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-action-fg-on-active",
+      "theme": "professional",
+      "label": "action-primary-fg on action-active #1E40AF",
+      "fg": "#FFFFFF",
+      "bg": "#1E40AF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+
+    {
+      "id": "premium-secondary-fg-on-page",
+      "theme": "premium",
+      "label": "action-secondary-fg #1A1A1A on bg-page",
+      "fg": "#1A1A1A",
+      "bg": "#FAFAF8",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-secondary-fg-on-page",
+      "theme": "gaming",
+      "label": "action-secondary-fg #22D3EE on bg-page",
+      "fg": "#22D3EE",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-secondary-fg-on-page",
+      "theme": "professional",
+      "label": "action-secondary-fg #2563EB on bg-page",
+      "fg": "#2563EB",
+      "bg": "#F9FAFB",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+
+    {
+      "id": "gaming-status-instock-on-card",
+      "theme": "gaming",
+      "label": "status-instock #22D3EE on bg-card",
+      "fg": "#22D3EE",
+      "bg": "#16161E",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-status-info-on-page",
+      "theme": "gaming",
+      "label": "status-info-fg #93C5FD on bg-page",
+      "fg": "#93C5FD",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-status-error-on-card",
+      "theme": "gaming",
+      "label": "status-error-fg #F87171 on bg-card",
+      "fg": "#F87171",
+      "bg": "#16161E",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+
+    {
+      "id": "premium-status-success-on-page",
+      "theme": "premium",
+      "label": "status-success-fg #2D7A4F on bg-page",
+      "fg": "#2D7A4F",
+      "bg": "#FAFAF8",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "premium-status-error-on-page",
+      "theme": "premium",
+      "label": "status-error-fg #B91C1C on bg-page",
+      "fg": "#B91C1C",
+      "bg": "#FAFAF8",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "premium-status-warning-on-page",
+      "theme": "premium",
+      "label": "status-warning-fg #92400E on bg-page",
+      "fg": "#92400E",
+      "bg": "#FAFAF8",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "premium-status-info-on-page",
+      "theme": "premium",
+      "label": "status-info-fg #1D4ED8 on bg-page",
+      "fg": "#1D4ED8",
+      "bg": "#FAFAF8",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+
+    {
+      "id": "professional-status-success-on-page",
+      "theme": "professional",
+      "label": "status-success-fg #166534 on bg-page",
+      "fg": "#166534",
+      "bg": "#F9FAFB",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-status-warning-on-card",
+      "theme": "professional",
+      "label": "status-warning-fg #854D0E on bg-card",
+      "fg": "#854D0E",
+      "bg": "#FFFFFF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-status-info-on-card",
+      "theme": "professional",
+      "label": "status-info-fg #1D4ED8 on bg-card",
+      "fg": "#1D4ED8",
+      "bg": "#FFFFFF",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "professional-status-error-on-page",
+      "theme": "professional",
+      "label": "status-error-fg #B91C1C on bg-page",
+      "fg": "#B91C1C",
+      "bg": "#F9FAFB",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+
+    {
+      "id": "premium-link-on-page",
+      "theme": "premium",
+      "label": "text-link #1A1A1A on bg-page",
+      "fg": "#1A1A1A",
+      "bg": "#FAFAF8",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+    {
+      "id": "gaming-link-on-page",
+      "theme": "gaming",
+      "label": "text-link #22D3EE on bg-page",
+      "fg": "#22D3EE",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": true
+    },
+
+    {
+      "id": "impl-gaming-cta-gradient",
+      "theme": "gaming",
+      "label": "Gaming CTA gradient #7C3AED→#3B0764: text legibility mid-gradient",
+      "fg": "#F0F0FF",
+      "bg": "#5A1FA5",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "skip_reason": "IMPL_VERIFY: gradient mid-point color is browser-rendered; worst-case solid colors already validated separately"
+    },
+    {
+      "id": "impl-transparent-overlay-premium",
+      "theme": "premium",
+      "label": "Text legibility over Premium overlay rgba(26,26,26,0.5)",
+      "fg": "#FFFFFF",
+      "bg": "#1A1A1A",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "skip_reason": "IMPL_VERIFY: rgba overlay blends with content underneath; actual contrast depends on rendered background"
+    },
+    {
+      "id": "impl-transparent-overlay-gaming",
+      "theme": "gaming",
+      "label": "Text legibility over Gaming overlay rgba(10,10,15,0.8)",
+      "fg": "#F0F0FF",
+      "bg": "#0A0A0F",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "skip_reason": "IMPL_VERIFY: rgba overlay blends with content underneath; actual contrast depends on rendered background"
+    },
+    {
+      "id": "impl-shadow-boundary-premium",
+      "theme": "premium",
+      "label": "Premium card boundary identification via shadow (non-text, 3:1)",
+      "fg": "#E5E0DB",
+      "bg": "#FAFAF8",
+      "threshold": 3.0,
+      "text_size": "non-text",
+      "mandatory": false,
+      "skip_reason": "IMPL_VERIFY: boundary identification depends on shadow rendering; border alone = 1.25:1; must verify shadow is visible in browser"
+    },
+    {
+      "id": "impl-shadow-boundary-professional",
+      "theme": "professional",
+      "label": "Professional card boundary identification via shadow (non-text, 3:1)",
+      "fg": "#E5E7EB",
+      "bg": "#FFFFFF",
+      "threshold": 3.0,
+      "text_size": "non-text",
+      "mandatory": false,
+      "skip_reason": "IMPL_VERIFY: boundary identification depends on shadow rendering; border alone = 1.24:1; must verify shadow is visible in browser"
+    },
+    {
+      "id": "impl-focus-geometry-all",
+      "theme": "professional",
+      "label": "Focus ring geometry (2px width, 2px offset) — all themes",
+      "fg": "#2563EB",
+      "bg": "#F9FAFB",
+      "threshold": 3.0,
+      "text_size": "non-text",
+      "mandatory": false,
+      "skip_reason": "IMPL_VERIFY: focus ring pixel geometry (2px ring, 2px offset) requires browser rendering to verify WCAG 2.4.11 (Focus Appearance)"
+    },
+    {
+      "id": "impl-text-over-hero-image",
+      "theme": "professional",
+      "label": "Text over HeroBanner decorative image",
+      "fg": "#FFFFFF",
+      "bg": "#2563EB",
+      "threshold": 4.5,
+      "text_size": "normal",
+      "mandatory": false,
+      "skip_reason": "IMPL_VERIFY: hero text sits over a decorative image; actual contrast depends on the image content at render time"
     }
   ]
 }

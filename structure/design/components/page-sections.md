@@ -152,7 +152,6 @@ interface PurchaseSectionProps {
     id: string;
     name: string;
     price: number;
-    salePrice?: number;
     stockStatus: 'in_stock' | 'out_of_stock' | 'discontinued';
     stockCount?: number;
   };

@@ -53,7 +53,7 @@ Category prefixes used:
 |-------|------|-------|
 | `--color-text-primary` | Primary body text | Most content, headings |
 | `--color-text-secondary` | Secondary text | Subheadings, labels, descriptions |
-| `--color-text-muted` | Muted/tertiary text | Captions, timestamps, helper text — only for decorative/non-critical use; validate contrast for each usage |
+| `--color-text-muted` | Muted/tertiary text | Captions, timestamps, helper text — must meet 4.5:1 on the surfaces where it is used for readable content |
 | `--color-text-inverse` | Text on dark/accent backgrounds | On primary action backgrounds |
 | `--color-text-link` | Hyperlink text | Inline links; must meet 4.5:1 on page bg |
 | `--color-text-disabled` | Disabled state text | Disabled buttons, inputs |
@@ -86,7 +86,7 @@ Category prefixes used:
 | Token | Role | Notes |
 |-------|------|-------|
 | `--color-border-default` | Default non-interactive border | Card borders, dividers |
-| `--color-border-interactive` | Interactive element border | Input, Select hover |
+| `--color-border-interactive` | Interactive element default border | Input, Select, Radio, SearchInput DEFAULT state — also used for hover; must meet WCAG 1.4.11 (3:1) on the adjacent surface |
 | `--color-border-active` | Active/selected element border | Focus, active input |
 | `--color-focus-ring` | Focus ring color | 3:1 against adjacent background |
 | `--focus-ring-width` | Focus ring width | `2px` minimum |

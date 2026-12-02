@@ -56,7 +56,7 @@ Both `:root` and `[data-theme="professional"]` apply the same values. The `:root
 
   /* ── Borders and Focus ──────────────────────────── */
   --color-border-default:        var(--primitive-neutral-200);      /* #E5E7EB — 1.56:1 on white (see note) */
-  --color-border-interactive:    var(--primitive-neutral-400);      /* #9CA3AF — input hover */
+  --color-border-interactive:    var(--primitive-neutral-500);      /* #6B7280 — input default and hover — 4.83:1 on white ✓ WCAG 1.4.11 (corrected from #9CA3AF = 2.54:1) */
   --color-border-active:         var(--primitive-blue-600);         /* #2563EB — focused input */
   --color-focus-ring:            var(--primitive-blue-600);         /* #2563EB */
   --focus-ring-width:            2px;
@@ -162,6 +162,7 @@ Both `:root` and `[data-theme="professional"]` apply the same values. The `:root
 | Footer text (#D1D5DB) on footer bg (#111827) | **12.04:1** | 4.5:1 | ✓ Pass |
 | `--color-text-link` (#2563EB) on page bg (#F9FAFB) | **4.95:1** | 4.5:1 | ✓ Pass |
 | `--color-text-footer-muted` (#9CA3AF) on footer bg (#111827) | **6.99:1** | 4.5:1 | ✓ Pass (corrected from #6B7280 = 3.67:1) |
+| `--color-border-interactive` (#6B7280) on input bg (#FFFFFF) | **4.83:1** | 3.0:1 (WCAG 1.4.11) | ✓ Pass (corrected from #9CA3AF = 2.54:1) |
 
 ### `--color-text-muted` correction
 
