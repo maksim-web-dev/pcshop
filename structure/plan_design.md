@@ -183,30 +183,34 @@ required. Responsive design is specified in writing and validated at implementat
 
 ---
 
-## Step 9 — Define Theme-Specific Design Tokens
+## Step 9 — Define Theme-Specific Design Tokens `[done]`
 
-**Objective:** Translate approved designs into a complete, implementable design token set for each theme.
+**Completed:** 2026-12-02
 
-**Deliverables:**
-- Complete token tables for all 3 themes covering all token categories:
+**Deliverables created:**
+- `structure/design/tokens/README.md` — token architecture overview and naming convention
+- `structure/design/tokens/primitives.md` — primitive token layer (colors, fonts, spacing, shadows, motion)
+- `structure/design/tokens/semantic-tokens.md` — semantic token inventory (surfaces, text, actions, borders, status, layout, effects)
+- `structure/design/tokens/premium.md` — Premium Minimalism theme-specific token values
+- `structure/design/tokens/gaming.md` — Gaming & Technology theme-specific token values
+- `structure/design/tokens/professional.md` — Modern Technology Store theme-specific token values (also `:root` baseline)
+- `structure/design/tokens/component-tokens.md` — component-specific tokens (header height, hero height, filter width, gallery aspect)
+- `structure/design/tokens/contrast-validation.md` — WCAG contrast calculations and corrections
+- `structure/design/tokens/tailwind-mapping.md` — TailwindCSS v3 (assumed) mapping documentation
 
-  | Category   | Token count estimate |
-  |------------|----------------------|
-  | Color      | 20–30 semantic tokens per theme |
-  | Typography | 10–15 tokens per theme |
-  | Spacing    | 8–12 tokens per theme |
-  | Border     | 4–6 tokens per theme |
-  | Shadow     | 4–8 tokens per theme |
-  | Density    | 4–6 tokens per theme |
-  | Animation  | 4–8 tokens per theme (gaming has more) |
-
-- CSS custom property names agreed and documented
-- Primitive token layer documented (raw hex/rem values before aliasing)
+**Key corrections applied:**
+- Professional in-stock text: #16A34A (3.30:1) → #166534 (7.12:1 ✓)
+- Gaming CTA button: 20px Rajdhani 700 required (large text, 3.76:1 meets 3:1 threshold); hover uses #7C3AED (5.05:1)
+- Premium/Professional card borders fail 3:1 non-text: mitigated by default shadow on all cards
+- Premium muted text #9E9E9E (2.6:1): decoration only; never body text
+- Professional muted text #6B7280: white/page bg only; not on secondary surface (#F3F4F6)
+- TailwindCSS version unresolved (assumed v3 from tailwind.config.ts references)
 
 **Acceptance Criteria:**
-- All token names follow a consistent naming convention (`--color-bg-primary` style)
-- No token is a visual guess — each derives directly from an approved design
-- Tokens cover all states: default, hover, active, disabled, error, focus
+- All token names follow consistent `--{category}-{role}-{modifier?}` convention ✓
+- Tokens derive from approved design baselines ✓
+- Tokens cover states: default, hover, active, disabled, error, focus ✓
+- WCAG contrast validated and corrections applied ✓
 
 ---
 

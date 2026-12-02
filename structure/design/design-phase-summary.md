@@ -1,8 +1,8 @@
 # PCShop Design Phase Summary
 
-**Version:** 1.2 (2026-12-02)  
-**Status:** Design phase in progress — Shared Design System specified; responsive spec corrected; human sign-off on primary desktop designs pending  
-**Covers:** Design Steps 1–8 (visual requirements through Shared Design System specification)
+**Version:** 1.3 (2026-12-02)  
+**Status:** Design phase in progress — visual baseline approved 2026-12-02; Design System specified; design tokens in progress (Step 9)  
+**Covers:** Design Steps 1–9 (visual requirements through Design Token specification)
 
 ---
 
@@ -10,15 +10,15 @@
 
 | Page | Theme | Version | Score | Approval |
 |------|-------|:-------:|:-----:|---------|
-| HomePage | Premium Minimalism | V2 | — | Conditionally approved — awaiting sign-off |
-| HomePage | Gaming & Technology | V2 | — | Conditionally approved — awaiting sign-off |
-| HomePage | Modern Technology Store | V2 | — | Conditionally approved — awaiting sign-off |
-| CatalogPage | Premium Minimalism | V1 | 56/65 | Conditionally approved — awaiting sign-off |
-| CatalogPage | Gaming & Technology | V1 | 60/65 | Conditionally approved — awaiting sign-off |
-| CatalogPage | Modern Technology Store | V1 | 62/65 | Conditionally approved — awaiting sign-off |
-| ProductPage | Premium Minimalism | V1 | 55/65 | Conditionally approved — awaiting sign-off |
-| ProductPage | Gaming & Technology | V1 | 60/65 | Conditionally approved — awaiting sign-off |
-| ProductPage | Modern Technology Store | V1 | 63/65 | Conditionally approved — awaiting sign-off |
+| HomePage | Premium Minimalism | V2 | — | **Visual baseline approved** 2026-12-02 |
+| HomePage | Gaming & Technology | V2 | — | **Visual baseline approved** 2026-12-02 |
+| HomePage | Modern Technology Store | V2 | — | **Visual baseline approved** 2026-12-02 |
+| CatalogPage | Premium Minimalism | V1 | 56/65 | **Visual baseline approved** 2026-12-02 |
+| CatalogPage | Gaming & Technology | V1 | 60/65 | **Visual baseline approved** 2026-12-02 |
+| CatalogPage | Modern Technology Store | V1 | 62/65 | **Visual baseline approved** 2026-12-02 |
+| ProductPage | Premium Minimalism | V1 | 55/65 | **Visual baseline approved** 2026-12-02 |
+| ProductPage | Gaming & Technology | V1 | 60/65 | **Visual baseline approved** 2026-12-02 |
+| ProductPage | Modern Technology Store | V1 | 63/65 | **Visual baseline approved** 2026-12-02 |
 
 **Total: 9 primary desktop designs across 3 themes × 3 pages.**  
 **Recommended baseline for all:** V1 (or V2 for HomePage) — no V2 regeneration recommended for Catalog or Product.
@@ -175,12 +175,12 @@ Responsive design is **not generated in Stitch**. It is specified in writing and
 | Step 6 | NotFoundPage design | **Done** — `structure/design/pages/not-found.md` | 2026-11-27 |
 | Step 7 | Responsive design specification | **Done** — `responsive-design.md`, `responsive-component-matrix.md` | 2026-11-27 |
 | Step 8 | Shared Design System specification | **Done** — `structure/design/design-system.md` | 2026-12-02 |
-| Step 9 | Theme-specific design tokens (CSS custom properties) | Pending | After Step 8 |
+| Step 9 | Theme-specific design tokens (CSS custom properties) | **Done** — `structure/design/tokens/` (8 files, 2026-12-02) | 2026-12-02 |
 | Step 10 | Shared component catalog + presentation variants | Pending | After Step 9 |
 | Step 11 | Component states (loading, error, hover, focus, disabled) | Pending | After Step 10 |
 | Step 12 | Final pre-implementation design review | Pending | Before frontend Phase 3 |
 
-**Steps 6–8 are complete.** Steps 9–12 require human approval of primary designs (Steps 3–5) as a prerequisite. Note: Design Step 8 proceeded without final human approval because it is a documentation-only task; it records baseline decisions as pending rather than approved.
+**Steps 6–9 are complete.** Steps 10–12 require final pre-implementation approval (Step 12 gate) before implementation. Note: Design Steps 8–9 proceeded after visual baseline approval (2026-12-02); final pre-implementation approval (Step 12) required before frontend code is written.
 
 ---
 
@@ -204,19 +204,18 @@ A dedicated Google Stitch generation is **not required** for the NotFoundPage.
 
 ## 11. Design Baseline Decisions
 
-The following decisions have been proposed and documented. They apply to all pages and all themes.
-**None have received explicit human approval.** Documentation preparation may proceed; frontend implementation requires approval of all blocking items.
+The following decisions apply to all pages and all themes. Visual baseline approved 2026-12-02 (visual only — not final pre-implementation approval).
 
 | # | Decision | Proposed resolution | Status |
 |---|----------|--------------------|---------| 
-| D1 | Number of featured products on HomePage | 6 products in all 3 themes | Pending human approval |
-| D2 | Premium CatalogPage search input (M1) | Compact visible desktop input (not icon-only) | Pending human approval |
-| D3 | Default theme | Professional | Pending human approval |
-| D4 | Semantic status colors | Allowed system-wide (green for in-stock, red for out-of-stock) | Pending human approval |
-| D5 | Filter API request values | Original backend values authoritative (not display-label abbreviations) | Pending human approval |
-| D6 | Unsupported footer links | Not implemented; only supported routes linked | Pending human approval |
-| D7 | Backend product data and images | Authoritative at runtime; Stitch placeholder URLs replaced | Pending human approval |
-| D8 | Currency format | Mock data uses "$1,799"; actual format confirmed at implementation | Unresolved |
+| D1 | Number of featured products on HomePage | 6 products in all 3 themes | **Approved** (visual baseline 2026-12-02) |
+| D2 | Premium CatalogPage search input (M1) | Compact visible desktop input (not icon-only) | **Approved** (visual baseline 2026-12-02) |
+| D3 | Default theme | Professional | **Approved** (visual baseline 2026-12-02) |
+| D4 | Semantic status colors | Allowed system-wide (green for in-stock, red for out-of-stock) | **Approved** (visual baseline 2026-12-02) |
+| D5 | Filter API request values | Original backend values authoritative (not display-label abbreviations) | **Approved** (visual baseline 2026-12-02) |
+| D6 | Unsupported footer links | Not implemented; only supported routes linked | **Approved** (visual baseline 2026-12-02) |
+| D7 | Backend product data and images | Authoritative at runtime; Stitch placeholder URLs replaced | **Approved** (visual baseline 2026-12-02) |
+| D8 | Currency format | Mock data uses "$1,799"; actual format confirmed at implementation | **Unresolved** |
 
 ---
 
@@ -224,8 +223,8 @@ The following decisions have been proposed and documented. They apply to all pag
 
 **Recommended path to implementation start:**
 
-1. **Human approval** (blocking): Review and sign off on 9 designs; resolve decisions D1–D7 above
-2. **Design Steps 8–9** (parallel to frontend foundation): Define design tokens and shared component catalog based on approved HTML/CSS
+1. ~~**Human approval** (blocking): Review and sign off on 9 designs; resolve decisions D1–D7 above~~ **Done — visual baseline approved 2026-12-02**
+2. **Design Steps 9–11** (complete before final approval gate): Define design tokens, shared component catalog, component states
 3. **Frontend Phase 3** (foundation): Vite + React + Tailwind setup; theme system; routing; Zustand stores
 4. **Frontend Phase 4** (components): Build shared components using approved designs; validate with Playwright
 5. **Frontend Phase 5** (pages): Build all 3 pages per theme + NotFoundPage; Playwright visual regression

@@ -1,7 +1,7 @@
 # PCShop — Shared Design System Specification
 
-**Version:** 1.0 (2026-12-02)
-**Status:** Specification — human approval of primary designs (Steps 3–5) pending before implementation
+**Version:** 1.1 (2026-12-02)
+**Status:** Specification — visual baseline approved 2026-12-02; final pre-implementation approval (Step 12) required before frontend code is written
 **Phase:** Design Step 8
 **Covers:** Design System objectives, token architecture, multi-theme architecture,
 component inventory, accessibility foundations, typography, file structure, AI rules, governance
@@ -497,17 +497,53 @@ There is **one source of truth** for active theme. No other component, context, 
 
 ### 5.5 Prevention of Incorrect-Theme Flashing
 
-To prevent a flash of the professional theme before the persisted theme loads:
-1. Read `localStorage` synchronously in `main.tsx` before the React root is rendered
-2. Apply `data-theme` to `<html>` before mounting the React application
-3. The initial render uses the correct theme — no flash
+Applying `data-theme` from `main.tsx` does **not** guarantee no flash — React hydration has not yet run when the browser begins painting. The only reliable approach is a blocking inline `<script>` in `index.html` that runs synchronously before any CSS is applied:
+
+```html
+<!-- index.html — inline script, synchronous, no defer/async -->
+<script>
+  (function() {
+    var VALID = ['premium', 'gaming', 'professional'];
+    var stored;
+    try { stored = localStorage.getItem('pcshop-theme'); } catch (e) { stored = null; }
+    var theme = VALID.indexOf(stored) !== -1 ? stored : 'professional';
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+```
+
+This script:
+1. Runs synchronously before the browser renders any visible content
+2. Handles missing or invalid `localStorage` values by falling back to `'professional'`
+3. Handles `localStorage` being unavailable (e.g., private browsing with strict settings) via the `try/catch`
+4. Sets `data-theme` on `<html>` before CSS custom property blocks are applied
+
+`main.tsx` reads the same persisted value and passes it to `themeStore` as the initial state — it must not independently set `data-theme` again on first render.
 
 ### 5.6 Theme-Aware Font Loading
 
-1. At app startup: load only the default theme font (`Inter` for `professional`)
-2. After initial render (`requestIdleCallback`): prefetch `Playfair Display` and `Rajdhani` font files
-3. On first theme switch: font is either already prefetched or loaded on demand; `font-display: swap` with stable fallback stack minimizes layout shift
-4. Font files are cached by the browser — subsequent switches are instant
+The active persisted theme is known at startup (from `localStorage` or the `'professional'` default). Load only the fonts required by that theme at startup, not always Inter.
+
+**Font requirements by theme:**
+- `professional`: Inter (body + display)
+- `premium`: Playfair Display (display) + DM Sans (body)
+- `gaming`: Rajdhani (display) + Inter (body)
+
+**Loading strategy:**
+1. **Startup:** Load only the two font families required by the active persisted theme
+2. **After first visible render** (`requestIdleCallback` or `setTimeout(fn, 0)` as fallback): prefetch the remaining inactive theme fonts as low-priority hints
+3. **On first theme switch:** font is either already prefetched or loads on demand; `font-display: swap` minimizes layout shift
+4. **Browser cache:** subsequent theme switches are instant after first use
+
+**`requestIdleCallback` fallback:** Not all browsers support `requestIdleCallback` (notably older Safari). Use this pattern:
+```js
+const schedule = typeof requestIdleCallback === 'function'
+  ? requestIdleCallback
+  : (cb) => setTimeout(cb, 50);
+schedule(() => prefetchInactiveThemeFonts());
+```
+
+**Do not** preload all fonts unconditionally at startup — this wastes bandwidth for fonts the user may never see.
 
 ### 5.7 Theme Switching Lifecycle
 
@@ -838,7 +874,7 @@ and whether CSS tokens alone are sufficient or a presentation variant is require
 | Theme visual | Premium: white card/4px/Playfair name/no dot; Gaming: dark card/6px/purple glow/cyan availability; Professional: white bordered/8px/green dot |
 | Responsive | 2-column mobile; full card width; 44px CTA minimum |
 | Dependencies | AvailabilityIndicator, Badge |
-| Presentation variant | **Yes** — Gaming uses structurally different full-bleed image treatment |
+| Presentation variant | **Deferred to implementation** — Gaming dark card may require structural differences (full-bleed image, gradient overlay, always-visible cyan badge); prefer CSS tokens and layout before introducing a separate JSX variant; decision required at component implementation |
 
 #### ProductGrid
 
@@ -1073,7 +1109,7 @@ Grid column count is **context-dependent, not globally theme-specific**. The ori
 |-----------|--------|
 | Responsibility | Featured product grid on HomePage |
 | Pages | HomePage |
-| Shared behavior | 6 products (D1 — pending approval); 3×2 grid on desktop; same as ProductGrid |
+| Shared behavior | 6 products (D1 — approved 2026-12-02); 3×2 grid on desktop; same as ProductGrid |
 | Theme visual | Via ProductGrid and ProductCard |
 | Responsive | 3 col desktop → 2 col tablet → 1 col (Premium) / 2 col (Gaming/Prof) mobile |
 | Dependencies | ProductGrid, ProductCard |
@@ -1148,7 +1184,7 @@ Default to CSS custom properties. Only introduce a presentation variant when the
 | Component | Variant reason | Approach |
 |-----------|---------------|---------|
 | `HeroBanner` | Gaming has background decorative elements (grid pattern, angular accent lines) structurally absent from other themes | `HeroBanner.gaming.tsx` + `HeroBanner.default.tsx` (shared by Premium/Professional) |
-| `ProductCard` | Gaming uses full-bleed dark image with gradient overlay and always-visible cyan badge text — structurally different from white-card Premium/Professional | `ProductCard.gaming.tsx` + `ProductCard.default.tsx` |
+| `ProductCard` | **Decision deferred** — Gaming dark card with full-bleed image and gradient overlay may require structural differences; evaluate CSS tokens + CSS grid first at implementation | Deferred — start with single `ProductCard.tsx`; introduce `ProductCard.gaming.tsx` only if CSS cannot achieve the required layout without structural changes |
 | `SearchOverlay` | Only exists on mobile and Gaming desktop — not a viewport variant of SearchInput but a distinct modal | Separate `SearchOverlay.tsx` component, conditionally rendered |
 | `FilterPanel` | Persistent sidebar vs deferred drawer are structurally different rendering contexts | Separate `FilterPanel.tsx` and `FilterDrawer.tsx`, sharing `FilterSections.tsx` logic |
 | `NotFoundContent` | Gaming 404 indicator uses `#8B5CF6` glow + Rajdhani UPPERCASE — different from serif Playfair or plain Inter | Conditional rendering inside `NotFoundContent` based on theme |
@@ -1328,23 +1364,26 @@ Fallback fonts maintain approximate x-height and character width to minimize lay
 
 ### 9.3 Font Licensing Verification
 
-Font licensing must be verified before production deployment:
-- Playfair Display: SIL Open Font License ✓ (Google Fonts)
-- DM Sans: SIL Open Font License ✓ (Google Fonts)
-- Rajdhani: SIL Open Font License ✓ (Google Fonts)
-- Inter: SIL Open Font License ✓ (Google Fonts)
+All four fonts are served via Google Fonts. At the time of specification, all were listed under SIL Open Font License 1.1 on Google Fonts. This has **not been independently verified** against current license files; treat as assumed until confirmed at implementation.
 
-Do not claim verified licensing without confirming current license status.
+- Playfair Display: SIL Open Font License 1.1 (assumed — Google Fonts source)
+- DM Sans: SIL Open Font License 1.1 (assumed — Google Fonts source)
+- Rajdhani: SIL Open Font License 1.1 (assumed — Google Fonts source)
+- Inter: SIL Open Font License 1.1 (assumed — Google Fonts source)
+
+**Action required at implementation:** Verify current license status at fonts.google.com before deploying to production. Do not mark as verified until confirmed.
 
 ### 9.4 Theme-Aware Font Loading
 
 Loading order:
-1. Startup: load Inter only (default theme `professional`)
-2. `requestIdleCallback` after first paint: prefetch Playfair Display + DM Sans + Rajdhani
-3. On first theme switch to Premium or Gaming: font is prefetched or loads on demand
-4. `font-display: swap` with stable fallback stack minimizes layout shift
+1. **Startup:** load only the two font families required by the **active persisted theme** (not always Inter — depends on what theme is stored in `localStorage`)
+2. **`requestIdleCallback` / `setTimeout` fallback** after first paint: prefetch remaining inactive theme fonts as low-priority hints
+3. **On first theme switch:** font is prefetched or loads on demand; `font-display: swap` minimizes layout shift
+4. `font-display: swap` with stable fallback stack minimizes layout shift for all themes
 
-Do not preload all fonts at startup — this would block initial render on fonts the user may never use.
+See §5.6 for the full strategy including `requestIdleCallback` fallback pattern.
+
+Do not preload all fonts at startup — this wastes bandwidth for fonts the user may never see.
 
 ### 9.5 Prevention of Layout Shifts
 
@@ -1429,8 +1468,8 @@ frontend/src/
 │   │
 │   ├── product/                   # Domain components
 │   │   ├── ProductCard/
-│   │   │   ├── ProductCard.tsx           # shared props interface + logic
-│   │   │   ├── ProductCard.gaming.tsx    # Gaming presentation variant
+│   │   │   ├── ProductCard.tsx           # single component; CSS handles most theme differences
+│   │   │   │                             # ProductCard.gaming.tsx added only if CSS is insufficient
 │   │   │   ├── ProductCard.default.tsx   # Premium + Professional variant
 │   │   │   └── index.ts                  # selects variant from themeStore
 │   │   ├── ProductGrid/
@@ -1692,23 +1731,27 @@ The following known inconsistencies in Stitch-generated HTML are overridden by `
 
 ## Appendix B — Baseline Design Approval Status
 
-As of 2026-12-02, the following design decisions are proposed but **none have received explicit human approval**. Frontend implementation must not begin until all blocking items are approved.
+**Visual baseline approval received: 2026-12-02**
+
+This is visual baseline approval only. Final pre-implementation approval (Design Step 12) is required before any React frontend code is written.
 
 | # | Decision | Proposed resolution | Status |
 |---|----------|--------------------|---------| 
-| D1 | Featured products on HomePage | 6 products in all 3 themes | Pending human approval |
-| D2 | Premium CatalogPage search input | Compact visible desktop input | Pending human approval |
-| D3 | Default theme | Professional | Pending human approval |
-| D4 | Semantic status colors | Allowed system-wide | Pending human approval |
-| D5 | Filter API request values | Original backend values authoritative | Pending human approval |
-| D6 | Unsupported footer links | Not implemented | Pending human approval |
-| D7 | Backend product data and images | Authoritative at runtime | Pending human approval |
-| D8 | Currency format | Mock uses `$1,799`; actual format confirmed at implementation | Unresolved |
+| D1 | Featured products on HomePage | 6 products in all 3 themes | **Approved** (visual baseline 2026-12-02) |
+| D2 | Premium CatalogPage search input | Compact visible desktop input | **Approved** (visual baseline 2026-12-02) |
+| D3 | Default theme | Professional | **Approved** (visual baseline 2026-12-02) |
+| D4 | Semantic status colors | Allowed system-wide | **Approved** (visual baseline 2026-12-02) |
+| D5 | Filter API request values | Original backend values authoritative | **Approved** (visual baseline 2026-12-02) |
+| D6 | Unsupported footer links | Not implemented | **Approved** (visual baseline 2026-12-02) |
+| D7 | Backend product data and images | Authoritative at runtime | **Approved** (visual baseline 2026-12-02) |
+| D8 | Currency format | Mock uses `$1,799`; actual format confirmed at implementation | **Unresolved** |
 
-**Selected baselines (all awaiting human sign-off):**
+**Selected baselines (visual baseline approved 2026-12-02):**
 
 | Page | Premium | Gaming | Professional |
 |------|:-------:|:------:|:------------:|
 | HomePage | V2 | V2 | V2 |
 | CatalogPage | V1 | V1 | V1 |
 | ProductPage | V1 | V1 | V1 |
+
+**Blocking before frontend implementation:** Final pre-implementation design approval (Step 12) after Design Steps 9–11 (tokens, component catalog, component states) are complete.

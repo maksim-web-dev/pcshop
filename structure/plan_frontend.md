@@ -167,10 +167,11 @@ components/
 ## Implementation Steps
 
 1. `npm create vite` + TypeScript template
-2. Configure TailwindCSS + CSS custom properties — 3 complete theme token sets in `tailwind.config.ts`
-3. Create `themes/` directory — token maps per theme, `ThemeId` type, token application logic
-4. Implement Zustand `themeStore` — default: `professional`, localStorage persistence, hydration
-5. Apply `data-theme` attribute to `<html>` from `themeStore` in `App.tsx`
+2. Configure TailwindCSS + CSS custom properties — 3 complete theme token sets in `tailwind.config.ts` (see `structure/design/tokens/tailwind-mapping.md` for mapping; TailwindCSS v3 assumed — confirm before setup)
+3. Add blocking inline `<script>` to `index.html` for early `data-theme` initialization (prevents incorrect-theme flash; see `design-system.md §5.5`)
+4. Create `themes/` directory — token maps per theme per `structure/design/tokens/` specification, `ThemeId` type, token application logic
+5. Implement Zustand `themeStore` — default: `professional` (D3 approved), localStorage `pcshop-theme` key, hydration from persisted value
+6. Apply `data-theme` attribute to `<html>` from `themeStore` in `App.tsx` (synchronizes React state with index.html inline script)
 6. Build ThemeSwitcher component — verify visual switching works for all 3 themes
 7. Configure React Router v6 — routes with `React.lazy()` + `<Suspense>` for all pages
 8. Connect TanStack Query (`QueryClientProvider`) + Axios base instance (`services/api.ts`)

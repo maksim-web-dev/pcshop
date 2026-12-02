@@ -28,6 +28,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Task 1.7 | prompt18 | NotFoundPage specification: shared spec + theme-specific presentations | **Completed** |
 | Task 1.8 | prompt18 | Responsive design specification: breakpoints, components, pages, acceptance criteria | **Completed** |
 | Task 1.9 | prompt19 | Shared Design System specification: component inventory, token architecture, multi-theme architecture, AI rules | **Completed** |
+| Task 1.10 | prompt20 | Theme-specific design tokens: primitive + semantic + component tokens, 3 theme tables, WCAG contrast validation, TailwindCSS mapping | **Completed** |
 
 ### Task 1.2 — Review Findings Addressed (in Task 1.3)
 
@@ -53,7 +54,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Step 6 | Define NotFoundPage design | **Specified** — `structure/design/pages/not-found.md` created; no Stitch generation required |
 | Step 7 | Generate responsive design variants | **Specified** — `structure/design/responsive-design.md` and `responsive-component-matrix.md` created; no Stitch generation required; validate at implementation |
 | Step 8 | Create shared Design System specification | **Specified** — `structure/design/design-system.md` created 2026-12-02 |
-| Step 9 | Define theme-specific design tokens | Pending |
+| Step 9 | Define theme-specific design tokens | **Specified** — `structure/design/tokens/` (8 files created 2026-12-02) |
 | Step 10 | Define shared components and presentation variants | Pending |
 | Step 11 | Define component states (loading, empty, error, hover, focus, disabled) | Pending |
 | Step 12 | Review and approve designs before implementation | Pending — human design approval gate before frontend implementation |
@@ -74,7 +75,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 
 | Phase | Description | Status |
 |-------|-------------|--------|
-| Roadmap Phase 1 | Specification & AI Design | In progress — 9 primary desktop designs conditionally approved (Steps 3–5); NotFoundPage specified (Step 6); responsive strategy specified (Step 7); Shared Design System specified (Step 8); Steps 9–12 pending human design approval |
+| Roadmap Phase 1 | Specification & AI Design | In progress — visual baseline approved 2026-12-02 (Steps 3–5); NotFoundPage specified (Step 6); responsive strategy specified (Step 7); Shared Design System specified (Step 8); Design Tokens specified (Step 9); Steps 10–12 pending |
 | Roadmap Phase 2 | AI Development Environment | In progress — Playwright MCP configured; Firefox browser installed; MCP docs created |
 | Roadmap Phase 3 | Frontend Foundation | Pending |
 | Roadmap Phase 4 | Shared UI Components | Pending |
@@ -84,13 +85,33 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 
 ---
 
+## Human Approval Record
+
+**Visual baseline approval received: 2026-12-02**
+
+| Item | Approval status | Date |
+|------|----------------|------|
+| HomePage V2 — Premium, Gaming, Professional | **Approved** (visual baseline) | 2026-12-02 |
+| CatalogPage V1 — Premium, Gaming, Professional | **Approved** (visual baseline) | 2026-12-02 |
+| ProductPage V1 — Premium, Gaming, Professional | **Approved** (visual baseline) | 2026-12-02 |
+| Design decisions D1–D7 | **Approved** | 2026-12-02 |
+| NotFoundPage and responsive design strategy | **Approved** | 2026-12-02 |
+| Currency convention D8 | **Unresolved** | — |
+| Final pre-implementation approval (Step 12 gate) | **Pending** | — |
+
+This is visual baseline approval only. Final pre-implementation approval (Design Step 12) is required before any React frontend code is written.
+
+---
+
 ## Blocking Items
 
 | Item | Blocks | Action required |
 |------|--------|----------------|
-| Human design approval of all 9 primary desktop designs | Design Step 12 final sign-off; frontend implementation start (Phase 3) | Review all 9 `approved-design-guidance.md` files and `review-v*.md` reports for HomePage V2, CatalogPage V1, ProductPage V1 (all 3 themes); sign off or request revision |
-| Premium CatalogPage search form decision (M1) | Premium CatalogPage implementation | Decide: compact visible search input across Premium pages vs icon-only (matches homepage spec); proposed resolution: visible (pending approval); documented in `catalog/premium/approved-design-guidance.md §7` |
-| Design baseline decisions (5 items) | home.md, catalog implementation | Proposed resolutions documented in `design-phase-summary.md §Design Baseline Decisions`; pending explicit human approval: (1) 6 products on all homepage themes; (2) semantic status colors permitted system-wide; (3) original backend values authoritative for filter requests; (4) unsupported footer links not implemented; (5) Professional is default theme (confirmed) |
+| Final pre-implementation design approval (Step 12) | Frontend Phase 3 implementation | Complete Design Steps 10–11 (component catalog, component states), then human final review and sign-off |
+| Currency convention D8 unresolved | Price formatting in frontend | Confirm locale and format (`Intl.NumberFormat`) at implementation |
+| Component catalog (Step 10) not yet defined | Frontend Phase 4 (components) | Execute Task 1.11 (Component Catalog) |
+| Component states (Step 11) not yet defined | Frontend Phase 4 (components) | Execute Task 1.12 (Component States) after Step 10 |
+| TailwindCSS version unresolved | Frontend Foundation setup | Confirm v3 vs v4 before `tailwind.config.ts` setup (assumed v3 based on project.md reference) |
 | Playwright MCP browser config needs new session | MCP tools in future sessions | `.mcp.json` updated to `--browser firefox`; takes effect on next Claude Code restart; MCP is configured but browser launch not verified in current session |
 
 ---
@@ -123,10 +144,19 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 - NotFoundPage specification: `structure/design/pages/not-found.md`
 - Responsive design specification: `structure/design/responsive-design.md` (corrected 2026-12-02: ProductGrid context-dependence, Gaming search icon-only, FilterDrawer staged state, MobileStickyPurchaseCTA deferred)
 - Responsive component matrix: `structure/design/responsive-component-matrix.md` (corrections applied 2026-12-02)
-- Shared Design System specification: `structure/design/design-system.md` (created 2026-12-02)
+- Shared Design System specification: `structure/design/design-system.md` (created 2026-12-02; corrections applied 2026-12-02: §5.5 theme init inline script, §5.6 font loading, §9.3 licensing assumed, ProductCard variant deferred)
+- Design token documentation: `structure/design/tokens/` (created 2026-12-02)
+  - `tokens/README.md` — architecture and naming convention
+  - `tokens/primitives.md` — primitive token layer
+  - `tokens/semantic-tokens.md` — semantic token inventory
+  - `tokens/premium.md` — Premium Minimalism tokens
+  - `tokens/gaming.md` — Gaming & Technology tokens
+  - `tokens/professional.md` — Modern Technology Store tokens (also :root baseline)
+  - `tokens/component-tokens.md` — component-specific tokens
+  - `tokens/contrast-validation.md` — WCAG contrast calculations
+  - `tokens/tailwind-mapping.md` — TailwindCSS v3 mapping
 - ¹ Professional CatalogPage score: §12 of `result14.md` incorrectly shows 56/65; correct total per individual scores is 62/65 (see correction note in `result14.md §16` and authoritative `review-v1.md`)
-- All proposed color, font, and spacing values remain **draft — requiring human approval**
-- Design token global definition (Step 9) pending — do not finalize CSS custom properties yet
+- All proposed color, font, and spacing values remain **draft — requiring final pre-implementation approval (Step 12)**
 - No frontend code has been written
 - 9 primary desktop designs selected as baselines; additional Stitch generation requests may have occurred during V1→V2 iteration for HomePag — exact total request count is not tracked
 - Currency format (e.g., "$1,799") used in mock data for design purposes; actual formatting convention to be confirmed against backend `price decimal(10,2)` field and locale requirements at implementation
