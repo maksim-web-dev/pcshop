@@ -1,7 +1,7 @@
 # PCShop — Context Engineering Strategy
 
-**Version:** 1.2 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Steps 24–25)
+**Version:** 1.3 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–28)
 
 ---
 
@@ -303,16 +303,16 @@ The five planned skills in `plan_ai_workflow.md` are of different types:
 |-------|------|------------------------|------|
 | Frontend Design Skill | External Anthropic plugin | `~/.claude/plugins/` (user scope) | 24 — **INSTALLED** |
 | Design System Skill | Custom project skill | `.claude/skills/design-system/SKILL.md` | 25 — **CREATED** (session reload required to discover) |
-| React Component Skill | Custom project skill | `.claude/skills/react-component/SKILL.md` | 26 — Pending |
-| Visual Review Skill | Custom project skill | `.claude/skills/visual-review/SKILL.md` | 27 — Pending |
+| React Component Skill | Custom project skill | `.claude/skills/react-component/SKILL.md` | 26 — **CREATED** (corrected Step 28; session reload required) |
+| Visual Review Skill | Custom project skill | `.claude/skills/visual-review/SKILL.md` | 27 — **CREATED** (corrected Step 28; session reload required) |
 | Implement Page Skill | Custom project skill | `.claude/skills/implement-page/SKILL.md` | future — Pending |
 
 **Validation availability for design-system skill:**
-- Token resolver: `python3 token_resolver.py` — exits 0, 11 component tokens (TD-02 resolved)
-- Contrast validator: `python3 validate_contrast.py` — 67 PASS, 0 FAIL
-- Automated tests: `python3 test_validation.py` — 19/19 PASS (created Step 25)
+- Token resolver: `python3 token_resolver.py` — exits 0, 11 component tokens
+- Contrast validator: `python3 validate_contrast.py` — 67 PASS, 0 FAIL, 13 ADVISORY, 7 IMPL_VERIFY
+- Automated tests: `python3 test_validation.py` — 25/25 PASS (19 from Step 25 + 6 CLI from Step 26)
 
-Do NOT create Steps 26–27 until explicitly instructed.
+**Step 28:** Seven custom subagents created in `.claude/agents/`. See `structure/ai/agents/` for documentation.
 
 ---
 

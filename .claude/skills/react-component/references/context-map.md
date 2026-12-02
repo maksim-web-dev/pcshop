@@ -24,14 +24,14 @@ Load only what the specific task needs. Do not load all catalog files for a sing
 
 ## Component Catalog Location
 
-| Component group | Catalog file |
-|----------------|-------------|
-| UI primitives (Button, IconButton, Input, Select, Textarea, Badge, Skeleton, Pagination, ThemeSwitcher) | `structure/design/components/ui-primitives.md` |
-| Product and catalog (ProductCard, ProductGrid, ProductPrice, FilterPanel, FilterDrawer, SortSelect, Pagination, ProductGallery, etc.) | `structure/design/components/product-and-catalog.md` |
-| Application shell (Header, Footer, NavigationDrawer, SearchInput, SearchOverlay) | `structure/design/components/application-shell.md` |
-| Page sections (HeroBanner, FeaturedCategories, FeaturedProducts, PurchaseSection, etc.) | `structure/design/components/page-sections.md` |
-| Component states reference | `structure/design/components/component-states.md` |
-| Component variants reference | `structure/design/components/component-variants.md` |
+| Component group | Catalog file | Components (#) |
+|----------------|-------------|----------------|
+| UI primitives (#1–11) | `structure/design/components/ui-primitives.md` | Button, IconButton, Input, Radio, Select, Badge, Card, Skeleton, Spinner, Dialog, Drawer |
+| Application shell (#12–20) | `structure/design/components/application-shell.md` | Header, Navigation, NavigationDrawer, Footer, SearchInput, SearchOverlay, ThemeSwitcher, CartBadge, Breadcrumbs |
+| Product and catalog (#21–36) | `structure/design/components/product-and-catalog.md` | ProductCard, ProductGrid, ProductPrice, AvailabilityIndicator, FilterPanel, FilterDrawer, FilterSection, FilterChip, SortSelect, ResultsCount, Pagination, ProductGallery, QuantitySelector, SpecificationTable, ProductDescription, RelatedProducts |
+| Page sections (#37–43) | `structure/design/components/page-sections.md` | HeroBanner, CategoryGrid, FeaturedProducts, PurchaseSection, EmptyState, ErrorState, NotFoundContent |
+| Component states reference | `structure/design/components/component-states.md` | — |
+| Component variants reference | `structure/design/components/component-variants.md` | — |
 
 ---
 

@@ -36,13 +36,14 @@ Checklists for each subject type. Apply only the criteria relevant to the specif
 - [ ] Hover collapses gradient to solid `--color-action-primary-hover` → `#6D28D9`
 - [ ] Gradient direction confirmed against Stitch design
 
-### Accessibility
-- [ ] Semantic HTML element used (e.g., `<button>`, not `<div onClick>`)
-- [ ] `aria-disabled="true"` for CTA buttons in disabled/loading state (retains focus)
-- [ ] `aria-busy="true"` during loading
-- [ ] Keyboard: Enter and Space activate button; both blocked when disabled/loading
-- [ ] Visible focus ring on keyboard navigation
-- [ ] Loading state has meaningful SR text
+### Accessibility (specification alignment only — cannot verify compliance from spec alone)
+- [ ] Semantic HTML element specified (e.g., `<button>`, not `<div onClick>`)
+- [ ] `aria-disabled="true"` specified where retaining focus is intentional (CTA in loading state)
+- [ ] `aria-busy="true"` specified during loading
+- [ ] Keyboard suppression documented: Enter and Space blocked when disabled/loading
+- [ ] Focus ring token specified (`--color-focus-ring`)
+- [ ] Loading state includes meaningful SR text specification
+- Note: ARIA attribute presence in a brief does NOT confirm accessibility compliance. Rendered behavior must be verified in browser (Phase 3+).
 
 ### Theme Fidelity
 - [ ] Premium: `--radius-button: 4px`; graphite (#1A1A1A) primary
@@ -79,7 +80,7 @@ Checklists for each subject type. Apply only the criteria relevant to the specif
 
 ## Domain Component Review Criteria
 
-**Applies to:** ProductCard, ProductGrid, FilterPanel, SortSelect, CategoryNav, FilterTag, EmptyState, ProductImage, ProductGallery, ProductPrice, StockBadge, SpecTable, RelatedProducts, PurchaseSection, QuantitySelector, AddToCartButton
+**Applies to:** ProductCard (#21), ProductGrid (#22), ProductPrice (#23), AvailabilityIndicator (#24), FilterPanel (#25), FilterDrawer (#26), FilterSection (#27), FilterChip (#28), SortSelect (#29), ResultsCount (#30), Pagination (#31), ProductGallery (#32), QuantitySelector (#33), SpecificationTable (#34), ProductDescription (#35), RelatedProducts (#36) — catalog: `product-and-catalog.md`
 
 ### Product Data
 - [ ] Only fields from `structure/project.md` CONTRACT section used
@@ -92,8 +93,8 @@ Checklists for each subject type. Apply only the criteria relevant to the specif
 - [ ] `--product-card-min-height` component token applied
 - [ ] `--product-card-image-aspect` token applied
 - [ ] Image fallback rendered when image URL fails
-- [ ] StockBadge present and uses `--color-status-instock` / `--color-status-outofstock`
-- [ ] Add to Cart button uses Button component (not custom element)
+- [ ] AvailabilityIndicator (#24) present and uses correct status tokens
+- [ ] Add to Cart behavior uses Button component (not custom element)
 
 ### FilterPanel Specific
 - [ ] `--filter-panel-width` component token applied (280px professional, 240px premium, 260px gaming)

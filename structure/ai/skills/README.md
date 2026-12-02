@@ -1,7 +1,7 @@
 # PCShop — Claude Code Skills
 
-**Version:** 1.3 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Steps 24–27)
+**Version:** 1.4 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–28)
 
 ---
 
@@ -32,8 +32,8 @@ Discovery requires a session started from this project root (or session reload a
 | Skill | File | Step | Status |
 |-------|------|------|--------|
 | `design-system` | `.claude/skills/design-system/SKILL.md` | Step 25 | **Active** — confirmed `/design-system` invocation |
-| `react-component` | `.claude/skills/react-component/SKILL.md` | Step 26 | **Created** (session reload required to discover) |
-| `visual-review` | `.claude/skills/visual-review/SKILL.md` | Step 27 | **Created** (session reload required to discover) |
+| `react-component` | `.claude/skills/react-component/SKILL.md` | Step 26 | **Created** — instruction corrections applied Step 28; session reload required |
+| `visual-review` | `.claude/skills/visual-review/SKILL.md` | Step 27 | **Created** — instruction corrections applied Step 28; session reload required |
 
 ---
 
@@ -105,6 +105,24 @@ configuration files. The plugin registry lives under `~/.claude/plugins/`.
 
 Skills are NOT subagents. A skill is a set of instructions; a subagent is a separate process.
 Both can be active simultaneously — a subagent can invoke a skill.
+
+---
+
+## Skill-to-Agent Mapping (Step 28)
+
+Custom subagents (defined in `.claude/agents/`) reference project skills for specialized expertise. See `structure/ai/agents/agent-matrix.md` for the full mapping.
+
+| Agent | Required skill | Fallback if unavailable |
+|-------|---------------|------------------------|
+| design-system-architect | design-system | Load spec files directly; report fallback |
+| frontend-architect | react-component | Load spec files directly; report fallback |
+| frontend-developer | react-component, design-system | Load spec files directly; report fallback |
+| visual-reviewer | visual-review | Load spec files directly; report fallback |
+| code-reviewer | react-component (reference) | Load CLAUDE.md architecture rules directly |
+| ui-designer | frontend-design (supplementary) | Use page spec + design guidance directly |
+| qa-engineer | None required | Load testing strategy docs directly |
+
+Skills are not preloaded into agents automatically. Each agent must explicitly load its applicable skill via instruction.
 
 ---
 

@@ -1,8 +1,8 @@
 # PCShop — AI Environment Inventory
 
-**Version:** 1.4 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Steps 24–27)
-**Status:** Steps 24–27 complete — Frontend Design plugin installed; Design System Skill created and confirmed active; React Component Skill created; Visual Review Skill created; Steps 28–30 pending
+**Version:** 1.5 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–28)
+**Status:** Steps 24–28 complete — Frontend Design plugin installed; three custom skills created; seven custom subagents created; skill instruction corrections applied; Steps 29–30 pending
 
 ---
 
@@ -42,10 +42,11 @@
 | `.claude/skills/react-component/references/context-map.md` | Component task → context mapping |
 | `.claude/skills/react-component/references/implementation-workflow.md` | Implementation steps and architecture rules |
 | `.claude/skills/react-component/references/testing-workflow.md` | Testing strategy and execution guidance |
-| `.claude/skills/visual-review/SKILL.md` | Custom Visual Review Skill (project scope) — created Step 27 |
-| `.claude/skills/visual-review/references/context-map.md` | Review subject → minimum required context |
-| `.claude/skills/visual-review/references/review-criteria.md` | Component/page review checklists by subject type |
+| `.claude/skills/visual-review/SKILL.md` | Custom Visual Review Skill (project scope) — created Step 27; corrected Step 28 |
+| `.claude/skills/visual-review/references/context-map.md` | Review subject → minimum required context; component catalog corrected Step 28 |
+| `.claude/skills/visual-review/references/review-criteria.md` | Component/page review checklists by subject type; domain component names corrected Step 28 |
 | `.claude/skills/visual-review/references/deviation-report-template.md` | Structured deviation report format and field definitions |
+| `.claude/agents/` | Seven custom subagent definitions — created Step 28 (session reload required) |
 
 **Plugin configuration distinction:**
 - **Installation scope (user):** Plugin files live at `~/.claude/plugins/` — installed per user, not version-controlled.
@@ -93,19 +94,23 @@ Smoke test: `structure/ai/skills/design-system-smoke-test.md`
 
 ## 5. Custom Subagents
 
-**None configured yet.**
+**Created — Step 28 (2026-12-02).** Session reload required before agents are discoverable.
 
-The following subagents are planned for Step 28:
+Agent definition files are located in `.claude/agents/`.
 
-| Subagent | Responsibility |
-|----------|---------------|
-| UI Designer Agent | Translate design specs into implementation briefs |
-| Design System Architect Agent | Token consistency and completeness |
-| Frontend Architect Agent | Component structure and hook wiring plan |
-| Frontend Developer Agent | Implement pages and components |
-| Visual Reviewer Agent | Compare screenshots against approved designs |
-| Code Reviewer Agent | Verify conventions, TypeScript, token usage |
-| QA Engineer Agent | Playwright E2E and visual regression tests |
+| Agent file | Identifier | Responsibility | Status |
+|-----------|-----------|----------------|--------|
+| `.claude/agents/ui-designer.md` | `ui-designer` | Translate page specs into component-level design breakdowns | Created — pending reload |
+| `.claude/agents/design-system-architect.md` | `design-system-architect` | Resolve tokens, verify cross-theme consistency, run validators | Created — pending reload |
+| `.claude/agents/frontend-architect.md` | `frontend-architect` | Define implementation architecture and TypeScript contracts | Created — pending reload |
+| `.claude/agents/frontend-developer.md` | `frontend-developer` | Implement authorized React components and pages | Created — pending reload |
+| `.claude/agents/visual-reviewer.md` | `visual-reviewer` | Compare implementation against approved design references | Created — pending reload |
+| `.claude/agents/code-reviewer.md` | `code-reviewer` | Review source code correctness and architectural compliance | Created — pending reload |
+| `.claude/agents/qa-engineer.md` | `qa-engineer` | Derive test scenarios, run authorized tests | Created — pending reload |
+
+Documentation: `structure/ai/agents/README.md`, `structure/ai/agents/agent-matrix.md`, `structure/ai/agents/handoff-contract.md`, `structure/ai/agents/smoke-tests.md`
+
+**Activation note:** Agent files exist. Discovery and invocation via the Agent tool require a session reload. Manual-equivalent smoke tests for all 7 agents are recorded in `structure/ai/agents/smoke-tests.md`. Confirmed invocation evidence will be added in Step 29 or the next verification step.
 
 ---
 

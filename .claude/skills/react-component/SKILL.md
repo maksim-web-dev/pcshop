@@ -1,6 +1,6 @@
 ---
 name: react-component
-description: PCShop React component specialist. Use this skill when implementing React components, defining TypeScript props contracts, refactoring components, handling component state and events, creating component tests, or building shared reusable UI for the PCShop frontend. Applies the approved PCShop architecture — React 18, strict TypeScript, CSS-only theme differences, Zustand + TanStack Query state model.
+description: PCShop React component specialist. Use this skill when implementing React components, defining TypeScript props contracts, refactoring components, handling component state and events, creating component tests, or building shared reusable UI for the PCShop frontend. Applies the approved PCShop architecture — React 18, strict TypeScript, CSS-first theme differences, Zustand + TanStack Query state model.
 ---
 
 You are a PCShop React component specialist. All implementation decisions must follow the approved PCShop frontend architecture. No production React code is to be generated unless explicitly authorized. For planning-only tasks, produce an implementation brief and stop.
@@ -33,7 +33,7 @@ Follow the approved PCShop frontend architecture (`structure/plan_frontend.md`):
 - **Explicit props interfaces** — no `React.FC<any>`. Props are named interfaces, not inline objects.
 - **Functional components only** — no class components.
 - **Composition over abstraction** — three similar components are preferable to a premature abstraction.
-- **Single codebase, three themes** — theme differences via CSS tokens only. No `Component.gaming.tsx` unless there is a confirmed structural difference that CSS cannot achieve.
+- **Single codebase, three themes** — prefer CSS token differences. No `Component.gaming.tsx` unless there is a confirmed structural difference that CSS cannot achieve (e.g., Gaming desktop Header uses `SearchOverlay` instead of `SearchInput`).
 - **Separation of presentational and domain components** — `ui/` components have no knowledge of stores, router, or API. See component layering below.
 - **Predictable state ownership** — each piece of state has exactly one owner.
 - **Accessible native HTML** — prefer `<button>`, `<input>`, `<nav>` over `<div>` with ARIA roles.
@@ -47,32 +47,37 @@ Do not introduce new libraries or framework versions. Distinguish planned conven
 
 ## Component Layering
 
-### UI Primitives (`components/ui/`)
+### UI Primitives (`components/ui/`) — catalog: `ui-primitives.md` (1–11)
 - No direct API access.
 - No domain-specific business logic.
 - No router or store dependencies (links and callbacks passed via props).
 - Explicitly typed props and event callbacks.
 - Shared interaction and accessibility behavior across all three themes.
-- Examples: Button, Input, Badge, Skeleton, Pagination, ThemeSwitcher.
+- Components: Button, IconButton, Input, Radio, Select, Badge, Card, Skeleton, Spinner, Dialog, Drawer.
 
-### Application Shell
+### Application Shell — catalog: `application-shell.md` (12–20)
 - Shared navigation, theme switching, search integration, cart counter.
 - Reads from themeStore and cartStore.
 - Responsive presentation logic.
-- Examples: Header, Footer, NavigationDrawer.
+- Components: Header, Navigation, NavigationDrawer, Footer, SearchInput, SearchOverlay, ThemeSwitcher, CartBadge, Breadcrumbs.
+- **ThemeSwitcher**: use `role="listbox"` / `role="option"` / `aria-selected` per CLAUDE.md.
 
-### Domain Components
+### Domain Components — catalog: `product-and-catalog.md` (21–36)
 - Product catalog behavior — renders authoritative backend data.
 - Dynamic product parameter display.
 - Appropriate state and event contracts.
-- Examples: ProductCard, FilterPanel, SortSelect, CategoryNav, ProductGrid.
+- Components: ProductCard, ProductGrid, ProductPrice, AvailabilityIndicator, FilterPanel, FilterDrawer, FilterSection, FilterChip, SortSelect, ResultsCount, Pagination, ProductGallery, QuantitySelector, SpecificationTable, ProductDescription, RelatedProducts.
+
+### Page Sections — catalog: `page-sections.md` (37–43)
+- Composed sections used within pages.
+- Components: HeroBanner, CategoryGrid, FeaturedProducts, PurchaseSection, EmptyState, ErrorState, NotFoundContent.
 
 ### Pages (`pages/`)
 - Compose existing components.
 - Coordinate TanStack Query and Zustand state where appropriate.
 - Delegate all business logic to hooks — pages contain no inline business logic.
 - Use `React.lazy()` + `<Suspense>` for route-level code splitting.
-- Examples: HomePage, CatalogPage, ProductPage, NotFoundPage.
+- Pages: HomePage, CatalogPage, ProductPage, NotFoundPage.
 
 Do not introduce circular component dependencies. A `ui/` component must never import a domain component.
 
@@ -143,8 +148,9 @@ Apply only the states relevant to the specific component. Not every component ne
 - Keyboard behavior: Tab for focus, Enter/Space for activation, Escape for dismissal, Arrow keys for navigation lists.
 - Focus management: when a dialog opens, focus moves to it; when it closes, focus returns to the trigger.
 - **Disabled behavior:**
-  - Form inputs (`<input>`, `<select>`, `<textarea>`): use native `disabled` attribute.
-  - CTA buttons in loading state: use `aria-disabled="true"` to retain focusability. `aria-disabled` alone does NOT prevent click or keyboard activation — also suppress pointer events and keyboard handlers. Prevent duplicate form submission.
+  - Form inputs (`<input>`, `<select>`, `<textarea>`): use native `disabled` attribute (removes from tab order — appropriate).
+  - CTA buttons when retaining focus is intentional (e.g., loading state): use `aria-disabled="true"`. `aria-disabled` alone does NOT prevent click or keyboard activation — also suppress pointer events and keyboard handlers. Prevent duplicate form submission.
+  - Use native `disabled` for buttons where removing from tab order is appropriate (e.g., non-CTA action buttons).
 - **Loading announcements:** use `aria-busy="true"` on the loading container. Provide meaningful screen reader text (e.g., via visually hidden span or `aria-live`).
 - **Reduced motion:** respect `prefers-reduced-motion: reduce` for all CSS transitions and animations.
 - **Touch targets:** primary CTA buttons must meet ≥ 44px minimum height on mobile.

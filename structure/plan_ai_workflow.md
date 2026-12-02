@@ -303,14 +303,20 @@ proceeds past these gates without explicit human sign-off.
 | Step 25 | prompt25 | Custom Design System Skill — configure the design system skill | **Done** (2026-12-02) |
 | Step 26 | prompt26 | Custom React Component Skill — configure the React component skill | **Done** (2026-12-02) |
 | Step 27 | prompt27 | Custom Visual Review Skill — configure the visual review skill | **Done** (2026-12-02) |
-| Step 28 | prompt28 | Custom Subagents — configure UI Designer, Design System Architect, Frontend Architect, Frontend Developer, Code Reviewer, QA Engineer agents | Pending |
+| Step 28 | prompt28 | Custom Subagents — 7 agent definitions; skill instruction corrections; handoff contracts; smoke tests | **Done** (2026-12-02) |
 | Step 29 | prompt29 | Playwright MCP validation — verify browser launch, capture test screenshots | Pending |
 | Step 30 | prompt30 | Multi-Agent Workflow — assemble and test the full page-implementation orchestration chain | Pending |
 
 **Prerequisites:** Phase 1 must be fully closed (prompt22 human approval received) before Phase 2 begins.
 
 **Phase 1 status:** Closed 2026-12-02 — human approval received.
-**Phase 2 status:** In progress — Steps 23–25 complete.
+**Phase 2 status:** In progress — Steps 23–28 complete; Steps 29–30 pending.
+
+**Step 28 deliverables:**
+- `.claude/agents/`: 7 agent definition files (ui-designer, design-system-architect, frontend-architect, frontend-developer, visual-reviewer, code-reviewer, qa-engineer)
+- `structure/ai/agents/`: README.md, agent-matrix.md, handoff-contract.md, smoke-tests.md
+- Skill corrections: react-component (CSS-first, component catalog), visual-review (IMPL_VERIFY status, Mode A limitations, structural variants)
+- Validators: token_resolver.py exit 0, validate_contrast.py exit 0, test_validation.py 25/25 PASS
 
 ---
 

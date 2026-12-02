@@ -1,7 +1,7 @@
 # PCShop — Technical Debt Register
 
-**Version:** 1.2 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Steps 23–26)
+**Version:** 1.3 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 23–28)
 
 ---
 
@@ -78,7 +78,7 @@ EXIT 0: No mandatory solid-color failures.
 **Recorded:** 2026-12-02 (Phase 1 approval, acknowledged in prompt22_human_approval.md)
 **Severity:** Low
 **Target:** Step 25 — Custom Design System Skill
-**Status:** ✅ **RESOLVED** — 2026-12-02 (Step 25)
+**Status:** ⚠️ **PARTIAL** — Core validation implemented (Steps 25–26); catalog reference check not implemented (documented limitation)
 
 ### Description
 
@@ -144,7 +144,14 @@ Responsive component token overrides (`@media` query blocks) are not defined in 
 ✅ Test case 09 (test_validation.py) verifies exactly 11 tokens  
 ✅ Theme-specific overrides now detected and reported (Step 26)  
 ✅ validate_component_tokens() checks for rejected tokens  
-⚠️ Required component token refs in catalog specs: NOT IMPLEMENTED (documented limitation)
+❌ Required component token refs in catalog specs: NOT IMPLEMENTED — deferred (see below)
+
+### Remaining Deferred Item
+
+Verifying that component catalog spec files reference the correct component token names requires parsing all catalog markdown files. This would require an architectural change to the validator and is documented as a known limitation. The gap is tracked here until implemented.
+
+**Deferred to:** Phase 3 or later, when component implementation begins.
+**Risk:** Low — component token defaults are validated; the gap is cross-reference completeness, not token value correctness.
 
 ---
 
@@ -248,4 +255,3 @@ before implementing `ProductPrice` component. Record the decision in `structure/
 | ID | Description | Resolved in | Date |
 |----|-------------|-------------|------|
 | TD-01 | Exact token reference validation — mandatory pair validation by token name; contrast resolved from tokens (Step 26) | Steps 25–26 | 2026-12-02 |
-| TD-02 | Component token validation — 11 defaults + 9 theme overrides now detected and validated (Step 26) | Steps 25–26 | 2026-12-02 |

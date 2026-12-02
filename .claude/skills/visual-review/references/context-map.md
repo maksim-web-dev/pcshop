@@ -41,10 +41,10 @@ For each review subject type, load only the files listed. Do not load all design
 
 | Catalog | Components |
 |---------|-----------|
-| `structure/design/components/ui-primitives.md` | 1–11: Button, IconButton, Input, Radio, Select, Checkbox, Badge, Skeleton, Pagination, Spinner, ThemeSwitcher |
-| `structure/design/components/application-shell.md` | 12–20: Header, NavigationDrawer, Footer, Breadcrumb, SearchInput, SearchOverlay, CartCounter, BackToTop, ProgressBar |
-| `structure/design/components/product-and-catalog.md` | 21–36: ProductCard, ProductGrid, FilterPanel, SortSelect, CategoryNav, FilterTag, EmptyState, ProductImage, ProductGallery, ProductPrice, StockBadge, SpecTable, RelatedProducts, PurchaseSection, QuantitySelector, AddToCartButton |
-| `structure/design/components/page-sections.md` | 37–43: HeroBanner, FeaturedCategories, TrustBadges, NewsletterSignup, Dialog, Drawer, MobileStickyPurchaseCTA |
+| `structure/design/components/ui-primitives.md` | 1–11: Button, IconButton, Input, Radio, Select, Badge, Card, Skeleton, Spinner, Dialog, Drawer |
+| `structure/design/components/application-shell.md` | 12–20: Header, Navigation, NavigationDrawer, Footer, SearchInput, SearchOverlay, ThemeSwitcher, CartBadge, Breadcrumbs |
+| `structure/design/components/product-and-catalog.md` | 21–36: ProductCard, ProductGrid, ProductPrice, AvailabilityIndicator, FilterPanel, FilterDrawer, FilterSection, FilterChip, SortSelect, ResultsCount, Pagination, ProductGallery, QuantitySelector, SpecificationTable, ProductDescription, RelatedProducts |
+| `structure/design/components/page-sections.md` | 37–43: HeroBanner, CategoryGrid, FeaturedProducts, PurchaseSection, EmptyState, ErrorState, NotFoundContent |
 | `structure/design/components/component-states.md` | All states for all 43 components |
 
 ---

@@ -73,11 +73,40 @@ Assign exactly one severity level to each finding:
 | `major` | Significant visual deviation from approved design; wrong token; wrong state behavior | Must be fixed or explicitly accepted |
 | `minor` | Small spacing, sizing, or alignment difference within acceptable tolerance | Should be fixed; may be accepted with note |
 | `cosmetic` | Negligible pixel-level difference; acceptable rendering variation | Accepted with note; no code change required |
-| `IMPL_VERIFY` | Browser-dependent check; cannot be verified in static analysis | Deferred to Playwright verification phase |
+## Verification Status (separate from severity)
+
+`IMPL_VERIFY` is a **verification status**, not a severity level. Use it for checks that cannot be completed in the current review mode. Report these in a separate table, not in the findings severity table.
+
+| Status | Use when |
+|--------|----------|
+| `IMPL_VERIFY` | Mode A: browser-dependent check (gradients, overlays, shadows, focus geometry); Mode B: color sampling not achievable from screenshots alone |
+
+## Mode A Limitations
+
+Mode A (static review) can only verify **specification alignment** — whether a brief or token table correctly maps to the approved spec. It cannot verify **actual rendered visual fidelity**. Do not claim a component "looks correct" from a static brief review.
+
+Specifically, Mode A cannot verify:
+- Rendered contrast ratios (only token values, not browser rendering)
+- Focus ring pixel geometry
+- Gradient mid-point appearance
+- Shadow/overlay rendering
+- Interactive state transitions
+
+Distinguish these clearly in the report.
+
+## Structural Variants are Not Deviations
+
+Approved structural presentation variants are not deviations. Do not flag these as findings:
+- Gaming desktop Header renders `SearchOverlay` instead of `SearchInput` — this is approved
+- ThemeSwitcher renders with `role="listbox"` / `role="option"` / `aria-selected` — this is required
+
+Review component variants against the catalog spec, not by assuming all themes must render identically.
 
 ## Playwright MCP Integration (Mode B)
 
 When Mode B is available:
+
+The following tool names are from Playwright MCP documentation and must be verified after Step 29 confirms browser launch (TD-04). Do not assume these names are correct until verified:
 
 ```
 # Navigate to subject page
@@ -91,9 +120,11 @@ mcp__playwright__browser_resize(width: 390, height: 844)    # mobile
 # Capture screenshot
 mcp__playwright__browser_take_screenshot()
 
-# Get accessibility tree
+# Get accessibility tree snapshot
 mcp__playwright__browser_snapshot()
 ```
+
+Accessibility tree snapshot shows element roles and labels. It does NOT verify rendered visual contrast, focus ring geometry, or animation behavior. Do not equate ARIA attribute presence in a snapshot with WCAG compliance.
 
 For theme switching: interact with the ThemeSwitcher component before capturing each theme screenshot.
 
