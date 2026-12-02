@@ -31,7 +31,9 @@ Agent definition files are located in:
   qa-engineer.md
 ```
 
-Each file uses the Claude Code subagent format: YAML frontmatter with `name` and `description` fields, followed by Markdown instructions.
+Each file uses the Claude Code subagent format: YAML frontmatter with `name`, `description`, and `tools` fields, followed by Markdown instructions.
+
+The `tools:` field (added Step 29) is a comma-separated list of tool identifiers that restricts which tools the agent is offered. Tool names: `Read`, `Write`, `Edit`, `Bash`, `Glob`, `Grep`, `LS`. MCP tools use the `mcp__<server>__<action>` identifier format.
 
 ---
 
@@ -46,6 +48,8 @@ Discovery is not confirmed until the agent appears in a session-start system-rem
 2. Discovered at session start (confirmed by system-reminder or invocation response)
 3. Explicitly invoked via Agent tool
 4. Returned expected output for a controlled task
+
+**Step 29 status:** All 7 agents discovered and successfully invoked in the Step 29 session. See `smoke-tests.md` for invocation evidence.
 
 ---
 
@@ -115,6 +119,21 @@ Tool access is defined per agent by the `tools` field in the agent definition fr
 **Important:** Claude Code tool restrictions limit which tool categories are available, but do not enforce directory-level restrictions. Boundaries like "test files only" are instruction-level constraints, not enforced by the tool permission system.
 
 `bypassPermissions` is never used.
+
+### Subagent Permission Isolation (confirmed Step 29)
+
+Session-level permissions in `settings.local.json` do NOT automatically propagate to background subagent contexts. Two categories affected:
+
+| Category | Mechanism | Effect |
+|----------|-----------|--------|
+| Bash execution patterns | `Bash(python3 *)` allow rule is session-level only | `design-system-architect` Bash blocked in subagent context |
+| MCP tool calls | `mcp__playwright__browser_*` are session-level only | `visual-reviewer` MCP browser access blocked in subagent context |
+
+**`tools:` frontmatter vs. permission system:** The `tools:` field restricts which tool categories an agent is offered. This is enforced at the tool-offering layer. The Claude Code permission system (settings.local.json allow/deny rules) applies on top — specific tool calls are still subject to those rules even if the tool is listed in `tools:` frontmatter. These are independent mechanisms.
+
+**Fix for subagent Bash (TD-04b):** Add explicit allow entries in `settings.local.json` for the specific Bash commands, or accept that validators run in the main session and results are passed via prompt context.
+
+**Fix for subagent MCP (TD-04b):** Add all required `mcp__playwright__browser_*` entries to `settings.local.json`. See `structure/ai/mcp/smoke-test/tool-evidence.md` for the full list.
 
 ---
 

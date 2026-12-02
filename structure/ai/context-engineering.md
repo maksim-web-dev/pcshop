@@ -1,7 +1,7 @@
 # PCShop — Context Engineering Strategy
 
-**Version:** 1.3 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Steps 24–28)
+**Version:** 1.4 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–29)
 
 ---
 
@@ -313,6 +313,8 @@ The five planned skills in `plan_ai_workflow.md` are of different types:
 - Automated tests: `python3 test_validation.py` — 25/25 PASS (19 from Step 25 + 6 CLI from Step 26)
 
 **Step 28:** Seven custom subagents created in `.claude/agents/`. See `structure/ai/agents/` for documentation.
+
+**Step 29:** Playwright MCP browser launch verified. All 7 subagents confirmed discovered and invoked in a live session. `tools:` frontmatter added to all 7 agent definitions. Firefox updated from v1572 to v1578. `.mcp.json` pinned to `@playwright/mcp@0.0.86` with `--headless` flag. Key finding: subagent permission isolation — session-level Bash and MCP permissions do NOT propagate to subagents (TD-04b open). See `structure/ai/mcp/smoke-test/` for full evidence.
 
 ---
 

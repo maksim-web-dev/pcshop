@@ -5,9 +5,10 @@
       "command": "npx",
       "args": [
         "-y",
-        "@playwright/mcp@latest",
+        "@playwright/mcp@0.0.86",
         "--browser",
-        "firefox"
+        "firefox",
+        "--headless"
       ],
       "env": {}
     }

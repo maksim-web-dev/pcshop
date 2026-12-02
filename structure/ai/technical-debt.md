@@ -191,30 +191,25 @@ axe-core evaluation. See `structure/design/tokens/contrast-validation.md` for de
 **Recorded:** 2026-12-02 (Phase 1 deferred item)
 **Severity:** Medium (blocks visual review workflow)
 **Target:** Step 29 — Playwright MCP Validation
-**Status:** Open
+**Status:** ✅ **RESOLVED (PARTIAL)** — 2026-12-02 (Step 29) for main session; subagent MCP access remains blocked (new TD-04b)
 
-### Description
+### Resolution (Step 29)
 
-The Playwright MCP server is configured in `.mcp.json` with `--browser firefox` and the
-browser binary exists at `~/.cache/ms-playwright/firefox-1572`. The server is enabled in
-`.claude/settings.local.json`. However, no actual browser launch has been executed and verified
-in a Claude Code session.
+Main-session MCP browser execution confirmed:
+- Browser: Firefox 159.0 (playwright firefox v1578)
+- Package: `@playwright/mcp@0.0.86`, playwright-core 1.66.0-alpha-2026-11-18
+- Fixture: http://127.0.0.1:18765/ (plain HTML smoke-test)
+- Tools verified: `browser_navigate`, `browser_snapshot`, `browser_take_screenshot`, `browser_resize`, `browser_click`, `browser_type`, `browser_console_messages`, `browser_close`
+- Screenshots captured: 5 PNG files at 3 viewports (see `structure/ai/mcp/smoke-test/screenshots/`)
+- 0 browser console errors
 
-The existing screenshot capture script (`structure/steps/phase01-specification-ai-design/capture_screenshots.js`)
-was run with Node.js directly, not via the Playwright MCP tool calls.
+### Remaining Limitation (TD-04b)
 
-### Required verification (Step 29)
+The `visual-reviewer` subagent cannot access Playwright MCP browser tools. The main session's permission allowlist does NOT propagate to subagents. Required fix: add `mcp__playwright__browser_*` entries to `.claude/settings.local.json` for subagent use. See `structure/ai/mcp/smoke-test/tool-evidence.md §Subagent MCP Access`.
 
-- Launch a Claude Code session that uses `mcp__playwright__browser_navigate`
-- Navigate to a known URL (e.g., the running frontend dev server or a static page)
-- Capture a screenshot via `mcp__playwright__browser_take_screenshot`
-- Confirm the tool call succeeds and returns a valid screenshot
-- Record the result in `structure/steps/phase02-ai_development_environment/result29.md`
+### Configuration Change (Step 29)
 
-### Dependencies
-
-- Running frontend or any accessible web page
-- Active Claude Code session with Playwright MCP enabled
+`.mcp.json` updated: `@latest` → `@0.0.86` (pinned), `--headless` added. Firefox updated from v1572 to v1578 (required by bundled playwright-core 1.66). Session restart required for headless flag to take effect.
 
 ---
 
@@ -255,3 +250,13 @@ before implementing `ProductPrice` component. Record the decision in `structure/
 | ID | Description | Resolved in | Date |
 |----|-------------|-------------|------|
 | TD-01 | Exact token reference validation — mandatory pair validation by token name; contrast resolved from tokens (Step 26) | Steps 25–26 | 2026-12-02 |
+| TD-04 (main session) | Playwright MCP browser launch — navigation, snapshot, screenshot, resize, interaction all verified | Step 29 | 2026-12-02 |
+
+## Open Post-Step-29 Items
+
+| ID | Description | Severity | Target |
+|----|-------------|----------|--------|
+| TD-04b | Subagent Playwright MCP access — permission entries not propagated to subagent context; `visual-reviewer` blocked | Medium | Step 30 or Phase 3 |
+| TD-02 | Component token reference validation in catalog specs (catalog cross-reference unimplemented) | Low | Phase 3+ |
+| TD-03 | 7 IMPL_VERIFY browser-dependent contrast pairs | Low | Phase 3–6 |
+| TD-05 | Currency convention D8 unresolved | Medium | Phase 3 |

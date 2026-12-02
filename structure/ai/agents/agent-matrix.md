@@ -30,9 +30,9 @@ Summary of all seven custom subagents: roles, responsibilities, inputs, outputs,
 
 **Skills:** `frontend-design:frontend-design` (supplementary creative guidance; project constraints always govern).
 
-**Tools:** Read only. No Write, no Bash, no application file modification.
+**Tools (frontmatter):** `Read, Glob, Grep, LS` — enforced at tool-offering layer. No Write, Bash, or MCP access.
 
-**Permission boundary:** Instruction-level. No application code changes permitted.
+**Permission boundary:** Technically enforced via `tools:` frontmatter (read-only tool set). No application code changes possible through listed tools.
 
 **Dependencies:** None (first agent in design→implementation chain).
 
@@ -48,9 +48,9 @@ Summary of all seven custom subagents: roles, responsibilities, inputs, outputs,
 
 **Skills:** `design-system`.
 
-**Tools:** Read + Bash (validators only). Runs `token_resolver.py`, `validate_contrast.py`, `test_validation.py`. No Write.
+**Tools (frontmatter):** `Read, Glob, Grep, LS, Bash` — Bash is listed and offered to the agent. This agent is NOT technically read-only: Bash can modify files if misused. The validator-only restriction is instruction-level, not enforced by the tool permission system.
 
-**Permission boundary:** Instruction-level constraint: no token value changes without authorization, no React implementation.
+**Permission boundary — IMPORTANT LIMITATION:** The session's `settings.local.json` Bash allowlist (`Bash(python3 *)`) does NOT automatically apply to subagent contexts. Validators may be blocked in background subagent invocations. Main-session execution of validators is the reliable path. Explicit subagent Bash permission grants require investigation.
 
 **Dependencies:** May receive design breakdown from ui-designer.
 
@@ -66,9 +66,9 @@ Summary of all seven custom subagents: roles, responsibilities, inputs, outputs,
 
 **Skills:** `react-component`.
 
-**Tools:** Read only. No Write, no Bash. Planning only — no implementation.
+**Tools (frontmatter):** `Read, Glob, Grep, LS` — enforced at tool-offering layer. No Write, Bash, or MCP access.
 
-**Permission boundary:** Instruction-level. No production implementation changes.
+**Permission boundary:** Technically enforced via `tools:` frontmatter (read-only tool set). No production implementation changes possible through listed tools.
 
 **Dependencies:** Receives token resolution from design-system-architect. May receive design breakdown from ui-designer.
 
@@ -84,9 +84,9 @@ Summary of all seven custom subagents: roles, responsibilities, inputs, outputs,
 
 **Skills:** `react-component`, `design-system`.
 
-**Tools:** Read, Write, Bash (validators and test runners). Write access to authorized files only (instruction-level constraint).
+**Tools (frontmatter):** `Read, Write, Edit, Bash, Glob, Grep, LS` — full implementation tool set. Write and Edit access does not enforce directory restrictions — scope constraint is instruction-level only.
 
-**Permission boundary:** Instruction-level. No unauthorized scope expansion. No commits or pushes without project owner instruction.
+**Permission boundary:** Instruction-level. Authorized file scope must be explicit in task prompt. No unauthorized scope expansion. No commits or pushes without project owner instruction. Application changes require explicit authorization before writing any file. Do not implement during Step 29 (Phase 2).
 
 **Dependencies:** Requires approved implementation plan from frontend-architect and resolved tokens from design-system-architect.
 
@@ -94,7 +94,7 @@ Summary of all seven custom subagents: roles, responsibilities, inputs, outputs,
 
 ### visual-reviewer
 
-**Responsibilities:** Review implementation briefs (Mode A) or rendered UI (Mode B, blocked until TD-04). Compare against approved design references. Verify theme fidelity. Identify deviations. Classify severity. Document IMPL_VERIFY items.
+**Responsibilities:** Review implementation briefs (Mode A) or rendered UI (Mode B). Compare against approved design references. Verify theme fidelity. Identify deviations. Classify severity. Document IMPL_VERIFY items.
 
 **Required input:** Implementation brief or component/page, review scope (theme/viewport/states), approved design guidance paths, mode (A or B).
 
@@ -102,11 +102,11 @@ Summary of all seven custom subagents: roles, responsibilities, inputs, outputs,
 
 **Skills:** `visual-review`.
 
-**Tools:** Read only. No Write, no Bash. Mode B additionally requires Playwright MCP (blocked — TD-04).
+**Tools (frontmatter):** `Read, Glob, Grep, LS` + 11 Playwright MCP tools: `browser_navigate`, `browser_snapshot`, `browser_take_screenshot`, `browser_resize`, `browser_find`, `browser_console_messages`, `browser_close`, `browser_tabs`, `browser_wait_for`, `browser_evaluate`, `browser_hover`, `browser_click`. No Write, Edit, or Bash. `browser_run_code_unsafe` explicitly excluded.
 
-**Permission boundary:** Instruction-level. Read-only. No application file modifications. No design approvals on behalf of project owner.
+**Permission boundary — KNOWN LIMITATION:** Playwright MCP tools in `tools:` frontmatter are offered at the tool-providing layer. However, actual MCP tool execution requires explicit permission entries in `settings.local.json`. Subagent context does NOT inherit the main session's permission allowlist. Confirmed BLOCKED in Step 29 smoke test. Fix: add all 11 `mcp__playwright__browser_*` entries to `settings.local.json`.
 
-**Dependencies:** Requires approved design guidance files. Mode B requires running frontend + verified Playwright MCP.
+**Dependencies:** Requires approved design guidance files. Mode B requires running frontend + MCP permission allowlist fix.
 
 ---
 
@@ -120,9 +120,9 @@ Summary of all seven custom subagents: roles, responsibilities, inputs, outputs,
 
 **Skills:** `react-component` (reference — load relevant sections).
 
-**Tools:** Read only. No Write, no Bash. No automatic code fixes.
+**Tools (frontmatter):** `Read, Glob, Grep, LS` — enforced at tool-offering layer. No Write, Bash, or MCP access. No automatic code fixes possible through listed tools.
 
-**Permission boundary:** Instruction-level. Read-only. No source code changes.
+**Permission boundary:** Technically enforced via `tools:` frontmatter (read-only tool set). No source code changes.
 
 **Dependencies:** Reviews output from frontend-developer (code) or frontend-architect (plan).
 
@@ -138,9 +138,9 @@ Summary of all seven custom subagents: roles, responsibilities, inputs, outputs,
 
 **Skills:** None required (draws from component specs and testing strategy docs directly).
 
-**Tools:** Read + Bash (test runners). Write access to test files only (instruction-level constraint). During Step 28 / Phase 2: Read + Bash (validators) only.
+**Tools (frontmatter):** `Read, Write, Edit, Bash, Glob, Grep, LS` — full test toolset. Write and Edit access does NOT automatically restrict to test directories — this boundary is instruction-level only.
 
-**Permission boundary:** Instruction-level. No production source file modifications. Test planning only during Step 28.
+**Permission boundary:** Instruction-level. No production source file modifications. Test planning only during Phase 2 (Steps 28–29). Explicit authorization required before any file is created.
 
 **Dependencies:** Requires approved implementation from frontend-developer or reviewed plan from code-reviewer.
 

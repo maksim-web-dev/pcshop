@@ -1,7 +1,7 @@
 # PCShop — Claude Code Skills
 
-**Version:** 1.4 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Steps 24–28)
+**Version:** 1.5 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–29)
 
 ---
 
@@ -32,8 +32,8 @@ Discovery requires a session started from this project root (or session reload a
 | Skill | File | Step | Status |
 |-------|------|------|--------|
 | `design-system` | `.claude/skills/design-system/SKILL.md` | Step 25 | **Active** — confirmed `/design-system` invocation |
-| `react-component` | `.claude/skills/react-component/SKILL.md` | Step 26 | **Created** — instruction corrections applied Step 28; session reload required |
-| `visual-review` | `.claude/skills/visual-review/SKILL.md` | Step 27 | **Created** — instruction corrections applied Step 28; session reload required |
+| `react-component` | `.claude/skills/react-component/SKILL.md` | Step 26 | **Active** — instruction corrections applied Step 28; invoked in Step 29 session |
+| `visual-review` | `.claude/skills/visual-review/SKILL.md` | Step 27 | **Active** — instruction corrections applied Step 28; invoked in Step 29 session |
 
 ---
 

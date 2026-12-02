@@ -82,7 +82,7 @@ Playwright MCP server enables AI agents to control a real browser during develop
 via `.mcp.json` at the project root. Claude Code agents use it via tool calls.
 
 **Browser:** Firefox (headless) — configured via `--browser firefox` in `.mcp.json`.
-Firefox is installed at `~/.cache/ms-playwright/firefox-1572`.
+Firefox is installed at `~/.cache/ms-playwright/firefox-1578` (updated Step 29; v1572 was required by @latest, v1578 required by @0.0.86).
 See `structure/ai/mcp/playwright.md` for full setup documentation.
 
 **Note on integration sequence:** Playwright MCP integration was performed in Task 1.3.1
@@ -304,13 +304,13 @@ proceeds past these gates without explicit human sign-off.
 | Step 26 | prompt26 | Custom React Component Skill — configure the React component skill | **Done** (2026-12-02) |
 | Step 27 | prompt27 | Custom Visual Review Skill — configure the visual review skill | **Done** (2026-12-02) |
 | Step 28 | prompt28 | Custom Subagents — 7 agent definitions; skill instruction corrections; handoff contracts; smoke tests | **Done** (2026-12-02) |
-| Step 29 | prompt29 | Playwright MCP validation — verify browser launch, capture test screenshots | Pending |
+| Step 29 | prompt29 | Playwright MCP validation — verify browser launch, capture test screenshots | **Done** (2026-12-02) |
 | Step 30 | prompt30 | Multi-Agent Workflow — assemble and test the full page-implementation orchestration chain | Pending |
 
 **Prerequisites:** Phase 1 must be fully closed (prompt22 human approval received) before Phase 2 begins.
 
 **Phase 1 status:** Closed 2026-12-02 — human approval received.
-**Phase 2 status:** In progress — Steps 23–28 complete; Steps 29–30 pending.
+**Phase 2 status:** In progress — Steps 23–29 complete; Step 30 pending.
 
 **Step 28 deliverables:**
 - `.claude/agents/`: 7 agent definition files (ui-designer, design-system-architect, frontend-architect, frontend-developer, visual-reviewer, code-reviewer, qa-engineer)

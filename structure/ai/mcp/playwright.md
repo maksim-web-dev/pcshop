@@ -37,7 +37,9 @@ Both use cases require no manual screenshot step — agents drive the browser en
 |------|-----------|----------------|
 | MCP Client | Claude Code (this session) | Discovers tools, sends tool call requests, receives results |
 | MCP Server | `@playwright/mcp` process | Launches and controls a browser, executes tool calls, returns structured results |
-| Browser | Firefox (headless) | Renders web pages, produces screenshots and accessibility trees |
+| Browser | Firefox (headless via `--headless` flag added Step 29) | Renders web pages, produces screenshots and accessibility trees |
+
+**Headless note:** As of Step 29, `.mcp.json` includes `--headless` in args. Without this flag the browser's display mode depended on the platform default and DISPLAY availability. Headless is required for reproducible automated smoke tests and CI use. The flag was added in Step 29; a session restart is required for it to take effect.
 
 The server starts as a subprocess of Claude Code and communicates over stdio.
 Each tool call (navigate, screenshot, snapshot) is processed synchronously within the server process.

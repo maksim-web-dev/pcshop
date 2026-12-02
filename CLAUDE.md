@@ -44,7 +44,7 @@ structure/        Project documentation (not shipped)
   steps/          Prompt and result files, organized by phase
     phase01-specification-ai-design/
     phase02-ai_development_environment/
-.mcp.json         Playwright MCP server (--browser firefox)
+.mcp.json         Playwright MCP server (@playwright/mcp@0.0.86, --browser firefox, --headless)
 .claude/          Claude Code settings, project skills (.claude/skills/), subagent definitions (.claude/agents/)
 Makefile          make dev, test, migrate, seed, install
 docker-compose.yaml postgres, backend, frontend, prometheus, grafana

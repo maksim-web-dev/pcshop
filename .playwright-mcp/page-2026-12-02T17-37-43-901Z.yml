@@ -1,0 +1,27 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - heading "PCShop MCP Smoke Test" [level=1] [ref=e4]
+    - paragraph [ref=e5]: Infrastructure verification fixture — not a production PCShop page.
+  - generic [ref=e6]:
+    - heading "Theme Selection" [level=2] [ref=e7]
+    - group "Select theme" [ref=e8]:
+      - button "Professional" [pressed] [ref=e9] [cursor=pointer]
+      - button "Gaming" [ref=e10] [cursor=pointer]
+      - button "Premium" [ref=e11] [cursor=pointer]
+    - paragraph [ref=e12]:
+      - text: "Active theme:"
+      - strong [ref=e13]: professional
+  - generic [ref=e14]:
+    - heading "Counter" [level=2] [ref=e15]
+    - generic [ref=e16]:
+      - generic "Counter value" [ref=e17]: "2"
+      - button "Increment" [active] [ref=e18] [cursor=pointer]
+  - generic [ref=e19]:
+    - heading "Text Input" [level=2] [ref=e20]
+    - generic [ref=e21]:
+      - generic [ref=e22]: Verification input
+      - textbox "Verification input" [ref=e23]:
+        - /placeholder: Type here…
+    - paragraph [ref=e24]:
+      - text: "Current value:"
+      - code [ref=e25]: (empty)

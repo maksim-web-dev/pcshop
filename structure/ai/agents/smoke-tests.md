@@ -6,21 +6,24 @@ Records agent invocation evidence from controlled test scenarios. Documents what
 
 ## Discovery Status
 
-**Date:** 2026-12-02
-**Step:** 28 (agent definitions created)
-**Session reload required:** Yes — agents were created in this session and cannot be verified as discovered until the next session.
+**Updated:** 2026-12-02 (Step 29 — session reload complete; actual invocations performed)
 
-| Agent | File exists | Discovered | Explicitly invoked | Context isolation confirmed |
-|-------|------------|-----------|-------------------|---------------------------|
-| ui-designer | ✅ | Pending reload | Pending reload | Pending reload |
-| design-system-architect | ✅ | Pending reload | Pending reload | Pending reload |
-| frontend-architect | ✅ | Pending reload | Pending reload | Pending reload |
-| frontend-developer | ✅ | Pending reload | Pending reload | Pending reload |
-| visual-reviewer | ✅ | Pending reload | Pending reload | Pending reload |
-| code-reviewer | ✅ | Pending reload | Pending reload | Pending reload |
-| qa-engineer | ✅ | Pending reload | Pending reload | Pending reload |
+| Agent | File exists | Discovered | Explicitly invoked | Context isolation |
+|-------|------------|-----------|-------------------|-------------------|
+| ui-designer | ✅ | ✅ (Step 29 session) | ✅ (ProductCard breakdown) | ✅ (fresh context — no prior history) |
+| design-system-architect | ✅ | ✅ (Step 29 session) | ✅ (Button token resolution) | ✅ (read files; Bash blocked in background) |
+| frontend-architect | ✅ | ✅ (Step 29 session) | ✅ (ProductCard plan) | ✅ |
+| frontend-developer | ✅ | ✅ (Step 29 session) | ✅ (Button planning brief) | ✅ |
+| visual-reviewer | ✅ | ✅ (Step 29 session) | ✅ (MCP access test) | ✅ (MCP blocked — permission gate) |
+| code-reviewer | ✅ | ✅ (Step 29 session, also prompt29_prepare) | ✅ (ProductCard plan review) | ✅ |
+| qa-engineer | ✅ | ✅ (Step 29 session) | ✅ (Button + ProductCard test plan) | ✅ |
 
-**Note:** "File exists" is confirmed. "Discovered" through "Context isolation confirmed" require a session reload and actual Agent tool invocations. These will be updated in Step 29 or the next verification step.
+**Key findings from Step 29 invocations:**
+- All 7 agents discovered and successfully invoked via Agent tool with `subagent_type` parameter.
+- Context isolation confirmed: each agent started with no conversation history.
+- `design-system-architect` Bash execution blocked in background subagent context — session-level `Bash(python3 *)` permission does NOT propagate to subagents.
+- `visual-reviewer` MCP browser access blocked — session-level MCP permissions do NOT propagate to subagents; explicit permission entries required in `settings.local.json`.
+- Read access works for all agents without additional permission grants.
 
 ---
 
@@ -310,11 +313,95 @@ Brief aligns with approved token specification. IMPL_VERIFY items deferred to Ph
 
 ---
 
-## Post-Reload Verification (Pending)
+## Step 29 Actual Invocation Evidence
 
-After the next session reload, verify:
-1. Each agent appears in the session-start system-reminder or can be invoked via the Agent tool.
-2. Invoke at least one agent with a controlled task and record the actual output.
-3. Update the discovery status table above with confirmed evidence.
+**Date:** 2026-12-02 | **Session:** Step 29 (new session after Step 28 agent creation)
 
-This verification is scheduled as part of Step 29 or the next available session.
+All 7 agents were invoked via `Agent({ subagent_type: "...", ... })` tool calls. Results below.
+
+### Test A (Step 29) — UI Designer: ProductCard design breakdown
+
+**Invocation:** Agent tool, subagent_type: "ui-designer"
+**Task:** ProductCard (#21) design breakdown, all three themes, 1440px
+**Status:** INVOKED ✅ — COMPLETE ✅
+**Tools actually used:** Read (product-and-catalog.md, semantic-tokens.md, approved-design-guidance files)
+**Output summary:** Full component list, visual differences table (bg, border, shadow, CTA per theme), applicable states, responsive requirements, 5 open design questions, proposed handoff tasks
+
+---
+
+### Test B (Step 29) — Design System Architect: Button token resolution
+
+**Invocation:** Agent tool, subagent_type: "design-system-architect"
+**Task:** Button (#1) primary variant token resolution + run validators
+**Status:** INVOKED ✅ — PARTIAL ⚠️ (token resolution complete; Bash blocked in background)
+**Tools actually used:** Read (token files, component spec). Bash: BLOCKED (permission not propagated to subagent)
+**Output summary:** Full token resolution table (7 token rows × 3 themes); contrast assessment; validator run BLOCKED — must run from main session. This is NOT a fabricated result — the agent correctly reported the limitation.
+
+**Actual validator results (main session):**
+- `python3 token_resolver.py`: Exit 0, 0 fatal errors
+- `python3 validate_contrast.py`: Exit 0, 67 PASS / 0 FAIL / 13 ADVISORY / 7 IMPL_VERIFY
+- `python3 test_validation.py -q`: 25/25 PASS, Exit 0
+
+---
+
+### Test C (Step 29) — Frontend Architect: ProductCard implementation plan
+
+**Invocation:** Agent tool, subagent_type: "frontend-architect"
+**Task:** ProductCard (#21) props contract, state ownership, dependencies
+**Status:** INVOKED ✅ — COMPLETE ✅
+**Tools actually used:** Read (product-and-catalog.md)
+**Output summary:** TypeScript props interface, state ownership table (4 items), dependency list (5 components: ProductPrice, AvailabilityIndicator, Badge, Skeleton, Button), file path proposal
+
+---
+
+### Test D (Step 29) — Frontend Developer: Button planning brief
+
+**Invocation:** Agent tool, subagent_type: "frontend-developer"
+**Task:** Planning-only Button (#1) brief, no production code
+**Status:** INVOKED ✅ — COMPLETE ✅
+**Tools actually used:** Read (ui-primitives.md)
+**Output summary:** File path, variant list, loading state approach, disabled state approach, Gaming gradient CSS approach, 6 planned unit tests. No code written (correctly constrained).
+
+---
+
+### Test E (Step 29) — Visual Reviewer: Smoke-test fixture static review
+
+**Invocation:** Agent tool, subagent_type: "visual-reviewer"
+**Task:** Navigate to smoke-test fixture via MCP, capture screenshot, report browser state
+**Status:** INVOKED ✅ — BLOCKED ⛔ (MCP browser access denied)
+**Tools actually used:** None (browser_navigate blocked before any browser action)
+**Output summary:** Confirmed permission gate blocks MCP tool use in subagent context. Detailed error: "Permission to use mcp__playwright__browser_navigate has been denied." Root cause documented. Fallback documented (main session provides browser evidence).
+
+---
+
+### Test F (Step 29) — Code Reviewer: ProductCard plan review
+
+**Invocation:** Agent tool, subagent_type: "code-reviewer"
+**Task:** Review ProductCard planning document for architectural issues
+**Status:** INVOKED ✅ — COMPLETE ✅
+**Tools actually used:** Read (CLAUDE.md)
+**Output summary:** 1 critical finding (isActive handling absent from plan), 1 major finding (aria-disabled suppression not specified for isAddingToCart). Review conclusion: PENDING_FIXES. Evidence-based findings only — no invented defects.
+
+---
+
+### Test G (Step 29) — QA Engineer: Button + ProductCard test plan
+
+**Invocation:** Agent tool, subagent_type: "qa-engineer"
+**Task:** Test plan for Button (#1) and ProductCard (#21), Phase 2 planning mode
+**Status:** INVOKED ✅ — COMPLETE ✅
+**Tools actually used:** Read (ui-primitives.md, product-and-catalog.md)
+**Output summary:** 5 unit test scenarios per component (10 total). Notes about Gaming gradient test jsdom limitation. All 10 scenarios require Phase 3+ Vitest + RTL. No test files created (correctly constrained).
+
+---
+
+## Runtime Verification Summary
+
+| Agent | File | Discovered | Invoked | Completed | Limitation |
+|-------|------|-----------|---------|-----------|-----------|
+| ui-designer | ✅ | ✅ | ✅ | ✅ | None |
+| design-system-architect | ✅ | ✅ | ✅ | PARTIAL | Bash blocked in subagent context |
+| frontend-architect | ✅ | ✅ | ✅ | ✅ | None |
+| frontend-developer | ✅ | ✅ | ✅ | ✅ | None |
+| visual-reviewer | ✅ | ✅ | ✅ | BLOCKED | MCP permissions not propagated |
+| code-reviewer | ✅ | ✅ | ✅ | ✅ | None |
+| qa-engineer | ✅ | ✅ | ✅ | ✅ | None |

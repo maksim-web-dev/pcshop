@@ -37,6 +37,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Task 2.4 | prompt26 | Custom React Component Skill: `.claude/skills/react-component/SKILL.md` created with 3 reference docs; TD-01 improved (validate_contrast.py now resolves from named tokens, TOKEN_ERROR fatal); TD-02 improved (theme overrides parsed, 9 entries detected); 6 CLI regression tests added (25/25 PASS); skill identifiers corrected (design-system not design-system:design-system); Button + ProductCard implementation briefs; skill cooperation analysis; all tracking files updated | **Completed** |
 | Task 2.5 | prompt27 | Custom Visual Review Skill: `.claude/skills/visual-review/SKILL.md` created with 3 reference docs (context-map, review-criteria, deviation-report-template); two operating modes (Mode A static — always available; Mode B browser — blocked by TD-04); review workflow, severity taxonomy (critical/major/minor/cosmetic/IMPL_VERIFY), Playwright MCP integration instructions, approval thresholds; Button static smoke test (PASS: 0 critical, 0 major, 1 minor, 1 cosmetic, 2 IMPL_VERIFY); four-skill cooperation analysis; all tracking files updated | **Completed** |
 | Task 2.6 | prompt28 | Custom Subagents and Agent Responsibility Architecture: 7 agent definitions created in `.claude/agents/` (ui-designer, design-system-architect, frontend-architect, frontend-developer, visual-reviewer, code-reviewer, qa-engineer); `structure/ai/agents/` documentation (README, agent-matrix, handoff-contract, smoke-tests); skill instruction corrections applied (react-component: CSS-first, catalog names; visual-review: IMPL_VERIFY as status, Mode A limitations, structural variants, context-map catalog corrected); CLAUDE.md CSS-first fix + .claude/ description; validators confirmed: token_resolver exit 0, validate_contrast exit 0 (67 PASS / 13 ADVISORY / 7 IMPL_VERIFY), test_validation 25/25; TD-02 reclassified as PARTIAL (catalog ref validation unimplemented); all tracking files updated | **Completed** |
+| Task 2.7 | prompt29 | Playwright MCP and Agent Runtime Validation: `tools:` frontmatter added to all 7 agent definitions; .mcp.json pinned to @0.0.86 + --headless; Firefox updated to v1578; smoke-test fixture (index.html) + 5 screenshots captured; all 7 agents discovered + invoked in live session; key finding: session permissions not propagated to subagents (TD-04b); TD-04 main-session resolved; smoke-test docs created (README, results.md, tool-evidence.md); all tracking files updated | **Completed** |
 
 ### Task 1.2 — Review Findings Addressed (in Task 1.3)
 
@@ -84,7 +85,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Phase | Description | Status |
 |-------|-------------|--------|
 | Roadmap Phase 1 | Specification & AI Design | **Closed** — Phase 1 approved 2026-12-02; all 12 steps complete |
-| Roadmap Phase 2 | AI Development Environment | **In progress** — Steps 23–28 complete; Frontend Design plugin installed; three custom skills created (corrections applied); seven custom subagents created; Steps 29–30 pending |
+| Roadmap Phase 2 | AI Development Environment | **In progress** — Steps 23–29 complete; Frontend Design plugin installed; three custom skills active; seven custom subagents discovered + invoked; Playwright MCP verified; Step 30 pending |
 | Roadmap Phase 3 | Frontend Foundation | Pending |
 | Roadmap Phase 4 | Shared UI Components | Pending |
 | Roadmap Phase 5 | Page Development using AI Agents | Pending |
@@ -131,7 +132,7 @@ Proceed to Step 23 only when explicitly instructed.
 | Item | Blocks | Action required |
 |------|--------|----------------|
 | Currency convention D8 unresolved | Price formatting in frontend | Confirm locale and format (`Intl.NumberFormat`) at implementation |
-| Playwright MCP browser launch unverified | Phase 2 Step 29 | Verify browser launch with `--browser firefox` in first session that uses MCP |
+| Subagent MCP + Bash permission isolation (TD-04b) | Phase 3+ visual-reviewer and design-system-architect subagent use | Add explicit `mcp__playwright__browser_*` and Bash command allow entries to `settings.local.json` |
 | Token validator technical debt | Phase 2 Step 25 | Improve `token_resolver.py` to validate by semantic name, not hardcoded hex |
 | Component token completeness validation | Phase 2 Step 25 | Extend resolver to cover ~10 component tokens in table form |
 
@@ -220,4 +221,4 @@ Proceed to Step 23 only when explicitly instructed.
 - No frontend code has been written
 - 9 primary desktop designs selected as baselines; additional Stitch generation requests may have occurred during V1→V2 iteration for HomePag — exact total request count is not tracked
 - Currency format (e.g., "$1,799") used in mock data for design purposes; actual formatting convention to be confirmed against backend `price decimal(10,2)` field and locale requirements at implementation
-- Playwright MCP is configured (`--browser firefox`) but browser launch has not been verified in the current session; verification requires restarting Claude Code after `.mcp.json` was last modified
+- Playwright MCP browser launch verified Step 29: Firefox 159.0 (v1578), @playwright/mcp@0.0.86, --headless flag added; 5 screenshots captured; see `structure/ai/mcp/smoke-test/`

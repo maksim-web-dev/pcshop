@@ -1,8 +1,8 @@
 # PCShop — AI Environment Inventory
 
-**Version:** 1.5 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Steps 24–28)
-**Status:** Steps 24–28 complete — Frontend Design plugin installed; three custom skills created; seven custom subagents created; skill instruction corrections applied; Steps 29–30 pending
+**Version:** 1.6 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–29)
+**Status:** Steps 24–29 complete — Frontend Design plugin installed; three custom skills active; seven custom subagents discovered and invoked; `tools:` frontmatter added to all agents; Playwright MCP browser launch verified; Step 30 pending
 
 ---
 
@@ -100,17 +100,19 @@ Agent definition files are located in `.claude/agents/`.
 
 | Agent file | Identifier | Responsibility | Status |
 |-----------|-----------|----------------|--------|
-| `.claude/agents/ui-designer.md` | `ui-designer` | Translate page specs into component-level design breakdowns | Created — pending reload |
-| `.claude/agents/design-system-architect.md` | `design-system-architect` | Resolve tokens, verify cross-theme consistency, run validators | Created — pending reload |
-| `.claude/agents/frontend-architect.md` | `frontend-architect` | Define implementation architecture and TypeScript contracts | Created — pending reload |
-| `.claude/agents/frontend-developer.md` | `frontend-developer` | Implement authorized React components and pages | Created — pending reload |
-| `.claude/agents/visual-reviewer.md` | `visual-reviewer` | Compare implementation against approved design references | Created — pending reload |
-| `.claude/agents/code-reviewer.md` | `code-reviewer` | Review source code correctness and architectural compliance | Created — pending reload |
-| `.claude/agents/qa-engineer.md` | `qa-engineer` | Derive test scenarios, run authorized tests | Created — pending reload |
+| `.claude/agents/ui-designer.md` | `ui-designer` | Translate page specs into component-level design breakdowns | **Active** — discovered + invoked Step 29 |
+| `.claude/agents/design-system-architect.md` | `design-system-architect` | Resolve tokens, verify cross-theme consistency, run validators | **Active** — discovered + invoked Step 29 (Bash blocked in subagent context) |
+| `.claude/agents/frontend-architect.md` | `frontend-architect` | Define implementation architecture and TypeScript contracts | **Active** — discovered + invoked Step 29 |
+| `.claude/agents/frontend-developer.md` | `frontend-developer` | Implement authorized React components and pages | **Active** — discovered + invoked Step 29 |
+| `.claude/agents/visual-reviewer.md` | `visual-reviewer` | Compare implementation against approved design references | **Active** — discovered + invoked Step 29 (MCP browser blocked in subagent context) |
+| `.claude/agents/code-reviewer.md` | `code-reviewer` | Review source code correctness and architectural compliance | **Active** — discovered + invoked Step 29 |
+| `.claude/agents/qa-engineer.md` | `qa-engineer` | Derive test scenarios, run authorized tests | **Active** — discovered + invoked Step 29 |
+
+**Step 29 addition:** `tools:` frontmatter field added to all 7 agent definitions specifying exact tool lists. `visual-reviewer` tools list includes 11 Playwright MCP tool identifiers.
 
 Documentation: `structure/ai/agents/README.md`, `structure/ai/agents/agent-matrix.md`, `structure/ai/agents/handoff-contract.md`, `structure/ai/agents/smoke-tests.md`
 
-**Activation note:** Agent files exist. Discovery and invocation via the Agent tool require a session reload. Manual-equivalent smoke tests for all 7 agents are recorded in `structure/ai/agents/smoke-tests.md`. Confirmed invocation evidence will be added in Step 29 or the next verification step.
+**Permission isolation finding (Step 29):** Session-level Bash and MCP permissions do NOT propagate to background subagents. This is tracked as TD-04b. See `structure/ai/agents/README.md §Subagent Permission Isolation` for details and fix options.
 
 ---
 
@@ -124,12 +126,14 @@ Documentation: `structure/ai/agents/README.md`, `structure/ai/agents/agent-matri
     "playwright": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest", "--browser", "firefox"],
+      "args": ["-y", "@playwright/mcp@0.0.86", "--browser", "firefox", "--headless"],
       "env": {}
     }
   }
 }
 ```
+
+**Changes in Step 29:** `@latest` → `@0.0.86` (pinned), `--headless` added. Session restart required for headless flag to take effect.
 
 **Enabled in:** `.claude/settings.local.json` — `enabledMcpjsonServers: ["playwright"]`
 
@@ -139,15 +143,16 @@ Documentation: `structure/ai/agents/README.md`, `structure/ai/agents/agent-matri
 
 | Item | Value |
 |------|-------|
-| Configuration | `--browser firefox` |
-| Browser binary | `~/.cache/ms-playwright/firefox-1572` (installed) |
+| Configuration | `--browser firefox --headless` (headless added Step 29) |
+| Browser binary | `~/.cache/ms-playwright/firefox-1578` (updated Step 29; firefox 159.0) |
+| Package | `@playwright/mcp@0.0.86` (pinned Step 29) |
+| Playwright-core | 1.66.0-alpha-2026-11-18 |
 | MCP server enabled | Yes (via settings.local.json) |
-| Actual browser launch | **UNVERIFIED** — scheduled for Step 29 |
+| Actual browser launch | **VERIFIED** — Step 29 (2026-12-02); 5 screenshots captured, 0 console errors |
+| Main session tools verified | 17 tool calls executed — navigate, snapshot, click, type, resize, screenshot, console_messages, close |
+| Subagent MCP access | **BLOCKED** — TD-04b open; session permissions not propagated to subagents |
 | Documentation | `structure/ai/mcp/playwright.md` |
-
-**Note:** The Playwright MCP server is configured and the browser binary is installed, but no
-actual browser launch has been executed and verified in a Claude Code session. This is technical
-debt TD-04. Verification is scheduled for Step 29.
+| Smoke-test evidence | `structure/ai/mcp/smoke-test/` (README, results.md, tool-evidence.md, 5 screenshots) |
 
 ---
 
