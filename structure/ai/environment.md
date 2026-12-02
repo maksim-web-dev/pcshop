@@ -1,8 +1,8 @@
 # PCShop — AI Environment Inventory
 
-**Version:** 1.2 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Steps 24–25)
-**Status:** Steps 24–25 complete — Frontend Design plugin installed; Custom Design System Skill created; Steps 26–30 pending
+**Version:** 1.4 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–27)
+**Status:** Steps 24–27 complete — Frontend Design plugin installed; Design System Skill created and confirmed active; React Component Skill created; Visual Review Skill created; Steps 28–30 pending
 
 ---
 
@@ -38,6 +38,14 @@
 | `.claude/skills/design-system/SKILL.md` | Custom Design System Skill (project scope) — created Step 25 |
 | `.claude/skills/design-system/references/context-map.md` | Context selection matrix for the skill |
 | `.claude/skills/design-system/references/validation-workflow.md` | Validation execution guide |
+| `.claude/skills/react-component/SKILL.md` | Custom React Component Skill (project scope) — created Step 26 |
+| `.claude/skills/react-component/references/context-map.md` | Component task → context mapping |
+| `.claude/skills/react-component/references/implementation-workflow.md` | Implementation steps and architecture rules |
+| `.claude/skills/react-component/references/testing-workflow.md` | Testing strategy and execution guidance |
+| `.claude/skills/visual-review/SKILL.md` | Custom Visual Review Skill (project scope) — created Step 27 |
+| `.claude/skills/visual-review/references/context-map.md` | Review subject → minimum required context |
+| `.claude/skills/visual-review/references/review-criteria.md` | Component/page review checklists by subject type |
+| `.claude/skills/visual-review/references/deviation-report-template.md` | Structured deviation report format and field definitions |
 
 **Plugin configuration distinction:**
 - **Installation scope (user):** Plugin files live at `~/.claude/plugins/` — installed per user, not version-controlled.
@@ -68,11 +76,15 @@ Smoke test: `structure/ai/skills/frontend-design-smoke-test.md`
 
 | Step | Skill | Location | Activation identifier | Status |
 |------|-------|----------|-----------------------|--------|
-| Step 25 | Design System Skill | `.claude/skills/design-system/SKILL.md` | `design-system:design-system` | **Created** (session reload required to discover) |
-| Step 26 | React Component Skill | `.claude/skills/react-component/SKILL.md` | `react-component:react-component` | Pending |
-| Step 27 | Visual Review Skill | `.claude/skills/visual-review/SKILL.md` | `visual-review:visual-review` | Pending |
+| Step 25 | Design System Skill | `.claude/skills/design-system/SKILL.md` | `design-system` | **Active** — confirmed via `/design-system` invocation (Step 25) |
+| Step 26 | React Component Skill | `.claude/skills/react-component/SKILL.md` | `react-component` | **Created** (session reload required to discover) |
+| Step 27 | Visual Review Skill | `.claude/skills/visual-review/SKILL.md` | `visual-review` | **Created** (session reload required to discover) |
 
-Skills are invoked via the `Skill` tool (`skill: "design-system:design-system"`) once discovered by Claude Code. Custom project skills appear in the session system-reminder after a session started from this project root (or session reload after creation).
+Skills are invoked via `/skill-name` or the `Skill` tool (`skill: "design-system"`) once discovered by Claude Code. Custom project skills use a simple identifier (not namespaced). They appear in the session system-reminder after a session started from this project root (or session reload after creation).
+
+**Identifier format distinction:**
+- Custom project skills: simple name, e.g., `design-system`, `react-component`
+- External plugin skills: namespaced, e.g., `frontend-design:frontend-design`
 
 Documentation: `structure/ai/skills/design-system.md`
 Smoke test: `structure/ai/skills/design-system-smoke-test.md`
@@ -146,7 +158,7 @@ debt TD-04. Verification is scheduled for Step 29.
 | Result | Exit 0 — 159 primitives, 91 required semantic, 11 component tokens, 0 fatal errors |
 | Validates | Required semantic tokens (91); var() resolution chains; circular refs; duplicate declarations; mandatory pair token-name synchronization |
 | TD-01 | **RESOLVED (Step 25)** — `validate_pairs_by_token_name()` runs by default; checks fg_token/bg_token against resolved values; fatal categories STALE_FG, STALE_BG, MISSING_TOKEN added |
-| TD-02 | **RESOLVED (Step 25)** — component-tokens.md `:root {}` block added; 11 component tokens now detected (was 0) |
+| TD-02 | **IMPROVED (Step 26)** — `extract_component_theme_overrides()` added; 9 theme override entries now detected and reported; `validate_component_tokens()` validates defaults + overrides + rejected list |
 
 ### Contrast Validator
 
@@ -159,6 +171,7 @@ debt TD-04. Verification is scheduled for Step 29.
 | Result | 67 PASS, 0 FAIL, 13 ADVISORY_FAIL, 7 IMPL_VERIFY |
 | Coverage | Mandatory solid-color pairs only. Browser-dependent checks (gradients, overlays, shadows) are IMPL_VERIFY — not covered (TD-03). |
 | Correct command | `python3 validate_contrast.py` (default) or `python3 validate_contrast.py --input pairs.json` |
+| Token resolution | Mandatory pairs resolved from named tokens via token_resolver.py (Step 26). Stored hex in pairs.json is a staleness snapshot only. TOKEN_ERROR is fatal. |
 
 ### Automated Validation Tests
 
@@ -166,9 +179,9 @@ debt TD-04. Verification is scheduled for Step 29.
 |------|-------|
 | File | `structure/design/tokens/validation/test_validation.py` |
 | Framework | Python unittest |
-| Tests | 19 (created Step 25) |
-| Last run | 2026-12-02 — 19/19 PASS |
-| Coverage | Token resolution, error detection, component tokens, contrast calculation, pair validation, regression |
+| Tests | 25 (19 from Step 25 + 6 CLI tests from Step 26) |
+| Last run | 2026-12-02 — 25/25 PASS |
+| Coverage | Token resolution, error detection, component tokens, contrast calculation, pair validation, regression, CLI exit codes |
 
 ### Backend Tests
 

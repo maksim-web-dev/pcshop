@@ -51,6 +51,8 @@ VAR_REF_RE = re.compile(r"var\((--[\w-]+)\)")
 HEX_COLOR_RE = re.compile(r"^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
 # rgba() or other CSS functions that are not var() – treated as literal values
 LITERAL_VALUE_RE = re.compile(r"^(rgba?\(|linear-gradient\(|#)", re.IGNORECASE)
+# Matches inline [data-theme="X"] { ... } override blocks (single or multi-property)
+THEME_SELECTOR_RE = re.compile(r'\[data-theme=["\'](\w+)["\'][^{]*\{([^}]+)\}')
 
 # ---------------------------------------------------------------------------
 # Parser
@@ -470,6 +472,121 @@ def validate_pairs_by_token_name(
 
 
 # ---------------------------------------------------------------------------
+# Component token validation
+# ---------------------------------------------------------------------------
+
+COMPONENT_TOKENS_REQUIRED = [
+    "--header-height-mobile",
+    "--header-height-desktop",
+    "--hero-min-height-desktop",
+    "--hero-min-height-mobile",
+    "--product-card-image-aspect",
+    "--product-card-min-height",
+    "--filter-panel-width",
+    "--gallery-image-aspect",
+    "--gallery-thumbnail-size",
+    "--dialog-max-width",
+    "--drawer-max-width-tablet",
+]
+
+COMPONENT_TOKENS_REJECTED = [
+    "--product-name-font-size",
+    "--badge-font-size",
+    "--nav-link-font-size",
+    "--cart-badge-size",
+    "--pagination-button-size",
+    "--price-font-weight",
+]
+
+
+def extract_component_theme_overrides(md_text: str) -> dict[str, dict[str, str]]:
+    """
+    Extract inline [data-theme="X"] { --token: value; } overrides from markdown CSS blocks.
+
+    Handles single-line and multi-property inline selector blocks, e.g.:
+        [data-theme="premium"]  { --header-height-desktop: 72px; }
+
+    Returns {theme_name: {token_name: raw_value}}.
+    """
+    overrides: dict[str, dict[str, str]] = {}
+    for block in extract_css_blocks(md_text):
+        for line in block.splitlines():
+            m = THEME_SELECTOR_RE.search(line)
+            if not m:
+                continue
+            theme_name = m.group(1)
+            props_str  = m.group(2)
+            # Parse each token declaration within the braces using semicolon splits
+            for declaration in props_str.split(';'):
+                decl = re.sub(r'/\*.*?\*/', '', declaration).strip()
+                if ':' not in decl:
+                    continue
+                name_part, _, value_part = decl.partition(':')
+                name_part  = name_part.strip()
+                value_part = value_part.strip()
+                if name_part.startswith('--') and value_part:
+                    overrides.setdefault(theme_name, {})[name_part] = value_part
+    return overrides
+
+
+def validate_component_tokens(
+    scopes: dict[str, dict[str, str]],
+    component_md_text: str,
+) -> tuple[list[str], list[str]]:
+    """
+    Validate component token defaults and theme-specific overrides.
+
+    Checks:
+    - All required component tokens present in :root defaults.
+    - No explicitly rejected tokens have been accidentally defined.
+    - Theme overrides reference known tokens and known themes.
+    - Duplicate override declarations are detected.
+
+    Returns (errors, warnings).
+    """
+    errors:   list[str] = []
+    warnings: list[str] = []
+
+    component_scope = scopes.get("component", {})
+
+    # 1. Required defaults
+    for token in COMPONENT_TOKENS_REQUIRED:
+        if token not in component_scope:
+            errors.append(f"MISSING_COMPONENT_TOKEN: {token} not found in :root defaults")
+
+    # 2. Rejected tokens must not be defined
+    for token in COMPONENT_TOKENS_REJECTED:
+        if token in component_scope:
+            errors.append(
+                f"REJECTED_TOKEN_DEFINED: {token} is in the rejected list but is declared"
+            )
+
+    # 3. Theme-specific overrides
+    known_themes = {"premium", "gaming", "professional"}
+    seen_overrides: dict[str, set[str]] = {}
+    theme_overrides = extract_component_theme_overrides(component_md_text)
+
+    for theme, tokens in theme_overrides.items():
+        if theme not in known_themes:
+            warnings.append(
+                f"UNKNOWN_THEME_OVERRIDE: [data-theme='{theme}'] found in component-tokens"
+            )
+        for token in tokens:
+            if token not in COMPONENT_TOKENS_REQUIRED:
+                warnings.append(
+                    f"UNDOCUMENTED_OVERRIDE [{theme}]: {token} has a theme override"
+                    f" but is not in the required component token list"
+                )
+            # Duplicate detection per theme
+            key = f"{theme}/{token}"
+            if key in seen_overrides.setdefault(theme, set()):
+                errors.append(f"DUPLICATE_OVERRIDE [{theme}]: {token} declared more than once")
+            seen_overrides[theme].add(token)
+
+    return errors, warnings
+
+
+# ---------------------------------------------------------------------------
 # Count tokens
 # ---------------------------------------------------------------------------
 
@@ -549,7 +666,35 @@ def main():
     print(f"  Gaming override tokens:    {counts['gaming_overrides']}")
     print(f"  Component tokens:          {counts['component_tokens']}")
 
-    # 4. Validate mandatory pairs by token name (runs by default)
+    # 4. Validate component token overrides
+    if COMPONENT_FILE.exists():
+        component_md_text = COMPONENT_FILE.read_text(encoding="utf-8")
+        comp_errors, comp_warnings = validate_component_tokens(scopes, component_md_text)
+        all_validation_errors.extend(comp_errors)
+        all_validation_errors.extend(comp_warnings)
+        theme_overrides = extract_component_theme_overrides(component_md_text)
+        if comp_errors:
+            print(f"\n[COMPONENT TOKEN VALIDATION] {len(comp_errors)} error(s):")
+            for e in comp_errors:
+                print(f"  {e}")
+        elif comp_warnings:
+            print(f"\n[COMPONENT TOKEN VALIDATION] {len(comp_warnings)} warning(s):")
+            for w in comp_warnings:
+                print(f"  {w}")
+        else:
+            print("\n[COMPONENT TOKEN VALIDATION] All component token defaults valid.")
+        if theme_overrides:
+            print("  Theme overrides detected:")
+            for theme_name in sorted(theme_overrides):
+                for token_name, val in sorted(theme_overrides[theme_name].items()):
+                    effective = theme_overrides[theme_name][token_name]
+                    print(f"    [{theme_name}] {token_name}: {effective}")
+        else:
+            print("  No inline [data-theme] overrides found in component-tokens.md")
+    else:
+        print(f"\n[COMPONENT TOKEN VALIDATION] component-tokens.md not found at {COMPONENT_FILE}")
+
+    # 5. Validate mandatory pairs by token name (runs by default)
     if PAIRS_FILE.exists():
         pairs_data = json.loads(PAIRS_FILE.read_text(encoding="utf-8"))
         pair_errors, pair_warnings = validate_pairs_by_token_name(pairs_data, scopes)
@@ -569,10 +714,11 @@ def main():
         all_validation_errors.append(f"FILE_MISSING: {PAIRS_FILE}")
         print(f"\n[PAIR VALIDATION] pairs.json not found at {PAIRS_FILE}")
 
-    # 5. Summary
+    # 6. Summary
     fatal_categories = {
         "CIRCULAR_REFERENCE", "UNDEFINED", "MISSING_REQUIRED",
         "INVALID_HEX", "FILE_MISSING", "STALE_FG", "STALE_BG", "MISSING_TOKEN",
+        "MISSING_COMPONENT_TOKEN", "REJECTED_TOKEN_DEFINED", "DUPLICATE_OVERRIDE",
     }
     fatal_errors   = [e for e in all_validation_errors if any(c in e for c in fatal_categories)]
     warning_errors = [e for e in all_validation_errors if e not in fatal_errors]

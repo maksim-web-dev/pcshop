@@ -57,7 +57,7 @@ Mandatory checks (run by default):
 - `python3 structure/design/tokens/validation/validate_contrast.py` — exits 0 on no mandatory FAIL
 
 Automated tests:
-- `python3 structure/design/tokens/validation/test_validation.py` — 19 tests
+- `python3 structure/design/tokens/validation/test_validation.py` — report actual test count
 
 Report actual exit codes and output. Do not claim passing validation without execution.
 

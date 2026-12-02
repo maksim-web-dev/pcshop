@@ -9,6 +9,7 @@ Run:
 """
 
 import json
+import subprocess
 import sys
 import unittest
 import tempfile
@@ -367,6 +368,180 @@ class TestRegressionChangedToken(unittest.TestCase):
         fatal = [e for e in fake_errors if any(c in e for c in fatal_categories)]
         self.assertEqual(len(fatal), 1,
                          "STALE_FG must be classified as a fatal error triggering exit code 1")
+
+
+# ---------------------------------------------------------------------------
+# CLI-level regression tests (§6): subprocess, temp fixtures, actual exit codes
+# ---------------------------------------------------------------------------
+
+class TestCLIExitCodes(unittest.TestCase):
+    """
+    CLI-level regression tests using subprocess and temporary JSON fixtures.
+
+    Token files are always the production files. Only pairs.json input is varied.
+    Production token files are never modified.
+
+    Test cases:
+    1. Valid production data → exit 0 (token_resolver.py)
+    2. Valid production data → exit 0 (validate_contrast.py)
+    3. Same-color mandatory pair → 1:1 contrast → exit 1
+    4. Mandatory pair with nonexistent fg_token → TOKEN_ERROR → exit 1
+    5. Component theme overrides resolved to actual values (unit, no subprocess)
+    6. No responsive overrides → parser handles gracefully (documented N/A)
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.validation_dir       = SCRIPT_DIR
+        cls.token_resolver_script = cls.validation_dir / "token_resolver.py"
+        cls.contrast_script       = cls.validation_dir / "validate_contrast.py"
+
+    def _write_temp_pairs(self, pairs_data: dict) -> Path:
+        """Write pairs_data to a temp file in the validation dir; caller must delete."""
+        f = tempfile.NamedTemporaryFile(
+            mode='w', suffix='.json', dir=str(self.validation_dir), delete=False
+        )
+        json.dump(pairs_data, f)
+        f.close()
+        return Path(f.name)
+
+    def test_cli_01_token_resolver_valid_data_exits_zero(self):
+        """Test 1: Production data — token_resolver.py exits 0."""
+        result = subprocess.run(
+            [sys.executable, str(self.token_resolver_script)],
+            capture_output=True, text=True
+        )
+        self.assertEqual(
+            result.returncode, 0,
+            f"token_resolver.py unexpectedly failed:\n{result.stdout}\n{result.stderr}"
+        )
+
+    def test_cli_02_contrast_validator_valid_data_exits_zero(self):
+        """Test 2: Production data — validate_contrast.py exits 0."""
+        result = subprocess.run(
+            [sys.executable, str(self.contrast_script)],
+            capture_output=True, text=True
+        )
+        self.assertEqual(
+            result.returncode, 0,
+            f"validate_contrast.py unexpectedly failed:\n{result.stdout}\n{result.stderr}"
+        )
+
+    def test_cli_03_same_color_pair_causes_contrast_failure(self):
+        """Test 3: Mandatory pair using the same token for fg and bg → 1:1 contrast → exit 1.
+
+        Uses --color-bg-page on --color-bg-page (always 1:1 regardless of resolved value).
+        This tests that contrast is calculated from resolved token values, not stored hex.
+        """
+        pairs_data = {"pairs": [{
+            "id": "test-same-color-on-itself",
+            "theme": "professional",
+            "fg_token": "--color-bg-page",
+            "bg_token": "--color-bg-page",
+            "fg": "#FAFAF8",
+            "bg": "#FAFAF8",
+            "threshold": 4.5,
+            "mandatory": True,
+            "label": "same color on same color (guaranteed 1:1 contrast)",
+        }]}
+        temp = self._write_temp_pairs(pairs_data)
+        try:
+            result = subprocess.run(
+                [sys.executable, str(self.contrast_script), "--input", str(temp)],
+                capture_output=True, text=True
+            )
+            self.assertEqual(
+                result.returncode, 1,
+                f"Expected exit 1 for 1:1 contrast pair:\n{result.stdout}\n{result.stderr}"
+            )
+            self.assertTrue(
+                "FAIL" in result.stdout or "FAIL" in result.stderr,
+                f"Expected FAIL in output:\n{result.stdout}"
+            )
+        finally:
+            temp.unlink(missing_ok=True)
+
+    def test_cli_04_missing_mandatory_token_exits_nonzero(self):
+        """Test 4: Mandatory pair with nonexistent fg_token → TOKEN_ERROR → exit 1."""
+        pairs_data = {"pairs": [{
+            "id": "test-nonexistent-token",
+            "theme": "professional",
+            "fg_token": "--nonexistent-token-xyzzy-99999",
+            "bg_token": "--color-bg-page",
+            "fg": "#000000",
+            "bg": "#FFFFFF",
+            "threshold": 4.5,
+            "mandatory": True,
+            "label": "mandatory pair with nonexistent fg_token",
+        }]}
+        temp = self._write_temp_pairs(pairs_data)
+        try:
+            result = subprocess.run(
+                [sys.executable, str(self.contrast_script), "--input", str(temp)],
+                capture_output=True, text=True
+            )
+            self.assertEqual(
+                result.returncode, 1,
+                f"Expected exit 1 for missing token:\n{result.stdout}\n{result.stderr}"
+            )
+            self.assertTrue(
+                "TOKEN_ERROR" in result.stdout or "MISSING_TOKEN" in result.stdout,
+                f"Expected TOKEN_ERROR in output:\n{result.stdout}"
+            )
+        finally:
+            temp.unlink(missing_ok=True)
+
+    def test_cli_05_component_theme_overrides_resolved(self):
+        """Test 5: Component theme overrides from component-tokens.md are extractable.
+
+        Verifies that extract_component_theme_overrides parses inline [data-theme] blocks
+        and returns correct effective values for documented overrides.
+        """
+        component_md = SCRIPT_DIR.parent / "component-tokens.md"
+        self.assertTrue(component_md.exists(), "component-tokens.md not found")
+        text = component_md.read_text(encoding="utf-8")
+        overrides = tr.extract_component_theme_overrides(text)
+
+        # premium overrides --header-height-desktop to 72px
+        self.assertIn("premium", overrides,
+                      f"Expected 'premium' in overrides, got: {list(overrides.keys())}")
+        self.assertEqual(
+            overrides["premium"].get("--header-height-desktop"), "72px",
+            f"Expected premium --header-height-desktop=72px, got: "
+            f"{overrides['premium'].get('--header-height-desktop')}"
+        )
+        # gaming overrides --hero-min-height-desktop to 580px
+        self.assertEqual(
+            overrides.get("gaming", {}).get("--hero-min-height-desktop"), "580px",
+            f"Expected gaming --hero-min-height-desktop=580px"
+        )
+        # professional overrides --filter-panel-width to 280px
+        self.assertEqual(
+            overrides.get("professional", {}).get("--filter-panel-width"), "280px",
+            f"Expected professional --filter-panel-width=280px"
+        )
+
+    def test_cli_06_no_responsive_overrides_no_crash(self):
+        """Test 6: No responsive (media query) overrides in component-tokens.md — documented N/A.
+
+        Responsive component token overrides (via @media blocks) are not defined in the
+        current component-tokens.md. This test verifies the parser handles their absence
+        gracefully. When responsive overrides are added in a future step, this test should
+        be updated with concrete assertions.
+        """
+        component_md = SCRIPT_DIR.parent / "component-tokens.md"
+        self.assertTrue(component_md.exists(), "component-tokens.md not found")
+        text = component_md.read_text(encoding="utf-8")
+        # Must not raise; responsive overrides are currently N/A
+        overrides = tr.extract_component_theme_overrides(text)
+        self.assertIsInstance(overrides, dict,
+                              "extract_component_theme_overrides must return a dict")
+        # Verify no @media blocks were misinterpreted as theme overrides
+        for theme_key in overrides:
+            self.assertRegex(
+                theme_key, r'^[a-z]+$',
+                f"Override key '{theme_key}' looks like a media query, not a theme name"
+            )
 
 
 if __name__ == "__main__":

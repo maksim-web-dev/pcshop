@@ -142,5 +142,6 @@ Summary
 ========================================================================
   PASS:         67
   FAIL:         0
+  TOKEN_ERROR:  0  (fatal — mandatory token not resolved)
   ADVISORY_FAIL:13  (non-mandatory — document restriction)
   IMPL_VERIFY:  7  (requires browser rendering to verify)

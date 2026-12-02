@@ -1,7 +1,7 @@
 # PCShop — Claude Code Skills
 
-**Version:** 1.1 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Steps 24–25)
+**Version:** 1.3 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–27)
 
 ---
 
@@ -31,9 +31,9 @@ Discovery requires a session started from this project root (or session reload a
 
 | Skill | File | Step | Status |
 |-------|------|------|--------|
-| `design-system` | `.claude/skills/design-system/SKILL.md` | Step 25 | **Created** (session reload required to discover) |
-| React Component Skill | `.claude/skills/react-component/SKILL.md` | Step 26 | Pending |
-| Visual Review Skill | `.claude/skills/visual-review/SKILL.md` | Step 27 | Pending |
+| `design-system` | `.claude/skills/design-system/SKILL.md` | Step 25 | **Active** — confirmed `/design-system` invocation |
+| `react-component` | `.claude/skills/react-component/SKILL.md` | Step 26 | **Created** (session reload required to discover) |
+| `visual-review` | `.claude/skills/visual-review/SKILL.md` | Step 27 | **Created** (session reload required to discover) |
 
 ---
 
@@ -56,8 +56,10 @@ Each skill has its own documentation file in this directory:
 | `frontend-design-smoke-test.md` | Controlled smoke test: invocation, output, evaluation |
 | `design-system.md` | Custom Design System Skill: purpose, metadata, context strategy, validation, usage |
 | `design-system-smoke-test.md` | Custom skill smoke test: input, manual output, validation results, comparison |
-| (future) `react-component.md` | Custom React Component Skill (Step 26) |
-| (future) `visual-review.md` | Custom Visual Review Skill (Step 27) |
+| `react-component.md` | Custom React Component Skill: purpose, metadata, workflow, testing, cooperation |
+| `react-component-smoke-test.md` | Button + ProductCard briefs; skill activation status; skill cooperation analysis |
+| `visual-review.md` | Custom Visual Review Skill: purpose, two modes, workflow, severity taxonomy, Playwright integration |
+| `visual-review-smoke-test.md` | Button static review (Mode A); activation status; four-skill cooperation analysis |
 
 ---
 
@@ -72,6 +74,8 @@ configuration files. The plugin registry lives under `~/.claude/plugins/`.
 
 **Version-controlled custom skills:**
 - `.claude/skills/design-system/` — Custom Design System Skill (created Step 25)
+- `.claude/skills/react-component/` — Custom React Component Skill (created Step 26)
+- `.claude/skills/visual-review/` — Custom Visual Review Skill (created Step 27)
 
 **NOT version-controlled:**
 - `~/.claude/plugins/` — user-specific plugin cache (machine-local)

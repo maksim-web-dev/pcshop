@@ -34,6 +34,8 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Task 2.1 | prompt23 | CLAUDE.md and Context Engineering: root CLAUDE.md (159 lines), context-engineering.md (task-to-context matrix), environment.md (AI inventory), technical-debt.md (TD-01–TD-05) | **Completed** |
 | Task 2.2 | prompt24 | Anthropic Frontend Design Skill: plugin installed (user scope), SKILL.md inspected, skill activated (confirmed), smoke test executed, compatibility analysis, 3 skill docs + context-engineering corrections + environment update | **Completed** |
 | Task 2.3 | prompt25 | Custom Design System Skill + Deterministic Token Validation: TD-01 resolved (token-name pair validation), TD-02 resolved (11 component tokens), 19 automated tests, CLAUDE.md corrected (5 issues), Button spec updated, `.claude/skills/design-system/SKILL.md` created, 2 reference docs, 2 skill docs, all tracking files updated | **Completed** |
+| Task 2.4 | prompt26 | Custom React Component Skill: `.claude/skills/react-component/SKILL.md` created with 3 reference docs; TD-01 improved (validate_contrast.py now resolves from named tokens, TOKEN_ERROR fatal); TD-02 improved (theme overrides parsed, 9 entries detected); 6 CLI regression tests added (25/25 PASS); skill identifiers corrected (design-system not design-system:design-system); Button + ProductCard implementation briefs; skill cooperation analysis; all tracking files updated | **Completed** |
+| Task 2.5 | prompt27 | Custom Visual Review Skill: `.claude/skills/visual-review/SKILL.md` created with 3 reference docs (context-map, review-criteria, deviation-report-template); two operating modes (Mode A static — always available; Mode B browser — blocked by TD-04); review workflow, severity taxonomy (critical/major/minor/cosmetic/IMPL_VERIFY), Playwright MCP integration instructions, approval thresholds; Button static smoke test (PASS: 0 critical, 0 major, 1 minor, 1 cosmetic, 2 IMPL_VERIFY); four-skill cooperation analysis; all tracking files updated | **Completed** |
 
 ### Task 1.2 — Review Findings Addressed (in Task 1.3)
 
@@ -81,7 +83,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Phase | Description | Status |
 |-------|-------------|--------|
 | Roadmap Phase 1 | Specification & AI Design | **Closed** — Phase 1 approved 2026-12-02; all 12 steps complete |
-| Roadmap Phase 2 | AI Development Environment | **In progress** — Steps 23–25 complete; Frontend Design plugin installed; Custom Design System Skill created; Steps 26–30 pending |
+| Roadmap Phase 2 | AI Development Environment | **In progress** — Steps 23–27 complete; Frontend Design plugin installed; Design System, React Component, Visual Review Skills created; Steps 28–30 pending |
 | Roadmap Phase 3 | Frontend Foundation | Pending |
 | Roadmap Phase 4 | Shared UI Components | Pending |
 | Roadmap Phase 5 | Page Development using AI Agents | Pending |
