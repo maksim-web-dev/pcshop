@@ -1,8 +1,8 @@
 # PCShop — AI Environment Inventory
 
-**Version:** 1.0 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Step 23)
-**Status:** Baseline — additional tools configured in Steps 24–30
+**Version:** 1.1 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Step 24)
+**Status:** Step 24 complete — Frontend Design plugin installed; Steps 25–30 pending
 
 ---
 
@@ -41,18 +41,33 @@ No Claude Code hooks configured.
 
 ## 4. Installed Skills
 
-**None installed yet.**
+### External Plugin Skills
 
-The following skills are planned for Phase 2 (Steps 24–27):
+| Step | Plugin | Skill identifier | Scope | Status |
+|------|--------|-----------------|-------|--------|
+| Step 24 | `frontend-design@claude-plugins-official` | `frontend-design:frontend-design` | User | **Installed** 2026-12-02 |
 
-| Step | Skill | Status |
-|------|-------|--------|
-| Step 24 | Anthropic Frontend Design Skill | Pending |
-| Step 25 | Custom Design System Skill | Pending |
-| Step 26 | Custom React Component Skill | Pending |
-| Step 27 | Custom Visual Review Skill | Pending |
+Installation location: `~/.claude/plugins/marketplaces/claude-plugins-official/plugins/frontend-design/`
+License: Apache License 2.0
+Authors: Prithvi Rajasekaran, Alexander Bricken (Anthropic)
+Activation: Confirmed — appears in session system-reminder
 
-Skills are invoked as Claude Code slash commands (e.g., `/frontend-design`).
+Documentation: `structure/ai/skills/frontend-design.md`
+Smoke test: `structure/ai/skills/frontend-design-smoke-test.md`
+
+### Custom Project Skills
+
+The following custom skills are planned. NOT installed yet.
+
+| Step | Skill | Location when created | Status |
+|------|-------|-----------------------|--------|
+| Step 25 | Design System Skill | `.claude/skills/design-system/SKILL.md` | Pending |
+| Step 26 | React Component Skill | `.claude/skills/react-component/SKILL.md` | Pending |
+| Step 27 | Visual Review Skill | `.claude/skills/visual-review/SKILL.md` | Pending |
+
+Do not create these skills until the corresponding step is explicitly instructed.
+
+Skills are invoked via the `Skill` tool or as slash commands once discovered by Claude Code.
 
 ---
 

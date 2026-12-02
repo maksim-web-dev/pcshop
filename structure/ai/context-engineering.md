@@ -1,7 +1,7 @@
 # PCShop — Context Engineering Strategy
 
-**Version:** 1.0 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Step 23)
+**Version:** 1.1 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Step 24 — corrections applied)
 
 ---
 
@@ -259,11 +259,17 @@ Subagents are defined in Step 28.
 | Field | Content |
 |-------|---------|
 | Required | `structure/plan_ai_workflow.md`, `structure/ai/context-engineering.md`, this matrix |
-| Optional | The spec files the skill will load at runtime |
-| Source files | `structure/steps/phase02-ai_development_environment/` |
+| Optional | The spec files the skill will load at runtime; `structure/ai/skills/README.md` |
+| Source files | Custom project skills: `.claude/skills/<skill-name>/SKILL.md` (project scope). External plugin skills: `~/.claude/plugins/` (user scope, managed by plugin system). Skill documentation: `structure/ai/skills/`. Historical execution records: `structure/steps/phase02-ai_development_environment/`. |
 | Design artifacts | None |
-| Validation | Dry-run the skill with a sample task |
+| Validation | Dry-run the skill with a sample task; record result in `structure/steps/phase02-ai_development_environment/result{NN}.md` |
 | Do NOT load | Backend source code; Stitch exports |
+
+**Skill location clarification:**
+- `structure/steps/phase02-ai_development_environment/` — historical execution records (prompts and results). NOT where skills live.
+- `.claude/skills/` — repository-local custom skill SKILL.md files (project scope). Created in Steps 25–27.
+- `~/.claude/plugins/` — external plugin skill files (user scope, managed by `/plugin install`). Do not version-control.
+- `structure/ai/skills/` — documentation about skills (this project's documentation layer). Version-controlled.
 
 ### 11. Subagent Creation
 
@@ -286,3 +292,36 @@ Subagents are defined in Step 28.
 | Design artifacts | None |
 | Validation | End-to-end orchestration run on a test page |
 | Do NOT load | All design documentation |
+
+---
+
+## 12. Skill Taxonomy Clarification (Step 24)
+
+The five planned skills in `plan_ai_workflow.md` are of different types:
+
+| Skill | Type | Location when installed | Step |
+|-------|------|------------------------|------|
+| Frontend Design Skill | External Anthropic plugin | `~/.claude/plugins/` (user scope) | 24 — INSTALLED |
+| Design System Skill | Custom project skill | `.claude/skills/design-system/SKILL.md` | 25 — Pending |
+| React Component Skill | Custom project skill | `.claude/skills/react-component/SKILL.md` | 26 — Pending |
+| Visual Review Skill | Custom project skill | `.claude/skills/visual-review/SKILL.md` | 27 — Pending |
+| Implement Page Skill | Custom project skill | `.claude/skills/implement-page/SKILL.md` | future — Pending |
+
+Do NOT mark Steps 25–27 as complete or installed until they are explicitly created.
+
+---
+
+## 13. Planned Validation Commands — Availability Note
+
+The following validation commands in `CLAUDE.md` are NOT yet available because the frontend
+has not been initialized:
+
+| Command | Status | Available when |
+|---------|--------|---------------|
+| `cd frontend && npx tsc --noEmit` | NOT AVAILABLE | After Phase 3 frontend initialization |
+| `cd frontend && npm test` | NOT AVAILABLE | After Phase 3 frontend initialization |
+| `cd backend && npm test` | AVAILABLE | Backend is complete |
+| `cd structure/design/tokens/validation && python3 token_resolver.py` | AVAILABLE | Python 3 stdlib only |
+| `cd structure/design/tokens/validation && python3 validate_contrast.py pairs.json` | AVAILABLE | Python 3 stdlib only |
+
+Do not attempt to run frontend validation commands before `frontend/package.json` exists.
