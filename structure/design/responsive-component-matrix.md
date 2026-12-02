@@ -71,7 +71,7 @@ Each entry covers one shared component or page section. Columns:
 | **Shared functionality** | On submit (Enter or search button click): navigate to `/catalog?search=<query>`. Input value cleared after navigation. |
 | **Accessibility** | `role="search"` wrapper. `<input type="search">` with `aria-label="Search products"` or `<label>`. Focus ring visible. |
 | **State preservation** | Search query in URL (`?search=`). Zustand filterStore holds active query. Viewport resize does not clear the search query. |
-| **Implementation note** | Mobile icon button opens SearchOverlay via state toggle — do not render two separate `<input>` elements. Control visibility with CSS. |
+| **Implementation note** | Mobile icon button opens SearchOverlay via state toggle — do not render two separate `<input>` elements. Control visibility with CSS. Gaming desktop: render icon button only (no visible inline input), regardless of what appears in Gaming Stitch HTML (correction I9). |
 | **Validation criteria** | At 390px: search icon button visible, input field not visible. At 768px+: input field visible. SearchOverlay opens on icon tap at mobile. |
 | **Presentation variant** | No for the input itself; SearchOverlay is a separate component (§4). |
 
@@ -183,10 +183,10 @@ Each entry covers one shared component or page section. Columns:
 
 | Attribute | Detail |
 |-----------|--------|
-| **Desktop** | CSS Grid. Premium: 3 columns. Gaming: 4 columns. Professional: 3 columns. |
+| **Desktop** | CSS Grid. All themes: 3 columns (context-specific baseline — see table below). |
 | **Tablet** | 2 columns for all 3 themes. |
-| **Mobile** | 2 columns for all 3 themes. Very narrow screens (≤320px): 1 column fallback if content overflows. |
-| **Theme differences** | Only column count differs at desktop (Gaming 4 vs others 3). Gap also differs: Premium 24px, Gaming 20px, Professional 24px. |
+| **Mobile** | Premium: 1 column. Gaming and Professional: 2 columns where minimum card width allows. Very narrow screens (≤320px): 1 column fallback for all themes. |
+| **Theme differences** | Column count is context-dependent, not globally theme-specific. Gap differs: Premium 24px, Gaming 20px, Professional 24px. The original visual-requirements.md specification of Gaming=4 columns does not apply to featured products (Homepage V2 decision) or CatalogPage initial baseline. See correction 2026-12-02. |
 | **Shared functionality** | Renders a list of `<ProductCard>` components. Displays skeleton cards during loading state. Displays empty state message when no products match filters. Displays error state with "Try again" action on API failure. |
 | **Accessibility** | `<ul>` list semantics for the grid. Each card is a `<li>`. Loading state: `aria-busy="true"` on the grid. Screen reader announces number of results when filters change (`aria-live="polite"` on a result-count span). |
 | **State preservation** | Product list reloads from API after filter/sort/page change. No local card state. |
@@ -360,7 +360,7 @@ Each entry covers one shared component or page section. Columns:
 | **Shared functionality** | Visible only when the inline CTA is not in the viewport. Triggers the same cart add action as the inline CTA. Must not duplicate cart quantity — both CTAs use the same quantity selector value. |
 | **Accessibility** | `aria-label="Add to Cart"`. Must not obscure content — provides sufficient bottom padding to the main content to prevent overlap. `position: fixed; bottom: 0` with explicit content padding-bottom to match bar height. Keyboard users: Tab should not get stuck in the sticky bar; it should be part of the natural Tab order. |
 | **State preservation** | No separate state — uses same quantity from QuantitySelector and same cart mutation. |
-| **Implementation note** | Optional — may be deferred to implementation phase. Use `IntersectionObserver` on the inline CTA to toggle visibility of the sticky bar. If not implemented: document as a known mobile UX gap in the implementation notes. |
+| **Implementation note** | **Deferred from initial implementation (2026-12-02 correction).** Implement the inline CTA first. If added in a later iteration: use `IntersectionObserver` on the inline CTA to toggle sticky bar visibility. If not implemented: document as a known mobile UX gap in the implementation notes. |
 | **Validation criteria** | At 390px: sticky bar visible when inline CTA not visible. Bar does not cover content when user scrolls to the CTA. Tapping sticky CTA adds to cart correctly. |
 | **Presentation variant** | **Yes** — only rendered at mobile breakpoint. Distinct component or conditionally rendered element. |
 

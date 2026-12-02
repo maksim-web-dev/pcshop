@@ -147,9 +147,27 @@ required. Responsive design is specified in writing and validated at implementat
 
 ---
 
-## Step 8 — Create Shared Design System Specification
+## Step 8 — Create Shared Design System Specification  `[done]`
 
 **Objective:** Extract the shared component inventory and design system structure from approved designs.
+
+**Deliverables (completed 2026-12-02):**
+- `structure/design/design-system.md` — complete Shared Design System Specification (12 sections + 2 appendices)
+- Responsive specification corrections applied to `responsive-design.md` and `responsive-component-matrix.md`:
+  - ProductGrid: context-dependent columns (not universal theme-specific)
+  - Gaming desktop search: icon-only → SearchOverlay (confirmed normative)
+  - FilterDrawer staged state: preserved on resize, not auto-applied, not silently discarded
+  - MobileStickyPurchaseCTA: deferred from initial implementation
+
+**Acceptance Criteria (met):**
+- Component inventory covers all 44 components (UI primitives, application shell, product/catalog, page sections) ✓
+- Design token architecture (3 layers, naming, TailwindCSS mapping) defined ✓
+- Multi-theme architecture (Zustand, localStorage, switching lifecycle, state preservation) specified ✓
+- Presentation variant decisions documented for HeroBanner, ProductCard, SearchOverlay, FilterPanel/Drawer, NotFoundContent ✓
+- AI consumption rules (required context, conflict resolution, visual self-review) defined ✓
+- Source-of-truth hierarchy established ✓
+- Actual human approval status preserved (no fabrication) ✓
+- Currency convention D8 preserved as unresolved ✓
 
 **Deliverables:**
 - Component inventory: list of all UI components used across all pages and themes

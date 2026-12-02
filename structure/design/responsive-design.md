@@ -85,13 +85,18 @@ class="mx-auto w-full max-w-[1280px] px-5 md:px-8 lg:px-20"
 
 ### Product grid columns
 
-| Theme | Desktop ≥1280px | Desktop 1024–1279px | Tablet | Mobile |
-|-------|:---------------:|:-------------------:|:------:|:------:|
-| Premium | 3 columns | 3 columns | 2 columns | 1 column |
-| Gaming | 3 columns | 3 columns | 2 columns | 2 columns (compact) |
-| Professional | 3 columns (default) | 3 columns | 2 columns | 2 columns (compact) |
+Grid column count is **context-dependent**. Do not apply a universal theme-specific column count to every ProductGrid instance.
 
-Gaming and Professional use 2-column mobile grid because their product cards are more compact and readable at ~175px width. Premium uses 1-column to preserve the editorial whitespace that defines the theme.
+| Context | Desktop (≥1024px) | Tablet | Mobile Premium | Mobile Gaming/Prof |
+|---------|:-----------------:|:------:|:--------------:|:------------------:|
+| HomePage featured products | 3 col × 2 rows (all themes) | 2 col | 1 col | 2 col |
+| CatalogPage | 3 col (all themes — initial baseline) | 2 col | 1 col | 2 col |
+| Related Products | up to 3 col (all themes) | 2 col | 1 col | 2 col |
+
+**Rationale:**
+- The original visual-requirements.md specification of 4 columns for Gaming applies to a potential layout toggle — it does not apply to featured products (HomePage V2 decision: 3-column `3+3` layout) or the CatalogPage baseline.
+- The 3-column baseline for Gaming on CatalogPage is an initial baseline; a 4-column density option may be added in a later iteration for Gaming and Professional.
+- Mobile column count depends on card content density: Premium 1-column (preserves editorial whitespace); Gaming and Professional 2-column (compact cards remain readable at ~175px width). On very narrow screens (≤320px), all themes fall back to 1 column.
 
 ### Category grid (HomePage)
 
@@ -240,8 +245,10 @@ Hamburger menu icon replaces the navigation links. Tapping opens a full-screen o
 | Theme | Desktop (≥1024px) | Tablet | Mobile |
 |-------|:----------------:|:------:|:------:|
 | Professional | Always-visible 300px input | Always-visible (may shrink) | Icon → SearchOverlay |
-| Premium | Compact visible input (resolved: visible across all pages) | Icon or compact | Icon → SearchOverlay |
-| Gaming | Icon in header | Icon | Icon → SearchOverlay |
+| Premium | Compact visible input (resolved: visible across all pages, D2) | Icon or compact | Icon → SearchOverlay |
+| Gaming | **Icon only → SearchOverlay** (not visible inline) | Icon → SearchOverlay | Icon → SearchOverlay |
+
+**Gaming search correction (I9):** The Gaming Stitch-generated HTML shows a visible dark search field on desktop. This is overridden by the normative specification: Gaming desktop uses a search icon button that opens SearchOverlay. SearchOverlay is required wherever an icon-only search control is used. Submitted search state is preserved in URL query params (`?search=`) and must survive theme and viewport changes.
 
 ### SearchOverlay (all themes, mobile / icon-only)
 
@@ -587,7 +594,12 @@ On mobile, the hero image renders below the text at a fixed aspect ratio (4:3 or
 | Cancel / close | Discards staged state; reverts to applied state; closes drawer |
 | Active filter count | Badge on the trigger button shows applied (not staged) filter count |
 
-**State preservation across layout changes:** If the user resizes from mobile to desktop while FilterDrawer has staged (unapplied) selections, the staged state is discarded. The desktop FilterPanel shows the last applied filter state from URL params.
+**State preservation across layout changes (corrected 2026-12-02):**
+- When resizing mobile→desktop with staged (unapplied) FilterDrawer selections: the staged state is **preserved in memory** but is **not applied** to the desktop FilterPanel. The desktop FilterPanel shows the last applied filter state from URL params.
+- When the user resizes back to mobile: the FilterDrawer reopens with the preserved staged state.
+- Staged filters are discarded only when the user explicitly presses Cancel or Escape.
+- Do not silently apply staged filters when the viewport changes.
+- Do not generate unnecessary API requests on viewport resize.
 
 ### Filter drawer focus management
 
@@ -659,7 +671,7 @@ An optional sticky "Add to Cart" bar may appear at the bottom of the viewport on
 | Dismiss | Returns to inline CTA when user scrolls the inline CTA back into view |
 | Disabled state | Reflects `stock === 0` state identically to inline CTA |
 
-**Implementation note:** The sticky CTA is optional. If implemented, it must not cover the technical specification table or any interactive element when keyboard focus is within that area. Consider omitting for initial implementation and adding in a refinement pass.
+**Implementation note:** The sticky CTA is **deferred from initial implementation** (corrected 2026-12-02). Implement the inline CTA first. If the sticky variant is added later: it must not cover the technical specification table or any interactive element when keyboard focus is within that area. Use `IntersectionObserver` on the inline CTA to toggle sticky bar visibility.
 
 ### Technical specification table
 

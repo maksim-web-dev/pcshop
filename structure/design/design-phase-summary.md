@@ -1,8 +1,8 @@
 # PCShop Design Phase Summary
 
-**Version:** 1.1 (2026-11-27)  
-**Status:** Design phase in progress — NotFoundPage specified; responsive design specified; human sign-off on primary desktop designs pending  
-**Covers:** Design Steps 1–7 (visual requirements through responsive design specification)
+**Version:** 1.2 (2026-12-02)  
+**Status:** Design phase in progress — Shared Design System specified; responsive spec corrected; human sign-off on primary desktop designs pending  
+**Covers:** Design Steps 1–8 (visual requirements through Shared Design System specification)
 
 ---
 
@@ -174,13 +174,13 @@ Responsive design is **not generated in Stitch**. It is specified in writing and
 |------|-------------|--------|------|
 | Step 6 | NotFoundPage design | **Done** — `structure/design/pages/not-found.md` | 2026-11-27 |
 | Step 7 | Responsive design specification | **Done** — `responsive-design.md`, `responsive-component-matrix.md` | 2026-11-27 |
-| Step 8 | Shared Design System specification | Pending | After human approval of Steps 3–5 |
+| Step 8 | Shared Design System specification | **Done** — `structure/design/design-system.md` | 2026-12-02 |
 | Step 9 | Theme-specific design tokens (CSS custom properties) | Pending | After Step 8 |
 | Step 10 | Shared component catalog + presentation variants | Pending | After Step 9 |
 | Step 11 | Component states (loading, error, hover, focus, disabled) | Pending | After Step 10 |
 | Step 12 | Final pre-implementation design review | Pending | Before frontend Phase 3 |
 
-**Steps 6–7 are complete.** Steps 8–12 require human approval of primary designs (Steps 3–5) as a prerequisite.
+**Steps 6–8 are complete.** Steps 9–12 require human approval of primary designs (Steps 3–5) as a prerequisite. Note: Design Step 8 proceeded without final human approval because it is a documentation-only task; it records baseline decisions as pending rather than approved.
 
 ---
 

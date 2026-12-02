@@ -27,6 +27,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Task 1.6.3 | prompt17 | ProductPage design review: 13-dimension evaluation, approved-design-guidance files, review report | **Completed — awaiting human sign-off** |
 | Task 1.7 | prompt18 | NotFoundPage specification: shared spec + theme-specific presentations | **Completed** |
 | Task 1.8 | prompt18 | Responsive design specification: breakpoints, components, pages, acceptance criteria | **Completed** |
+| Task 1.9 | prompt19 | Shared Design System specification: component inventory, token architecture, multi-theme architecture, AI rules | **Completed** |
 
 ### Task 1.2 — Review Findings Addressed (in Task 1.3)
 
@@ -51,7 +52,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Step 5 | Generate ProductPage concepts | **V1 conditionally approved** — all 3 themes generated; 13-dimension review complete (Premium 55/65, Gaming 60/65, Professional 63/65); approved-design-guidance prepared; awaiting human sign-off |
 | Step 6 | Define NotFoundPage design | **Specified** — `structure/design/pages/not-found.md` created; no Stitch generation required |
 | Step 7 | Generate responsive design variants | **Specified** — `structure/design/responsive-design.md` and `responsive-component-matrix.md` created; no Stitch generation required; validate at implementation |
-| Step 8 | Create shared Design System specification | Pending — after human approval of primary designs |
+| Step 8 | Create shared Design System specification | **Specified** — `structure/design/design-system.md` created 2026-12-02 |
 | Step 9 | Define theme-specific design tokens | Pending |
 | Step 10 | Define shared components and presentation variants | Pending |
 | Step 11 | Define component states (loading, empty, error, hover, focus, disabled) | Pending |
@@ -73,7 +74,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 
 | Phase | Description | Status |
 |-------|-------------|--------|
-| Roadmap Phase 1 | Specification & AI Design | In progress — 9 primary desktop designs conditionally approved (Steps 3–5); NotFoundPage specified (Step 6); responsive strategy specified (Step 7); Steps 8–12 pending human design approval |
+| Roadmap Phase 1 | Specification & AI Design | In progress — 9 primary desktop designs conditionally approved (Steps 3–5); NotFoundPage specified (Step 6); responsive strategy specified (Step 7); Shared Design System specified (Step 8); Steps 9–12 pending human design approval |
 | Roadmap Phase 2 | AI Development Environment | In progress — Playwright MCP configured; Firefox browser installed; MCP docs created |
 | Roadmap Phase 3 | Frontend Foundation | Pending |
 | Roadmap Phase 4 | Shared UI Components | Pending |
@@ -120,8 +121,9 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 - ProductPage approved-design-guidance: `structure/design/stitch/product/{theme}/approved-design-guidance.md`
 - Design phase summary: `structure/design/design-phase-summary.md`
 - NotFoundPage specification: `structure/design/pages/not-found.md`
-- Responsive design specification: `structure/design/responsive-design.md`
-- Responsive component matrix: `structure/design/responsive-component-matrix.md`
+- Responsive design specification: `structure/design/responsive-design.md` (corrected 2026-12-02: ProductGrid context-dependence, Gaming search icon-only, FilterDrawer staged state, MobileStickyPurchaseCTA deferred)
+- Responsive component matrix: `structure/design/responsive-component-matrix.md` (corrections applied 2026-12-02)
+- Shared Design System specification: `structure/design/design-system.md` (created 2026-12-02)
 - ¹ Professional CatalogPage score: §12 of `result14.md` incorrectly shows 56/65; correct total per individual scores is 62/65 (see correction note in `result14.md §16` and authoritative `review-v1.md`)
 - All proposed color, font, and spacing values remain **draft — requiring human approval**
 - Design token global definition (Step 9) pending — do not finalize CSS custom properties yet
