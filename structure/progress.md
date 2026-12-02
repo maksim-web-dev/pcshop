@@ -31,6 +31,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Task 1.10 | prompt20 | Theme-specific design tokens: primitive + semantic + component tokens, 3 theme tables, WCAG contrast validation, TailwindCSS mapping | **Completed** |
 | Task 1.11 | prompt21 | Component catalog, states, variants, dependencies, showcase spec; token corrections (programmatic validation); steps directory reorganization; contrast-validation.md v2.0 | **Completed** |
 | Task 1.12 | prompt22 | Final design review: §3 muted text, §4 interactive borders, §5 pricing features removed, §6 disabled docs, §7 token resolver, §8 expanded validation (87 pairs, 67 PASS, 0 FAIL), §9 catalog consistency, §10 arch decisions, §11–12 baseline+review docs, §13 Phase 2 sequence, §14 approval form | **Completed** |
+| Task 2.1 | prompt23 | CLAUDE.md and Context Engineering: root CLAUDE.md (159 lines), context-engineering.md (task-to-context matrix), environment.md (AI inventory), technical-debt.md (TD-01–TD-05) | **Completed** |
 
 ### Task 1.2 — Review Findings Addressed (in Task 1.3)
 
@@ -78,7 +79,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Phase | Description | Status |
 |-------|-------------|--------|
 | Roadmap Phase 1 | Specification & AI Design | **Closed** — Phase 1 approved 2026-12-02; all 12 steps complete |
-| Roadmap Phase 2 | AI Development Environment | In progress — Playwright MCP configured; Firefox browser installed; MCP docs created |
+| Roadmap Phase 2 | AI Development Environment | **In progress** — Step 23 complete; CLAUDE.md created; context-engineering.md, environment.md, technical-debt.md created |
 | Roadmap Phase 3 | Frontend Foundation | Pending |
 | Roadmap Phase 4 | Shared UI Components | Pending |
 | Roadmap Phase 5 | Page Development using AI Agents | Pending |

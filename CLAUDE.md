@@ -1,0 +1,160 @@
+# PCShop — Claude Code Project Context
+
+## Project Overview
+
+PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching is CSS-only via `data-theme` attribute on `<html>`.
+
+**Current phase:** Phase 2 — AI Development Environment (Steps 23–30). Backend is complete. Frontend implementation has not started.
+
+**Stack:**
+- Backend: Node.js, Fastify 4, TypeScript, Prisma 5, PostgreSQL 16
+- Frontend (planned): React 18, TypeScript strict, Vite, TailwindCSS 3.4.x, Zustand, TanStack Query, Axios
+- Testing: Backend — Vitest integration tests; Frontend (planned) — Vitest + RTL, Playwright
+- Infra: Docker Compose, Prometheus, Grafana, OpenTelemetry, Pino
+
+---
+
+## Repository Navigation
+
+```
+backend/          Fastify API — implemented and tested
+  src/            controllers, services, repositories, routes, plugins, utils
+  tests/          integration tests (products, categories, productTypes)
+  prisma/         schema.prisma, seed.ts, migrations
+frontend/         React app — empty, not yet initialized
+shared/           Common TypeScript types (frontend ↔ backend)
+docker/           Docker build context files
+observability/    Prometheus + Grafana configuration
+structure/        Project documentation (not shipped)
+  plan.md         Roadmap and phase status
+  plan_backend.md Backend implementation details
+  plan_frontend.md Frontend architecture decisions
+  plan_design.md  Design process steps 1–12
+  plan_ai_workflow.md AI agents, skills, Phase 2 execution sequence
+  plan_frontend_testing.md Testing strategy (Vitest, Playwright, visual regression)
+  design/         Approved design artifacts
+    design-system.md       Shared Design System specification
+    design-baseline.md     Authoritative artifact index
+    tokens/                Primitive, semantic, and theme token specs
+    components/            43-component catalog
+    pages/                 Page specifications (home, catalog, product, not-found)
+    stitch/{page}/{theme}/ Approved design guidance per page per theme
+    responsive-design.md   Responsive breakpoints and component behavior
+  ai/             AI tooling environment docs (created Phase 2)
+  steps/          Prompt and result files, organized by phase
+    phase01-specification-ai-design/
+    phase02-ai_development_environment/
+.mcp.json         Playwright MCP server (--browser firefox)
+.claude/          Claude Code settings (settings.local.json)
+Makefile          make dev, test, migrate, seed, install
+docker-compose.yaml postgres, backend, frontend, prometheus, grafana
+```
+
+---
+
+## Source-of-Truth Rules
+
+| Priority | Source | Governs |
+|----------|--------|---------|
+| 1 | `structure/project.md` CONTRACT section | API endpoints, field names, pagination, filters |
+| 2 | Human-approved decisions (D1–D7, visual baseline, Phase 1 approval) | All visual and UX behavior |
+| 3 | `structure/design/design-system.md` | Token architecture, component contracts, AI rules |
+| 4 | `structure/design/stitch/{page}/{theme}/approved-design-guidance.md` | Per-page per-theme visual and token values |
+| 5 | `structure/design/pages/{page}.md` | Page structure and behavioral requirements |
+| 6 | Stitch screenshots / HTML | Visual reference only — not production code |
+
+**Conflict rule:** Report conflicts explicitly. Never silently invent a resolution.
+
+Do not copy Stitch HTML into React components. Do not modify original Stitch exports.
+
+---
+
+## Core Architectural Rules
+
+- One codebase, three themes. No `ProductCard.gaming.tsx` without a confirmed structural need.
+- All theme differences are expressed as CSS custom property values. No conditional JSX for theme-visual differences.
+- Theme switching must not reset cart, clear filters, trigger re-fetches, or navigate away.
+- Backend data is authoritative at runtime. Never invent API fields not in `structure/project.md`.
+- Use only endpoints that exist in the implemented backend. Do not invent new routes.
+- Sale prices, discounts, and strikethrough pricing are out of scope.
+- `--color-border-interactive` is the token for input default state (not `--color-border-default`).
+- `--color-text-disabled` (#9E9E9E in Premium) is decoration-only. Never use it for readable content.
+- Gaming desktop Header: render `SearchOverlay`, not `SearchInput`.
+- ThemeSwitcher: use `role="listbox"` / `role="option"` / `aria-selected`.
+
+---
+
+## Development Rules
+
+**TypeScript:** `strict: true`. No `any`. Use `unknown` + type guard or Zod parsing for external data.
+
+**React components:** Props are explicitly typed interfaces. No `React.FC<any>`. `ui/` components have no knowledge of stores, router, or API.
+
+**Styling:** Semantic CSS custom property tokens only. No hardcoded hex, no raw Tailwind colors (e.g., `text-gray-500`). Use `var(--color-*)` token classes as mapped in `tokens/tailwind-mapping.md`.
+
+**State:** Zustand for client state (cart, theme, UI). TanStack Query for all server state. No `useState + useEffect` for data fetching.
+
+**API:** Axios base instance in `services/api.ts`. All queries via TanStack Query with explicit `queryKey` arrays. Loading, error, and empty states handled in every component.
+
+**Error handling:** Only at system boundaries (user input, API responses). `isActive === false` from backend is not an HTTP error — handle explicitly in component.
+
+**Accessibility:** Semantic HTML. Visible focus rings. `aria-disabled` for CTA buttons. HTML `disabled` for form inputs. `aria-busy` during loading. `prefers-reduced-motion` respected.
+
+**Testing:** Backend — Vitest integration tests (see `backend/tests/`). Frontend unit — Vitest + RTL. Frontend E2E / visual — Playwright. Never claim tests passed without running them.
+
+**Commits:** Conventional format. Each task creates one commit per prompt result.
+
+---
+
+## Context-Loading Rules
+
+Load only what the task requires. See `structure/ai/context-engineering.md` for full matrix.
+
+| Task | Load |
+|------|------|
+| Backend task | `plan_backend.md`, relevant `backend/src/` files and tests |
+| React component | Component spec from catalog + `semantic-tokens.md` + relevant theme token file |
+| Page implementation | Page spec + `approved-design-guidance` (page × theme) + `design-system.md` + relevant theme tokens |
+| Token change | `semantic-tokens.md` + affected theme file(s) only |
+| Responsive | `responsive-design.md` + component spec + page spec |
+| Visual review | `approved-design-guidance` (page × theme) + screenshot |
+| AI workflow | `plan_ai_workflow.md` + relevant `structure/ai/` docs |
+
+**Anti-pattern:** Loading all 9 approved-design-guidance files, all 5 catalog files, and all token files for a single-component task.
+
+---
+
+## Validation Rules
+
+- Run available validation commands and report actual output.
+- Backend tests: `cd backend && npm test` (Vitest integration tests against real DB via docker-compose).
+- Token resolver: `cd structure/design/tokens/validation && python3 token_resolver.py` — exits 0 means no fatal errors.
+- Contrast validator: `cd structure/design/tokens/validation && python3 validate_contrast.py pairs.json` — 67 PASS, 0 FAIL target.
+- Never claim tests passed without execution.
+- Do not claim full WCAG compliance. 7 IMPL_VERIFY pairs require browser-stage Playwright verification (Phase 3–6).
+
+---
+
+## AI Execution Records
+
+- Prompts are numbered globally (prompt01, prompt02, ...).
+- Results are saved as `result{NN}.md` in the same directory as the prompt.
+- Phase directories: `structure/steps/phase01-specification-ai-design/`, `structure/steps/phase02-ai_development_environment/`
+- Manual steps use `prompt{NN}_manualy.md` with no corresponding result file.
+- Human approvals are recorded in `prompt{NN}_human_approval.md`.
+- `structure/progress.md` is the master tracker — update it at the end of every task.
+- Always report blockers, assumptions, and actual test results. Never fabricate them.
+- Preserve all historical execution records. Do not rewrite `result*.md` files.
+
+---
+
+## Scope and Approval Boundaries
+
+- Do not modify files outside the task scope.
+- Do not introduce business functionality not approved in `structure/project.md`.
+- Do not install dependencies unless explicitly requested in the task.
+- Do not overwrite original Stitch HTML exports or screenshots.
+- Do not rewrite historical prompt or result files.
+- Do not fabricate human approval or test results.
+- Do not begin later phases automatically. Wait for explicit instruction.
+- Phase 2 Steps 24–30 require explicit instruction for each step.
