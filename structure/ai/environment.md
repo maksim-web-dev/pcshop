@@ -1,8 +1,8 @@
 # PCShop — AI Environment Inventory
 
-**Version:** 1.1 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Step 24)
-**Status:** Step 24 complete — Frontend Design plugin installed; Steps 25–30 pending
+**Version:** 1.2 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–25)
+**Status:** Steps 24–25 complete — Frontend Design plugin installed; Custom Design System Skill created; Steps 26–30 pending
 
 ---
 
@@ -34,6 +34,15 @@
 | File | Content |
 |------|---------|
 | `.claude/settings.local.json` | Enables `playwright` MCP server; allows `mcp__playwright__browser_resize` permission |
+| `.claude/settings.json` | Project-level plugin enablement: `enabledPlugins: {"frontend-design@claude-plugins-official": true}` |
+| `.claude/skills/design-system/SKILL.md` | Custom Design System Skill (project scope) — created Step 25 |
+| `.claude/skills/design-system/references/context-map.md` | Context selection matrix for the skill |
+| `.claude/skills/design-system/references/validation-workflow.md` | Validation execution guide |
+
+**Plugin configuration distinction:**
+- **Installation scope (user):** Plugin files live at `~/.claude/plugins/` — installed per user, not version-controlled.
+- **Project-level enablement:** `.claude/settings.json` with `enabledPlugins` controls which installed plugins are active for this project. This IS version-controlled.
+- These are independent mechanisms. Installation without project enablement does not auto-activate the plugin for all projects.
 
 No Claude Code hooks configured.
 
@@ -57,17 +66,16 @@ Smoke test: `structure/ai/skills/frontend-design-smoke-test.md`
 
 ### Custom Project Skills
 
-The following custom skills are planned. NOT installed yet.
+| Step | Skill | Location | Activation identifier | Status |
+|------|-------|----------|-----------------------|--------|
+| Step 25 | Design System Skill | `.claude/skills/design-system/SKILL.md` | `design-system:design-system` | **Created** (session reload required to discover) |
+| Step 26 | React Component Skill | `.claude/skills/react-component/SKILL.md` | `react-component:react-component` | Pending |
+| Step 27 | Visual Review Skill | `.claude/skills/visual-review/SKILL.md` | `visual-review:visual-review` | Pending |
 
-| Step | Skill | Location when created | Status |
-|------|-------|-----------------------|--------|
-| Step 25 | Design System Skill | `.claude/skills/design-system/SKILL.md` | Pending |
-| Step 26 | React Component Skill | `.claude/skills/react-component/SKILL.md` | Pending |
-| Step 27 | Visual Review Skill | `.claude/skills/visual-review/SKILL.md` | Pending |
+Skills are invoked via the `Skill` tool (`skill: "design-system:design-system"`) once discovered by Claude Code. Custom project skills appear in the session system-reminder after a session started from this project root (or session reload after creation).
 
-Do not create these skills until the corresponding step is explicitly instructed.
-
-Skills are invoked via the `Skill` tool or as slash commands once discovered by Claude Code.
+Documentation: `structure/ai/skills/design-system.md`
+Smoke test: `structure/ai/skills/design-system-smoke-test.md`
 
 ---
 
@@ -134,10 +142,11 @@ debt TD-04. Verification is scheduled for Step 29.
 |------|-------|
 | File | `structure/design/tokens/validation/token_resolver.py` |
 | Language | Python 3 (stdlib only, no external dependencies) |
-| Last run | 2026-12-02 (prompt22) |
-| Result | Exit 0 — 91/91 required tokens, 0 fatal errors |
-| Validates | 91 required semantic tokens across 3 themes; var() resolution chains; circular refs |
-| Technical debt | TD-01: validates by resolved hex value, not by token name. TD-02: component tokens not covered. |
+| Last run | 2026-12-02 (prompt25) |
+| Result | Exit 0 — 159 primitives, 91 required semantic, 11 component tokens, 0 fatal errors |
+| Validates | Required semantic tokens (91); var() resolution chains; circular refs; duplicate declarations; mandatory pair token-name synchronization |
+| TD-01 | **RESOLVED (Step 25)** — `validate_pairs_by_token_name()` runs by default; checks fg_token/bg_token against resolved values; fatal categories STALE_FG, STALE_BG, MISSING_TOKEN added |
+| TD-02 | **RESOLVED (Step 25)** — component-tokens.md `:root {}` block added; 11 component tokens now detected (was 0) |
 
 ### Contrast Validator
 
@@ -146,9 +155,20 @@ debt TD-04. Verification is scheduled for Step 29.
 | File | `structure/design/tokens/validation/validate_contrast.py` |
 | Language | Python 3 (stdlib only) |
 | Input | `structure/design/tokens/validation/pairs.json` (87 pairs) |
-| Last run | 2026-12-02 (prompt22) |
+| Last run | 2026-12-02 (prompt25) |
 | Result | 67 PASS, 0 FAIL, 13 ADVISORY_FAIL, 7 IMPL_VERIFY |
-| Coverage | Mandatory solid-color pairs only. Browser-dependent checks (gradients, overlays, shadows) are IMPL_VERIFY — not covered. |
+| Coverage | Mandatory solid-color pairs only. Browser-dependent checks (gradients, overlays, shadows) are IMPL_VERIFY — not covered (TD-03). |
+| Correct command | `python3 validate_contrast.py` (default) or `python3 validate_contrast.py --input pairs.json` |
+
+### Automated Validation Tests
+
+| Item | Value |
+|------|-------|
+| File | `structure/design/tokens/validation/test_validation.py` |
+| Framework | Python unittest |
+| Tests | 19 (created Step 25) |
+| Last run | 2026-12-02 — 19/19 PASS |
+| Coverage | Token resolution, error detection, component tokens, contrast calculation, pair validation, regression |
 
 ### Backend Tests
 

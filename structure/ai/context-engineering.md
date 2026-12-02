@@ -1,7 +1,7 @@
 # PCShop — Context Engineering Strategy
 
-**Version:** 1.1 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Step 24 — corrections applied)
+**Version:** 1.2 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–25)
 
 ---
 
@@ -295,19 +295,24 @@ Subagents are defined in Step 28.
 
 ---
 
-## 12. Skill Taxonomy Clarification (Step 24)
+## 12. Skill Taxonomy Clarification (Steps 24–25)
 
 The five planned skills in `plan_ai_workflow.md` are of different types:
 
 | Skill | Type | Location when installed | Step |
 |-------|------|------------------------|------|
-| Frontend Design Skill | External Anthropic plugin | `~/.claude/plugins/` (user scope) | 24 — INSTALLED |
-| Design System Skill | Custom project skill | `.claude/skills/design-system/SKILL.md` | 25 — Pending |
+| Frontend Design Skill | External Anthropic plugin | `~/.claude/plugins/` (user scope) | 24 — **INSTALLED** |
+| Design System Skill | Custom project skill | `.claude/skills/design-system/SKILL.md` | 25 — **CREATED** (session reload required to discover) |
 | React Component Skill | Custom project skill | `.claude/skills/react-component/SKILL.md` | 26 — Pending |
 | Visual Review Skill | Custom project skill | `.claude/skills/visual-review/SKILL.md` | 27 — Pending |
 | Implement Page Skill | Custom project skill | `.claude/skills/implement-page/SKILL.md` | future — Pending |
 
-Do NOT mark Steps 25–27 as complete or installed until they are explicitly created.
+**Validation availability for design-system skill:**
+- Token resolver: `python3 token_resolver.py` — exits 0, 11 component tokens (TD-02 resolved)
+- Contrast validator: `python3 validate_contrast.py` — 67 PASS, 0 FAIL
+- Automated tests: `python3 test_validation.py` — 19/19 PASS (created Step 25)
+
+Do NOT create Steps 26–27 until explicitly instructed.
 
 ---
 

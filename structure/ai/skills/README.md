@@ -1,7 +1,7 @@
 # PCShop — Claude Code Skills
 
-**Version:** 1.0 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Step 24)
+**Version:** 1.1 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 24–25)
 
 ---
 
@@ -27,14 +27,13 @@ Installed at user scope: `~/.claude/plugins/marketplaces/claude-plugins-official
 ### Custom Project Skills
 
 Repository-local skills created specifically for PCShop. Stored at `.claude/skills/` (project scope).
+Discovery requires a session started from this project root (or session reload after creation).
 
-None installed yet. Planned for Steps 25–27.
-
-| Skill | Planned step | Status |
-|-------|-------------|--------|
-| Design System Skill | Step 25 | Pending |
-| React Component Skill | Step 26 | Pending |
-| Visual Review Skill | Step 27 | Pending |
+| Skill | File | Step | Status |
+|-------|------|------|--------|
+| `design-system` | `.claude/skills/design-system/SKILL.md` | Step 25 | **Created** (session reload required to discover) |
+| React Component Skill | `.claude/skills/react-component/SKILL.md` | Step 26 | Pending |
+| Visual Review Skill | `.claude/skills/visual-review/SKILL.md` | Step 27 | Pending |
 
 ---
 
@@ -55,7 +54,8 @@ Each skill has its own documentation file in this directory:
 |------|---------|
 | `frontend-design.md` | Official Anthropic Frontend Design plugin: installation, compatibility, usage for PCShop |
 | `frontend-design-smoke-test.md` | Controlled smoke test: invocation, output, evaluation |
-| (future) `design-system.md` | Custom Design System Skill (Step 25) |
+| `design-system.md` | Custom Design System Skill: purpose, metadata, context strategy, validation, usage |
+| `design-system-smoke-test.md` | Custom skill smoke test: input, manual output, validation results, comparison |
 | (future) `react-component.md` | Custom React Component Skill (Step 26) |
 | (future) `visual-review.md` | Custom Visual Review Skill (Step 27) |
 
@@ -69,6 +69,9 @@ configuration files. The plugin registry lives under `~/.claude/plugins/`.
 **Version-controlled in this repository:**
 - This `structure/ai/skills/` documentation directory
 - `.claude/settings.local.json` (MCP configuration, permissions — no plugin entries)
+
+**Version-controlled custom skills:**
+- `.claude/skills/design-system/` — Custom Design System Skill (created Step 25)
 
 **NOT version-controlled:**
 - `~/.claude/plugins/` — user-specific plugin cache (machine-local)

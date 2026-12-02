@@ -34,7 +34,7 @@ interface ButtonProps {
 
 **Events:** `onClick` — bubbles to parent; suppressed when `disabled` or `loading`.
 
-**Shared behavior:** Focus ring on focus-visible. 44×44px minimum touch target (via padding). `aria-disabled` when disabled (not HTML disabled — keeps element focusable). Loading state shows Spinner and suppresses clicks.
+**Shared behavior:** Focus ring on focus-visible. 44×44px minimum touch target (via padding). Disabled and loading states use `aria-disabled="true"` to retain focusability (intentional for CTA buttons). `aria-disabled` alone does NOT prevent activation — pointer events and keyboard handlers must also be suppressed. Loading state shows Spinner, suppresses clicks, and prevents duplicate submission.
 
 ### Visual Variants
 
@@ -76,10 +76,10 @@ No structural layout change. Touch targets are 44×44px minimum on all viewports
 ### Accessibility
 
 - `role="button"` (implicit for `<button>`)
-- `aria-disabled="true"` when disabled (not HTML `disabled`)
-- `aria-busy="true"` when loading
-- Keyboard: `Space` and `Enter` activate
-- Loading: `aria-label` or visually hidden "Loading" text for screen readers
+- `aria-disabled="true"` when disabled — retains focus; suppresses pointer and keyboard activation in component logic
+- `aria-busy="true"` when loading — prevents duplicate submission; `aria-disabled` also set during loading
+- Keyboard: `Space` and `Enter` activate; both must be blocked when disabled or loading
+- Loading: meaningful text ("Loading…" or similar) for screen readers via visually hidden span or `aria-label` update
 
 ### Dependencies: Spinner (loading state)
 

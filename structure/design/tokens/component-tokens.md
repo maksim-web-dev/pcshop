@@ -14,6 +14,28 @@ Do not encode business logic into visual tokens.
 
 ---
 
+## Canonical Defaults
+
+All component tokens declare a shared default in `:root`. Per-section `[data-theme]` overrides are documented in each section below and applied at runtime via CSS specificity.
+
+```css
+:root {
+  --header-height-mobile: 56px;
+  --header-height-desktop: 64px;
+  --hero-min-height-desktop: 420px;
+  --hero-min-height-mobile: 320px;
+  --product-card-image-aspect: 4/3;
+  --product-card-min-height: auto;
+  --filter-panel-width: 260px;
+  --gallery-image-aspect: 1/1;
+  --gallery-thumbnail-size: 72px;
+  --dialog-max-width: 480px;
+  --drawer-max-width-tablet: 400px;
+}
+```
+
+---
+
 ## 1. Header
 
 | Token | Value (default) | Rationale |
@@ -133,6 +155,7 @@ The following were considered and **rejected**:
 | `--hero-min-height-desktop` | Component | Yes (via override) | |
 | `--hero-min-height-mobile` | Component | Yes (single value) | |
 | `--product-card-image-aspect` | Component | Yes (single value) | |
+| `--product-card-min-height` | Component | Yes (single value) | `auto` — content-driven |
 | `--filter-panel-width` | Component | Yes (via override) | |
 | `--gallery-image-aspect` | Component | Yes (single value) | |
 | `--gallery-thumbnail-size` | Component | Yes (single value) | |

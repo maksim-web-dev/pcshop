@@ -9,11 +9,13 @@ Detects:
 - Duplicate declarations in the same scope
 - Missing required semantic tokens
 - Invalid hex color values
-- Stale pairs.json validation inputs
+- Stale pairs.json inputs (token-name mismatch, missing token reference)
 
 Usage:
-  python3 token_resolver.py [--report] [--check-stale]
+  python3 token_resolver.py [--report] [--counts]
   python3 token_resolver.py --help
+
+Pair validation (pairs.json) runs by default for all mandatory pairs.
 """
 
 import re
@@ -357,13 +359,11 @@ def check_stale_pairs(
     scopes: dict[str, dict[str, str]],
 ) -> list[str]:
     """
-    For each pair in pairs.json, resolve the fg/bg values from actual token
-    declarations and compare them to the hardcoded hex values.
-    Reports STALE if the hardcoded hex does not match the resolved token value.
+    Superseded by validate_pairs_by_token_name(). Retained for reference only.
 
-    Note: pairs.json uses hardcoded hex values directly, so we can only check
-    if those values exist in the resolved theme tokens. This reports cases where
-    a corrected token no longer matches what pairs.json expects.
+    Original approach: checks whether pair fg/bg hex values exist ANYWHERE in
+    resolved theme tokens. Does not verify by token name — may miss renames and
+    accept accidental hex collisions. Use validate_pairs_by_token_name() instead.
     """
     errors = []
     resolved_themes: dict[str, dict[str, str]] = {}
@@ -399,6 +399,76 @@ def check_stale_pairs(
     return errors
 
 
+def validate_pairs_by_token_name(
+    pairs_data: dict,
+    scopes: dict[str, dict[str, str]],
+) -> tuple[list[str], list[str]]:
+    """
+    Validate mandatory pairs.json entries against resolved token values by name.
+    Returns (errors, warnings).
+
+    For each mandatory pair with fg_token / bg_token defined:
+    - Resolves the named token in the pair's declared theme
+    - Compares the resolved hex value to the stored fg / bg hex
+
+    Fatal errors: STALE_FG, STALE_BG, MISSING_TOKEN
+    Warnings:     NO_TOKEN_REF (mandatory pair missing a token reference)
+    """
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    resolved_themes: dict[str, dict[str, str]] = {}
+    for theme in ("premium", "gaming", "professional"):
+        resolved_themes[theme], _ = resolve_theme(theme, scopes)
+
+    for pair in pairs_data.get("pairs", []):
+        if not pair.get("mandatory"):
+            continue
+        if pair.get("skip_reason"):
+            continue
+
+        pid = pair.get("id", "?")
+        theme = pair.get("theme", "")
+        fg_token = pair.get("fg_token")
+        bg_token = pair.get("bg_token")
+        fg_hex = pair.get("fg", "").upper().strip()
+        bg_hex = pair.get("bg", "").upper().strip()
+
+        if theme not in resolved_themes:
+            warnings.append(
+                f"UNKNOWN_THEME [{pid}]: theme '{theme}' not in resolved themes"
+            )
+            continue
+
+        resolved = resolved_themes[theme]
+
+        for field, token_name, expected_hex in [
+            ("fg", fg_token, fg_hex),
+            ("bg", bg_token, bg_hex),
+        ]:
+            if token_name:
+                actual = resolved.get(token_name)
+                if actual is None:
+                    errors.append(
+                        f"MISSING_TOKEN [{theme}/{pid}]: {field}_token '{token_name}'"
+                        f" not found in resolved {theme} tokens"
+                    )
+                else:
+                    actual_upper = actual.upper().strip()
+                    if actual_upper != expected_hex:
+                        errors.append(
+                            f"STALE_{field.upper()} [{theme}/{pid}]: '{token_name}'"
+                            f" resolves to {actual_upper!r},"
+                            f" pair expects {expected_hex!r}"
+                        )
+            else:
+                warnings.append(
+                    f"NO_TOKEN_REF [{theme}/{pid}]: mandatory pair has no {field}_token"
+                )
+
+    return errors, warnings
+
+
 # ---------------------------------------------------------------------------
 # Count tokens
 # ---------------------------------------------------------------------------
@@ -430,7 +500,6 @@ def main():
     import argparse
     parser = argparse.ArgumentParser(description="PCShop token resolver and validator")
     parser.add_argument("--report", action="store_true", help="Print full resolved token report")
-    parser.add_argument("--check-stale", action="store_true", help="Check pairs.json against resolved values")
     parser.add_argument("--counts", action="store_true", help="Print token counts")
     args = parser.parse_args()
 
@@ -480,25 +549,30 @@ def main():
     print(f"  Gaming override tokens:    {counts['gaming_overrides']}")
     print(f"  Component tokens:          {counts['component_tokens']}")
 
-    # 4. Stale pairs check
-    if args.check_stale:
-        if PAIRS_FILE.exists():
-            pairs_data = json.loads(PAIRS_FILE.read_text(encoding="utf-8"))
-            stale_errors = check_stale_pairs(pairs_data, scopes)
-            all_validation_errors.extend(stale_errors)
-            if stale_errors:
-                print(f"\n[STALE PAIRS] {len(stale_errors)} issue(s):")
-                for e in stale_errors:
-                    print(f"  {e}")
-            else:
-                print("\n[STALE PAIRS] All mandatory pair hex values confirmed in resolved tokens.")
+    # 4. Validate mandatory pairs by token name (runs by default)
+    if PAIRS_FILE.exists():
+        pairs_data = json.loads(PAIRS_FILE.read_text(encoding="utf-8"))
+        pair_errors, pair_warnings = validate_pairs_by_token_name(pairs_data, scopes)
+        all_validation_errors.extend(pair_errors)
+        all_validation_errors.extend(pair_warnings)
+        if pair_errors:
+            print(f"\n[PAIR VALIDATION] {len(pair_errors)} error(s):")
+            for e in pair_errors:
+                print(f"  {e}")
+        elif pair_warnings:
+            print(f"\n[PAIR VALIDATION] {len(pair_warnings)} warning(s):")
+            for w in pair_warnings:
+                print(f"  {w}")
         else:
-            print(f"\n[STALE PAIRS] pairs.json not found at {PAIRS_FILE}")
+            print("\n[PAIR VALIDATION] All mandatory pair tokens resolve correctly.")
+    else:
+        all_validation_errors.append(f"FILE_MISSING: {PAIRS_FILE}")
+        print(f"\n[PAIR VALIDATION] pairs.json not found at {PAIRS_FILE}")
 
     # 5. Summary
     fatal_categories = {
         "CIRCULAR_REFERENCE", "UNDEFINED", "MISSING_REQUIRED",
-        "INVALID_HEX", "FILE_MISSING",
+        "INVALID_HEX", "FILE_MISSING", "STALE_FG", "STALE_BG", "MISSING_TOKEN",
     }
     fatal_errors   = [e for e in all_validation_errors if any(c in e for c in fatal_categories)]
     warning_errors = [e for e in all_validation_errors if e not in fatal_errors]

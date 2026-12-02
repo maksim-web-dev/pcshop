@@ -1,7 +1,7 @@
 # PCShop — Technical Debt Register
 
-**Version:** 1.0 (2026-12-02)
-**Phase:** 2 — AI Development Environment (Step 23)
+**Version:** 1.1 (2026-12-02)
+**Phase:** 2 — AI Development Environment (Steps 23–25)
 
 ---
 
@@ -10,43 +10,46 @@
 **Recorded:** 2026-12-02 (Phase 1 approval, acknowledged in prompt22_human_approval.md)
 **Severity:** Medium
 **Target:** Step 25 — Custom Design System Skill
-**Status:** Open
+**Status:** ✅ **RESOLVED** — 2026-12-02 (Step 25)
 
 ### Description
 
-The contrast validator (`validate_contrast.py`) uses hardcoded HEX values in `pairs.json`.
-The token resolver's stale-pairs check verifies that a hex value exists among resolved tokens,
-but does not guarantee it belongs to the intended semantic token.
+Previously: the token resolver's stale-pairs check verified only that a hex value existed
+anywhere among resolved tokens — not that it belonged to the specific intended semantic token.
 
-**Example:** If `--color-text-muted` is `#5C5C5C` and `--color-text-secondary` happens to also
-be `#5C5C5C`, a pair that specifies `#5C5C5C` for `--color-text-muted` would pass the stale
-check even if someone accidentally changed `--color-text-muted` to `#5C5C5C` from a different
-semantic role.
+### Changes Made (Step 25)
 
-### Current behavior
+**`pairs.json`:**
+- Added `fg_token` and `bg_token` fields to all 65 mandatory pairs.
+- Non-mandatory and IMPL_VERIFY pairs left unchanged.
+
+**`token_resolver.py`:**
+- Added `validate_pairs_by_token_name()` function (replaces hex-existence approach).
+  - Resolves each fg_token / bg_token by name in the pair's theme.
+  - Compares resolved hex to stored pair hex.
+  - Reports STALE_FG / STALE_BG / MISSING_TOKEN as fatal errors.
+  - Reports NO_TOKEN_REF as warning for mandatory pairs without token refs.
+- Runs by default on every invocation (not behind `--check-stale` flag).
+- Fatal categories extended: STALE_FG, STALE_BG, MISSING_TOKEN.
+- Old `check_stale_pairs()` retained for reference with deprecation note.
+- Removed `--check-stale` CLI flag (validation is now unconditional).
+
+### Validation Result (Step 25)
 
 ```
-pairs.json entry:
-{ "fg": "#5C5C5C", "bg": "#FAFAF8", "mandatory": true, "id": "premium-text-muted-corrected-on-page" }
-
-token_resolver.py check:
-Verifies that "#5C5C5C" appears as a resolved value in the premium theme — not that it
-specifically belongs to --color-text-muted.
+[PAIR VALIDATION] All mandatory pair tokens resolve correctly.
+[VALIDATION SUMMARY] Total issues: 0, Fatal: 0, Warnings: 0
+Result: PASS — Exit 0
 ```
 
-### Required improvement
+### Acceptance Criteria
 
-- Each mandatory pair should specify foreground and background by token name, not hex.
-- The resolver should resolve `token_name → hex`, then validate the hex against the pair.
-- Historical/pre-correction comparisons should be clearly separated from current mandatory checks.
-- Mandatory checks must run by default and fail on stale or missing token references.
-- Exit code must reflect whether mandatory checks passed.
-
-### Dependencies
-
-- Requires updating `pairs.json` schema (add `fg_token`, `bg_token` fields)
-- Requires updating `token_resolver.py` validation logic
-- Must not break existing ADVISORY_FAIL and IMPL_VERIFY pair records
+✅ Mandatory pairs checked by token name, not hex existence  
+✅ STALE_FG / STALE_BG / MISSING_TOKEN are fatal (exit 1)  
+✅ Checks run by default  
+✅ Exit code reflects mandatory check result  
+✅ ADVISORY_FAIL and IMPL_VERIFY pairs unaffected  
+✅ 19 automated tests cover all error categories  
 
 ---
 
@@ -55,36 +58,41 @@ specifically belongs to --color-text-muted.
 **Recorded:** 2026-12-02 (Phase 1 approval, acknowledged in prompt22_human_approval.md)
 **Severity:** Low
 **Target:** Step 25 — Custom Design System Skill
-**Status:** Open
+**Status:** ✅ **RESOLVED** — 2026-12-02 (Step 25)
 
 ### Description
 
-The token resolver reports `Component tokens: 0` even though approximately 10 component tokens
-are defined in `structure/design/tokens/component-tokens.md` as markdown tables (not CSS blocks).
+Previously: the resolver reported `Component tokens: 0` because the component token defaults were
+only in markdown tables, not in a parseable CSS block.
 
-The resolver only parses CSS code blocks (````css` fences). Component tokens in table format
-are not parsed.
+### Changes Made (Step 25)
 
-### Current behavior
+**`component-tokens.md`:**
+- Added a "Canonical Defaults" section with a `:root {}` CSS block containing all 11 default component token values.
+- The existing `[data-theme="..."]` per-section override blocks are preserved as documentation.
+- Added `--product-card-min-height` to the validation table (was missing despite being defined in section 3).
+
+**Root cause:** The parser only matches `--token: value;` lines. The `[data-theme="..."] { }` inline format was not parseable. The `:root {}` block uses the standard multi-line format.
+
+### Validation Result (Step 25)
 
 ```
 token_resolver.py output:
-Component tokens:          0
+Component tokens:          11
 ```
 
-Expected: `Component tokens: ~10`
+11 component tokens: `--header-height-mobile`, `--header-height-desktop`,
+`--hero-min-height-desktop`, `--hero-min-height-mobile`, `--product-card-image-aspect`,
+`--product-card-min-height`, `--filter-panel-width`, `--gallery-image-aspect`,
+`--gallery-thumbnail-size`, `--dialog-max-width`, `--drawer-max-width-tablet`
 
-### Required improvement
+### Acceptance Criteria
 
-- Parse component token tables from `component-tokens.md`.
-- Validate that all component tokens reference only defined semantic tokens (no raw hex values).
-- Validate that component tokens are covered in all 3 themes if theme-specific overrides exist.
-- Report exact component token inventory.
-
-### Dependencies
-
-- Requires parsing table-format token definitions (not just CSS blocks)
-- Requires defining what "valid" means for component tokens (semantic token reference vs. raw value)
+✅ Token resolver reports 11 component tokens (was 0)  
+✅ All 11 expected tokens found in the `:root {}` block  
+✅ Validation table in component-tokens.md now has 11 entries  
+✅ Existing approved values preserved unchanged  
+✅ Test case 09 (test_validation.py) verifies exactly 11 tokens
 
 ---
 
@@ -185,4 +193,7 @@ before implementing `ProductPrice` component. Record the decision in `structure/
 
 ## Resolved Items
 
-None yet.
+| ID | Description | Resolved in | Date |
+|----|-------------|-------------|------|
+| TD-01 | Exact token reference validation — mandatory pair validation by token name | Step 25 | 2026-12-02 |
+| TD-02 | Component token validation — 11 tokens now detected (was 0) | Step 25 | 2026-12-02 |

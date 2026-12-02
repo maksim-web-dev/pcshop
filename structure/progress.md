@@ -33,6 +33,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Task 1.12 | prompt22 | Final design review: §3 muted text, §4 interactive borders, §5 pricing features removed, §6 disabled docs, §7 token resolver, §8 expanded validation (87 pairs, 67 PASS, 0 FAIL), §9 catalog consistency, §10 arch decisions, §11–12 baseline+review docs, §13 Phase 2 sequence, §14 approval form | **Completed** |
 | Task 2.1 | prompt23 | CLAUDE.md and Context Engineering: root CLAUDE.md (159 lines), context-engineering.md (task-to-context matrix), environment.md (AI inventory), technical-debt.md (TD-01–TD-05) | **Completed** |
 | Task 2.2 | prompt24 | Anthropic Frontend Design Skill: plugin installed (user scope), SKILL.md inspected, skill activated (confirmed), smoke test executed, compatibility analysis, 3 skill docs + context-engineering corrections + environment update | **Completed** |
+| Task 2.3 | prompt25 | Custom Design System Skill + Deterministic Token Validation: TD-01 resolved (token-name pair validation), TD-02 resolved (11 component tokens), 19 automated tests, CLAUDE.md corrected (5 issues), Button spec updated, `.claude/skills/design-system/SKILL.md` created, 2 reference docs, 2 skill docs, all tracking files updated | **Completed** |
 
 ### Task 1.2 — Review Findings Addressed (in Task 1.3)
 
@@ -80,7 +81,7 @@ Prompt numbers (prompt01, prompt02, ...) are independent of Design Step numbers 
 | Phase | Description | Status |
 |-------|-------------|--------|
 | Roadmap Phase 1 | Specification & AI Design | **Closed** — Phase 1 approved 2026-12-02; all 12 steps complete |
-| Roadmap Phase 2 | AI Development Environment | **In progress** — Steps 23–24 complete; Frontend Design plugin installed; custom skills pending (Steps 25–27) |
+| Roadmap Phase 2 | AI Development Environment | **In progress** — Steps 23–25 complete; Frontend Design plugin installed; Custom Design System Skill created; Steps 26–30 pending |
 | Roadmap Phase 3 | Frontend Foundation | Pending |
 | Roadmap Phase 4 | Shared UI Components | Pending |
 | Roadmap Phase 5 | Page Development using AI Agents | Pending |

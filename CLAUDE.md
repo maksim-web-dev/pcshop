@@ -72,7 +72,7 @@ Do not copy Stitch HTML into React components. Do not modify original Stitch exp
 ## Core Architectural Rules
 
 - One codebase, three themes. No `ProductCard.gaming.tsx` without a confirmed structural need.
-- All theme differences are expressed as CSS custom property values. No conditional JSX for theme-visual differences.
+- Prefer CSS custom property tokens for theme differences. Structural JSX variants are allowed only when layout or presentation cannot be achieved with CSS tokens alone (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`). Shared business logic, state, and component contracts must never be duplicated across themes.
 - Theme switching must not reset cart, clear filters, trigger re-fetches, or navigate away.
 - Backend data is authoritative at runtime. Never invent API fields not in `structure/project.md`.
 - Use only endpoints that exist in the implemented backend. Do not invent new routes.
@@ -98,11 +98,15 @@ Do not copy Stitch HTML into React components. Do not modify original Stitch exp
 
 **Error handling:** Only at system boundaries (user input, API responses). `isActive === false` from backend is not an HTTP error — handle explicitly in component.
 
-**Accessibility:** Semantic HTML. Visible focus rings. `aria-disabled` for CTA buttons. HTML `disabled` for form inputs. `aria-busy` during loading. `prefers-reduced-motion` respected.
+**Accessibility:** Semantic HTML. Visible focus rings. `aria-busy` during loading. `prefers-reduced-motion` respected.
+- Use native `disabled` attribute for interactive controls (inputs, selects) where the element should not receive focus.
+- Use `aria-disabled="true"` only where retaining keyboard focus is intentional (e.g., CTA buttons in loading state). `aria-disabled` alone does NOT prevent click or keyboard activation — also suppress pointer events and keyboard handlers when using it.
+- Prevent duplicate form submission during loading regardless of disabled mechanism.
+- Preserve accessible names (button label text) and provide meaningful `aria-label` or `aria-live` announcements for loading state.
 
 **Testing:** Backend — Vitest integration tests (see `backend/tests/`). Frontend unit — Vitest + RTL. Frontend E2E / visual — Playwright. Never claim tests passed without running them.
 
-**Commits:** Conventional format. Each task creates one commit per prompt result.
+**Commits:** Conventional format. Create commits only when explicitly requested by the project owner.
 
 ---
 
@@ -129,7 +133,7 @@ Load only what the task requires. See `structure/ai/context-engineering.md` for 
 - Run available validation commands and report actual output.
 - Backend tests: `cd backend && npm test` (Vitest integration tests against real DB via docker-compose).
 - Token resolver: `cd structure/design/tokens/validation && python3 token_resolver.py` — exits 0 means no fatal errors.
-- Contrast validator: `cd structure/design/tokens/validation && python3 validate_contrast.py pairs.json` — 67 PASS, 0 FAIL target.
+- Contrast validator: `cd structure/design/tokens/validation && python3 validate_contrast.py` — no mandatory FAIL is the target. Advisory failures (non-mandatory pairs) are documented restrictions, not blockers.
 - Never claim tests passed without execution.
 - Do not claim full WCAG compliance. 7 IMPL_VERIFY pairs require browser-stage Playwright verification (Phase 3–6).
 
@@ -140,7 +144,7 @@ Load only what the task requires. See `structure/ai/context-engineering.md` for 
 - Prompts are numbered globally (prompt01, prompt02, ...).
 - Results are saved as `result{NN}.md` in the same directory as the prompt.
 - Phase directories: `structure/steps/phase01-specification-ai-design/`, `structure/steps/phase02-ai_development_environment/`
-- Manual steps use `prompt{NN}_manualy.md` with no corresponding result file.
+- Manual steps use `prompt{NN}_manualy.md` and may have a corresponding `result{NN}.md` if AI execution follows the manual action.
 - Human approvals are recorded in `prompt{NN}_human_approval.md`.
 - `structure/progress.md` is the master tracker — update it at the end of every task.
 - Always report blockers, assumptions, and actual test results. Never fabricate them.

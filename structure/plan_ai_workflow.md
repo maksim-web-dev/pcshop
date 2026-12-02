@@ -300,7 +300,7 @@ proceeds past these gates without explicit human sign-off.
 |------|--------|-------------|--------|
 | Step 23 | prompt23 | CLAUDE.md and Context Engineering — author the project-root CLAUDE.md, define per-task context-loading rules | **Done** (2026-12-02) |
 | Step 24 | prompt24 | Anthropic Frontend Design Skill — install and evaluate the frontend design skill | **Done** (2026-12-02) |
-| Step 25 | prompt25 | Custom Design System Skill — configure the design system skill | Pending |
+| Step 25 | prompt25 | Custom Design System Skill — configure the design system skill | **Done** (2026-12-02) |
 | Step 26 | prompt26 | Custom React Component Skill — configure the React component skill | Pending |
 | Step 27 | prompt27 | Custom Visual Review Skill — configure the visual review skill | Pending |
 | Step 28 | prompt28 | Custom Subagents — configure UI Designer, Design System Architect, Frontend Architect, Frontend Developer, Code Reviewer, QA Engineer agents | Pending |
@@ -310,7 +310,7 @@ proceeds past these gates without explicit human sign-off.
 **Prerequisites:** Phase 1 must be fully closed (prompt22 human approval received) before Phase 2 begins.
 
 **Phase 1 status:** Closed 2026-12-02 — human approval received.
-**Phase 2 status:** In progress — Steps 23–24 complete.
+**Phase 2 status:** In progress — Steps 23–25 complete.
 
 ---
 

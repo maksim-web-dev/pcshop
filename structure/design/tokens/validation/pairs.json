@@ -15,7 +15,9 @@
       "bg": "#FAFAF8",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-primary",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "premium-text-secondary-on-page",
@@ -25,7 +27,9 @@
       "bg": "#FAFAF8",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-secondary",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "premium-text-muted-on-page",
@@ -36,7 +40,7 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": false,
-      "note": "Decoration only — must not be used for readable text"
+      "note": "Decoration only \u2014 must not be used for readable text"
     },
     {
       "id": "premium-text-primary-on-card",
@@ -46,7 +50,9 @@
       "bg": "#FFFFFF",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-primary",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "premium-text-secondary-on-card",
@@ -56,7 +62,9 @@
       "bg": "#FFFFFF",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-secondary",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "premium-action-fg-on-primary",
@@ -66,7 +74,9 @@
       "bg": "#1A1A1A",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-primary-fg",
+      "bg_token": "--color-action-primary-bg"
     },
     {
       "id": "premium-action-fg-on-hover",
@@ -76,7 +86,9 @@
       "bg": "#333333",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-primary-fg",
+      "bg_token": "--color-action-primary-hover"
     },
     {
       "id": "premium-status-success-on-card",
@@ -86,7 +98,9 @@
       "bg": "#FFFFFF",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-success-fg",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "premium-status-error-on-card",
@@ -96,7 +110,9 @@
       "bg": "#FFFFFF",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-error-fg",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "premium-footer-text-on-footer",
@@ -106,7 +122,9 @@
       "bg": "#1A1A1A",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-footer",
+      "bg_token": "--color-bg-footer"
     },
     {
       "id": "premium-footer-muted-on-footer",
@@ -116,7 +134,9 @@
       "bg": "#1A1A1A",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-footer-muted",
+      "bg_token": "--color-bg-footer"
     },
     {
       "id": "premium-focus-on-page",
@@ -126,7 +146,9 @@
       "bg": "#FAFAF8",
       "threshold": 3.0,
       "text_size": "non-text",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-focus-ring",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "premium-border-card-on-page",
@@ -147,7 +169,9 @@
       "bg": "#0A0A0F",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-primary",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "gaming-text-primary-on-card",
@@ -157,7 +181,9 @@
       "bg": "#16161E",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-primary",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "gaming-text-secondary-on-page",
@@ -167,7 +193,9 @@
       "bg": "#0A0A0F",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-secondary",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "gaming-text-muted-orig-on-page",
@@ -178,7 +206,7 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": false,
-      "note": "Original value — checking if it passes"
+      "note": "Original value \u2014 checking if it passes"
     },
     {
       "id": "gaming-text-muted-corrected-on-page",
@@ -189,7 +217,9 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": true,
-      "note": "Proposed correction per prompt21"
+      "note": "Proposed correction per prompt21",
+      "fg_token": "--color-text-muted",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "gaming-text-muted-corrected-on-card",
@@ -199,7 +229,9 @@
       "bg": "#16161E",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-muted",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "gaming-cta-orig-on-purple",
@@ -210,7 +242,7 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": false,
-      "note": "Original — fails 4.5:1 normal text"
+      "note": "Original \u2014 fails 4.5:1 normal text"
     },
     {
       "id": "gaming-cta-corrected-on-purple",
@@ -221,7 +253,9 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": true,
-      "note": "Proposed correction: use #7C3AED as CTA light end"
+      "note": "Proposed correction: use #7C3AED as CTA light end",
+      "fg_token": "--color-action-primary-fg",
+      "bg_token": "--color-action-primary-bg"
     },
     {
       "id": "gaming-cta-on-dark-end",
@@ -231,7 +265,9 @@
       "bg": "#3B0764",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-primary-fg",
+      "bg_token": "--color-action-primary-bg-end"
     },
     {
       "id": "gaming-cta-hover",
@@ -241,7 +277,9 @@
       "bg": "#6D28D9",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-primary-fg",
+      "bg_token": "--color-action-primary-hover"
     },
     {
       "id": "gaming-cyan-on-page",
@@ -251,7 +289,9 @@
       "bg": "#0A0A0F",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-secondary-fg",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "gaming-cyan-on-card",
@@ -261,7 +301,9 @@
       "bg": "#16161E",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-secondary-fg",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "gaming-status-error-on-page",
@@ -271,7 +313,9 @@
       "bg": "#0A0A0F",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-error-fg",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "gaming-status-warning-on-page",
@@ -281,7 +325,9 @@
       "bg": "#0A0A0F",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-warning-fg",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "gaming-footer-text-on-footer",
@@ -291,7 +337,9 @@
       "bg": "#0A0A0F",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-footer",
+      "bg_token": "--color-bg-footer"
     },
     {
       "id": "gaming-footer-muted-orig-on-footer",
@@ -302,7 +350,7 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": false,
-      "note": "Original — checking against footer bg"
+      "note": "Original \u2014 checking against footer bg"
     },
     {
       "id": "gaming-focus-on-page",
@@ -312,7 +360,9 @@
       "bg": "#0A0A0F",
       "threshold": 3.0,
       "text_size": "non-text",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-focus-ring",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "professional-text-primary-on-page",
@@ -322,7 +372,9 @@
       "bg": "#F9FAFB",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-primary",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "professional-text-secondary-on-page",
@@ -332,7 +384,9 @@
       "bg": "#F9FAFB",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-secondary",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "professional-text-muted-on-page",
@@ -343,7 +397,7 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": false,
-      "note": "Marginal on page bg — check precise value"
+      "note": "Marginal on page bg \u2014 check precise value"
     },
     {
       "id": "professional-text-muted-on-secondary",
@@ -376,7 +430,9 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": true,
-      "note": "Proposed correction per prompt21"
+      "note": "Proposed correction per prompt21",
+      "fg_token": "--color-text-muted",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "professional-text-muted-corrected-on-secondary",
@@ -386,7 +442,9 @@
       "bg": "#F3F4F6",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-muted",
+      "bg_token": "--color-bg-secondary"
     },
     {
       "id": "professional-text-muted-corrected-on-card",
@@ -396,7 +454,9 @@
       "bg": "#FFFFFF",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-muted",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "professional-action-fg-on-primary",
@@ -406,7 +466,9 @@
       "bg": "#2563EB",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-primary-fg",
+      "bg_token": "--color-action-primary-bg"
     },
     {
       "id": "professional-action-fg-on-hover",
@@ -416,7 +478,9 @@
       "bg": "#1D4ED8",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-primary-fg",
+      "bg_token": "--color-action-primary-hover"
     },
     {
       "id": "professional-link-on-page",
@@ -426,7 +490,9 @@
       "bg": "#F9FAFB",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-link",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "professional-link-on-card",
@@ -436,7 +502,9 @@
       "bg": "#FFFFFF",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-link",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "professional-status-instock-orig-on-card",
@@ -447,7 +515,7 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": false,
-      "note": "Original — expected to fail"
+      "note": "Original \u2014 expected to fail"
     },
     {
       "id": "professional-status-instock-corrected-on-card",
@@ -458,7 +526,9 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": true,
-      "note": "Corrected per prompt20"
+      "note": "Corrected per prompt20",
+      "fg_token": "--color-status-instock-fg",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "professional-status-outofstock-on-card",
@@ -468,7 +538,9 @@
       "bg": "#FFFFFF",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-outofstock-fg",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "professional-footer-text-on-footer",
@@ -478,7 +550,9 @@
       "bg": "#111827",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-footer",
+      "bg_token": "--color-bg-footer"
     },
     {
       "id": "professional-footer-muted-orig-on-footer",
@@ -489,7 +563,7 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": false,
-      "note": "Original — checking against dark footer"
+      "note": "Original \u2014 checking against dark footer"
     },
     {
       "id": "professional-footer-muted-corrected-on-footer",
@@ -500,7 +574,9 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": true,
-      "note": "Proposed correction per prompt21"
+      "note": "Proposed correction per prompt21",
+      "fg_token": "--color-text-footer-muted",
+      "bg_token": "--color-bg-footer"
     },
     {
       "id": "professional-focus-on-page",
@@ -510,7 +586,9 @@
       "bg": "#F9FAFB",
       "threshold": 3.0,
       "text_size": "non-text",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-focus-ring",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "professional-border-card-on-card",
@@ -554,7 +632,9 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": true,
-      "note": "Reference value from prompt21: expected ~10.93:1"
+      "note": "Reference value from prompt21: expected ~10.93:1",
+      "fg_token": "--color-text-link",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "independently-identified-4",
@@ -565,7 +645,9 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": true,
-      "note": "Reference value from prompt21: expected ~15.94:1"
+      "note": "Reference value from prompt21: expected ~15.94:1",
+      "fg_token": "--color-text-primary",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "independently-identified-5",
@@ -589,8 +671,6 @@
       "mandatory": false,
       "note": "Reference value from prompt21: expected ~4.39:1"
     },
-
-
     {
       "id": "premium-text-muted-corrected-on-page",
       "theme": "premium",
@@ -600,7 +680,9 @@
       "threshold": 4.5,
       "text_size": "normal",
       "mandatory": true,
-      "note": "Corrected per prompt22 §3 — was #9E9E9E = 2.56:1 (decoration only)"
+      "note": "Corrected per prompt22 \u00a73 \u2014 was #9E9E9E = 2.56:1 (decoration only)",
+      "fg_token": "--color-text-muted",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "premium-text-muted-corrected-on-card",
@@ -610,9 +692,10 @@
       "bg": "#FFFFFF",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-muted",
+      "bg_token": "--color-bg-card"
     },
-
     {
       "id": "premium-border-interactive-on-input",
       "theme": "premium",
@@ -622,7 +705,9 @@
       "threshold": 3.0,
       "text_size": "non-text",
       "mandatory": true,
-      "note": "WCAG 1.4.11 — input default border must be ≥3:1 on adjacent surface"
+      "note": "WCAG 1.4.11 \u2014 input default border must be \u22653:1 on adjacent surface",
+      "fg_token": "--color-border-interactive",
+      "bg_token": "--color-bg-input"
     },
     {
       "id": "gaming-border-interactive-on-input",
@@ -633,7 +718,9 @@
       "threshold": 3.0,
       "text_size": "non-text",
       "mandatory": true,
-      "note": "WCAG 1.4.11 — corrected from #3A3A5C = 1.53:1"
+      "note": "WCAG 1.4.11 \u2014 corrected from #3A3A5C = 1.53:1",
+      "fg_token": "--color-border-interactive",
+      "bg_token": "--color-bg-input"
     },
     {
       "id": "professional-border-interactive-on-input",
@@ -644,9 +731,10 @@
       "threshold": 3.0,
       "text_size": "non-text",
       "mandatory": true,
-      "note": "WCAG 1.4.11 — corrected from #9CA3AF = 2.54:1"
+      "note": "WCAG 1.4.11 \u2014 corrected from #9CA3AF = 2.54:1",
+      "fg_token": "--color-border-interactive",
+      "bg_token": "--color-bg-input"
     },
-
     {
       "id": "premium-action-fg-on-active",
       "theme": "premium",
@@ -655,7 +743,9 @@
       "bg": "#000000",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-primary-fg",
+      "bg_token": "--color-action-primary-active"
     },
     {
       "id": "gaming-action-fg-on-active",
@@ -665,7 +755,9 @@
       "bg": "#5B21B6",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-primary-fg",
+      "bg_token": "--color-action-primary-active"
     },
     {
       "id": "professional-action-fg-on-active",
@@ -675,9 +767,10 @@
       "bg": "#1E40AF",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-primary-fg",
+      "bg_token": "--color-action-primary-active"
     },
-
     {
       "id": "premium-secondary-fg-on-page",
       "theme": "premium",
@@ -686,7 +779,9 @@
       "bg": "#FAFAF8",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-secondary-fg",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "gaming-secondary-fg-on-page",
@@ -696,7 +791,9 @@
       "bg": "#0A0A0F",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-secondary-fg",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "professional-secondary-fg-on-page",
@@ -706,9 +803,10 @@
       "bg": "#F9FAFB",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-action-secondary-fg",
+      "bg_token": "--color-bg-page"
     },
-
     {
       "id": "gaming-status-instock-on-card",
       "theme": "gaming",
@@ -717,7 +815,9 @@
       "bg": "#16161E",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-instock-fg",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "gaming-status-info-on-page",
@@ -727,7 +827,9 @@
       "bg": "#0A0A0F",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-info-fg",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "gaming-status-error-on-card",
@@ -737,9 +839,10 @@
       "bg": "#16161E",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-error-fg",
+      "bg_token": "--color-bg-card"
     },
-
     {
       "id": "premium-status-success-on-page",
       "theme": "premium",
@@ -748,7 +851,9 @@
       "bg": "#FAFAF8",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-success-fg",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "premium-status-error-on-page",
@@ -758,7 +863,9 @@
       "bg": "#FAFAF8",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-error-fg",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "premium-status-warning-on-page",
@@ -768,7 +875,9 @@
       "bg": "#FAFAF8",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-warning-fg",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "premium-status-info-on-page",
@@ -778,9 +887,10 @@
       "bg": "#FAFAF8",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-info-fg",
+      "bg_token": "--color-bg-page"
     },
-
     {
       "id": "professional-status-success-on-page",
       "theme": "professional",
@@ -789,7 +899,9 @@
       "bg": "#F9FAFB",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-success-fg",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "professional-status-warning-on-card",
@@ -799,7 +911,9 @@
       "bg": "#FFFFFF",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-warning-fg",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "professional-status-info-on-card",
@@ -809,7 +923,9 @@
       "bg": "#FFFFFF",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-info-fg",
+      "bg_token": "--color-bg-card"
     },
     {
       "id": "professional-status-error-on-page",
@@ -819,9 +935,10 @@
       "bg": "#F9FAFB",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-status-error-fg",
+      "bg_token": "--color-bg-page"
     },
-
     {
       "id": "premium-link-on-page",
       "theme": "premium",
@@ -830,7 +947,9 @@
       "bg": "#FAFAF8",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-link",
+      "bg_token": "--color-bg-page"
     },
     {
       "id": "gaming-link-on-page",
@@ -840,13 +959,14 @@
       "bg": "#0A0A0F",
       "threshold": 4.5,
       "text_size": "normal",
-      "mandatory": true
+      "mandatory": true,
+      "fg_token": "--color-text-link",
+      "bg_token": "--color-bg-page"
     },
-
     {
       "id": "impl-gaming-cta-gradient",
       "theme": "gaming",
-      "label": "Gaming CTA gradient #7C3AED→#3B0764: text legibility mid-gradient",
+      "label": "Gaming CTA gradient #7C3AED\u2192#3B0764: text legibility mid-gradient",
       "fg": "#F0F0FF",
       "bg": "#5A1FA5",
       "threshold": 4.5,
@@ -901,7 +1021,7 @@
     {
       "id": "impl-focus-geometry-all",
       "theme": "professional",
-      "label": "Focus ring geometry (2px width, 2px offset) — all themes",
+      "label": "Focus ring geometry (2px width, 2px offset) \u2014 all themes",
       "fg": "#2563EB",
       "bg": "#F9FAFB",
       "threshold": 3.0,
