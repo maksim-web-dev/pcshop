@@ -25,8 +25,9 @@ structure/steps/
 
 Prompts are numbered globally across all phases. The numbering is monotonically increasing and never reused:
 
-- Prompts 01–21: Phase 1 (`phase01-specification-ai-design/`)
-- Prompts 22+: Phase 2 and beyond (future)
+- Prompts 01–22: Phase 1 (`phase01-specification-ai-design/`)
+- Prompts 23–31: Phase 2 (`phase02-ai_development_environment/`)
+- Prompts 31+: Phase 3 (`phase03-frontend-foundation/`) — note: prompt31 is shared (approval in phase02, task in phase03)
 
 This ensures that any reference to `promptNN` or `resultNN` is globally unambiguous regardless of which phase directory it resides in.
 
@@ -97,8 +98,9 @@ When a new phase begins:
 
 | Phase | Directory | Prompts | Status |
 |-------|-----------|---------|--------|
-| Phase 1: Specification and AI Design | `phase01-specification-ai-design/` | 01–21 | In progress |
-| Phase 2: AI Development Environment | `phase02-ai_development_environment/` | 22+ | Not started |
+| Phase 1: Specification and AI Design | `phase01-specification-ai-design/` | 01–22 | Closed 2026-12-02 |
+| Phase 2: AI Development Environment | `phase02-ai_development_environment/` | 23–31 | Closed 2026-12-03 |
+| Phase 3: Frontend Foundation | `phase03-frontend-foundation/` | 31+ | In progress |
 
 ---
 

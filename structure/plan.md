@@ -94,7 +94,9 @@ Detailed frontend phases (expansion of Phase 3). Backend and observability compl
 
 ---
 
-### Roadmap Phase 2 — AI Development Environment  `[pending]`
+### Roadmap Phase 2 — AI Development Environment  `[done]`
+
+**Approved:** 2026-12-03 (prompt31)
 
 **Objective:** Set up CLAUDE.md, custom Skills, and specialized subagent configurations so AI can produce consistent, high-quality output autonomously.
 
@@ -106,16 +108,26 @@ Detailed frontend phases (expansion of Phase 3). Backend and observability compl
 - End-to-end agent workflow smoke test on a simple component
 
 **Acceptance Criteria:**
-- CLAUDE.md covers all conventions needed to generate consistent, mergeable code
-- Each skill produces usable, reviewable output independently
-- Playwright MCP can open the running app and take screenshots
-- Agent handoff chain verified on a single component from spec to screenshot
+- CLAUDE.md covers all conventions needed to generate consistent, mergeable code ✓
+- Each skill produces usable, reviewable output independently ✓
+- Playwright MCP can open the running app and take screenshots ✓ (main session + foreground subagents)
+- Agent handoff chain verified on a single component from spec to screenshot ✓ (WORKFLOW-SMOKE-A + SMOKE-B)
+
+**Acknowledged limitations (do not block Phase 3):**
+- react-component, visual-review, implement-page explicit `/skill` invocation not yet recorded
+- Background subagent MCP/Bash permissions untested — use foreground
+- TD-02 component token reference validation partially unresolved
+- TD-03 browser-dependent accessibility checks deferred to Phase 3–6
+- Currency convention D8 unresolved — confirm before ProductPrice implementation
+- CatalogPage blockers (BLOCKER-1, BLOCKER-2, OPEN-6, VR-3) must be resolved before CatalogPage implementation
 
 **Dependencies:** Roadmap Phase 1 complete, plan_ai_workflow.md approved
 
 ---
 
-### Roadmap Phase 3 — Frontend Foundation  `[pending]`
+### Roadmap Phase 3 — Frontend Foundation  `[in progress]`
+
+**Authorized:** 2026-12-03 (prompt31). **Step 31 complete:** 2026-12-03.
 
 **Objective:** Set up the React project with multi-theme infrastructure fully operational before any page work begins.
 

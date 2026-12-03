@@ -4,7 +4,7 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 2 complete — AI Development Environment (Steps 23–30 done). Phase 3 (Frontend Foundation) pending project owner authorization. Backend is complete. Frontend implementation has not started.
+**Current phase:** Phase 3 in progress — Frontend Foundation. Step 31 (Frontend Initialization) complete 2026-12-03: Vite 5.4.21 + React 18.3.1 + TypeScript 5.9.3 + TailwindCSS 3.4.19 initialized in `frontend/`. Step 32 (Design Token Implementation) pending. Backend is complete.
 
 **Stack:**
 - Backend: Node.js, Fastify 4, TypeScript, Prisma 5, PostgreSQL 16
@@ -132,6 +132,11 @@ Load only what the task requires. See `structure/ai/context-engineering.md` for 
 
 - Run available validation commands and report actual output.
 - Backend tests: `cd backend && npm test` (Vitest integration tests against real DB via docker-compose).
+- Frontend typecheck: `cd frontend && npx tsc --noEmit` — strict TypeScript, exit 0 required.
+- Frontend lint: `cd frontend && npm run lint` — ESLint 10 flat config, exit 0 required.
+- Frontend unit tests: `cd frontend && npm test` — Vitest 2.1.9, exit 0, all tests pass.
+- Frontend build: `cd frontend && npm run build` — Vite production build, exit 0 required.
+- Frontend E2E: `cd frontend && npm run test:e2e` — Playwright 1.65.2, requires running dev server.
 - Token resolver: `cd structure/design/tokens/validation && python3 token_resolver.py` — exits 0 means no fatal errors.
 - Contrast validator: `cd structure/design/tokens/validation && python3 validate_contrast.py` — no mandatory FAIL is the target. Advisory failures (non-mandatory pairs) are documented restrictions, not blockers.
 - Never claim tests passed without execution.
