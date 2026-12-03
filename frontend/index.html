@@ -4,20 +4,46 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PCShop</title>
-    <!-- Google Fonts: Playfair Display (Premium), DM Sans (Premium body), Rajdhani (Gaming), Inter (Professional + Gaming body) -->
-    <!-- Note: Self-hosting deferred to Step 33. CDN used for token preview only. -->
+    <!--
+      Font loading strategy (Step 33):
+      Professional theme: Inter (body + display) — loaded eagerly (default theme).
+      Premium theme: DM Sans (body) + Playfair Display (display) — loaded on demand / prefetch.
+      Gaming theme: Rajdhani (display) + Inter (body) — shared with Professional.
+
+      Self-hosting WOFF2: attempted in Step 33. See §12 in result33.md for status.
+      Google Fonts CDN is retained as fallback; remove once self-hosted assets are verified.
+
+      Note: loading all four families at startup is acceptable for the dev token preview.
+      In production, consider lazy-loading Premium/Gaming font families.
+    -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;700&family=Rajdhani:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@400;700&family=Rajdhani:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <!--
+      Early theme bootstrap: applies the persisted theme before first paint to avoid
+      a visible flash of incorrect theme. Defaults to 'professional' when storage is
+      missing, invalid, or unavailable (e.g. private browsing).
+
+      Storage key and value format: raw string 'pcshop-theme' = 'professional' | 'premium' | 'gaming'.
+      This matches the runtime themeStore — do NOT change either without updating both.
+
+      Small duplication between this script and themeStore.ts is intentional:
+      the bootstrap runs before React loads, so it cannot import TypeScript modules.
+    -->
     <script>
       (function () {
-        var VALID = ['premium', 'gaming', 'professional'];
-        var stored = localStorage.getItem('pcshop-theme');
-        var theme = VALID.indexOf(stored) !== -1 ? stored : 'professional';
-        document.documentElement.setAttribute('data-theme', theme);
+        try {
+          var VALID = ['professional', 'premium', 'gaming'];
+          var stored = localStorage.getItem('pcshop-theme');
+          var theme = VALID.indexOf(stored) !== -1 ? stored : 'professional';
+          document.documentElement.dataset.theme = theme;
+        } catch (_e) {
+          // localStorage unavailable — apply professional CSS fallback.
+          document.documentElement.dataset.theme = 'professional';
+        }
       })();
     </script>
   </head>

@@ -275,3 +275,4 @@ before implementing `ProductPrice` component. Record the decision in `structure/
 | TD-07 | CatalogPage BLOCKER-2: FilterSection `selected: string[]` (catalog spec) vs `string | null` (page behavioral spec — radio semantics) | Medium | Before Phase 3 FilterSection |
 | TD-08 | CatalogPage OPEN-6: 8 FilterChip token conflicts; Professional may need new semantic token `--color-bg-action-tint` | Medium | Before Phase 3 FilterChip |
 | TD-09 | CatalogPage VR-3: Professional sidebar width conflict (260px in approved-design-guidance vs 280px in component spec) | Low | Before Phase 3 FilterPanel |
+| TD-10 | Self-hosted fonts deferred: Inter, DM Sans, Playfair Display, Rajdhani still served from Google Fonts CDN. Firefox reports 49 glyph-bbox warnings for Rajdhani woff2 (upstream file issue). Remove CDN dependency and correct Rajdhani before production. | Low | Phase 3+ (before production deploy) |

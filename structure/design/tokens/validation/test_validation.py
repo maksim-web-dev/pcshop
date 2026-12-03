@@ -544,5 +544,330 @@ class TestCLIExitCodes(unittest.TestCase):
             )
 
 
+
+# ---------------------------------------------------------------------------
+# CSS Validator Fixture Tests (Step 33)
+# Tests for validate_css_tokens.py v2 using temporary in-memory fixture dirs.
+# Production token files are never mutated.
+# ---------------------------------------------------------------------------
+
+import validate_css_tokens as vct
+
+
+class TestCSSValidatorFixtures(unittest.TestCase):
+    """
+    Regression tests for validate_css_tokens.py v2.
+
+    Each test creates a temporary fixture CSS directory and validates it
+    with validate_themes_dir(). The 7 scenarios below cover the fix for the
+    Step 32 negative-testing finding (--strict returned exit 0 for undefined
+    primitive references) plus six additional structural cases.
+    """
+
+    # ── Fixture helpers ────────────────────────────────────────────────────────
+
+    def _make_tmpdir(self) -> Path:
+        d = tempfile.mkdtemp()
+        return Path(d)
+
+    def _write_fixture(
+        self,
+        tmpdir: Path,
+        professional_extra: str = "",
+        premium_body: str = "",
+        gaming_extra: str = "",
+        component_extra: str = "",
+    ) -> Path:
+        """
+        Write a minimal but structurally valid CSS fixture set to tmpdir.
+
+        primitives.css   — one primitive used by all required tokens
+        professional.css — all 91 required semantic tokens (each via var(--primitive-p))
+                           plus any extra declarations from professional_extra
+        premium.css      — empty override block (inherits professional baseline)
+        gaming.css       — gaming extra token + optional gaming_extra
+        component-tokens.css — all 11 required component tokens + component_extra
+        """
+        # primitives
+        (tmpdir / "primitives.css").write_text(
+            ":root {\n  --primitive-p: #000000;\n}\n"
+        )
+
+        # professional: all required tokens point to var(--primitive-p)
+        decls = "\n".join(
+            f"  {t}: var(--primitive-p);"
+            for t in vct.REQUIRED_SEMANTIC_TOKENS
+        )
+        (tmpdir / "professional.css").write_text(
+            f':root, [data-theme="professional"] {{\n{decls}\n{professional_extra}\n}}\n'
+        )
+
+        # premium: empty override
+        (tmpdir / "premium.css").write_text(
+            f'[data-theme="premium"] {{\n{premium_body}\n}}\n'
+        )
+
+        # gaming: required extra token + optional extras
+        (tmpdir / "gaming.css").write_text(
+            f'[data-theme="gaming"] {{\n'
+            f'  {vct.GAMING_EXTRA_TOKEN}: var(--primitive-p);\n'
+            f'{gaming_extra}\n'
+            f'}}\n'
+        )
+
+        # component-tokens: all 11 required tokens
+        comp_decls = "\n".join(
+            f"  {t}: 0px;"
+            for t in vct.REQUIRED_COMPONENT_TOKENS
+        )
+        (tmpdir / "component-tokens.css").write_text(
+            f":root {{\n{comp_decls}\n}}\n{component_extra}\n"
+        )
+
+        return tmpdir
+
+    def setUp(self):
+        self._tmpdirs: list[Path] = []
+
+    def tearDown(self):
+        import shutil
+        for d in self._tmpdirs:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def _fixture(self, **kwargs) -> Path:
+        d = self._make_tmpdir()
+        self._tmpdirs.append(d)
+        return self._write_fixture(d, **kwargs)
+
+    # ── Test 1: Undefined primitive reference ──────────────────────────────────
+
+    def test_01_undefined_primitive_reference_causes_failure(self):
+        """
+        Scenario 1 — Undefined primitive reference.
+        A semantic token that uses var(--primitive-nonexistent) must trigger
+        UNDEFINED_REFERENCE and cause validate_themes_dir() to return a fatal error.
+
+        This was the Step 32 regression: --strict returned exit 0 for this case.
+        """
+        d = self._fixture(
+            professional_extra="  --color-extra-bad: var(--primitive-nonexistent);"
+        )
+        errors, _warnings = vct.validate_themes_dir(d, strict=True)
+        undefined = [e for e in errors if "UNDEFINED_REFERENCE" in e]
+        self.assertTrue(
+            len(undefined) > 0,
+            f"Expected UNDEFINED_REFERENCE error; got errors={errors}"
+        )
+        self.assertTrue(
+            any("--primitive-nonexistent" in e for e in undefined),
+            f"Error should name the missing primitive; got: {undefined}"
+        )
+
+    # ── Test 2: Unexpected hex value in --strict mode ─────────────────────────
+
+    def test_02_unexpected_hex_strict_causes_failure(self):
+        """
+        Scenario 2 — Incorrect semantic value (unexpected raw hex in strict mode).
+        A semantic token with a raw #HEX value not in ALLOWED_HARDCODED must be
+        a fatal error when --strict is set.
+        """
+        d = self._fixture(
+            professional_extra="  --color-extra-hex: #BADBAD;"
+        )
+        errors_strict, _ = vct.validate_themes_dir(d, strict=True)
+        hex_errors = [e for e in errors_strict if "UNEXPECTED_HEX" in e or "BADBAD" in e]
+        self.assertTrue(
+            len(hex_errors) > 0,
+            f"--strict must flag unexpected hex; got errors={errors_strict}"
+        )
+
+        # Non-strict mode: same fixture produces only a warning, not a fatal error
+        errors_lax, warnings_lax = vct.validate_themes_dir(d, strict=False)
+        hex_fatal = [e for e in errors_lax if "UNEXPECTED_HEX" in e or "BADBAD" in e]
+        hex_warn = [w for w in warnings_lax if "UNEXPECTED_HEX" in w or "BADBAD" in w]
+        self.assertEqual(
+            len(hex_fatal), 0,
+            "Without --strict, raw hex must be a warning, not fatal"
+        )
+        self.assertTrue(
+            len(hex_warn) > 0,
+            "Without --strict, raw hex must still appear as a warning"
+        )
+
+    # ── Test 3: Missing required theme token ──────────────────────────────────
+
+    def test_03_missing_required_theme_token_causes_failure(self):
+        """
+        Scenario 3 — Missing required theme token.
+        Omitting a required semantic token from professional.css must cause a
+        MISSING_REQUIRED fatal error.
+        """
+        d = self._make_tmpdir()
+        self._tmpdirs.append(d)
+        # Build professional.css with one required token removed
+        missing_token = "--color-bg-page"
+        decls = "\n".join(
+            f"  {t}: var(--primitive-p);"
+            for t in vct.REQUIRED_SEMANTIC_TOKENS
+            if t != missing_token
+        )
+        (d / "primitives.css").write_text(":root { --primitive-p: #000000; }\n")
+        (d / "professional.css").write_text(
+            f':root, [data-theme="professional"] {{\n{decls}\n}}\n'
+        )
+        (d / "premium.css").write_text('[data-theme="premium"] {}\n')
+        (d / "gaming.css").write_text(
+            f'[data-theme="gaming"] {{ {vct.GAMING_EXTRA_TOKEN}: var(--primitive-p); }}\n'
+        )
+        comp = "\n".join(f"  {t}: 0px;" for t in vct.REQUIRED_COMPONENT_TOKENS)
+        (d / "component-tokens.css").write_text(f":root {{\n{comp}\n}}\n")
+
+        errors, _ = vct.validate_themes_dir(d)
+        missing = [e for e in errors if "MISSING_REQUIRED" in e and missing_token in e]
+        self.assertTrue(
+            len(missing) > 0,
+            f"Expected MISSING_REQUIRED for {missing_token}; got errors={errors}"
+        )
+
+    # ── Test 4: Circular reference ────────────────────────────────────────────
+
+    def test_04_circular_reference_causes_failure(self):
+        """
+        Scenario 4 — Circular reference.
+        Two tokens that mutually reference each other (--a: var(--b); --b: var(--a))
+        within the same selector scope must trigger CIRCULAR_REFERENCE.
+        """
+        d = self._fixture(
+            professional_extra=(
+                "  --circ-token-alpha: var(--circ-token-beta);\n"
+                "  --circ-token-beta:  var(--circ-token-alpha);"
+            )
+        )
+        errors, _ = vct.validate_themes_dir(d)
+        circular = [e for e in errors if "CIRCULAR_REFERENCE" in e]
+        self.assertTrue(
+            len(circular) > 0,
+            f"Expected CIRCULAR_REFERENCE error; got errors={errors}"
+        )
+        self.assertTrue(
+            any("circ-token" in e for e in circular),
+            f"Error should name the circular tokens; got: {circular}"
+        )
+
+    # ── Test 5: Incorrect component theme override ────────────────────────────
+
+    def test_05_component_override_undefined_reference_causes_failure(self):
+        """
+        Scenario 5 — Incorrect component theme override.
+        A [data-theme="gaming"] override in component-tokens.css that references
+        a non-existent token must trigger UNDEFINED_REFERENCE.
+        """
+        d = self._fixture(
+            component_extra=(
+                '[data-theme="gaming"] { --filter-panel-width: var(--primitive-nonexistent-space); }\n'
+            )
+        )
+        errors, _ = vct.validate_themes_dir(d)
+        undefined = [e for e in errors if "UNDEFINED_REFERENCE" in e]
+        self.assertTrue(
+            len(undefined) > 0,
+            f"Expected UNDEFINED_REFERENCE in component override; got errors={errors}"
+        )
+
+    # ── Test 6: Valid multiline shadow declaration ─────────────────────────────
+
+    def test_06_valid_multiline_shadow_passes(self):
+        """
+        Scenario 6 — Valid multiline shadow declaration.
+        A multi-line box-shadow value must be parsed correctly and not trigger
+        any duplicate-declaration or parse errors.
+        The normalized value must have all whitespace collapsed to single spaces.
+        """
+        multiline_shadow = (
+            "  --shadow-extra:\n"
+            "    0 1px 3px 0 rgba(0, 0, 0, 0.10),\n"
+            "    0 1px 2px -1px rgba(0, 0, 0, 0.10);"
+        )
+        d = self._fixture(professional_extra=multiline_shadow)
+        errors, warnings = vct.validate_themes_dir(d)
+        fatal = [e for e in errors if "DUPLICATE" in e and "--shadow-extra" in e]
+        self.assertEqual(
+            fatal, [],
+            f"Multiline shadow must not cause duplicate error; got errors={errors}"
+        )
+
+        # Also verify the value was normalized (whitespace collapsed)
+        scopes = vct.parse_css_scopes(d / "professional.css")
+        all_tokens: dict[str, str] = {}
+        for _sel, tokens, _dupes in scopes:
+            all_tokens.update(tokens)
+        shadow_val = all_tokens.get("--shadow-extra", "")
+        self.assertNotIn(
+            "\n", shadow_val, "Normalized value must not contain literal newlines"
+        )
+        self.assertIn(
+            "rgba(0, 0, 0, 0.10)", shadow_val, "Shadow rgba values must be preserved"
+        )
+
+    # ── Test 7: Valid repeated token name in different theme selectors ─────────
+
+    def test_07_same_token_in_different_selectors_not_duplicate(self):
+        """
+        Scenario 7 — Valid repeated token name in different theme selectors.
+        The same token name appearing in :root and in [data-theme="X"] selectors
+        is NOT a duplicate — it is a theme-specific override pattern and must pass.
+        """
+        component_overrides = (
+            '[data-theme="gaming"]       { --filter-panel-width: 240px; }\n'
+            '[data-theme="professional"] { --filter-panel-width: 280px; }\n'
+            '[data-theme="premium"]      { --filter-panel-width: 240px; }\n'
+        )
+        d = self._fixture(component_extra=component_overrides)
+        errors, _warnings = vct.validate_themes_dir(d)
+        duplicate_errors = [e for e in errors if "DUPLICATE" in e and "filter-panel-width" in e]
+        self.assertEqual(
+            duplicate_errors, [],
+            f"Same token in different selectors must not be a duplicate; got errors={errors}"
+        )
+        # Confirm the fixture passes overall (no fatal errors from scope repetition)
+        fatal_non_dup = [e for e in errors if "DUPLICATE" not in e]
+        self.assertEqual(
+            fatal_non_dup, [],
+            f"Unexpected fatal errors in valid fixture: {fatal_non_dup}"
+        )
+
+    # ── Test 8: CLI-level negative test ───────────────────────────────────────
+
+    def test_08_cli_negative_undefined_reference(self):
+        """
+        Scenario 8 — CLI-level negative test.
+        Running validate_css_tokens.py --strict --themes-dir <fixture_with_bad_ref>
+        must exit with code 1.
+
+        This is the specific regression test for the Step 32 finding: the validator
+        previously returned exit 0 for fixtures containing undefined var() references.
+        """
+        d = self._fixture(
+            professional_extra="  --cli-bad-ref: var(--primitive-absolutely-nonexistent);"
+        )
+        validator_script = SCRIPT_DIR / "validate_css_tokens.py"
+        result = subprocess.run(
+            [sys.executable, str(validator_script), "--strict", "--themes-dir", str(d)],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(
+            result.returncode, 1,
+            f"Expected exit code 1 for fixture with undefined var() reference.\n"
+            f"stdout:\n{result.stdout}\n"
+            f"stderr:\n{result.stderr}"
+        )
+        self.assertIn(
+            "UNDEFINED_REFERENCE",
+            result.stdout,
+            f"Expected UNDEFINED_REFERENCE in stdout; got:\n{result.stdout}"
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

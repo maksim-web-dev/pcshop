@@ -1,37 +1,53 @@
-import { useState } from 'react';
-import { type ThemeName, THEME_NAMES } from '../../types/theme';
+/**
+ * TokenPreview — development-only token verification page.
+ *
+ * NOT a production component. Rendered only in development mode.
+ * Uses themeStore (shared with ThemeSwitcher) instead of independent useState.
+ * DOM mutation is handled by main.tsx subscription — this component does not
+ * directly manipulate document.documentElement or localStorage.
+ */
+
+import { useThemeStore } from '../../store/themeStore';
+import { ThemeSwitcher } from '../app-shell/ThemeSwitcher';
+
+// ── Color swatch data ─────────────────────────────────────────────────────────
 
 const COLOR_TOKENS = [
-  { label: 'bg-page',         token: '--color-bg-page' },
-  { label: 'bg-card',         token: '--color-bg-card' },
-  { label: 'bg-elevated',     token: '--color-bg-elevated' },
-  { label: 'bg-secondary',    token: '--color-bg-secondary' },
-  { label: 'bg-footer',       token: '--color-bg-footer' },
-  { label: 'text-primary',    token: '--color-text-primary' },
-  { label: 'text-secondary',  token: '--color-text-secondary' },
-  { label: 'text-muted',      token: '--color-text-muted' },
-  { label: 'text-link',       token: '--color-text-link' },
-  { label: 'text-disabled',   token: '--color-text-disabled' },
-  { label: 'action-primary',  token: '--color-action-primary-bg' },
-  { label: 'action-fg',       token: '--color-action-primary-fg' },
-  { label: 'action-hover',    token: '--color-action-primary-hover' },
-  { label: 'border-default',  token: '--color-border-default' },
+  { label: 'bg-page',          token: '--color-bg-page' },
+  { label: 'bg-card',          token: '--color-bg-card' },
+  { label: 'bg-elevated',      token: '--color-bg-elevated' },
+  { label: 'bg-secondary',     token: '--color-bg-secondary' },
+  { label: 'bg-footer',        token: '--color-bg-footer' },
+  { label: 'text-primary',     token: '--color-text-primary' },
+  { label: 'text-secondary',   token: '--color-text-secondary' },
+  { label: 'text-muted',       token: '--color-text-muted' },
+  { label: 'text-link',        token: '--color-text-link' },
+  { label: 'text-disabled',    token: '--color-text-disabled' },
+  { label: 'action-primary',   token: '--color-action-primary-bg' },
+  { label: 'action-fg',        token: '--color-action-primary-fg' },
+  { label: 'action-hover',     token: '--color-action-primary-hover' },
+  { label: 'border-default',   token: '--color-border-default' },
   { label: 'border-interactive', token: '--color-border-interactive' },
-  { label: 'border-active',   token: '--color-border-active' },
-  { label: 'focus-ring',      token: '--color-focus-ring' },
-  { label: 'instock-fg',      token: '--color-status-instock-fg' },
-  { label: 'error-fg',        token: '--color-status-error-fg' },
-  { label: 'warning-fg',      token: '--color-status-warning-fg' },
+  { label: 'border-active',    token: '--color-border-active' },
+  { label: 'focus-ring',       token: '--color-focus-ring' },
+  { label: 'instock-fg',       token: '--color-status-instock-fg' },
+  { label: 'error-fg',         token: '--color-status-error-fg' },
+  { label: 'warning-fg',       token: '--color-status-warning-fg' },
 ];
 
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
 function getTokenValue(token: string): string {
+  if (typeof document === 'undefined') return '';
   return getComputedStyle(document.documentElement).getPropertyValue(token).trim();
 }
+
+// ── Sub-components ────────────────────────────────────────────────────────────
 
 function ColorSwatch({ label, token }: { label: string; token: string }) {
   const value = getTokenValue(token);
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '4px 0' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 0' }}>
       <div
         style={{
           width: 32,
@@ -51,19 +67,52 @@ function ColorSwatch({ label, token }: { label: string; token: string }) {
   );
 }
 
-export function TokenPreview() {
-  const [theme, setTheme] = useState<ThemeName>(() => {
-    const stored = localStorage.getItem('pcshop-theme');
-    return (stored === 'premium' || stored === 'gaming' || stored === 'professional')
-      ? stored
-      : 'professional';
-  });
-
-  function applyTheme(next: ThemeName) {
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('pcshop-theme', next);
-    setTheme(next);
+function GamingGradientCTA({ isGaming }: { isGaming: boolean }) {
+  if (!isGaming) {
+    return (
+      <button
+        style={{
+          padding: '12px 24px',
+          borderRadius: 'var(--radius-button)',
+          background: 'var(--color-action-primary-bg)',
+          color: 'var(--color-action-primary-fg)',
+          border: 'none',
+          fontFamily: 'var(--font-body)',
+          fontSize: 'var(--size-body-base)',
+          fontWeight: 600,
+          cursor: 'pointer',
+        }}
+      >
+        Primary CTA
+      </button>
+    );
   }
+
+  // Gaming-only gradient uses --color-action-primary-bg (start) and --color-action-primary-bg-end
+  return (
+    <button
+      style={{
+        padding: '12px 24px',
+        borderRadius: 'var(--radius-button)',
+        background: 'linear-gradient(135deg, var(--color-action-primary-bg), var(--color-action-primary-bg-end))',
+        color: 'var(--color-action-primary-fg)',
+        border: 'none',
+        fontFamily: 'var(--font-body)',
+        fontSize: 'var(--size-body-base)',
+        fontWeight: 600,
+        cursor: 'pointer',
+      }}
+    >
+      Primary CTA (gradient)
+    </button>
+  );
+}
+
+// ── Main component ────────────────────────────────────────────────────────────
+
+export function TokenPreview() {
+  const theme = useThemeStore((s) => s.theme);
+  const isGaming = theme === 'gaming';
 
   return (
     <div
@@ -72,47 +121,61 @@ export function TokenPreview() {
         background: 'var(--color-bg-page)',
         color: 'var(--color-text-primary)',
         minHeight: '100vh',
-        padding: '32px',
+        padding: '32px 24px',
       }}
     >
-      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--size-heading-lg)', marginBottom: 8 }}>
+      {/* Development infrastructure header */}
+      <div
+        style={{
+          background: 'var(--color-status-warning-bg)',
+          color: 'var(--color-status-warning-fg)',
+          padding: '8px 12px',
+          borderRadius: 'var(--radius-badge)',
+          fontSize: 'var(--size-body-sm)',
+          marginBottom: 24,
+          border: '1px solid var(--color-status-warning-fg)',
+        }}
+        role="note"
+      >
+        ⚠ Development tool — not a production page
+      </div>
+
+      <h1
+        className="font-display text-heading-lg"
+        style={{ marginBottom: 8 }}
+      >
         PCShop — Token Preview
       </h1>
-      <p style={{ color: 'var(--color-text-muted)', fontSize: 'var(--size-body-sm)', marginBottom: 24 }}>
-        Development tool. Not a production page. Active theme: <strong>{theme}</strong>
+      <p
+        className="text-body-sm"
+        style={{ color: 'var(--color-text-muted)', marginBottom: 24 }}
+      >
+        Active theme: <strong>{theme}</strong>
       </p>
 
-      {/* Theme switcher */}
-      <div
-        role="listbox"
-        aria-label="Select theme"
-        style={{ display: 'flex', gap: 8, marginBottom: 32 }}
-      >
-        {THEME_NAMES.map((t) => (
-          <button
-            key={t}
-            role="option"
-            aria-selected={theme === t}
-            onClick={() => applyTheme(t)}
-            style={{
-              padding: '8px 16px',
-              borderRadius: 'var(--radius-button)',
-              border: `2px solid ${theme === t ? 'var(--color-border-active)' : 'var(--color-border-interactive)'}`,
-              background: theme === t ? 'var(--color-action-primary-bg)' : 'var(--color-bg-card)',
-              color: theme === t ? 'var(--color-action-primary-fg)' : 'var(--color-text-primary)',
-              cursor: 'pointer',
-              fontFamily: 'var(--font-body)',
-              fontSize: 'var(--size-body-sm)',
-            }}
-          >
-            {t}
-          </button>
-        ))}
+      {/* Theme switcher — uses shared themeStore */}
+      <div style={{ marginBottom: 32 }}>
+        <label
+          id="theme-switcher-label"
+          style={{
+            display: 'block',
+            fontFamily: 'var(--font-body)',
+            fontSize: 'var(--size-body-sm)',
+            color: 'var(--color-text-muted)',
+            marginBottom: 8,
+          }}
+        >
+          Theme controls:
+        </label>
+        <ThemeSwitcher variant="list" />
       </div>
 
       {/* Color tokens */}
       <section style={{ marginBottom: 40 }}>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--size-heading-sm)', marginBottom: 16 }}>
+        <h2
+          className="font-display text-heading-sm"
+          style={{ marginBottom: 16 }}
+        >
           Color Tokens
         </h2>
         <div
@@ -135,7 +198,10 @@ export function TokenPreview() {
 
       {/* Typography */}
       <section style={{ marginBottom: 40 }}>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--size-heading-sm)', marginBottom: 16 }}>
+        <h2
+          className="font-display text-heading-sm"
+          style={{ marginBottom: 16 }}
+        >
           Typography
         </h2>
         <div
@@ -147,48 +213,51 @@ export function TokenPreview() {
             border: '1px solid var(--color-border-default)',
           }}
         >
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--size-heading-xl)', lineHeight: 'var(--leading-heading)', marginBottom: 8 }}>
+          <p className="font-display text-heading-xl" style={{ lineHeight: 'var(--leading-heading)', marginBottom: 8 }}>
             Heading XL — display font
           </p>
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--size-heading-lg)', lineHeight: 'var(--leading-heading)', marginBottom: 8 }}>
+          <p className="font-display text-heading-lg" style={{ lineHeight: 'var(--leading-heading)', marginBottom: 8 }}>
             Heading LG — display font
           </p>
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--size-heading-md)', lineHeight: 'var(--leading-heading)', marginBottom: 8 }}>
+          <p className="font-display text-heading-md" style={{ lineHeight: 'var(--leading-heading)', marginBottom: 8 }}>
             Heading MD — display font
           </p>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--size-body-lg)', lineHeight: 'var(--leading-body)', marginBottom: 4 }}>
+          <p className="font-body text-body-lg" style={{ lineHeight: 'var(--leading-body)', marginBottom: 4 }}>
             Body LG — body font
           </p>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--size-body-base)', lineHeight: 'var(--leading-body)', marginBottom: 4 }}>
+          <p className="font-body text-body-base" style={{ lineHeight: 'var(--leading-body)', marginBottom: 4 }}>
             Body Base — body font
           </p>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--size-body-sm)', lineHeight: 'var(--leading-body)', color: 'var(--color-text-muted)' }}>
+          <p
+            className="font-body text-body-sm"
+            style={{ lineHeight: 'var(--leading-body)', color: 'var(--color-text-muted)' }}
+          >
             Body SM muted — body font
           </p>
         </div>
       </section>
 
-      {/* CTA sample */}
+      {/* Action tokens */}
       <section style={{ marginBottom: 40 }}>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--size-heading-sm)', marginBottom: 16 }}>
+        <h2
+          className="font-display text-heading-sm"
+          style={{ marginBottom: 16 }}
+        >
           Action Tokens
+          {isGaming && (
+            <span
+              style={{
+                marginLeft: 8,
+                fontSize: 'var(--size-body-sm)',
+                color: 'var(--color-text-muted)',
+              }}
+            >
+              (gradient CTA — gaming only)
+            </span>
+          )}
         </h2>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-          <button
-            style={{
-              padding: '12px 24px',
-              borderRadius: 'var(--radius-button)',
-              background: 'var(--color-action-primary-bg)',
-              color: 'var(--color-action-primary-fg)',
-              border: 'none',
-              fontFamily: 'var(--font-body)',
-              fontSize: 'var(--size-body-base)',
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            Primary CTA
-          </button>
+          <GamingGradientCTA isGaming={isGaming} />
           <button
             style={{
               padding: '12px 24px',
@@ -204,6 +273,7 @@ export function TokenPreview() {
             Secondary CTA
           </button>
           <button
+            disabled
             style={{
               padding: '12px 24px',
               borderRadius: 'var(--radius-button)',
@@ -214,16 +284,18 @@ export function TokenPreview() {
               fontSize: 'var(--size-body-base)',
               cursor: 'not-allowed',
             }}
-            disabled
           >
             Disabled
           </button>
         </div>
       </section>
 
-      {/* Status */}
+      {/* Status tokens */}
       <section>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--size-heading-sm)', marginBottom: 16 }}>
+        <h2
+          className="font-display text-heading-sm"
+          style={{ marginBottom: 16 }}
+        >
           Status Tokens
         </h2>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
