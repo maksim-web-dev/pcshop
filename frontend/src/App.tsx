@@ -1,14 +1,36 @@
-import { TokenPreview } from './components/dev/TokenPreview';
+import { lazy, Suspense } from 'react';
+import { Routes, Route } from 'react-router-dom';
 
-// TokenPreview is rendered in development mode only.
-// In production builds, a minimal foundation screen is shown instead.
-// This avoids shipping the development inspection tool to production.
-const isDev = import.meta.env.DEV;
+const HomePage = lazy(() =>
+  import('./pages/HomePage').then((m) => ({ default: m.HomePage })),
+);
+const CatalogPage = lazy(() =>
+  import('./pages/CatalogPage').then((m) => ({ default: m.CatalogPage })),
+);
+const ProductPage = lazy(() =>
+  import('./pages/ProductPage').then((m) => ({ default: m.ProductPage })),
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+);
+// import() inside the ternary — Rollup eliminates the false branch in production builds,
+// so TokenPreview and ApiInspector are excluded from the production bundle.
+const DevTokenPreview = import.meta.env.DEV
+  ? lazy(() =>
+      import('./components/dev/TokenPreview').then((m) => ({ default: m.TokenPreview })),
+    )
+  : null;
 
-function ProductionFoundation() {
+const DevApiInspector = import.meta.env.DEV
+  ? lazy(() =>
+      import('./components/dev/ApiInspector').then((m) => ({ default: m.ApiInspector })),
+    )
+  : null;
+
+function LoadingFallback() {
   return (
-    <main
-      id="main-content"
+    <div
+      aria-busy="true"
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -19,18 +41,24 @@ function ProductionFoundation() {
         fontFamily: 'var(--font-body)',
       }}
     >
-      <h1 style={{ fontSize: 'var(--size-heading-md)', fontFamily: 'var(--font-display)' }}>
-        PCShop
-      </h1>
-    </main>
+      Loading…
+    </div>
   );
 }
 
 function App() {
-  if (isDev) {
-    return <TokenPreview />;
-  }
-  return <ProductionFoundation />;
+  return (
+    <Suspense fallback={<LoadingFallback />}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/catalog" element={<CatalogPage />} />
+        <Route path="/product/:id" element={<ProductPage />} />
+        {DevTokenPreview ? <Route path="/dev/tokens" element={<DevTokenPreview />} /> : null}
+        {DevApiInspector ? <Route path="/dev/api" element={<DevApiInspector />} /> : null}
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
+  );
 }
 
 export default App;

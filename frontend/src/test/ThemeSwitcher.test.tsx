@@ -4,7 +4,7 @@
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { THEME_NAMES, THEME_STORAGE_KEY } from '../types/theme';
 
@@ -71,7 +71,7 @@ describe('list variant — keyboard interaction', () => {
     const { useThemeStore } = await import('../store/themeStore');
 
     const premiumOption = screen.getByRole('option', { name: /premium/i });
-    premiumOption.focus();
+    act(() => { premiumOption.focus(); });
     await user.keyboard('{Enter}');
     expect(useThemeStore.getState().theme).toBe('premium');
   });
@@ -82,7 +82,7 @@ describe('list variant — keyboard interaction', () => {
     const { useThemeStore } = await import('../store/themeStore');
 
     const gamingOption = screen.getByRole('option', { name: /gaming/i });
-    gamingOption.focus();
+    act(() => { gamingOption.focus(); });
     await user.keyboard(' ');
     expect(useThemeStore.getState().theme).toBe('gaming');
   });
@@ -92,7 +92,7 @@ describe('list variant — keyboard interaction', () => {
     await renderSwitcher('list');
 
     const options = screen.getAllByRole('option');
-    options[0].focus();
+    act(() => { options[0].focus(); });
     await user.keyboard('{ArrowDown}');
     expect(options[1]).toHaveFocus();
   });
@@ -102,7 +102,7 @@ describe('list variant — keyboard interaction', () => {
     await renderSwitcher('list');
 
     const options = screen.getAllByRole('option');
-    options[1].focus();
+    act(() => { options[1].focus(); });
     await user.keyboard('{ArrowUp}');
     expect(options[0]).toHaveFocus();
   });
@@ -112,7 +112,7 @@ describe('list variant — keyboard interaction', () => {
     await renderSwitcher('list');
 
     const options = screen.getAllByRole('option');
-    options[0].focus();
+    act(() => { options[0].focus(); });
     await user.keyboard('{ArrowUp}');
     expect(options[options.length - 1]).toHaveFocus();
   });
@@ -122,7 +122,7 @@ describe('list variant — keyboard interaction', () => {
     await renderSwitcher('list');
 
     const options = screen.getAllByRole('option');
-    options[2].focus();
+    act(() => { options[2].focus(); });
     await user.keyboard('{Home}');
     expect(options[0]).toHaveFocus();
   });
@@ -132,7 +132,7 @@ describe('list variant — keyboard interaction', () => {
     await renderSwitcher('list');
 
     const options = screen.getAllByRole('option');
-    options[0].focus();
+    act(() => { options[0].focus(); });
     await user.keyboard('{End}');
     expect(options[options.length - 1]).toHaveFocus();
   });

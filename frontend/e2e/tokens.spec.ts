@@ -38,7 +38,7 @@ async function setThemeAndReload(page: Page, theme: string): Promise<void> {
 
 test.describe('Token infrastructure', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/dev/tokens');
   });
 
   test('primitives.css — primitive tokens are available', async ({ page }) => {
@@ -121,6 +121,8 @@ test.describe('Token infrastructure', () => {
 
   test('representative Tailwind utility classes — resolved correctly', async ({ page }) => {
     await setThemeAndReload(page, 'professional');
+    // Wait for the lazy-loaded TokenPreview chunk to render the ThemeSwitcher listbox
+    await page.waitForSelector('[role="option"]');
 
     // The selected ThemeSwitcher option has Tailwind class `bg-action-primary`,
     // which maps to var(--color-action-primary-bg) → #2563EB in professional theme.
@@ -198,7 +200,7 @@ test.describe('Token infrastructure', () => {
 
   test('reduced-motion — transitions are suppressed', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await page.goto('/dev/tokens');
 
     // The transition duration on any element should be 0s when prefers-reduced-motion
     const duration = await page.evaluate(() => {

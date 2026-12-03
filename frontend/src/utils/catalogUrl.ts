@@ -1,0 +1,107 @@
+import type { CatalogState } from '../types/catalog';
+import type { ProductListFilters } from '../types/api';
+
+const VALID_SORT_BY = ['price', 'name', 'createdAt'] as const;
+const VALID_SORT_DIR = ['asc', 'desc'] as const;
+export const DEFAULT_PAGE = 1;
+export const DEFAULT_LIMIT = 20;
+const MAX_LIMIT = 100;
+
+export function parseCatalogUrl(searchParams: URLSearchParams): CatalogState {
+  const productTypeId = searchParams.get('productTypeId') || undefined;
+  const categoryId = searchParams.get('categoryId') || undefined;
+  const search = searchParams.get('search') || undefined;
+
+  const sortByRaw = searchParams.get('sortBy');
+  const sortBy = VALID_SORT_BY.includes(sortByRaw as typeof VALID_SORT_BY[number])
+    ? (sortByRaw as CatalogState['sortBy'])
+    : undefined;
+
+  const sortDirRaw = searchParams.get('sortDir');
+  const sortDir = VALID_SORT_DIR.includes(sortDirRaw as typeof VALID_SORT_DIR[number])
+    ? (sortDirRaw as CatalogState['sortDir'])
+    : undefined;
+
+  const pageRaw = Number(searchParams.get('page'));
+  const page = Number.isInteger(pageRaw) && pageRaw >= 1 ? pageRaw : DEFAULT_PAGE;
+
+  const limitRaw = Number(searchParams.get('limit'));
+  const limit =
+    Number.isInteger(limitRaw) && limitRaw >= 1 && limitRaw <= MAX_LIMIT
+      ? limitRaw
+      : DEFAULT_LIMIT;
+
+  const params: Record<string, string> = {};
+  for (const [key, value] of searchParams.entries()) {
+    if (key.startsWith('params.')) {
+      const paramKey = key.slice(7);
+      if (paramKey && value) params[paramKey] = value;
+    }
+  }
+
+  return { productTypeId, categoryId, search, params, sortBy, sortDir, page, limit };
+}
+
+export function serializeCatalogUrl(state: CatalogState): URLSearchParams {
+  const sp = new URLSearchParams();
+  if (state.productTypeId) sp.set('productTypeId', state.productTypeId);
+  if (state.categoryId) sp.set('categoryId', state.categoryId);
+  if (state.search) sp.set('search', state.search);
+  if (state.sortBy) sp.set('sortBy', state.sortBy);
+  if (state.sortDir) sp.set('sortDir', state.sortDir);
+  if (state.page !== DEFAULT_PAGE) sp.set('page', String(state.page));
+  if (state.limit !== DEFAULT_LIMIT) sp.set('limit', String(state.limit));
+  for (const [key, value] of Object.entries(state.params)) {
+    if (key && value) sp.set(`params.${key}`, value);
+  }
+  return sp;
+}
+
+export function buildProductQueryString(filters: ProductListFilters): string {
+  const sp = new URLSearchParams();
+  if (filters.productTypeId) sp.set('productTypeId', filters.productTypeId);
+  if (filters.categoryId) sp.set('categoryId', filters.categoryId);
+  if (filters.search) sp.set('search', filters.search);
+  if (filters.sortBy) sp.set('sortBy', filters.sortBy);
+  if (filters.sortDir) sp.set('sortDir', filters.sortDir);
+  sp.set('page', String(filters.page ?? DEFAULT_PAGE));
+  sp.set('limit', String(filters.limit ?? DEFAULT_LIMIT));
+  if (filters.params) {
+    for (const [key, value] of Object.entries(filters.params)) {
+      if (key && value) sp.set(`params.${key}`, value);
+    }
+  }
+  return sp.toString();
+}
+
+function paramsEqual(a: Record<string, string>, b: Record<string, string>): boolean {
+  const aKeys = Object.keys(a).sort();
+  const bKeys = Object.keys(b).sort();
+  if (aKeys.length !== bKeys.length) return false;
+  return aKeys.every((k, i) => bKeys[i] === k && a[k] === b[k]);
+}
+
+export function shouldResetPage(
+  prev: CatalogState,
+  next: Omit<CatalogState, 'page'>,
+): boolean {
+  return (
+    prev.productTypeId !== next.productTypeId ||
+    prev.categoryId !== next.categoryId ||
+    prev.search !== next.search ||
+    !paramsEqual(prev.params, next.params) ||
+    prev.sortBy !== next.sortBy ||
+    prev.sortDir !== next.sortDir
+  );
+}
+
+export function applyCatalogChange(
+  current: CatalogState,
+  change: Partial<CatalogState>,
+): CatalogState {
+  const next = { ...current, ...change };
+  if (shouldResetPage(current, next) && change.page === undefined) {
+    next.page = DEFAULT_PAGE;
+  }
+  return next;
+}

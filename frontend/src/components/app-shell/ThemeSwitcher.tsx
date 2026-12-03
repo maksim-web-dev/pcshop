@@ -216,43 +216,43 @@ export function ThemeSwitcher({ variant = 'icon', className = '' }: ThemeSwitche
         </span>
       </button>
 
-      {open && (
-        <ul
-          id={listboxId}
-          ref={listboxRef}
-          role="listbox"
-          aria-label="Select theme"
-          className={[
-            'absolute right-0 top-full mt-1 z-dropdown',
-            'min-w-[9rem] py-1 rounded-card',
-            'bg-bg-elevated border border-border-default shadow-card',
-          ].join(' ')}
-          onKeyDown={handleListboxKeyDown}
-        >
-          {THEME_NAMES.map((t, idx) => (
-            <li
-              key={t}
-              ref={(el) => { optionRefs.current[idx] = el; }}
-              role="option"
-              aria-selected={theme === t}
-              tabIndex={focusedIndex === idx ? 0 : -1}
-              onFocus={() => setKeyboardPos(idx)}
-              onClick={() => selectTheme(t)}
-              className={[
-                'px-4 py-2 cursor-pointer text-body-sm',
-                'focus-visible:outline-none focus-visible:ring-[length:var(--focus-ring-width)]',
-                'focus-visible:ring-[color:var(--color-focus-ring)]',
-                'focus-visible:ring-offset-[length:var(--focus-ring-offset)]',
-                theme === t
-                  ? 'bg-action-primary text-[color:var(--color-action-primary-fg)] font-medium'
-                  : 'text-text-primary hover:bg-bg-secondary',
-              ].join(' ')}
-            >
-              {THEME_LABELS[t]}
-            </li>
-          ))}
-        </ul>
-      )}
+      {/* Always rendered so aria-controls always resolves; hidden attribute removes it from AT when closed */}
+      <ul
+        id={listboxId}
+        ref={listboxRef}
+        role="listbox"
+        aria-label="Select theme"
+        hidden={!open}
+        className={[
+          'absolute right-0 top-full mt-1 z-dropdown',
+          'min-w-[9rem] py-1 rounded-card',
+          'bg-bg-elevated border border-border-default shadow-card',
+        ].join(' ')}
+        onKeyDown={handleListboxKeyDown}
+      >
+        {THEME_NAMES.map((t, idx) => (
+          <li
+            key={t}
+            ref={(el) => { optionRefs.current[idx] = el; }}
+            role="option"
+            aria-selected={theme === t}
+            tabIndex={focusedIndex === idx ? 0 : -1}
+            onFocus={() => setKeyboardPos(idx)}
+            onClick={() => selectTheme(t)}
+            className={[
+              'px-4 py-2 cursor-pointer text-body-sm',
+              'focus-visible:outline-none focus-visible:ring-[length:var(--focus-ring-width)]',
+              'focus-visible:ring-[color:var(--color-focus-ring)]',
+              'focus-visible:ring-offset-[length:var(--focus-ring-offset)]',
+              theme === t
+                ? 'bg-action-primary text-[color:var(--color-action-primary-fg)] font-medium'
+                : 'text-text-primary hover:bg-bg-secondary',
+            ].join(' ')}
+          >
+            {THEME_LABELS[t]}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

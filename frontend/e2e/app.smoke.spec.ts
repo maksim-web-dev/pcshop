@@ -1,9 +1,16 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('App smoke test', () => {
-  test('page loads and renders the foundation heading', async ({ page }) => {
+  test('home page loads and renders the PCShop heading', async ({ page }) => {
     await page.goto('/');
     await expect(page).toHaveTitle(/PCShop/);
+    await expect(
+      page.getByRole('heading', { name: 'PCShop' }),
+    ).toBeVisible();
+  });
+
+  test('token preview page renders at /dev/tokens', async ({ page }) => {
+    await page.goto('/dev/tokens');
     await expect(
       page.getByRole('heading', { name: 'PCShop — Token Preview' }),
     ).toBeVisible();

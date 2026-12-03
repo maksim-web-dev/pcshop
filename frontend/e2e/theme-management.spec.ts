@@ -28,7 +28,7 @@ async function setStorageAndReload(page: Page, value: string): Promise<void> {
 test.describe('Theme management', () => {
   test.beforeEach(async ({ page }) => {
     // Navigate first to establish an origin; Firefox rejects localStorage access on about:blank.
-    await page.goto('/');
+    await page.goto('/dev/tokens');
     await page.evaluate(() => localStorage.clear());
     await page.reload();
   });
@@ -121,7 +121,7 @@ test.describe('Theme management', () => {
       });
     });
 
-    await page.goto('/');
+    await page.goto('/dev/tokens');
 
     // App should still render with professional default
     expect(await getDataTheme(page)).toBe('professional');
@@ -201,7 +201,7 @@ test.describe('Theme management', () => {
   // 12. Mobile layout and keyboard focus
   test('mobile layout — listbox is visible and options are focusable', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/');
+    await page.goto('/dev/tokens');
 
     // Listbox must be present (list variant in mobile)
     const listbox = page.locator('[role="listbox"]').first();
