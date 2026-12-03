@@ -3,3 +3,7 @@ dist
 coverage
 playwright-report
 .playwright
+test-results
+.env
+.env.local
+*.local

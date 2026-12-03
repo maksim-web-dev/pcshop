@@ -1,3 +1,62 @@
+/* PCShop — Global Styles
+ * Import order: primitives → professional (baseline) → premium → gaming → component tokens
+ * Theme switching is handled by data-theme on <html>; no JS re-import needed.
+ */
+
+@import './themes/primitives.css';
+@import './themes/professional.css';
+@import './themes/premium.css';
+@import './themes/gaming.css';
+@import './themes/component-tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ── Global base styles ──────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--size-body-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Focus ring ──────────────────────────────────── */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ── Reduced motion ──────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Scrollbar (Gaming theme atmospheric) ────────── */
+[data-theme="gaming"] {
+  scrollbar-color: var(--primitive-gaming-border) var(--primitive-gaming-deep);
+  scrollbar-width: thin;
+}

@@ -1,9 +1,7 @@
+import { TokenPreview } from './components/dev/TokenPreview';
+
 function App() {
-  return (
-    <main>
-      <h1>PCShop — Frontend Foundation</h1>
-    </main>
-  );
+  return <TokenPreview />;
 }
 
 export default App;

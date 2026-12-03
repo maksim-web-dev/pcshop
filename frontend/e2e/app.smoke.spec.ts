@@ -5,7 +5,7 @@ test.describe('App smoke test', () => {
     await page.goto('/');
     await expect(page).toHaveTitle(/PCShop/);
     await expect(
-      page.getByRole('heading', { name: 'PCShop — Frontend Foundation' }),
+      page.getByRole('heading', { name: 'PCShop — Token Preview' }),
     ).toBeVisible();
   });
 

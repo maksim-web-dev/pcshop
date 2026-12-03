@@ -1,0 +1,32 @@
+/* PCShop — Component-Specific Tokens
+ * Canonical defaults in :root. Per-theme overrides below.
+ * Use semantic tokens first; introduce component tokens only when semantic tokens are ambiguous.
+ */
+:root {
+  --header-height-mobile:        56px;
+  --header-height-desktop:       64px;
+  --hero-min-height-desktop:     420px;
+  --hero-min-height-mobile:      320px;
+  --product-card-image-aspect:   4/3;
+  --product-card-min-height:     auto;
+  --filter-panel-width:          260px;
+  --gallery-image-aspect:        1/1;
+  --gallery-thumbnail-size:      72px;
+  --dialog-max-width:            480px;
+  --drawer-max-width-tablet:     400px;
+}
+
+/* ── Header height overrides ─────────────────────── */
+[data-theme="premium"]      { --header-height-desktop: 72px; }
+[data-theme="gaming"]       { --header-height-desktop: 64px; }
+[data-theme="professional"] { --header-height-desktop: 64px; }
+
+/* ── HeroBanner height overrides ─────────────────── */
+[data-theme="premium"]      { --hero-min-height-desktop: 520px; }
+[data-theme="gaming"]       { --hero-min-height-desktop: 580px; }
+[data-theme="professional"] { --hero-min-height-desktop: 420px; }
+
+/* ── FilterPanel width overrides ─────────────────── */
+[data-theme="premium"]      { --filter-panel-width: 240px; }
+[data-theme="gaming"]       { --filter-panel-width: 260px; }
+[data-theme="professional"] { --filter-panel-width: 280px; }
