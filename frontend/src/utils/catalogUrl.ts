@@ -1,11 +1,13 @@
 import type { CatalogState } from '../types/catalog';
 import type { ProductListFilters } from '../types/api';
+import { normalizeProductFilters, DEFAULT_PAGE, DEFAULT_LIMIT } from './normalizeProductFilters';
+
+export { DEFAULT_PAGE, DEFAULT_LIMIT };
 
 const VALID_SORT_BY = ['price', 'name', 'createdAt'] as const;
 const VALID_SORT_DIR = ['asc', 'desc'] as const;
-export const DEFAULT_PAGE = 1;
-export const DEFAULT_LIMIT = 20;
-const MAX_LIMIT = 100;
+// Limit valid set must match normalizeProductFilters to avoid URL/API mismatch
+const VALID_LIMITS = new Set([10, 20, 50, 100]);
 
 export function parseCatalogUrl(searchParams: URLSearchParams): CatalogState {
   const productTypeId = searchParams.get('productTypeId') || undefined;
@@ -26,10 +28,7 @@ export function parseCatalogUrl(searchParams: URLSearchParams): CatalogState {
   const page = Number.isInteger(pageRaw) && pageRaw >= 1 ? pageRaw : DEFAULT_PAGE;
 
   const limitRaw = Number(searchParams.get('limit'));
-  const limit =
-    Number.isInteger(limitRaw) && limitRaw >= 1 && limitRaw <= MAX_LIMIT
-      ? limitRaw
-      : DEFAULT_LIMIT;
+  const limit = VALID_LIMITS.has(limitRaw) ? limitRaw : DEFAULT_LIMIT;
 
   const params: Record<string, string> = {};
   for (const [key, value] of searchParams.entries()) {
@@ -58,17 +57,18 @@ export function serializeCatalogUrl(state: CatalogState): URLSearchParams {
 }
 
 export function buildProductQueryString(filters: ProductListFilters): string {
+  const f = normalizeProductFilters(filters);
   const sp = new URLSearchParams();
-  if (filters.productTypeId) sp.set('productTypeId', filters.productTypeId);
-  if (filters.categoryId) sp.set('categoryId', filters.categoryId);
-  if (filters.search) sp.set('search', filters.search);
-  if (filters.sortBy) sp.set('sortBy', filters.sortBy);
-  if (filters.sortDir) sp.set('sortDir', filters.sortDir);
-  sp.set('page', String(filters.page ?? DEFAULT_PAGE));
-  sp.set('limit', String(filters.limit ?? DEFAULT_LIMIT));
-  if (filters.params) {
-    for (const [key, value] of Object.entries(filters.params)) {
-      if (key && value) sp.set(`params.${key}`, value);
+  if (f.productTypeId) sp.set('productTypeId', f.productTypeId);
+  if (f.categoryId) sp.set('categoryId', f.categoryId);
+  if (f.search) sp.set('search', f.search);
+  if (f.sortBy) sp.set('sortBy', f.sortBy);
+  if (f.sortDir) sp.set('sortDir', f.sortDir);
+  sp.set('page', String(f.page));
+  sp.set('limit', String(f.limit));
+  if (f.params) {
+    for (const [key, value] of Object.entries(f.params)) {
+      sp.set(`params.${key}`, value);
     }
   }
   return sp.toString();

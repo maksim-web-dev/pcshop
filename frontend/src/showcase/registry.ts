@@ -1,0 +1,132 @@
+/**
+ * Component registry — authoritative 43-component catalog index.
+ *
+ * This registry is an IMPLEMENTATION INDEX, not a replacement for authoritative
+ * component specifications (structure/design/components/).
+ *
+ * Adding a newly implemented component:
+ *   1. Set status to 'implemented' (or 'partially-verified' / 'verified').
+ *   2. Import and assign scenarios from a file in showcase/fixtures/.
+ *   3. Set storeConnected: true if the component reads Zustand store or uses
+ *      React Router hooks — isolated theme comparison will be disabled for it.
+ *
+ * Scenario definition format: see showcase/types.ts → ScenarioDef.
+ * Screenshot naming convention: buildScreenshotName() in showcase/types.ts.
+ */
+
+import type { ComponentEntry, ComponentGroup } from './types';
+import { themeSwitcherScenarios } from './fixtures/themeSwitcherFixtures';
+
+// ── UI Primitives (#1–11) ─────────────────────────────────────────────────────
+
+const PRIMITIVES_SPEC = 'structure/design/components/ui-primitives.md';
+
+const primitives: ComponentEntry[] = [
+  { id: 'button', name: 'Button', catalogNumber: 1, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+  { id: 'icon-button', name: 'IconButton', catalogNumber: 2, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+  { id: 'input', name: 'Input', catalogNumber: 3, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+  { id: 'radio', name: 'Radio', catalogNumber: 4, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+  { id: 'select', name: 'Select', catalogNumber: 5, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+  { id: 'badge', name: 'Badge', catalogNumber: 6, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+  { id: 'card', name: 'Card', catalogNumber: 7, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+  { id: 'skeleton', name: 'Skeleton', catalogNumber: 8, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+  { id: 'spinner', name: 'Spinner', catalogNumber: 9, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+  { id: 'dialog', name: 'Dialog', catalogNumber: 10, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+  { id: 'drawer', name: 'Drawer', catalogNumber: 11, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+];
+
+// ── Application Shell (#12–20) ────────────────────────────────────────────────
+
+const SHELL_SPEC = 'structure/design/components/application-shell.md';
+
+const shell: ComponentEntry[] = [
+  { id: 'header', name: 'Header', catalogNumber: 12, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
+  { id: 'navigation', name: 'Navigation', catalogNumber: 13, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
+  { id: 'navigation-drawer', name: 'NavigationDrawer', catalogNumber: 14, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
+  { id: 'footer', name: 'Footer', catalogNumber: 15, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
+  { id: 'search-input', name: 'SearchInput', catalogNumber: 16, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
+  { id: 'search-overlay', name: 'SearchOverlay', catalogNumber: 17, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
+  {
+    id: 'theme-switcher',
+    name: 'ThemeSwitcher',
+    catalogNumber: 18,
+    group: 'shell',
+    specRef: SHELL_SPEC,
+    status: 'implemented',
+    storeConnected: true,
+    scenarios: themeSwitcherScenarios,
+  },
+  { id: 'cart-badge', name: 'CartBadge', catalogNumber: 19, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
+  { id: 'breadcrumbs', name: 'Breadcrumbs', catalogNumber: 20, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
+];
+
+// ── Product & Catalog (#21–36) ────────────────────────────────────────────────
+
+const PRODUCT_SPEC = 'structure/design/components/product-and-catalog.md';
+
+const product: ComponentEntry[] = [
+  { id: 'product-card', name: 'ProductCard', catalogNumber: 21, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'product-grid', name: 'ProductGrid', catalogNumber: 22, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'product-price', name: 'ProductPrice', catalogNumber: 23, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'availability-indicator', name: 'AvailabilityIndicator', catalogNumber: 24, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'filter-panel', name: 'FilterPanel', catalogNumber: 25, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'filter-drawer', name: 'FilterDrawer', catalogNumber: 26, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'filter-section', name: 'FilterSection', catalogNumber: 27, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'filter-chip', name: 'FilterChip', catalogNumber: 28, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'sort-select', name: 'SortSelect', catalogNumber: 29, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'results-count', name: 'ResultsCount', catalogNumber: 30, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'pagination', name: 'Pagination', catalogNumber: 31, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'product-gallery', name: 'ProductGallery', catalogNumber: 32, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'quantity-selector', name: 'QuantitySelector', catalogNumber: 33, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'specification-table', name: 'SpecificationTable', catalogNumber: 34, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'product-description', name: 'ProductDescription', catalogNumber: 35, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'related-products', name: 'RelatedProducts', catalogNumber: 36, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+];
+
+// ── Page Sections (#37–43) ────────────────────────────────────────────────────
+
+const SECTIONS_SPEC = 'structure/design/components/page-sections.md';
+
+const sections: ComponentEntry[] = [
+  { id: 'hero-banner', name: 'HeroBanner', catalogNumber: 37, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
+  { id: 'category-grid', name: 'CategoryGrid', catalogNumber: 38, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
+  { id: 'featured-products', name: 'FeaturedProducts', catalogNumber: 39, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
+  { id: 'purchase-section', name: 'PurchaseSection', catalogNumber: 40, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
+  { id: 'empty-state', name: 'EmptyState', catalogNumber: 41, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
+  { id: 'error-state', name: 'ErrorState', catalogNumber: 42, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
+  { id: 'not-found-content', name: 'NotFoundContent', catalogNumber: 43, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
+];
+
+// ── Combined registry ─────────────────────────────────────────────────────────
+
+export const REGISTRY: ComponentEntry[] = [...primitives, ...shell, ...product, ...sections];
+
+export const REGISTRY_BY_GROUP: Record<ComponentGroup, ComponentEntry[]> = {
+  primitives,
+  shell,
+  product,
+  sections,
+};
+
+export const GROUP_LABELS: Record<ComponentGroup, string> = {
+  primitives: 'UI Primitives',
+  shell: 'Application Shell',
+  product: 'Product & Catalog',
+  sections: 'Page Sections',
+};
+
+export const ALL_GROUPS: ComponentGroup[] = ['primitives', 'shell', 'product', 'sections'];
+
+/** Lookup a component entry by group + id. Returns undefined for unknown entries. */
+export function findEntry(group: ComponentGroup, id: string): ComponentEntry | undefined {
+  return REGISTRY_BY_GROUP[group]?.find((e) => e.id === id);
+}
+
+/** Filter registry entries by search query (case-insensitive match on name or id). */
+export function filterRegistry(query: string): ComponentEntry[] {
+  if (!query.trim()) return REGISTRY;
+  const q = query.toLowerCase();
+  return REGISTRY.filter(
+    (e) => e.name.toLowerCase().includes(q) || e.id.includes(q),
+  );
+}

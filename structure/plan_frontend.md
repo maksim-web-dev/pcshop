@@ -193,6 +193,30 @@ components/
 
 ---
 
+## Phase 3 Step 35 Completion Note (2026-12-03)
+
+**Step 35: Custom Component Showcase + Step 34 corrections**
+
+Step 34 corrections applied:
+- `normalizeProductFilters.ts` — shared canonical normalization; queryKeys + buildProductQueryString now use same function; cache identity guaranteed
+- `isValidUuid.ts` — RFC 4122 UUID validator replaces `Boolean(id)` guards in useProducts, useCategories, useParameterValues
+- `services/api.ts` — `buildBaseUrl()` prevents double `/api` prefix when VITE_API_URL already ends with `/api`
+- `catalogUrl.ts` — limit validation switched from range 1–100 to valid set {10,20,50,100}; re-exports DEFAULT_PAGE, DEFAULT_LIMIT
+
+Component Showcase implemented:
+- Dev-only routes `/showcase` and `/showcase/*` — excluded from production build via `import.meta.env.DEV` ternary
+- 43-component registry (1 implemented: ThemeSwitcher; 42 planned)
+- Three-theme comparison via CSS custom property cascade on `[data-theme="X"]` containers
+- Viewport preset selector (375/390/428/768/1280/1440px — container width only)
+- ThemeSwitcher: 5 scenarios with real production component
+- Three-theme token diagnostic section on ShowcaseIndex
+
+Validation: tsc ✓ · eslint ✓ · vitest 203/203 ✓ · vite build ✓ · playwright 71/71 ✓
+
+Next: Step 36 (Foundation Validation) — awaiting explicit instruction.
+
+---
+
 ## Phase 3 Step 31 Completion Note (2026-12-03)
 
 Frontend initialization complete. Installed stack:
@@ -201,8 +225,6 @@ Frontend initialization complete. Installed stack:
 - zustand 5.1.0 · @tanstack/react-query 5.108.4 · axios 1.22.0 · react-router-dom 6.30.6
 
 Validation: tsc ✓ · eslint ✓ · vitest 2/2 ✓ · vite build ✓
-
-Next: Step 32 (Design Token Implementation) — awaiting explicit task prompt.
 
 ---
 

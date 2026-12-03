@@ -14,7 +14,7 @@ const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
 );
 // import() inside the ternary — Rollup eliminates the false branch in production builds,
-// so TokenPreview and ApiInspector are excluded from the production bundle.
+// so all dev modules are excluded from the production bundle.
 const DevTokenPreview = import.meta.env.DEV
   ? lazy(() =>
       import('./components/dev/TokenPreview').then((m) => ({ default: m.TokenPreview })),
@@ -24,6 +24,18 @@ const DevTokenPreview = import.meta.env.DEV
 const DevApiInspector = import.meta.env.DEV
   ? lazy(() =>
       import('./components/dev/ApiInspector').then((m) => ({ default: m.ApiInspector })),
+    )
+  : null;
+
+const DevShowcaseIndex = import.meta.env.DEV
+  ? lazy(() =>
+      import('./showcase').then((m) => ({ default: m.ShowcaseIndex })),
+    )
+  : null;
+
+const DevComponentDetail = import.meta.env.DEV
+  ? lazy(() =>
+      import('./showcase').then((m) => ({ default: m.ComponentDetail })),
     )
   : null;
 
@@ -55,6 +67,8 @@ function App() {
         <Route path="/product/:id" element={<ProductPage />} />
         {DevTokenPreview ? <Route path="/dev/tokens" element={<DevTokenPreview />} /> : null}
         {DevApiInspector ? <Route path="/dev/api" element={<DevApiInspector />} /> : null}
+        {DevShowcaseIndex ? <Route path="/showcase" element={<DevShowcaseIndex />} /> : null}
+        {DevComponentDetail ? <Route path="/showcase/*" element={<DevComponentDetail />} /> : null}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>

@@ -1,7 +1,21 @@
 import axios, { type AxiosError } from 'axios';
 import type { ApiErrorBody } from '../types/api';
 
-const BASE_URL = `${import.meta.env.VITE_API_URL ?? 'http://localhost:4000'}/api`;
+/**
+ * Accepted VITE_API_URL formats:
+ *   http://localhost:4000          → base = http://localhost:4000/api
+ *   http://localhost:4000/         → base = http://localhost:4000/api
+ *   http://localhost:4000/api      → base = http://localhost:4000/api  (no double /api)
+ *   http://localhost:4000/api/     → base = http://localhost:4000/api
+ *
+ * When VITE_API_URL is unset the default http://localhost:4000 is used (local dev + Docker).
+ */
+export function buildBaseUrl(raw: string | undefined): string {
+  const origin = (raw ?? 'http://localhost:4000').replace(/\/+$/, '');
+  return origin.endsWith('/api') ? origin : `${origin}/api`;
+}
+
+const BASE_URL = buildBaseUrl(import.meta.env.VITE_API_URL);
 
 export const axiosClient = axios.create({
   baseURL: BASE_URL,

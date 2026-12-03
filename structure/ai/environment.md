@@ -211,16 +211,30 @@ Documentation: `structure/ai/agents/README.md`, `structure/ai/agents/agent-matri
 
 ---
 
-## 9. Frontend (Not Yet Initialized)
+## 9. Frontend (Phase 3 — Steps 31–35 complete)
 
-The `frontend/` directory is empty. No `package.json`, no `node_modules`, no source files.
+Frontend initialized and partially implemented. Steps 31–35 complete as of 2026-12-03.
 
-Frontend initialization begins in Phase 3 (Roadmap Phase 3 — Frontend Foundation).
-Prerequisites: Phase 2 Steps 23–30 must be complete.
+| Item | Value |
+|------|-------|
+| Vite | 5.4.21 |
+| React | 18.3.1 |
+| TypeScript | 5.9.3 (strict) |
+| TailwindCSS | 3.4.19 |
+| Vitest | 2.1.9 |
+| @testing-library/react | 16.3.3 |
+| @playwright/test | 1.65.2 |
+| zustand | 5.1.0 |
+| @tanstack/react-query | 5.108.4 |
+| axios | 1.22.0 |
+| react-router-dom | 6.30.6 |
 
-**Planned frontend tooling (not yet installed):**
-- Vite + React + TypeScript
-- TailwindCSS 3.4.x (approved in Phase 1)
-- Zustand, TanStack Query, Axios
-- Vitest + React Testing Library
-- Playwright (E2E + visual regression)
+**Step 31:** Vite + React + TS + Tailwind initialized. tsc ✓ · eslint ✓ · vitest 2/2 ✓ · vite build ✓
+
+**Step 32:** Design token system implemented. 5 CSS token files (primitives, professional, premium, gaming, component-tokens); tailwind.config.ts, index.css, fonts integrated; TokenPreview dev page; 12/12 E2E + 2/2 unit tests pass.
+
+**Step 33:** React Router v6 + TanStack Query + Axios base configured. 4 pages lazy-loaded (HomePage, CatalogPage, ProductDetailPage, NotFoundPage). themeStore, cartStore; API services; hooks (useProducts, useCategories, useProductTypes, useParameterValues, useProduct). 46/46 unit tests pass.
+
+**Step 34:** CatalogPage URL state management. `catalogUrl.ts` (parse/serialize/apply), `CatalogState` type, `useCatalogState` hook. `useCatalog` hook with TanStack Query integration. E2E: api-inspector request interception tests. 136/136 unit tests pass, 65/65 E2E pass.
+
+**Step 35:** Step 34 corrections + Custom Component Showcase. `normalizeProductFilters.ts`, `isValidUuid.ts`, `buildBaseUrl()`, limit set validation. Showcase: dev-only routes, 43-component registry, ThemeSwitcher scenarios, three-theme comparison, viewport controls. 203/203 unit tests pass, 71/71 E2E pass.

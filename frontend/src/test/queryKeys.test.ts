@@ -113,4 +113,31 @@ describe('queryKeys.products', () => {
   it('all() returns [products]', () => {
     expect(key(queryKeys.products.all())).toBe(JSON.stringify(['products']));
   });
+
+  // ── Cache identity regression ───────────────────────────────────────────────
+  // Verifies that logically equivalent filter sets share the same cache key.
+
+  it('list({}) and list({page:1, limit:20}) produce the same cache key', () => {
+    expect(key(queryKeys.products.list({}))).toBe(
+      key(queryKeys.products.list({ page: 1, limit: 20 })),
+    );
+  });
+
+  it('list with explicit defaults equals list without them', () => {
+    expect(
+      key(queryKeys.products.list({ page: 1, limit: 20, sortBy: undefined, params: {} })),
+    ).toBe(key(queryKeys.products.list({})));
+  });
+
+  it('list with empty params equals list with no params', () => {
+    expect(key(queryKeys.products.list({ params: {} }))).toBe(
+      key(queryKeys.products.list({})),
+    );
+  });
+
+  it('list with empty-string optional fields equals list with undefined', () => {
+    expect(key(queryKeys.products.list({ productTypeId: '' }))).toBe(
+      key(queryKeys.products.list({})),
+    );
+  });
 });

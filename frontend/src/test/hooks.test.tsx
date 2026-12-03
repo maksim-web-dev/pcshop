@@ -89,11 +89,12 @@ describe('useCategory', () => {
   });
 
   it('with id: data is returned', async () => {
+    const VALID_UUID = '550e8400-e29b-41d4-a716-446655440010';
     const mockData = {
-      id: 'cat-1',
+      id: VALID_UUID,
       name: 'Laptops',
       slug: 'laptops',
-      productTypeId: 'pt-1',
+      productTypeId: '550e8400-e29b-41d4-a716-446655440011',
       createdAt: '2024-01-01',
       parameters: [],
     };
@@ -101,7 +102,7 @@ describe('useCategory', () => {
     vi.mocked(getCategory).mockResolvedValueOnce(mockData);
 
     const { useCategory } = await import('../hooks/useCategories');
-    const { result } = renderHook(() => useCategory('cat-1'), { wrapper });
+    const { result } = renderHook(() => useCategory(VALID_UUID), { wrapper });
 
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true);
@@ -126,22 +127,25 @@ describe('useCategoryParameterValues', () => {
   });
 
   it('disabled when key is undefined', async () => {
+    const VALID_UUID = '550e8400-e29b-41d4-a716-446655440030';
     const { getCategoryParameterValues } = await import('../services/categoryService');
 
     const { useCategoryParameterValues } = await import('../hooks/useParameterValues');
-    const { result } = renderHook(() => useCategoryParameterValues('cat-1', undefined), { wrapper });
+    // Uses a valid UUID for categoryId so the UUID guard passes; key=undefined triggers the Boolean(key) guard
+    const { result } = renderHook(() => useCategoryParameterValues(VALID_UUID, undefined), { wrapper });
 
     expect(result.current.fetchStatus).toBe('idle');
     expect(vi.mocked(getCategoryParameterValues)).not.toHaveBeenCalled();
   });
 
   it('enabled when both args provided', async () => {
+    const VALID_UUID = '550e8400-e29b-41d4-a716-446655440020';
     const mockData = ['8GB', '16GB', '32GB'];
     const { getCategoryParameterValues } = await import('../services/categoryService');
     vi.mocked(getCategoryParameterValues).mockResolvedValueOnce(mockData);
 
     const { useCategoryParameterValues } = await import('../hooks/useParameterValues');
-    const { result } = renderHook(() => useCategoryParameterValues('cat-1', 'ram'), { wrapper });
+    const { result } = renderHook(() => useCategoryParameterValues(VALID_UUID, 'ram'), { wrapper });
 
     await waitFor(() => {
       expect(result.current.isSuccess).toBe(true);
@@ -201,5 +205,75 @@ describe('useProduct', () => {
     expect(result.current.isLoading).toBe(false);
     expect(result.current.fetchStatus).toBe('idle');
     expect(vi.mocked(getProduct)).not.toHaveBeenCalled();
+  });
+
+  it('disabled when id is a non-UUID string (UUID regression)', async () => {
+    const { getProduct } = await import('../services/productService');
+
+    const { useProduct } = await import('../hooks/useProducts');
+    // 'prod-1' is a valid non-empty string but not a UUID — backend would reject it with 400
+    const { result } = renderHook(() => useProduct('prod-1'), { wrapper });
+
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.fetchStatus).toBe('idle');
+    expect(vi.mocked(getProduct)).not.toHaveBeenCalled();
+  });
+
+  it('enabled when id is a valid UUID', async () => {
+    const VALID_UUID = '550e8400-e29b-41d4-a716-446655440000';
+    const mockData = {
+      id: VALID_UUID,
+      name: 'Test GPU',
+      slug: 'test-gpu',
+      description: null,
+      price: '999.99',
+      stock: 5,
+      imageUrls: [],
+      productTypeId: '550e8400-e29b-41d4-a716-446655440001',
+      categoryId: '550e8400-e29b-41d4-a716-446655440002',
+      isActive: true,
+      createdAt: '2024-01-01',
+      updatedAt: '2024-01-01',
+      parameters: [],
+    };
+    const { getProduct } = await import('../services/productService');
+    vi.mocked(getProduct).mockResolvedValueOnce(mockData);
+
+    const { useProduct } = await import('../hooks/useProducts');
+    const { result } = renderHook(() => useProduct(VALID_UUID), { wrapper });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data).toEqual(mockData);
+  });
+});
+
+// ── useCategory UUID regression ───────────────────────────────────────────────
+
+describe('useCategory — UUID guard regression', () => {
+  it('disabled when id is non-UUID string', async () => {
+    const { getCategory } = await import('../services/categoryService');
+
+    const { useCategory } = await import('../hooks/useCategories');
+    const { result } = renderHook(() => useCategory('cat-1'), { wrapper });
+
+    expect(result.current.fetchStatus).toBe('idle');
+    expect(vi.mocked(getCategory)).not.toHaveBeenCalled();
+  });
+});
+
+// ── useCategoryParameterValues UUID regression ────────────────────────────────
+
+describe('useCategoryParameterValues — UUID guard regression', () => {
+  it('disabled when categoryId is non-UUID string', async () => {
+    const { getCategoryParameterValues } = await import('../services/categoryService');
+
+    const { useCategoryParameterValues } = await import('../hooks/useParameterValues');
+    const { result } = renderHook(
+      () => useCategoryParameterValues('cat-1', 'ram'),
+      { wrapper },
+    );
+
+    expect(result.current.fetchStatus).toBe('idle');
+    expect(vi.mocked(getCategoryParameterValues)).not.toHaveBeenCalled();
   });
 });

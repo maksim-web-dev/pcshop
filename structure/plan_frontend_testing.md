@@ -323,21 +323,26 @@ When visual regression baselines are captured for the first time (or intentional
 
 ---
 
-## Component Showcase (Phase 3 prerequisite)
+## Component Showcase (Phase 3 — implemented Step 35)
 
-A **custom internal development-only component showcase** is the preferred approach for
-isolated component rendering during Phase 3 (Frontend Foundation).
+A **custom internal development-only component showcase** implemented in Step 35.
 
 **Decision record (prompt22, 2026-12-02):** Custom internal showcase preferred over Storybook.
 Rationale: provides isolated rendering, theme switching, mock data, and visual regression targets
 without Storybook's configuration overhead. Not exposed through production routes.
 
-**Requirements for the component showcase:**
-- Render each of the 43 components in all visual states (default, hover, focus, disabled, loading, error)
-- Support runtime theme switching (premium / gaming / professional)
-- Accept mock data props matching the component's TypeScript interface
-- Serve as visual regression targets for Playwright baseline capture
-- Accessible via dev server only — not in production build
+**Implementation (Step 35, 2026-12-03):**
+- Routes: `/showcase` (index), `/showcase/:group/:componentId` (detail) — dev-only
+- 43-component registry; 1 implemented (ThemeSwitcher), 42 planned
+- Production exclusion: `import.meta.env.DEV` ternary → Rollup eliminates showcase import
+- E2E tests: `frontend/e2e/showcase.spec.ts` — 23 tests covering index, component detail, planned state, unknown routes, theme switching, three-theme comparison, viewport layouts, API isolation
+- Spec: `structure/design/components/component-showcase.md`
+
+**Showcase E2E test execution:**
+```bash
+cd frontend && npm run test:e2e -- --grep showcase
+```
+Requires running dev server (`npm run dev`).
 
 **Contrast validation note (Phase 3):** The 7 IMPL_VERIFY pairs in
 `structure/design/tokens/validation/pairs.json` (gradients, overlays, shadows, focus geometry)

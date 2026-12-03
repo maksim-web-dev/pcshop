@@ -82,8 +82,13 @@ describe('parseCatalogUrl', () => {
     expect(result.page).toBe(1);
   });
 
-  it('limit=200 → limit=20 (exceeds MAX_LIMIT=100)', () => {
+  it('limit=200 → limit=20 (not in valid set {10,20,50,100})', () => {
     const result = parseCatalogUrl(sp('limit=200'));
+    expect(result.limit).toBe(20);
+  });
+
+  it('limit=30 → limit=20 (not in valid set {10,20,50,100})', () => {
+    const result = parseCatalogUrl(sp('limit=30'));
     expect(result.limit).toBe(20);
   });
 

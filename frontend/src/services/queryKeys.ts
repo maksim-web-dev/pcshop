@@ -1,14 +1,5 @@
 import type { ProductListFilters } from '../types/api';
-
-function normalizeFilters(filters: ProductListFilters): ProductListFilters {
-  if (!filters.params) return filters;
-  return {
-    ...filters,
-    params: Object.fromEntries(
-      Object.entries(filters.params).sort(([a], [b]) => a.localeCompare(b)),
-    ),
-  };
-}
+import { normalizeProductFilters } from '../utils/normalizeProductFilters';
 
 export const queryKeys = {
   productTypes: {
@@ -26,7 +17,7 @@ export const queryKeys = {
   products: {
     all: () => ['products'] as const,
     list: (filters: ProductListFilters) =>
-      ['products', 'list', normalizeFilters(filters)] as const,
+      ['products', 'list', normalizeProductFilters(filters)] as const,
     detail: (id: string) => ['products', 'detail', id] as const,
   },
 };

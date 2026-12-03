@@ -4,12 +4,24 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 3 in progress — Frontend Foundation. Step 31 (Frontend Initialization) complete 2026-12-03. Step 32 (Design Token Implementation) complete 2026-12-03: 5 CSS token files created (primitives, professional, premium, gaming, component-tokens); tailwind.config.ts, index.css, fonts integrated; TokenPreview dev page; 12/12 E2E + 2/2 unit tests pass. Step 33 pending.
+**Current phase:** Phase 3 in progress — Frontend Foundation. Steps 31–35 complete 2026-12-03.
+
+- **Step 31** (Frontend Initialization): Vite 5.4.21 + React 18.3.1 + TypeScript 5.9.3 + TailwindCSS 3.4.19.
+- **Step 32** (Design Tokens): 5 CSS token files; tailwind.config.ts; index.css; Google Fonts; TokenPreview dev page.
+- **Step 33** (Theme Management): ThemeName + isThemeName guard; Zustand themeStore; ThemeSwitcher (listbox ARIA, icon+list variants); 32/32 unit + 28/28 E2E pass.
+- **Step 34** (Routing & Data): React Router v6 (/, /catalog, /product/:id, /dev/tokens, /dev/api, 404); lazy+Suspense; types/api.ts; services/api.ts+queryClientConfig+queryKeys; productService+categoryService; 6 hooks; ApiInspector dev screen; 118/118 unit + 41/41 E2E pass. Dev chunks excluded from production via import() inside DEV ternary.
+- **Step 35** (Component Showcase): Shared `normalizeProductFilters` (queryKeys+serializer); `isValidUuid` guard on hooks; `buildBaseUrl` (no duplicate /api); showcase infrastructure (/showcase, /showcase/:group/:component); 43-component registry (1 implemented: ThemeSwitcher); ThemeSwitcher scenarios; token diagnostic fixture; three-theme comparison; viewport controls; 202/202 unit + 71/71 E2E pass. Backend integration blocked (Docker offline).
+
+**Known limitations (see `structure/ai/technical-debt.md`):**
+- TD-05: Currency format D8 unresolved
+- TD-10: Fonts on CDN (self-hosting deferred)
+- TD-11: CSS validator cannot compare effective computed values to spec (deferred to Step 36)
+- Real backend integration blocked until Docker is running
 
 **Stack:**
 - Backend: Node.js, Fastify 4, TypeScript, Prisma 5, PostgreSQL 16
-- Frontend (planned): React 18, TypeScript strict, Vite, TailwindCSS 3.4.x, Zustand, TanStack Query, Axios
-- Testing: Backend — Vitest integration tests; Frontend (planned) — Vitest + RTL, Playwright
+- Frontend: React 18.3.1, TypeScript 5.9.3 strict, Vite 5.4.21, TailwindCSS 3.4.19, Zustand, TanStack Query v5, Axios
+- Testing: Backend — Vitest integration tests; Frontend — Vitest 2.1.9 + RTL, Playwright 1.65.2
 - Infra: Docker Compose, Prometheus, Grafana, OpenTelemetry, Pino
 
 ---
@@ -21,7 +33,10 @@ backend/          Fastify API — implemented and tested
   src/            controllers, services, repositories, routes, plugins, utils
   tests/          integration tests (products, categories, productTypes)
   prisma/         schema.prisma, seed.ts, migrations
-frontend/         React app — empty, not yet initialized
+frontend/         React app — initialized (Vite+React+TS+Tailwind)
+  src/            App.tsx, main.tsx, components/, hooks/, pages/, services/, store/, types/, utils/, showcase/
+  e2e/            Playwright E2E tests (71 passing)
+  dist/           Production build output (excluded from git)
 shared/           Common TypeScript types (frontend ↔ backend)
 docker/           Docker build context files
 observability/    Prometheus + Grafana configuration
