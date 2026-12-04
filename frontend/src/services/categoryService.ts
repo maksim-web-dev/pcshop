@@ -11,7 +11,7 @@ export async function getCategories(
 }
 
 export async function getCategory(id: string, signal?: AbortSignal): Promise<CategoryDetail> {
-  const { data } = await axiosClient.get<CategoryDetail>(`/categories/${id}`, { signal });
+  const { data } = await axiosClient.get<CategoryDetail>(`/categories/${encodeURIComponent(id)}`, { signal });
   return data;
 }
 
@@ -21,7 +21,7 @@ export async function getCategoryParameterValues(
   signal?: AbortSignal,
 ): Promise<string[]> {
   const { data } = await axiosClient.get<string[]>(
-    `/categories/${categoryId}/parameters/${key}/values`,
+    `/categories/${encodeURIComponent(categoryId)}/parameters/${encodeURIComponent(key)}/values`,
     { signal },
   );
   return data;

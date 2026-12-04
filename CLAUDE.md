@@ -4,19 +4,20 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 3 in progress — Frontend Foundation. Steps 31–35 complete 2026-12-03.
+**Current phase:** Phase 3 COMPLETE — Frontend Foundation. Steps 31–36 complete 2026-12-04. Awaiting human approval for Phase 4.
 
 - **Step 31** (Frontend Initialization): Vite 5.4.21 + React 18.3.1 + TypeScript 5.9.3 + TailwindCSS 3.4.19.
 - **Step 32** (Design Tokens): 5 CSS token files; tailwind.config.ts; index.css; Google Fonts; TokenPreview dev page.
 - **Step 33** (Theme Management): ThemeName + isThemeName guard; Zustand themeStore; ThemeSwitcher (listbox ARIA, icon+list variants); 32/32 unit + 28/28 E2E pass.
 - **Step 34** (Routing & Data): React Router v6 (/, /catalog, /product/:id, /dev/tokens, /dev/api, 404); lazy+Suspense; types/api.ts; services/api.ts+queryClientConfig+queryKeys; productService+categoryService; 6 hooks; ApiInspector dev screen; 118/118 unit + 41/41 E2E pass. Dev chunks excluded from production via import() inside DEV ternary.
-- **Step 35** (Component Showcase): Shared `normalizeProductFilters` (queryKeys+serializer); `isValidUuid` guard on hooks; `buildBaseUrl` (no duplicate /api); showcase infrastructure (/showcase, /showcase/:group/:component); 43-component registry (1 implemented: ThemeSwitcher); ThemeSwitcher scenarios; token diagnostic fixture; three-theme comparison; viewport controls; 202/202 unit + 71/71 E2E pass. Backend integration blocked (Docker offline).
+- **Step 35** (Component Showcase): Shared `normalizeProductFilters` (queryKeys+serializer); `isValidUuid` guard on hooks; `buildBaseUrl` (no duplicate /api); showcase infrastructure (/showcase, /showcase/:group/:component); 43-component registry (1 implemented: ThemeSwitcher); ThemeSwitcher scenarios; token diagnostic fixture; three-theme comparison; viewport controls; 204/204 unit + 71/71 E2E pass. Backend integration blocked (Docker offline).
+- **Step 36** (Validation & Hardening): Sort defaults in normalizeProductFilters; path encoding in services; showcase token refs fixed; CSS validator v3 (checks 3b/12/13/14, 7 negative tests); responsive showcase layout; TD-11 resolved. 204/204 unit + 71/71 E2E pass.
 
 **Known limitations (see `structure/ai/technical-debt.md`):**
 - TD-05: Currency format D8 unresolved
 - TD-10: Fonts on CDN (self-hosting deferred)
-- TD-11: CSS validator cannot compare effective computed values to spec (deferred to Step 36)
-- Real backend integration blocked until Docker is running
+- TD-13: Dependency vulnerabilities: react-router-dom high + tinypool critical (dev-only); major upgrade approval required
+- Backend integration blocked (no .env file — copy from .env.example to start Docker services)
 
 **Stack:**
 - Backend: Node.js, Fastify 4, TypeScript, Prisma 5, PostgreSQL 16

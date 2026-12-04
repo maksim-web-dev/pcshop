@@ -72,6 +72,7 @@ export type PaginatedProducts = PaginatedResponse<Product>;
 
 export interface ApiErrorBody {
   error: string;
+  details?: unknown;
 }
 
 export interface ProductListFilters {

@@ -2,7 +2,14 @@ import type { ProductListFilters } from '../types/api';
 
 export const DEFAULT_PAGE = 1;
 export const DEFAULT_LIMIT = 20;
+// Backend default sort: createdAt ascending (matches Fastify /products implementation).
+// Including these in normalization ensures that {} and {sortBy:'createdAt',sortDir:'asc'}
+// produce identical cache keys and HTTP requests.
+export const DEFAULT_SORT_BY = 'createdAt' as const;
+export const DEFAULT_SORT_DIR = 'asc' as const;
 
+// {10, 20, 50, 100} is a UI policy — the backend accepts any integer 1–100.
+// parseCatalogUrl enforces the same set so URL and API request stay in sync.
 const VALID_LIMITS = new Set([10, 20, 50, 100]);
 const VALID_SORT_BY = new Set(['price', 'name', 'createdAt']);
 const VALID_SORT_DIR = new Set(['asc', 'desc']);
@@ -14,9 +21,11 @@ const VALID_SORT_DIR = new Set(['asc', 'desc']);
  *
  * Rules applied:
  * - page defaults to 1; non-positive/non-integer values replaced with default
- * - limit defaults to 20; values not in {10,20,50,100} replaced with default
+ * - limit defaults to 20; values not in {10,20,50,100} (UI policy) replaced with default
  * - empty string optional fields (productTypeId, categoryId, search) omitted
- * - sortBy/sortDir values not in the allowed set omitted
+ * - productTypeId and categoryId must be valid UUIDs when present (backend Zod validation)
+ * - sortBy defaults to 'createdAt' (backend default); invalid values replaced
+ * - sortDir defaults to 'asc' (backend default); invalid values replaced
  * - params keys with empty key or value stripped; remaining keys sorted
  * - empty params map omitted entirely
  */
@@ -35,10 +44,16 @@ export function normalizeProductFilters(filters: ProductListFilters): ProductLis
   const categoryId = filters.categoryId || undefined;
   const search = filters.search || undefined;
 
-  const sortBy =
-    filters.sortBy && VALID_SORT_BY.has(filters.sortBy) ? filters.sortBy : undefined;
-  const sortDir =
-    filters.sortDir && VALID_SORT_DIR.has(filters.sortDir) ? filters.sortDir : undefined;
+  // Always include sort fields (using backend defaults when not specified) so that
+  // {} and {sortBy:'createdAt',sortDir:'asc'} produce the same cache key.
+  const sortBy: ProductListFilters['sortBy'] =
+    filters.sortBy && VALID_SORT_BY.has(filters.sortBy)
+      ? (filters.sortBy as ProductListFilters['sortBy'])
+      : DEFAULT_SORT_BY;
+  const sortDir: ProductListFilters['sortDir'] =
+    filters.sortDir && VALID_SORT_DIR.has(filters.sortDir)
+      ? (filters.sortDir as ProductListFilters['sortDir'])
+      : DEFAULT_SORT_DIR;
 
   const rawParams = filters.params ?? {};
   const sortedKeys = Object.keys(rawParams)
@@ -52,11 +67,11 @@ export function normalizeProductFilters(filters: ProductListFilters): ProductLis
   return {
     page,
     limit,
+    sortBy,
+    sortDir,
     ...(productTypeId !== undefined && { productTypeId }),
     ...(categoryId !== undefined && { categoryId }),
     ...(search !== undefined && { search }),
-    ...(sortBy !== undefined && { sortBy }),
-    ...(sortDir !== undefined && { sortDir }),
     ...(params !== undefined && { params }),
   };
 }

@@ -602,14 +602,14 @@ class TestCSSValidatorFixtures(unittest.TestCase):
             f':root, [data-theme="professional"] {{\n{decls}\n{professional_extra}\n}}\n'
         )
 
-        # premium: empty override
+        # premium: all required tokens + optional body
         (tmpdir / "premium.css").write_text(
-            f'[data-theme="premium"] {{\n{premium_body}\n}}\n'
+            f'[data-theme="premium"] {{\n{decls}\n{premium_body}\n}}\n'
         )
 
-        # gaming: required extra token + optional extras
+        # gaming: all required tokens + required extra token + optional extras
         (tmpdir / "gaming.css").write_text(
-            f'[data-theme="gaming"] {{\n'
+            f'[data-theme="gaming"] {{\n{decls}\n'
             f'  {vct.GAMING_EXTRA_TOKEN}: var(--primitive-p);\n'
             f'{gaming_extra}\n'
             f'}}\n'
@@ -652,7 +652,7 @@ class TestCSSValidatorFixtures(unittest.TestCase):
         d = self._fixture(
             professional_extra="  --color-extra-bad: var(--primitive-nonexistent);"
         )
-        errors, _warnings = vct.validate_themes_dir(d, strict=True)
+        errors, _warnings = vct.validate_themes_dir(d, strict=True, skip_spec_comparison=True)
         undefined = [e for e in errors if "UNDEFINED_REFERENCE" in e]
         self.assertTrue(
             len(undefined) > 0,
@@ -674,7 +674,7 @@ class TestCSSValidatorFixtures(unittest.TestCase):
         d = self._fixture(
             professional_extra="  --color-extra-hex: #BADBAD;"
         )
-        errors_strict, _ = vct.validate_themes_dir(d, strict=True)
+        errors_strict, _ = vct.validate_themes_dir(d, strict=True, skip_spec_comparison=True)
         hex_errors = [e for e in errors_strict if "UNEXPECTED_HEX" in e or "BADBAD" in e]
         self.assertTrue(
             len(hex_errors) > 0,
@@ -682,7 +682,7 @@ class TestCSSValidatorFixtures(unittest.TestCase):
         )
 
         # Non-strict mode: same fixture produces only a warning, not a fatal error
-        errors_lax, warnings_lax = vct.validate_themes_dir(d, strict=False)
+        errors_lax, warnings_lax = vct.validate_themes_dir(d, strict=False, skip_spec_comparison=True)
         hex_fatal = [e for e in errors_lax if "UNEXPECTED_HEX" in e or "BADBAD" in e]
         hex_warn = [w for w in warnings_lax if "UNEXPECTED_HEX" in w or "BADBAD" in w]
         self.assertEqual(
@@ -715,14 +715,19 @@ class TestCSSValidatorFixtures(unittest.TestCase):
         (d / "professional.css").write_text(
             f':root, [data-theme="professional"] {{\n{decls}\n}}\n'
         )
-        (d / "premium.css").write_text('[data-theme="premium"] {}\n')
+        all_decls = "\n".join(
+            f"  {t}: var(--primitive-p);"
+            for t in vct.REQUIRED_SEMANTIC_TOKENS
+        )
+        (d / "premium.css").write_text(f'[data-theme="premium"] {{\n{all_decls}\n}}\n')
         (d / "gaming.css").write_text(
-            f'[data-theme="gaming"] {{ {vct.GAMING_EXTRA_TOKEN}: var(--primitive-p); }}\n'
+            f'[data-theme="gaming"] {{\n{all_decls}\n'
+            f'  {vct.GAMING_EXTRA_TOKEN}: var(--primitive-p);\n}}\n'
         )
         comp = "\n".join(f"  {t}: 0px;" for t in vct.REQUIRED_COMPONENT_TOKENS)
         (d / "component-tokens.css").write_text(f":root {{\n{comp}\n}}\n")
 
-        errors, _ = vct.validate_themes_dir(d)
+        errors, _ = vct.validate_themes_dir(d, skip_spec_comparison=True)
         missing = [e for e in errors if "MISSING_REQUIRED" in e and missing_token in e]
         self.assertTrue(
             len(missing) > 0,
@@ -743,7 +748,7 @@ class TestCSSValidatorFixtures(unittest.TestCase):
                 "  --circ-token-beta:  var(--circ-token-alpha);"
             )
         )
-        errors, _ = vct.validate_themes_dir(d)
+        errors, _ = vct.validate_themes_dir(d, skip_spec_comparison=True)
         circular = [e for e in errors if "CIRCULAR_REFERENCE" in e]
         self.assertTrue(
             len(circular) > 0,
@@ -767,7 +772,7 @@ class TestCSSValidatorFixtures(unittest.TestCase):
                 '[data-theme="gaming"] { --filter-panel-width: var(--primitive-nonexistent-space); }\n'
             )
         )
-        errors, _ = vct.validate_themes_dir(d)
+        errors, _ = vct.validate_themes_dir(d, skip_spec_comparison=True)
         undefined = [e for e in errors if "UNDEFINED_REFERENCE" in e]
         self.assertTrue(
             len(undefined) > 0,
@@ -789,7 +794,7 @@ class TestCSSValidatorFixtures(unittest.TestCase):
             "    0 1px 2px -1px rgba(0, 0, 0, 0.10);"
         )
         d = self._fixture(professional_extra=multiline_shadow)
-        errors, warnings = vct.validate_themes_dir(d)
+        errors, warnings = vct.validate_themes_dir(d, skip_spec_comparison=True)
         fatal = [e for e in errors if "DUPLICATE" in e and "--shadow-extra" in e]
         self.assertEqual(
             fatal, [],
@@ -823,7 +828,7 @@ class TestCSSValidatorFixtures(unittest.TestCase):
             '[data-theme="premium"]      { --filter-panel-width: 240px; }\n'
         )
         d = self._fixture(component_extra=component_overrides)
-        errors, _warnings = vct.validate_themes_dir(d)
+        errors, _warnings = vct.validate_themes_dir(d, skip_spec_comparison=True)
         duplicate_errors = [e for e in errors if "DUPLICATE" in e and "filter-panel-width" in e]
         self.assertEqual(
             duplicate_errors, [],

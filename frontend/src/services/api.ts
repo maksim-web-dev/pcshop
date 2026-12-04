@@ -28,6 +28,7 @@ export interface AppApiError {
   statusCode: number;
   isNetworkError: boolean;
   isCancelled: boolean;
+  details?: unknown;
 }
 
 export function normalizeError(err: unknown): AppApiError {
@@ -49,6 +50,7 @@ export function normalizeError(err: unknown): AppApiError {
       statusCode: axErr.response.status,
       isNetworkError: false,
       isCancelled: false,
+      details: axErr.response.data?.details,
     };
   }
   return { message: 'Unknown error', statusCode: 0, isNetworkError: false, isCancelled: false };

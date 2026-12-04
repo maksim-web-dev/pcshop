@@ -1,0 +1,5 @@
+- main [ref=e3]:
+  - heading "PCShop" [level=1] [ref=e4]
+  - navigation "Main navigation" [ref=e5]:
+    - link "Browse Catalog" [ref=e6] [cursor=pointer]:
+      - /url: /catalog

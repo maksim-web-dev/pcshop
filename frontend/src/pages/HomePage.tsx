@@ -23,7 +23,7 @@ export function HomePage() {
         <Link
           to="/catalog"
           style={{
-            color: 'var(--color-action-primary)',
+            color: 'var(--color-action-primary-bg)',
             textDecoration: 'underline',
           }}
         >

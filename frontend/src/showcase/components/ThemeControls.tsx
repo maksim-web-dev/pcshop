@@ -50,7 +50,7 @@ export function ThemeControls({
             border: '1px solid var(--color-border-default)',
             cursor: comparisonAvailable ? 'pointer' : 'not-allowed',
             background: comparisonMode
-              ? 'var(--color-action-primary)'
+              ? 'var(--color-action-primary-bg)'
               : 'var(--color-bg-elevated)',
             color: comparisonMode
               ? 'var(--color-action-primary-fg)'

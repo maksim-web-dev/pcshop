@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   REGISTRY_BY_GROUP,
   GROUP_LABELS,
@@ -10,13 +10,17 @@ import type { ComponentGroup } from '../types';
 
 const STATUS_BADGE: Record<string, { label: string; color: string }> = {
   planned: { label: 'planned', color: 'var(--color-text-muted)' },
-  implemented: { label: 'impl', color: 'var(--color-action-primary)' },
+  implemented: { label: 'impl', color: 'var(--color-action-primary-bg)' },
   'partially-verified': { label: 'partial', color: '#f59e0b' },
   verified: { label: 'verified', color: '#22c55e' },
 };
 
 export function ShowcaseNav() {
-  const params = useParams<{ component?: string }>();
+  const { pathname } = useLocation();
+  const showcaseParts = pathname.startsWith('/showcase/')
+    ? pathname.slice('/showcase/'.length).split('/')
+    : [];
+  const activeComponentId = showcaseParts.length >= 2 ? showcaseParts[1] : undefined;
   const [search, setSearch] = useState('');
 
   const filteredEntries = filterRegistry(search);
@@ -25,6 +29,7 @@ export function ShowcaseNav() {
   return (
     <nav
       aria-label="Component showcase navigation"
+      className="showcase-nav"
       style={{
         width: '220px',
         flexShrink: 0,
@@ -75,7 +80,7 @@ export function ShowcaseNav() {
               {GROUP_LABELS[group]}
             </div>
             {entries.map((entry) => {
-              const isActive = params.component === entry.id;
+              const isActive = activeComponentId === entry.id;
               const badge = STATUS_BADGE[entry.status];
               return (
                 <Link
@@ -90,7 +95,7 @@ export function ShowcaseNav() {
                     textDecoration: 'none',
                     fontSize: '0.8125rem',
                     color: isActive ? 'var(--color-action-primary-fg)' : 'var(--color-text-primary)',
-                    background: isActive ? 'var(--color-action-primary)' : 'transparent',
+                    background: isActive ? 'var(--color-action-primary-bg)' : 'transparent',
                     borderRadius: '0 4px 4px 0',
                     marginRight: '0.5rem',
                   }}

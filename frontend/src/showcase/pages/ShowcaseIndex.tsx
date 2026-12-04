@@ -15,7 +15,7 @@ export function ShowcaseIndex() {
           style={{
             fontSize: '1.5rem',
             fontWeight: 700,
-            fontFamily: 'var(--font-heading)',
+            fontFamily: 'var(--font-display)',
             color: 'var(--color-text-heading)',
             marginBottom: '0.25rem',
           }}
@@ -61,7 +61,7 @@ export function ShowcaseIndex() {
                 >
                   {GROUP_LABELS[group]}
                 </div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-text-heading)', fontFamily: 'var(--font-heading)' }}>
+                <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-text-heading)', fontFamily: 'var(--font-display)' }}>
                   {impl}/{entries.length}
                 </div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>implemented</div>
@@ -74,7 +74,7 @@ export function ShowcaseIndex() {
                         to={`/showcase/${group}/${e.id}`}
                         style={{
                           fontSize: '0.75rem',
-                          color: 'var(--color-action-primary)',
+                          color: 'var(--color-text-link)',
                           textDecoration: 'none',
                         }}
                       >
@@ -94,7 +94,7 @@ export function ShowcaseIndex() {
             style={{
               fontSize: '1.125rem',
               fontWeight: 700,
-              fontFamily: 'var(--font-heading)',
+              fontFamily: 'var(--font-display)',
               color: 'var(--color-text-heading)',
               marginBottom: '0.75rem',
             }}

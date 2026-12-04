@@ -19,7 +19,7 @@ export function NotFoundPage() {
       <h1>404 — Page Not Found</h1>
       <Link
         to="/"
-        style={{ color: 'var(--color-action-primary)', textDecoration: 'underline' }}
+        style={{ color: 'var(--color-action-primary-bg)', textDecoration: 'underline' }}
       >
         Go to Home
       </Link>

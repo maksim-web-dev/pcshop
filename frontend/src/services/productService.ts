@@ -12,6 +12,6 @@ export async function getProducts(
 }
 
 export async function getProduct(id: string, signal?: AbortSignal): Promise<ProductDetail> {
-  const { data } = await axiosClient.get<ProductDetail>(`/products/${id}`, { signal });
+  const { data } = await axiosClient.get<ProductDetail>(`/products/${encodeURIComponent(id)}`, { signal });
   return data;
 }

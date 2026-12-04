@@ -88,7 +88,7 @@ function ThemePanel({ theme }: { theme: 'professional' | 'premium' | 'gaming' })
       <TokenSwatch label="bg-page" variable="--color-bg-page" />
       <TokenSwatch label="bg-elevated" variable="--color-bg-elevated" />
       <TokenSwatch label="bg-secondary" variable="--color-bg-secondary" />
-      <TokenSwatch label="action-primary" variable="--color-action-primary" />
+      <TokenSwatch label="action-primary-bg" variable="--color-action-primary-bg" />
       <TokenSwatch label="border-default" variable="--color-border-default" />
 
       <div style={{ marginTop: '0.75rem', marginBottom: '0.5rem', borderTop: '1px solid var(--color-border-default)', paddingTop: '0.5rem' }}>
@@ -102,7 +102,7 @@ function ThemePanel({ theme }: { theme: 'professional' | 'premium' | 'gaming' })
         />
         <TextSample
           label="heading"
-          style={{ color: 'var(--color-text-heading)', fontFamily: 'var(--font-heading)', fontWeight: 700 }}
+          style={{ color: 'var(--color-text-heading)', fontFamily: 'var(--font-display)', fontWeight: 700 }}
         />
       </div>
 
@@ -110,9 +110,11 @@ function ThemePanel({ theme }: { theme: 'professional' | 'premium' | 'gaming' })
         style={{
           marginTop: '0.75rem',
           padding: '0.5rem 0.875rem',
-          background: 'var(--color-action-primary)',
+          background: theme === 'gaming'
+            ? 'linear-gradient(135deg, var(--color-action-primary-bg), var(--color-action-primary-bg-end))'
+            : 'var(--color-action-primary-bg)',
           color: 'var(--color-action-primary-fg)',
-          borderRadius: 'var(--radius-btn)',
+          borderRadius: 'var(--radius-button)',
           fontSize: '0.8125rem',
           fontWeight: 600,
           textAlign: 'center',

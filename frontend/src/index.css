@@ -60,3 +60,32 @@ body {
   scrollbar-color: var(--primitive-gaming-border) var(--primitive-gaming-deep);
   scrollbar-width: thin;
 }
+
+/* ── Showcase responsive layout (dev tool only) ──── */
+
+/* Mobile (< 768px): nav stacks above content; full width, compact height */
+@media (max-width: 767px) {
+  .showcase-body {
+    flex-direction: column !important;
+  }
+  .showcase-nav {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 40vh;
+    border-right: none !important;
+    border-bottom: 1px solid var(--color-border-default);
+  }
+}
+
+/* Narrow viewport (< 1024px): stack detail layout and controls */
+@media (max-width: 1023px) {
+  .showcase-detail-layout {
+    flex-direction: column !important;
+  }
+  .showcase-controls-panel {
+    width: 100% !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 1.5rem !important;
+  }
+}

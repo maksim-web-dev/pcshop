@@ -1,18 +1,30 @@
 #!/usr/bin/env python3
 """
-PCShop CSS Token Validator v2
+PCShop CSS Token Validator v3
 Validates frontend/src/themes/*.css files against the token specification.
 
 Checks:
-  1. All required semantic tokens declared (by name) in professional.css
-  2. Gaming-only extra token --color-action-primary-bg-end in gaming.css
-  3. No raw hex values in semantic theme files (--strict: FATAL; default: WARN)
-  4. All required component tokens in component-tokens.css :root defaults
-  5. No undefined var() references across all theme files
-  6. No circular var() references within a selector scope
-  7. No duplicate token declarations within the same selector scope
-     (same name in different selectors, e.g. :root vs [data-theme="gaming"], is NOT a duplicate)
-  8. Token count range checks (warning only — not a primary gate)
+  1.  All required semantic tokens declared (by name) in professional.css
+  1b. All required semantic tokens declared in ALL 3 theme files (TD-11 fix-b)
+  2.  Gaming-only extra token --color-action-primary-bg-end in gaming.css
+  3.  No raw hex values in semantic theme files (--strict: FATAL; default: WARN)
+  4.  All required component tokens in component-tokens.css :root defaults
+  5.  No undefined var() references across all theme files
+  6.  No circular var() references within a selector scope
+  7.  No duplicate token declarations within the same selector scope
+      (same name in different selectors, e.g. :root vs [data-theme="gaming"], is NOT a duplicate)
+  8.  Token count range checks (warning only — not a primary gate)
+  9.  Component theme override validation
+  10. Unexpected raw hex in semantic theme files
+  12. Spec-vs-impl value comparison for required semantic tokens (TD-11 fix-a)
+  13. Component token override value comparison (TD-11 fix-c)
+  14. TSX/TS/CSS var() reference scan for undefined custom tokens
+
+Supported restricted CSS grammar:
+  rule = selector_group '{' declarations '}'
+  declaration = '--' ident ':' value ';'   (value may span multiple lines)
+  Inline single-line blocks: [data-theme="X"] { --token: value; }
+  Block comments stripped before parsing.
 
 Usage:
   python3 validate_css_tokens.py [--strict] [--themes-dir DIR]
@@ -24,6 +36,9 @@ import re
 import sys
 import argparse
 from pathlib import Path
+
+# Spec directory (structure/design/tokens/) — resolved relative to this script
+_SPEC_TOKENS_DIR = Path(__file__).parent.parent
 
 SCRIPT_DIR = Path(__file__).parent
 REPO_ROOT = SCRIPT_DIR.parent.parent.parent.parent
@@ -366,16 +381,217 @@ def validate_component_overrides(
     return errors, warnings
 
 
+# ── TD-11: Spec-vs-Impl Value Comparison ─────────────────────────────────────
+
+# Custom token prefixes to check in TSX/TS source files.
+# --tw-* Tailwind internals are excluded.
+_CUSTOM_TOKEN_PREFIXES: tuple[str, ...] = (
+    "--color-", "--font-", "--size-", "--radius-", "--shadow-", "--motion-",
+    "--z-", "--layout-", "--leading-", "--tracking-", "--weight-", "--focus-",
+    "--header-", "--hero-", "--product-", "--filter-", "--gallery-",
+    "--dialog-", "--drawer-", "--primitive-",
+)
+
+
+def _load_spec_theme_raw_values() -> dict[str, dict[str, str]]:
+    """
+    Load canonical raw token values from spec markdown using token_resolver.
+    Returns {theme_label: {token_name: normalized_raw_value}}.
+    Returns empty dict if token_resolver is unavailable.
+    """
+    _vdir = str(SCRIPT_DIR)
+    if _vdir not in sys.path:
+        sys.path.insert(0, _vdir)
+    try:
+        import token_resolver as _tr  # noqa: PLC0415
+    except ImportError:
+        return {}
+    spec_scopes, _ = _tr.load_all_tokens()
+    return {
+        "professional": spec_scopes.get("professional", {}),
+        "premium":      spec_scopes.get("premium", {}),
+        "gaming":       spec_scopes.get("gaming", {}),
+    }
+
+
+def _get_theme_tokens_from_scopes(
+    all_scopes: dict[str, list[tuple[str, dict[str, str], list[str]]]],
+    theme: str,
+) -> dict[str, str]:
+    """Extract declared tokens for a theme's selector scope from parsed CSS."""
+    result: dict[str, str] = {}
+    target_fragment = f'[data-theme="{theme}"]'
+    for selector, tokens, _ in all_scopes[theme]:
+        if target_fragment in selector or (theme == "professional" and ":root" in selector):
+            result.update(tokens)
+    return result
+
+
+def _validate_spec_vs_impl(
+    all_scopes: dict[str, list[tuple[str, dict[str, str], list[str]]]],
+) -> list[str]:
+    """
+    Compare required token raw values in CSS against spec markdown.
+    Uses token_resolver to load spec values; compares normalized strings.
+    Returns VALUE_MISMATCH fatal errors.
+    """
+    errors: list[str] = []
+    spec_values = _load_spec_theme_raw_values()
+    if not spec_values:
+        return []  # Token resolver unavailable; skip gracefully
+
+    for theme in ("professional", "premium", "gaming"):
+        spec_theme = spec_values.get(theme, {})
+        impl_theme = _get_theme_tokens_from_scopes(all_scopes, theme)
+
+        for token in REQUIRED_SEMANTIC_TOKENS:
+            spec_val = spec_theme.get(token)
+            impl_val = impl_theme.get(token)
+            if spec_val is None or impl_val is None:
+                continue  # Missing tokens caught by MISSING_REQUIRED checks
+
+            spec_norm = " ".join(spec_val.split()).lower()
+            impl_norm = " ".join(impl_val.split()).lower()
+
+            if spec_norm != impl_norm:
+                errors.append(
+                    f"{theme}.css: VALUE_MISMATCH: {token}: "
+                    f"spec='{spec_val}' != impl='{impl_val}'"
+                )
+
+    return errors
+
+
+def _load_spec_component_overrides() -> dict[str, dict[str, str]]:
+    """
+    Parse component-tokens.md for per-theme inline override values.
+    Returns {theme: {token: normalized_value}}.
+    """
+    comp_md = _SPEC_TOKENS_DIR / "component-tokens.md"
+    if not comp_md.exists():
+        return {}
+
+    text = comp_md.read_text(encoding="utf-8")
+    overrides: dict[str, dict[str, str]] = {}
+
+    selector_re = re.compile(r'\[data-theme=["\'](\w+)["\'][^{]*\{([^}]+)\}')
+    decl_re = re.compile(r'(--[\w-]+)\s*:\s*([^;]+);')
+
+    for m in selector_re.finditer(text):
+        theme = m.group(1)
+        block = m.group(2)
+        for decl_m in decl_re.finditer(block):
+            token = decl_m.group(1).strip()
+            raw_val = decl_m.group(2)
+            # Strip inline comments and normalize whitespace
+            value = re.sub(r"/\*.*?\*/", "", raw_val).strip()
+            value = " ".join(value.split())
+            if theme not in overrides:
+                overrides[theme] = {}
+            overrides[theme][token] = value
+
+    return overrides
+
+
+def _validate_component_override_values(
+    all_scopes: dict[str, list[tuple[str, dict[str, str], list[str]]]],
+) -> list[str]:
+    """
+    Compare per-theme component token override values in CSS against spec.
+    Returns VALUE_MISMATCH fatal errors.
+    """
+    errors: list[str] = []
+    spec_overrides = _load_spec_component_overrides()
+
+    impl_overrides: dict[str, dict[str, str]] = {}
+    for selector, tokens, _ in all_scopes["component-tokens"]:
+        theme_m = re.search(r'\[data-theme=["\'](\w+)["\']', selector)
+        if theme_m:
+            impl_overrides[theme_m.group(1)] = dict(tokens)
+
+    for theme, spec_theme_ov in spec_overrides.items():
+        impl_theme_ov = impl_overrides.get(theme, {})
+        for token, spec_val in spec_theme_ov.items():
+            impl_val = impl_theme_ov.get(token)
+            if impl_val is None:
+                continue  # Missing overrides are a separate concern
+            spec_norm = " ".join(spec_val.split()).lower()
+            impl_norm = " ".join(impl_val.split()).lower()
+            if spec_norm != impl_norm:
+                errors.append(
+                    f"component-tokens.css: VALUE_MISMATCH [{theme}]: {token}: "
+                    f"spec='{spec_val}' != impl='{impl_val}'"
+                )
+
+    return errors
+
+
+def _validate_tsx_var_refs(
+    src_dir: Path,
+    known_names: set[str],
+) -> list[str]:
+    """
+    Scan frontend/src/**/*.tsx, *.ts, and src/*.css for var(--...) references.
+    Reports UNDEFINED_VAR_REF as fatal for custom tokens not in known_names.
+    Ignores test files and node_modules. Deduplicates per (file, token) pair.
+    """
+    errors: list[str] = []
+    if not src_dir.exists():
+        return []
+
+    var_re = re.compile(r"var\((--[\w-]+)\)")
+    seen: set[tuple[str, str]] = set()
+
+    files: list[Path] = []
+    for pattern in ("**/*.tsx", "**/*.ts", "**/*.css"):
+        files.extend(src_dir.rglob(pattern))
+
+    for filepath in sorted(files):
+        path_str = str(filepath)
+        if "node_modules" in path_str:
+            continue
+        # Skip unit test and E2E files — they may reference intentionally invalid tokens
+        if ".test." in filepath.name or ".spec." in filepath.name:
+            continue
+        # Skip theme definition files — already validated by checks 1–9
+        if filepath.suffix == ".css" and filepath.parent.name == "themes":
+            continue
+
+        try:
+            text = filepath.read_text(encoding="utf-8")
+        except Exception:
+            continue
+
+        for m in var_re.finditer(text):
+            token = m.group(1)
+            if not any(token.startswith(pfx) for pfx in _CUSTOM_TOKEN_PREFIXES):
+                continue
+            if token not in known_names:
+                key = (filepath.name, token)
+                if key not in seen:
+                    seen.add(key)
+                    errors.append(
+                        f"tsx_scan: UNDEFINED_VAR_REF: {token} "
+                        f"(in {filepath.name})"
+                    )
+
+    return errors
+
+
 # ── Main Validation Entry ──────────────────────────────────────────────────────
 
 
 def validate_themes_dir(
     themes_dir: Path,
     strict: bool = False,
+    skip_spec_comparison: bool = False,
 ) -> tuple[list[str], list[str]]:
     """
     Validate a themes directory. Returns (fatal_errors, warnings).
     Call main() for the CLI-facing entry point.
+
+    skip_spec_comparison: skip checks 12 & 13 (spec-vs-impl value comparison).
+    Set True for fixture-based unit tests whose CSS intentionally differs from spec.
     """
     errors: list[str] = []
     warnings: list[str] = []
@@ -411,6 +627,15 @@ def validate_themes_dir(
     for token in REQUIRED_SEMANTIC_TOKENS:
         if token not in prof_tokens:
             errors.append(f"professional.css: MISSING_REQUIRED: {token}")
+
+    # 3b. Required semantic tokens in ALL themes (premium, gaming)
+    for theme_label in ("premium", "gaming"):
+        theme_all_tokens: set[str] = set()
+        for _sel, tokens, _dupes in all_scopes[theme_label]:
+            theme_all_tokens.update(tokens.keys())
+        for token in REQUIRED_SEMANTIC_TOKENS:
+            if token not in theme_all_tokens:
+                errors.append(f"{theme_label}.css: MISSING_REQUIRED_IN_THEME: {token}")
 
     # 4. Gaming-only extra token
     gaming_tokens: set[str] = set()
@@ -485,6 +710,20 @@ def validate_themes_dir(
             f"gaming.css: token count {gaming_count} outside expected range 88–100"
         )
 
+    # 12. Spec-vs-impl value comparison (TD-11 fix-a)
+    if not skip_spec_comparison:
+        value_errors = _validate_spec_vs_impl(all_scopes)
+        errors.extend(value_errors)
+
+    # 13. Component token override value comparison (TD-11 fix-c)
+    if not skip_spec_comparison:
+        comp_val_errors = _validate_component_override_values(all_scopes)
+        errors.extend(comp_val_errors)
+
+    # 14. TSX/TS var() reference scan for undefined custom tokens (TD-11 fix-b)
+    tsx_errors = _validate_tsx_var_refs(themes_dir.parent, known_names)
+    errors.extend(tsx_errors)
+
     return errors, warnings
 
 
@@ -493,7 +732,7 @@ def validate_themes_dir(
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="PCShop CSS Token Validator v2",
+        description="PCShop CSS Token Validator v3",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
@@ -515,7 +754,7 @@ def main() -> int:
     errors, warnings = validate_themes_dir(themes_dir, strict=strict)
 
     # ── Summary ────────────────────────────────────────────────────────────────
-    print("\nPCShop CSS Token Validation v2")
+    print("\nPCShop CSS Token Validation v3")
     print("=" * 50)
     if themes_dir != _DEFAULT_THEMES_DIR:
         print(f"  themes-dir: {themes_dir}")

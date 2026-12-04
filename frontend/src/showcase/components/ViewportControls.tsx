@@ -45,7 +45,7 @@ export function ViewportControls({ selected, onChange }: ViewportControlsProps) 
               cursor: 'pointer',
               background:
                 selected === preset.width
-                  ? 'var(--color-action-primary)'
+                  ? 'var(--color-action-primary-bg)'
                   : 'var(--color-bg-elevated)',
               color:
                 selected === preset.width

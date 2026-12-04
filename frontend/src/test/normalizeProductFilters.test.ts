@@ -39,6 +39,12 @@ describe('normalizeProductFilters — cache identity regression', () => {
       normalizeProductFilters({}),
     );
   });
+
+  it('explicit backend sort defaults equal no sort specified', () => {
+    expect(normalizeProductFilters({ sortBy: 'createdAt', sortDir: 'asc' })).toEqual(
+      normalizeProductFilters({}),
+    );
+  });
 });
 
 // ── Default values ────────────────────────────────────────────────────────────
@@ -85,10 +91,10 @@ describe('normalizeProductFilters — optional fields', () => {
     expect(normalizeProductFilters({ sortBy: 'createdAt' }).sortBy).toBe('createdAt');
   });
 
-  it('invalid sortBy is omitted', () => {
+  it('invalid sortBy falls back to backend default (createdAt)', () => {
     expect(
       normalizeProductFilters({ sortBy: 'invalid' as never }).sortBy,
-    ).toBeUndefined();
+    ).toBe('createdAt');
   });
 
   it('valid sortDir is preserved', () => {
@@ -96,10 +102,10 @@ describe('normalizeProductFilters — optional fields', () => {
     expect(normalizeProductFilters({ sortDir: 'desc' }).sortDir).toBe('desc');
   });
 
-  it('invalid sortDir is omitted', () => {
+  it('invalid sortDir falls back to backend default (asc)', () => {
     expect(
       normalizeProductFilters({ sortDir: 'ascending' as never }).sortDir,
-    ).toBeUndefined();
+    ).toBe('asc');
   });
 
   it('search is preserved when non-empty', () => {

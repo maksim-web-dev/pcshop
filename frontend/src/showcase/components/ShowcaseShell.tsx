@@ -53,7 +53,7 @@ export function ShowcaseShell({ children }: ShowcaseShellProps) {
             fontSize: '0.9375rem',
             color: 'var(--color-text-primary)',
             textDecoration: 'none',
-            fontFamily: 'var(--font-heading)',
+            fontFamily: 'var(--font-display)',
           }}
         >
           PCShop Component Showcase
@@ -75,8 +75,8 @@ export function ShowcaseShell({ children }: ShowcaseShellProps) {
         </nav>
       </header>
 
-      {/* Body: sidebar nav + content */}
-      <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
+      {/* Body: sidebar nav + content (stacks vertically on narrow screens) */}
+      <div className="showcase-body" style={{ display: 'flex', flex: 1, minHeight: 0 }}>
         <ShowcaseNav />
         <main
           id="showcase-main"

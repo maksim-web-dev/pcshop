@@ -53,10 +53,10 @@ export function ApiInspector() {
           style={{
             padding: '0.25rem 0.75rem',
             marginRight: '0.5rem',
-            background: 'var(--color-action-primary)',
+            background: 'var(--color-action-primary-bg)',
             color: 'var(--color-action-primary-fg)',
             border: 'none',
-            borderRadius: 'var(--radius-sm)',
+            borderRadius: 'var(--radius-button)',
             cursor: 'pointer',
           }}
         >
@@ -69,7 +69,7 @@ export function ApiInspector() {
             background: 'var(--color-bg-elevated)',
             color: 'var(--color-text-primary)',
             border: '1px solid var(--color-border-default)',
-            borderRadius: 'var(--radius-sm)',
+            borderRadius: 'var(--radius-button)',
             cursor: 'pointer',
           }}
         >
@@ -116,7 +116,7 @@ export function ApiInspector() {
                 <li key={p.id}>
                   <button
                     onClick={() => setSelectedId(p.id)}
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-action-primary)', textDecoration: 'underline', padding: 0 }}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-action-primary-bg)', textDecoration: 'underline', padding: 0 }}
                   >
                     {p.name}
                   </button>
@@ -142,7 +142,7 @@ export function ApiInspector() {
               background: 'var(--color-bg-elevated)',
               color: 'var(--color-text-primary)',
               border: '1px solid var(--color-border-interactive)',
-              borderRadius: 'var(--radius-sm)',
+              borderRadius: 'var(--radius-input)',
               width: '20rem',
             }}
           />
