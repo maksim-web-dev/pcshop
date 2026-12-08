@@ -40,8 +40,8 @@ const ICON_SIZE_CLASSES: Record<NonNullable<IconButtonProps['size']>, string> = 
 };
 
 const VARIANT_CLASSES: Record<NonNullable<IconButtonProps['variant']>, string> = {
-  default: 'bg-bg-elevated text-text-primary rounded-button hover:bg-bg-secondary',
-  ghost: 'bg-transparent text-text-primary rounded-button hover:bg-bg-secondary',
+  default: 'bg-bg-elevated text-text-primary rounded-button hover:bg-bg-secondary active:bg-action-active',
+  ghost: 'bg-transparent text-text-primary rounded-button hover:bg-bg-secondary active:bg-bg-secondary',
 };
 
 // ── Component ─────────────────────────────────────────────────────────────────

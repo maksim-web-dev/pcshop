@@ -97,13 +97,13 @@ test.describe('Component Showcase — ThemeSwitcher', () => {
 
 test.describe('Component Showcase — planned components', () => {
   test('3. planned components are clearly identified', async ({ page }) => {
-    // Input is still planned in Step 37 — use it to verify the planned state UI
-    await page.goto('/showcase/primitives/input');
-    await expect(page.getByRole('heading', { name: 'Input' })).toBeVisible();
+    // Badge component is still planned — use it to verify the planned state UI
+    await page.goto('/showcase/primitives/badge');
+    await expect(page.getByRole('heading', { name: 'Badge' })).toBeVisible();
     // Status badge reads "Planned"
     await expect(page.getByText('Planned', { exact: true })).toBeVisible();
     // Dashed border area indicates it's not implemented
-    await expect(page.getByLabel(/Input is a planned component/i)).toBeVisible();
+    await expect(page.getByLabel(/Badge is a planned component/i)).toBeVisible();
   });
 
   test('ProductCard is shown as planned', async ({ page }) => {

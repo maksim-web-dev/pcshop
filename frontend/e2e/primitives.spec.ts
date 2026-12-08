@@ -405,3 +405,419 @@ test.describe('20. All three routes render without JS errors', () => {
     });
   }
 });
+
+// ── Input tests ───────────────────────────────────────────────────────────────
+
+test.describe('Input — showcase route', () => {
+  // 21. Route loads without JS errors
+  test('21. /showcase/primitives/input loads without JS errors', async ({ page }) => {
+    const jsErrors: string[] = [];
+    page.on('pageerror', (err) => jsErrors.push(err.message));
+
+    await page.goto('/showcase/primitives/input');
+    await expect(page.getByRole('heading', { name: 'Input' })).toBeVisible();
+
+    expect(jsErrors, `JS errors: ${jsErrors.join(', ')}`).toHaveLength(0);
+  });
+
+  // 22. Default scenario renders with visible label "Username"
+  test('22. Default scenario renders with visible label "Username"', async ({ page }) => {
+    await page.goto('/showcase/primitives/input');
+
+    // "Default" is the first scenario — active on load
+    const preview = page.getByLabel('Default');
+    await expect(preview).toBeVisible();
+
+    await expect(preview.getByText('Username')).toBeVisible();
+  });
+
+  // 23. Default scenario: input has correct id and label is associated via htmlFor
+  test('23. Default scenario: input id and label association via htmlFor', async ({ page }) => {
+    await page.goto('/showcase/primitives/input');
+
+    const preview = page.getByLabel('Default');
+    await expect(preview).toBeVisible();
+
+    // getByLabel uses the <label htmlFor> association
+    const input = preview.getByLabel('Username');
+    await expect(input).toBeVisible();
+    await expect(input).toHaveAttribute('id', 'default-input');
+  });
+
+  // 24. Typing into input updates the controlled value
+  test('24. Typing into the default input updates its value', async ({ page }) => {
+    await page.goto('/showcase/primitives/input');
+
+    const preview = page.getByLabel('Default');
+    await expect(preview).toBeVisible();
+
+    const input = preview.getByLabel('Username');
+    await input.fill('testuser');
+    await expect(input).toHaveValue('testuser');
+  });
+
+  // 25. Error state: role="alert" paragraph is present with error text
+  test('25. Error state: role="alert" paragraph present with error text', async ({ page }) => {
+    await page.goto('/showcase/primitives/input');
+
+    await page.getByRole('button', { name: 'Error state', exact: true }).click();
+
+    const preview = page.getByLabel('Error state');
+    await expect(preview).toBeVisible();
+
+    const alert = preview.getByRole('alert');
+    await expect(alert).toBeVisible();
+    await expect(alert).toContainText('Please enter a valid email address.');
+  });
+
+  // 26. Error state: aria-invalid="true" on the input
+  test('26. Error state: aria-invalid="true" is set on the input', async ({ page }) => {
+    await page.goto('/showcase/primitives/input');
+
+    await page.getByRole('button', { name: 'Error state', exact: true }).click();
+
+    const preview = page.getByLabel('Error state');
+    await expect(preview).toBeVisible();
+
+    const input = preview.locator('#error-input');
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  // 27. Disabled: native disabled attribute is present
+  test('27. Disabled: native disabled attribute is present on the input', async ({ page }) => {
+    await page.goto('/showcase/primitives/input');
+
+    await page.getByRole('button', { name: 'Disabled', exact: true }).click();
+
+    const preview = page.getByLabel('Disabled');
+    await expect(preview).toBeVisible();
+
+    const input = preview.locator('#disabled-input');
+    await expect(input).toBeDisabled();
+  });
+
+  // 28. Disabled: input height >= 44px
+  test('28. Disabled: input height is at least 44px', async ({ page }) => {
+    await page.goto('/showcase/primitives/input');
+
+    await page.getByRole('button', { name: 'Disabled', exact: true }).click();
+
+    const preview = page.getByLabel('Disabled');
+    await expect(preview).toBeVisible();
+
+    const input = preview.locator('#disabled-input');
+    const height = await input.evaluate((el) => el.getBoundingClientRect().height);
+    expect(height).toBeGreaterThanOrEqual(44);
+  });
+
+  // 29. Required: required attribute present
+  test('29. Required field: required attribute is present on the input', async ({ page }) => {
+    await page.goto('/showcase/primitives/input');
+
+    await page.getByRole('button', { name: 'Required field', exact: true }).click();
+
+    const preview = page.getByLabel('Required field');
+    await expect(preview).toBeVisible();
+
+    const input = preview.locator('#required-input');
+    await expect(input).toHaveAttribute('required');
+  });
+
+  // 30. Focus ring: after focus, box-shadow (Tailwind ring) is not "none"
+  test('30. Focus ring: after focus, Tailwind ring (box-shadow) is applied', async ({ page }) => {
+    await page.goto('/showcase/primitives/input');
+
+    const preview = page.getByLabel('Default');
+    await expect(preview).toBeVisible();
+
+    const input = preview.locator('#default-input');
+    await input.focus();
+
+    // Input uses focus:outline-none + focus:ring-2 (Tailwind ring = box-shadow)
+    const boxShadow = await input.evaluate((el) =>
+      window.getComputedStyle(el).boxShadow,
+    );
+    // box-shadow must be set (not "none") when the ring is active
+    expect(boxShadow).not.toBe('none');
+  });
+});
+
+// ── Radio tests ───────────────────────────────────────────────────────────────
+
+test.describe('Radio — showcase route', () => {
+  // 31. Route loads without JS errors
+  test('31. /showcase/primitives/radio loads without JS errors', async ({ page }) => {
+    const jsErrors: string[] = [];
+    page.on('pageerror', (err) => jsErrors.push(err.message));
+
+    await page.goto('/showcase/primitives/radio');
+    await expect(page.getByRole('heading', { name: 'Radio' })).toBeVisible();
+
+    expect(jsErrors, `JS errors: ${jsErrors.join(', ')}`).toHaveLength(0);
+  });
+
+  // 32. Single selected: radio input has checked state
+  test('32. Single selected: radio input is checked', async ({ page }) => {
+    await page.goto('/showcase/primitives/radio');
+
+    // "Single selected" is the first scenario — active on load
+    const preview = page.getByLabel('Single selected');
+    await expect(preview).toBeVisible();
+
+    const radio = preview.locator('#single-selected');
+    await expect(radio).toBeChecked();
+  });
+
+  // 33. Disabled: native disabled attribute present
+  test('33. Disabled: native disabled attribute is present on the radio', async ({ page }) => {
+    await page.goto('/showcase/primitives/radio');
+
+    await page.getByRole('button', { name: 'Disabled', exact: true }).click();
+
+    // Use the scenario container div directly — the aria-label "Disabled" may also
+    // match the disabled input element itself (strict mode violation). Scope via
+    // the exact aria-label on the preview wrapper div instead.
+    const preview = page.locator('div[aria-label="Disabled"]').first();
+    await expect(preview).toBeVisible();
+
+    const radio = preview.locator('#disabled-unselected');
+    await expect(radio).toBeDisabled();
+  });
+
+  // 34. Controlled group: 3 radios with role="radiogroup" ancestor
+  test('34. Controlled group: 3 radios present with role="radiogroup" ancestor', async ({ page }) => {
+    await page.goto('/showcase/primitives/radio');
+
+    await page.getByRole('button', { name: 'Controlled group', exact: true }).click();
+
+    const preview = page.getByLabel('Controlled group');
+    await expect(preview).toBeVisible();
+
+    const radiogroup = preview.getByRole('radiogroup');
+    await expect(radiogroup).toBeVisible();
+
+    const radios = radiogroup.getByRole('radio');
+    await expect(radios).toHaveCount(3);
+  });
+
+  // 35. Controlled group: "32 GB" radio is checked by default
+  test('35. Controlled group: "32 GB" radio is checked by default', async ({ page }) => {
+    await page.goto('/showcase/primitives/radio');
+
+    await page.getByRole('button', { name: 'Controlled group', exact: true }).click();
+
+    const preview = page.getByLabel('Controlled group');
+    await expect(preview).toBeVisible();
+
+    const radio32 = preview.locator('#memory-showcase-32');
+    await expect(radio32).toBeChecked();
+  });
+
+  // 36. Controlled group: clicking "16 GB" changes the selection
+  test('36. Controlled group: clicking "16 GB" updates the checked radio', async ({ page }) => {
+    await page.goto('/showcase/primitives/radio');
+
+    await page.getByRole('button', { name: 'Controlled group', exact: true }).click();
+
+    const preview = page.getByLabel('Controlled group');
+    await expect(preview).toBeVisible();
+
+    // "32 GB" is initially checked
+    const radio32 = preview.locator('#memory-showcase-32');
+    await expect(radio32).toBeChecked();
+
+    // Click "16 GB" label to select it
+    const radio16 = preview.locator('#memory-showcase-16');
+    await radio16.click();
+
+    // After re-render, "16 GB" is checked and "32 GB" is not
+    await expect(radio16).toBeChecked();
+    await expect(radio32).not.toBeChecked();
+  });
+
+  // 37. Controlled group: Arrow key navigation changes focus within the group
+  test('37. Controlled group: ArrowDown key moves focus to next radio', async ({ page }) => {
+    await page.goto('/showcase/primitives/radio');
+
+    await page.getByRole('button', { name: 'Controlled group', exact: true }).click();
+
+    const preview = page.getByLabel('Controlled group');
+    await expect(preview).toBeVisible();
+
+    // Focus the checked "32 GB" radio (native browser behavior: Tab moves to the
+    // checked radio in the group)
+    const radio32 = preview.locator('#memory-showcase-32');
+    await radio32.focus();
+
+    // Press ArrowDown — native radio behavior moves focus to the next radio
+    await page.keyboard.press('ArrowDown');
+
+    // After ArrowDown from "32 GB", focus (and checked state) moves to "64 GB"
+    const radio64 = preview.locator('#memory-showcase-64');
+    await expect(radio64).toBeFocused();
+  });
+
+  // 38. Controlled group: radio wrapper height >= 44px (touch target)
+  test('38. Controlled group: radio row height is at least 44px', async ({ page }) => {
+    await page.goto('/showcase/primitives/radio');
+
+    await page.getByRole('button', { name: 'Controlled group', exact: true }).click();
+
+    const preview = page.getByLabel('Controlled group');
+    await expect(preview).toBeVisible();
+
+    // The Radio component renders a div with min-h-[44px]; check the wrapper
+    // by targeting the label for "16 GB" and measuring its parent row
+    const radio16 = preview.locator('#memory-showcase-16');
+    const rowHeight = await radio16.evaluate((el) => {
+      // The radio is inside a 20x20 container inside a flex row div
+      const row = el.closest('.flex.items-center') as HTMLElement | null;
+      return row ? row.getBoundingClientRect().height : 0;
+    });
+    expect(rowHeight).toBeGreaterThanOrEqual(44);
+  });
+});
+
+// ── Select tests ──────────────────────────────────────────────────────────────
+
+test.describe('Select — showcase route', () => {
+  // 39. Route loads without JS errors
+  test('39. /showcase/primitives/select loads without JS errors', async ({ page }) => {
+    const jsErrors: string[] = [];
+    page.on('pageerror', (err) => jsErrors.push(err.message));
+
+    await page.goto('/showcase/primitives/select');
+    await expect(page.getByRole('heading', { name: 'Select' })).toBeVisible();
+
+    expect(jsErrors, `JS errors: ${jsErrors.join(', ')}`).toHaveLength(0);
+  });
+
+  // 40. Default scenario renders with visible label "Category"
+  test('40. Default scenario renders with visible label "Category"', async ({ page }) => {
+    await page.goto('/showcase/primitives/select');
+
+    // "Default" is the first scenario — active on load
+    const preview = page.getByLabel('Default');
+    await expect(preview).toBeVisible();
+
+    // Use exact: true to avoid matching "Select a category" option text
+    await expect(preview.getByText('Category', { exact: true })).toBeVisible();
+  });
+
+  // 41. Select has correct id and label is associated via htmlFor
+  test('41. Default scenario: select id and label association via htmlFor', async ({ page }) => {
+    await page.goto('/showcase/primitives/select');
+
+    const preview = page.getByLabel('Default');
+    await expect(preview).toBeVisible();
+
+    // getByLabel uses the <label htmlFor> association
+    const select = preview.getByLabel('Category');
+    await expect(select).toBeVisible();
+    await expect(select).toHaveAttribute('id', 'default-select');
+  });
+
+  // 42. Selecting an option updates the select value
+  test('42. Selecting "CPUs" option updates the select value', async ({ page }) => {
+    await page.goto('/showcase/primitives/select');
+
+    const preview = page.getByLabel('Default');
+    await expect(preview).toBeVisible();
+
+    const select = preview.locator('#default-select');
+    await select.selectOption({ label: 'CPUs' });
+    await expect(select).toHaveValue('cpu');
+  });
+
+  // 43. Error state: role="alert" paragraph visible
+  test('43. Error state: role="alert" paragraph is present with error text', async ({ page }) => {
+    await page.goto('/showcase/primitives/select');
+
+    await page.getByRole('button', { name: 'Error state', exact: true }).click();
+
+    const preview = page.getByLabel('Error state');
+    await expect(preview).toBeVisible();
+
+    const alert = preview.getByRole('alert');
+    await expect(alert).toBeVisible();
+    await expect(alert).toContainText('Please select a category to continue.');
+  });
+
+  // 44. Error state: aria-invalid="true" on the select
+  test('44. Error state: aria-invalid="true" is set on the select', async ({ page }) => {
+    await page.goto('/showcase/primitives/select');
+
+    await page.getByRole('button', { name: 'Error state', exact: true }).click();
+
+    const preview = page.getByLabel('Error state');
+    await expect(preview).toBeVisible();
+
+    const select = preview.locator('#error-select');
+    await expect(select).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  // 45. Disabled: native disabled attribute present
+  test('45. Disabled: native disabled attribute is present on the select', async ({ page }) => {
+    await page.goto('/showcase/primitives/select');
+
+    await page.getByRole('button', { name: 'Disabled', exact: true }).click();
+
+    const preview = page.getByLabel('Disabled');
+    await expect(preview).toBeVisible();
+
+    const select = preview.locator('#disabled-select');
+    await expect(select).toBeDisabled();
+  });
+
+  // 46. Select height >= 44px
+  test('46. Select height is at least 44px', async ({ page }) => {
+    await page.goto('/showcase/primitives/select');
+
+    const preview = page.getByLabel('Default');
+    await expect(preview).toBeVisible();
+
+    const select = preview.locator('#default-select');
+    const height = await select.evaluate((el) => el.getBoundingClientRect().height);
+    expect(height).toBeGreaterThanOrEqual(44);
+  });
+});
+
+// ── Nested theme isolation regression ─────────────────────────────────────────
+
+test.describe('47. Nested theme isolation regression — Gaming global + professional/gaming scoped panels', () => {
+  test('47. Professional-scoped btn-primary has no gradient; Gaming-scoped btn-primary has gradient', async ({ page }) => {
+    await page.goto('/showcase/primitives/button');
+    await expect(page.getByRole('heading', { name: 'Button' })).toBeVisible();
+
+    // Switch global theme to Gaming
+    await page.getByRole('option', { name: /gaming/i }).first().click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'gaming');
+
+    // Enable three-theme comparison mode
+    const comparisonToggle = page.getByRole('button', { name: 'Three-theme comparison', exact: true });
+    await comparisonToggle.click();
+    await expect(page.getByRole('button', { name: 'Comparison ON', exact: true })).toBeVisible();
+
+    // Professional-scoped panel: .btn-primary should have no linear-gradient
+    const professionalPanel = page.locator('[data-testid="comparison-panel-professional"]');
+    await expect(professionalPanel).toBeVisible();
+    const professionalPrimaryBtn = professionalPanel.locator('.btn-primary').first();
+    await expect(professionalPrimaryBtn).toBeVisible();
+
+    const professionalBgImage = await professionalPrimaryBtn.evaluate((el) =>
+      window.getComputedStyle(el).backgroundImage,
+    );
+    expect(professionalBgImage, 'Professional-scoped btn-primary should not have linear-gradient').not.toMatch(/linear-gradient/i);
+
+    // Gaming-scoped panel: .btn-primary should have linear-gradient
+    const gamingPanel = page.locator('[data-testid="comparison-panel-gaming"]');
+    await expect(gamingPanel).toBeVisible();
+    const gamingPrimaryBtn = gamingPanel.locator('.btn-primary').first();
+    await expect(gamingPrimaryBtn).toBeVisible();
+
+    const gamingBgImage = await gamingPrimaryBtn.evaluate((el) =>
+      window.getComputedStyle(el).backgroundImage,
+    );
+    expect(gamingBgImage, 'Gaming-scoped btn-primary should have linear-gradient').toMatch(/linear-gradient/i);
+  });
+});

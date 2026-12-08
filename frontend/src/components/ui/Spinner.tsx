@@ -61,7 +61,7 @@ export function Spinner({
   const sizeClass = SIZE_CLASSES[size];
 
   const spinnerEl = (
-    <div
+    <span
       className={`flex-shrink-0 ${sizeClass}`}
       style={spinnerStyle}
     />
@@ -90,10 +90,7 @@ export function Spinner({
       aria-hidden={ariaHidden ? true : undefined}
       className="inline-flex items-center justify-center flex-shrink-0"
     >
-      <div
-        className={`${sizeClass}`}
-        style={spinnerStyle}
-      />
+      {spinnerEl}
       {!ariaHidden && (
         <span style={visuallyHiddenStyle}>{ariaLabel}</span>
       )}

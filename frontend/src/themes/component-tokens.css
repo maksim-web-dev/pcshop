@@ -31,27 +31,32 @@
 [data-theme="gaming"]       { --filter-panel-width: 260px; }
 [data-theme="professional"] { --filter-panel-width: 280px; }
 
-/* ── Button gradient (Gaming primary only) ───────── */
-[data-theme="gaming"] .btn-primary {
-  background-image: linear-gradient(
+/* ── Button primary gradient token (theme-inherited, no ancestor selector) ── */
+:root,
+[data-theme="professional"],
+[data-theme="premium"] {
+  --btn-primary-gradient: none;
+}
+
+[data-theme="gaming"] {
+  --btn-primary-gradient: linear-gradient(
     135deg,
     var(--color-action-primary-bg),
     var(--color-action-primary-bg-end)
   );
-  background-color: transparent;
 }
 
-[data-theme="gaming"] .btn-primary:not([aria-disabled="true"]):hover {
-  background-image: none;
-  background-color: var(--color-action-primary-hover);
+/* ── .btn-primary gradient — no ancestor selector ───── */
+.btn-primary {
+  background-image: var(--btn-primary-gradient);
 }
 
-[data-theme="gaming"] .btn-primary:not([aria-disabled="true"]):active {
+.btn-primary:not([aria-disabled="true"]):hover,
+.btn-primary:not([aria-disabled="true"]):focus-visible,
+.btn-primary:not([aria-disabled="true"]):active {
   background-image: none;
-  background-color: var(--color-action-primary-active);
 }
 
-[data-theme="gaming"] .btn-primary[aria-disabled="true"] {
+.btn-primary[aria-disabled="true"] {
   background-image: none;
-  background-color: var(--color-action-disabled-bg);
 }

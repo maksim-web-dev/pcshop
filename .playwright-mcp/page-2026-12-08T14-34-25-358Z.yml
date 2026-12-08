@@ -1,0 +1,171 @@
+- generic [ref=f11e4]:
+  - banner [ref=f11e5]:
+    - generic [ref=f11e6]: DEV TOOL
+    - link "PCShop Component Showcase" [ref=f11e7] [cursor=pointer]:
+      - /url: /showcase
+    - navigation "Dev tools" [ref=f11e8]:
+      - link "/dev/tokens" [ref=f11e9] [cursor=pointer]:
+        - /url: /dev/tokens
+      - link "/dev/api" [ref=f11e10] [cursor=pointer]:
+        - /url: /dev/api
+  - generic [ref=f11e11]:
+    - navigation "Component showcase navigation" [ref=f11e12]:
+      - searchbox "Search components" [ref=f11e14]
+      - generic [ref=f11e15]:
+        - generic [ref=f11e16]: UI Primitives
+        - link "Button impl" [ref=f11e17] [cursor=pointer]:
+          - /url: /showcase/primitives/button
+          - generic [ref=f11e18]: Button
+          - generic [ref=f11e19]: impl
+        - link "IconButton impl" [ref=f11e20] [cursor=pointer]:
+          - /url: /showcase/primitives/icon-button
+          - generic [ref=f11e21]: IconButton
+          - generic [ref=f11e22]: impl
+        - link "Input impl" [ref=f11e23] [cursor=pointer]:
+          - /url: /showcase/primitives/input
+          - generic [ref=f11e24]: Input
+          - generic [ref=f11e25]: impl
+        - link "Radio impl" [ref=f11e26] [cursor=pointer]:
+          - /url: /showcase/primitives/radio
+          - generic [ref=f11e27]: Radio
+          - generic [ref=f11e28]: impl
+        - link "Select impl" [ref=f11e29] [cursor=pointer]:
+          - /url: /showcase/primitives/select
+          - generic [ref=f11e30]: Select
+          - generic [ref=f11e31]: impl
+        - link "Badge" [ref=f11e32] [cursor=pointer]:
+          - /url: /showcase/primitives/badge
+        - link "Card" [ref=f11e34] [cursor=pointer]:
+          - /url: /showcase/primitives/card
+        - link "Skeleton" [ref=f11e36] [cursor=pointer]:
+          - /url: /showcase/primitives/skeleton
+        - link "Spinner impl" [ref=f11e38] [cursor=pointer]:
+          - /url: /showcase/primitives/spinner
+          - generic [ref=f11e39]: Spinner
+          - generic [ref=f11e40]: impl
+        - link "Dialog" [ref=f11e41] [cursor=pointer]:
+          - /url: /showcase/primitives/dialog
+        - link "Drawer" [ref=f11e43] [cursor=pointer]:
+          - /url: /showcase/primitives/drawer
+      - generic [ref=f11e45]:
+        - generic [ref=f11e46]: Application Shell
+        - link "Header" [ref=f11e47] [cursor=pointer]:
+          - /url: /showcase/shell/header
+        - link "Navigation" [ref=f11e49] [cursor=pointer]:
+          - /url: /showcase/shell/navigation
+        - link "NavigationDrawer" [ref=f11e51] [cursor=pointer]:
+          - /url: /showcase/shell/navigation-drawer
+        - link "Footer" [ref=f11e53] [cursor=pointer]:
+          - /url: /showcase/shell/footer
+        - link "SearchInput" [ref=f11e55] [cursor=pointer]:
+          - /url: /showcase/shell/search-input
+        - link "SearchOverlay" [ref=f11e57] [cursor=pointer]:
+          - /url: /showcase/shell/search-overlay
+        - link "ThemeSwitcher impl" [ref=f11e59] [cursor=pointer]:
+          - /url: /showcase/shell/theme-switcher
+          - generic [ref=f11e60]: ThemeSwitcher
+          - generic [ref=f11e61]: impl
+        - link "CartBadge" [ref=f11e62] [cursor=pointer]:
+          - /url: /showcase/shell/cart-badge
+        - link "Breadcrumbs" [ref=f11e64] [cursor=pointer]:
+          - /url: /showcase/shell/breadcrumbs
+      - generic [ref=f11e66]:
+        - generic [ref=f11e67]: Product & Catalog
+        - link "ProductCard" [ref=f11e68] [cursor=pointer]:
+          - /url: /showcase/product/product-card
+        - link "ProductGrid" [ref=f11e70] [cursor=pointer]:
+          - /url: /showcase/product/product-grid
+        - link "ProductPrice" [ref=f11e72] [cursor=pointer]:
+          - /url: /showcase/product/product-price
+        - link "AvailabilityIndicator" [ref=f11e74] [cursor=pointer]:
+          - /url: /showcase/product/availability-indicator
+        - link "FilterPanel" [ref=f11e76] [cursor=pointer]:
+          - /url: /showcase/product/filter-panel
+        - link "FilterDrawer" [ref=f11e78] [cursor=pointer]:
+          - /url: /showcase/product/filter-drawer
+        - link "FilterSection" [ref=f11e80] [cursor=pointer]:
+          - /url: /showcase/product/filter-section
+        - link "FilterChip" [ref=f11e82] [cursor=pointer]:
+          - /url: /showcase/product/filter-chip
+        - link "SortSelect" [ref=f11e84] [cursor=pointer]:
+          - /url: /showcase/product/sort-select
+        - link "ResultsCount" [ref=f11e86] [cursor=pointer]:
+          - /url: /showcase/product/results-count
+        - link "Pagination" [ref=f11e88] [cursor=pointer]:
+          - /url: /showcase/product/pagination
+        - link "ProductGallery" [ref=f11e90] [cursor=pointer]:
+          - /url: /showcase/product/product-gallery
+        - link "QuantitySelector" [ref=f11e92] [cursor=pointer]:
+          - /url: /showcase/product/quantity-selector
+        - link "SpecificationTable" [ref=f11e94] [cursor=pointer]:
+          - /url: /showcase/product/specification-table
+        - link "ProductDescription" [ref=f11e96] [cursor=pointer]:
+          - /url: /showcase/product/product-description
+        - link "RelatedProducts" [ref=f11e98] [cursor=pointer]:
+          - /url: /showcase/product/related-products
+      - generic [ref=f11e100]:
+        - generic [ref=f11e101]: Page Sections
+        - link "HeroBanner" [ref=f11e102] [cursor=pointer]:
+          - /url: /showcase/sections/hero-banner
+        - link "CategoryGrid" [ref=f11e104] [cursor=pointer]:
+          - /url: /showcase/sections/category-grid
+        - link "FeaturedProducts" [ref=f11e106] [cursor=pointer]:
+          - /url: /showcase/sections/featured-products
+        - link "PurchaseSection" [ref=f11e108] [cursor=pointer]:
+          - /url: /showcase/sections/purchase-section
+        - link "EmptyState" [ref=f11e110] [cursor=pointer]:
+          - /url: /showcase/sections/empty-state
+        - link "ErrorState" [ref=f11e112] [cursor=pointer]:
+          - /url: /showcase/sections/error-state
+        - link "NotFoundContent" [ref=f11e114] [cursor=pointer]:
+          - /url: /showcase/sections/not-found-content
+    - main "Component preview" [ref=f11e116]:
+      - generic [ref=f11e117]:
+        - generic [ref=f11e118]:
+          - generic [ref=f11e119]:
+            - generic [ref=f11e120]: "UI Primitives · #5"
+            - heading "Select" [level=1] [ref=f11e121]
+            - generic [ref=f11e122]:
+              - generic [ref=f11e123]: Implemented
+              - generic [ref=f11e124]:
+                - text: "Spec:"
+                - code [ref=f11e125]: structure/design/components/ui-primitives.md
+          - generic "Select scenarios" [ref=f11e126]:
+            - button "Default" [pressed] [ref=f11e127] [cursor=pointer]
+            - button "With helper text" [ref=f11e128] [cursor=pointer]
+            - button "Error state" [ref=f11e129] [cursor=pointer]
+            - button "Disabled" [ref=f11e130] [cursor=pointer]
+            - button "With disabled option" [ref=f11e131] [cursor=pointer]
+          - paragraph [ref=f11e132]: Basic controlled select with a list of options.
+          - generic "Default" [ref=f11e133]:
+            - generic [ref=f11e136]:
+              - generic [ref=f11e137]: Category
+              - combobox "Category" [ref=f11e139]:
+                - option "Select a category" [selected]
+                - option "CPUs"
+                - option "GPUs"
+                - option "Memory (RAM)"
+                - option "Storage"
+        - generic [ref=f11e140]:
+          - generic [ref=f11e141]:
+            - paragraph [ref=f11e142]: Theme
+            - generic [ref=f11e143]:
+              - paragraph [ref=f11e144]:
+                - text: "Global:"
+                - strong [ref=f11e145]: gaming
+              - listbox "Select theme" [ref=f11e146]:
+                - option "Professional" [ref=f11e147] [cursor=pointer]
+                - option "Premium" [ref=f11e148] [cursor=pointer]
+                - option "Gaming" [active] [selected] [ref=f11e149] [cursor=pointer]
+            - button "Three-theme comparison" [ref=f11e151] [cursor=pointer]
+          - generic [ref=f11e152]:
+            - paragraph [ref=f11e153]: Container width
+            - paragraph [ref=f11e154]: "Note: sets container width, not browser viewport. Media queries are not affected."
+            - generic [ref=f11e155]:
+              - button "375px" [ref=f11e156] [cursor=pointer]
+              - button "390px" [ref=f11e157] [cursor=pointer]
+              - button "428px" [ref=f11e158] [cursor=pointer]
+              - button "768px" [ref=f11e159] [cursor=pointer]
+              - button "1280px" [ref=f11e160] [cursor=pointer]
+              - button "1440px" [ref=f11e161] [cursor=pointer]
+              - button "Full" [pressed] [ref=f11e162] [cursor=pointer]

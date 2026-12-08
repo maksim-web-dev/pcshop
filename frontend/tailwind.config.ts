@@ -83,8 +83,8 @@ const config: Config = {
       },
 
       fontWeight: {
-        heading: 'var(--weight-heading)',
-        body:    'var(--weight-body)',
+        heading:       'var(--weight-heading)',
+        'body-weight': 'var(--weight-body)',
       },
 
       spacing: {
