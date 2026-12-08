@@ -1165,3 +1165,234 @@ test.describe('Step 38 regressions', () => {
     await expect(srOnly).toBeAttached();
   });
 });
+
+// ── Dialog tests ──────────────────────────────────────────────────────────────
+
+test.describe('Dialog — showcase route', () => {
+  test('73. /showcase/primitives/dialog loads without JS errors', async ({ page }) => {
+    const jsErrors: string[] = [];
+    page.on('pageerror', (err) => jsErrors.push(err.message));
+
+    await page.goto('/showcase/primitives/dialog');
+    await expect(page.getByRole('heading', { name: 'Dialog' })).toBeVisible();
+
+    expect(jsErrors).toHaveLength(0);
+  });
+
+  test('74. Dialog opens with role="dialog" and aria-modal="true"', async ({ page }) => {
+    await page.goto('/showcase/primitives/dialog');
+
+    const preview = page.getByLabel('Basic dialog');
+    await preview.getByRole('button', { name: 'Open dialog' }).click();
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute('aria-modal', 'true');
+  });
+
+  test('75. Dialog title is accessible via aria-labelledby', async ({ page }) => {
+    await page.goto('/showcase/primitives/dialog');
+
+    const preview = page.getByLabel('Basic dialog');
+    await preview.getByRole('button', { name: 'Open dialog' }).click();
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+
+    const labelledById = await dialog.getAttribute('aria-labelledby');
+    expect(labelledById).toBeTruthy();
+
+    // useId() generates ids with colons (e.g. ":r1:") — use attribute selector, not #id
+    const titleEl = page.locator(`[id="${labelledById}"]`);
+    await expect(titleEl).toHaveText('Basic Dialog');
+  });
+
+  test('76. Dialog close button dismisses the dialog', async ({ page }) => {
+    await page.goto('/showcase/primitives/dialog');
+
+    const preview = page.getByLabel('Basic dialog');
+    await preview.getByRole('button', { name: 'Open dialog' }).click();
+
+    await expect(page.getByRole('dialog')).toBeVisible();
+
+    await page.getByRole('button', { name: /close dialog/i }).click();
+
+    await expect(page.getByRole('dialog')).not.toBeVisible();
+  });
+
+  test('77. Escape key dismisses the dialog', async ({ page }) => {
+    await page.goto('/showcase/primitives/dialog');
+
+    const preview = page.getByLabel('Basic dialog');
+    await preview.getByRole('button', { name: 'Open dialog' }).click();
+
+    await expect(page.getByRole('dialog')).toBeVisible();
+
+    await page.keyboard.press('Escape');
+
+    await expect(page.getByRole('dialog')).not.toBeVisible();
+  });
+
+  test('78. Backdrop click dismisses the dialog', async ({ page }) => {
+    await page.goto('/showcase/primitives/dialog');
+
+    const preview = page.getByLabel('Basic dialog');
+    await preview.getByRole('button', { name: 'Open dialog' }).click();
+
+    await expect(page.getByRole('dialog')).toBeVisible();
+
+    // Click the fixed overlay wrapper (not the dialog panel itself)
+    await page.locator('.fixed.inset-0.z-modal').click({ position: { x: 10, y: 10 } });
+
+    await expect(page.getByRole('dialog')).not.toBeVisible();
+  });
+
+  test('79. Dialog with actions footer renders Cancel and Confirm buttons', async ({ page }) => {
+    await page.goto('/showcase/primitives/dialog');
+
+    await page.getByRole('button', { name: 'Dialog with actions', exact: true }).click();
+
+    const preview = page.getByLabel('Dialog with actions');
+    await preview.getByRole('button', { name: 'Open confirmation' }).click();
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Confirm' })).toBeVisible();
+  });
+
+  test('80. Dialog Confirm action dismisses and shows result', async ({ page }) => {
+    await page.goto('/showcase/primitives/dialog');
+
+    await page.getByRole('button', { name: 'Dialog with actions', exact: true }).click();
+
+    const preview = page.getByLabel('Dialog with actions');
+    await preview.getByRole('button', { name: 'Open confirmation' }).click();
+
+    await page.getByRole('dialog').getByRole('button', { name: 'Confirm' }).click();
+
+    await expect(page.getByRole('dialog')).not.toBeVisible();
+    await expect(preview.getByText('Result: confirmed')).toBeVisible();
+  });
+
+  test('81. Dialog is portaled — rendered in document.body', async ({ page }) => {
+    await page.goto('/showcase/primitives/dialog');
+
+    const preview = page.getByLabel('Basic dialog');
+    await preview.getByRole('button', { name: 'Open dialog' }).click();
+
+    // The fixed overlay wrapper is a direct child of body (ReactDOM.createPortal)
+    const overlayIsChildOfBody = await page.locator('.fixed.inset-0.z-modal').evaluate(
+      (el) => el.parentElement?.tagName === 'BODY'
+    );
+    expect(overlayIsChildOfBody).toBe(true);
+  });
+});
+
+// ── Drawer tests ──────────────────────────────────────────────────────────────
+
+test.describe('Drawer — showcase route', () => {
+  test('82. /showcase/primitives/drawer loads without JS errors', async ({ page }) => {
+    const jsErrors: string[] = [];
+    page.on('pageerror', (err) => jsErrors.push(err.message));
+
+    await page.goto('/showcase/primitives/drawer');
+    await expect(page.getByRole('heading', { name: 'Drawer' })).toBeVisible();
+
+    expect(jsErrors).toHaveLength(0);
+  });
+
+  test('83. Drawer opens with role="dialog" and aria-modal="true"', async ({ page }) => {
+    await page.goto('/showcase/primitives/drawer');
+
+    const preview = page.getByLabel('Right drawer (default)');
+    await preview.getByRole('button', { name: 'Open right drawer' }).click();
+
+    const drawer = page.getByRole('dialog');
+    await expect(drawer).toBeVisible();
+    await expect(drawer).toHaveAttribute('aria-modal', 'true');
+  });
+
+  test('84. Drawer title is accessible via aria-labelledby', async ({ page }) => {
+    await page.goto('/showcase/primitives/drawer');
+
+    const preview = page.getByLabel('Right drawer (default)');
+    await preview.getByRole('button', { name: 'Open right drawer' }).click();
+
+    const drawer = page.getByRole('dialog');
+    const labelledById = await drawer.getAttribute('aria-labelledby');
+    expect(labelledById).toBeTruthy();
+
+    // useId() generates ids with colons — use attribute selector, not #id
+    const titleEl = page.locator(`[id="${labelledById}"]`);
+    await expect(titleEl).toHaveText('Right Drawer');
+  });
+
+  test('85. Drawer close button dismisses the drawer', async ({ page }) => {
+    await page.goto('/showcase/primitives/drawer');
+
+    const preview = page.getByLabel('Right drawer (default)');
+    await preview.getByRole('button', { name: 'Open right drawer' }).click();
+
+    await expect(page.getByRole('dialog')).toBeVisible();
+
+    await page.getByRole('button', { name: /close drawer/i }).click();
+
+    await expect(page.getByRole('dialog')).not.toBeVisible();
+  });
+
+  test('86. Escape key dismisses the drawer', async ({ page }) => {
+    await page.goto('/showcase/primitives/drawer');
+
+    const preview = page.getByLabel('Right drawer (default)');
+    await preview.getByRole('button', { name: 'Open right drawer' }).click();
+
+    await expect(page.getByRole('dialog')).toBeVisible();
+
+    await page.keyboard.press('Escape');
+
+    await expect(page.getByRole('dialog')).not.toBeVisible();
+  });
+
+  test('87. Left drawer opens from the left edge', async ({ page }) => {
+    await page.goto('/showcase/primitives/drawer');
+
+    await page.getByRole('button', { name: 'Left drawer', exact: true }).click();
+
+    const preview = page.getByLabel('Left drawer');
+    await preview.getByRole('button', { name: 'Open left drawer' }).click();
+
+    const drawer = page.getByRole('dialog');
+    await expect(drawer).toBeVisible();
+
+    // Left drawer panel should have left-0 class (positioned at left edge)
+    await expect(drawer).toHaveClass(/left-0/);
+  });
+
+  test('88. Drawer is portaled — rendered in document.body', async ({ page }) => {
+    await page.goto('/showcase/primitives/drawer');
+
+    const preview = page.getByLabel('Right drawer (default)');
+    await preview.getByRole('button', { name: 'Open right drawer' }).click();
+
+    // The fixed overlay wrapper is a direct child of body (ReactDOM.createPortal)
+    const overlayIsChildOfBody = await page.locator('.fixed.inset-0.z-modal').evaluate(
+      (el) => el.parentElement?.tagName === 'BODY'
+    );
+    expect(overlayIsChildOfBody).toBe(true);
+  });
+
+  test('89. Drawer with actions — Apply filters closes and shows result', async ({ page }) => {
+    await page.goto('/showcase/primitives/drawer');
+
+    await page.getByRole('button', { name: 'Drawer with actions', exact: true }).click();
+
+    const preview = page.getByLabel('Drawer with actions');
+    await preview.getByRole('button', { name: 'Open filter drawer' }).click();
+
+    await page.getByRole('dialog').getByRole('button', { name: 'Apply filters' }).click();
+
+    await expect(page.getByRole('dialog')).not.toBeVisible();
+    await expect(preview.getByText('Result: applied')).toBeVisible();
+  });
+});

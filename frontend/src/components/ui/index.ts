@@ -7,3 +7,5 @@ export { Select } from './Select';
 export { Badge } from './Badge';
 export { Card } from './Card';
 export { Skeleton } from './Skeleton';
+export { Dialog } from './Dialog';
+export { Drawer } from './Drawer';

@@ -4,7 +4,7 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 4 ACTIVE — Component Implementation. Phase 3 closed 2026-12-08. Step 39 complete 2026-12-08.
+**Current phase:** Phase 4 ACTIVE — Component Implementation. Phase 3 closed 2026-12-08. Step 41 complete 2026-12-08.
 
 - **Step 31** (Frontend Initialization): Vite 5.4.21 + React 18.3.1 + TypeScript 5.9.3 + TailwindCSS 3.4.19.
 - **Step 32** (Design Tokens): 5 CSS token files; tailwind.config.ts; index.css; Google Fonts; TokenPreview dev page.
@@ -16,6 +16,8 @@ PCShop is a computer hardware store (pet project). One React application with th
 - **Step 37** (Foundation Primitives — Phase 4 Step 1): D8 approved (USD/en-US, Intl.NumberFormat, 2 decimals); Spinner + Button + IconButton implemented; gaming primary gradient via CSS guardian (`btn-primary` stable marker class); 4 bugs found and corrected (CRITICAL-1 btn-primary absent when disabled; MAJOR-1 Spinner double aria-label; MAJOR-2 inline-block no-op; VISUAL-1 gaming disabled transparent bg); 278/278 unit + 99/99 E2E pass; registry: 4/43 implemented.
 - **Step 38** (Form Control Primitives): Input + Radio + Select implemented; Step 37 corrections applied (nested theme isolation via `--btn-primary-gradient` CSS custom property; Spinner div→span; font-body-weight tailwind utility; IconButton active state; Button JSDoc); D9 decision: `--color-status-error-fg` as error border token (no dedicated error-border exists); 339/339 unit + 126/126 E2E pass; registry: 7/43 implemented; 36 visual screenshots; TD-15 added.
 - **Step 39** (Display Primitives): Badge + Card + Skeleton implemented; Step 38 corrections applied (Radio `<label>` wrapper full-row click target; Button sr-only Loading text + trailing icon suppressed during loading; Card discriminated union enforcing `aria-label` when onClick present; Skeleton text default height `1em`; Radio `bg-action-disabled-bg` semantic fix); `pcshop-shimmer` keyframe added to index.css; 402/402 unit + 151/151 E2E pass; registry: 10/43 implemented; 11 visual screenshots; showcase.spec.ts updated to CartBadge for planned-component test.
+- **Step 40** (Modal Primitives + Workflow Optimization): Execution Profiles (FAST/STANDARD/FULL) added to orchestration.md v1.1; `useFocusTrap` + `useScrollLock` hooks created; Dialog (#10) + Drawer (#11) implemented (ReactDOM portal, focus trap, scroll lock, Escape, backdrop click); shared `CloseIcon` extracted to `icons.tsx`; Step 39 code-review corrections applied (import style, visibility filter, dead animation code removed, duplicate CloseIcon extracted, duplicate test removed); 437/437 unit + 168/168 E2E pass; registry: 12/43 implemented; 10 visual screenshots.
+- **Step 41** (Application Shell Foundations — FAST): CartBadge (#19) + Breadcrumbs (#20) implemented; `CartIcon` added to `icons.tsx`; ThemeSwitcher reviewed — no changes required; showcase fixtures + registry updated (14/43 implemented); 461/461 unit pass; E2E individual spec files all pass (pre-existing parallel timeout under Docker load not introduced by Step 41); 2 visual screenshots.
 
 **Known limitations (see `structure/ai/technical-debt.md`):**
 - TD-05: Currency format D8 decision approved 2026-12-08; implementation deferred to ProductPrice component
@@ -128,6 +130,8 @@ Do not copy Stitch HTML into React components. Do not modify original Stitch exp
 - Preserve accessible names (button label text) and provide meaningful `aria-label` or `aria-live` announcements for loading state.
 
 **Testing:** Backend — Vitest integration tests (see `backend/tests/`). Frontend unit — Vitest + RTL. Frontend E2E / visual — Playwright. Never claim tests passed without running them.
+
+**Execution profiles:** Choose FAST / STANDARD / FULL based on task complexity. See `structure/ai/workflows/orchestration.md` §"Execution Profiles". FAST = simple stateless component, inline, unit only. STANDARD = behavioral component, developer + reviewer agents, targeted E2E. FULL = phase/group closure, complete regression suite.
 
 **Commits:** Conventional format. Create commits only when explicitly requested by the project owner.
 

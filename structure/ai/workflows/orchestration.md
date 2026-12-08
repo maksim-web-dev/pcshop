@@ -1,6 +1,35 @@
 # PCShop — Orchestration Execution Model
 
-**Version:** 1.0 (2026-12-02)
+**Version:** 1.1 (2026-12-08) — Execution profiles added
+
+---
+
+## Execution Profiles
+
+Three profiles govern agent selection, validation depth, and review scope. Choose the profile that matches the task complexity; do not over-engineer simple tasks.
+
+### FAST
+**When:** Stateless/decorative primitive (Badge, Skeleton, Icon). One-session implementation with no behavioral logic.  
+**Agents:** Orchestrator inline — no subagents required.  
+**Validation:** `tsc --noEmit` + unit tests only.  
+**Visual:** None required; optional single desktop screenshot.  
+**E2E:** Targeted showcase route smoke test only.
+
+### STANDARD
+**When:** Behavioral component (Dialog, Drawer, interactive primitives). Focus management, keyboard behavior, or cross-theme rendering involved.  
+**Agents:** `frontend-developer` (implementation) + `code-reviewer` (independent). No other agents unless a specific gap requires them.  
+**Validation:** `tsc --noEmit` + unit tests + targeted E2E for new behavior.  
+**Visual:** Three-theme comparison desktop + one mobile viewport per component.  
+**E2E:** New behavior paths, accessibility attributes, keyboard interaction.
+
+### FULL
+**When:** Phase/group closure, 5+ component batch, or any change that could regress the full component catalog.  
+**Agents:** `frontend-developer` + `code-reviewer` + `qa-engineer` (regression scope) + `visual-reviewer` (all implemented components).  
+**Validation:** Complete regression suite — `tsc`, lint, full unit, full E2E, production build, Python token validators.  
+**Visual:** All implemented components × all themes × desktop + mobile.  
+**E2E:** Full suite pass required before closure.
+
+**Profile selection is mandatory.** Record the chosen profile in the step result file. Escalate to FULL only when regression risk is confirmed.
 
 ---
 

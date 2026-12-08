@@ -1,0 +1,128 @@
+/**
+ * Drawer — slide-in panel from left or right side.
+ *
+ * Renders via ReactDOM.createPortal into document.body.
+ * Implements focus trap, scroll lock, Escape key, and backdrop click dismissal.
+ * Slide animation via CSS transform; rendered only when open=true.
+ *
+ * Width: 100% at mobile (<768px), constrained by --drawer-max-width-tablet at ≥768px.
+ *
+ * ui/ component — no store, router, or API knowledge.
+ */
+
+import React, { useId, useRef, useEffect } from 'react';
+import ReactDOM from 'react-dom';
+import { Button } from './Button';
+import { CloseIcon } from './icons';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { useScrollLock } from '../../hooks/useScrollLock';
+
+// ── Types ─────────────────────────────────────────────────────────────────────
+
+interface DrawerProps {
+  open: boolean;
+  onClose: () => void;
+  side?: 'left' | 'right';
+  title: string;
+  children: React.ReactNode;
+  size?: 'sm' | 'md' | 'full';
+}
+
+// ── Size map ──────────────────────────────────────────────────────────────────
+
+const SIZE_MAX_WIDTH: Record<NonNullable<DrawerProps['size']>, string | undefined> = {
+  sm: '280px',
+  md: 'var(--drawer-max-width-tablet)',
+  full: undefined, // no max-width constraint
+};
+
+// ── Component ─────────────────────────────────────────────────────────────────
+
+export function Drawer({
+  open,
+  onClose,
+  side = 'right',
+  title,
+  children,
+  size = 'md',
+}: DrawerProps) {
+  const titleId = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useFocusTrap(panelRef, open);
+  useScrollLock(open);
+
+  // Escape key handler
+  useEffect(() => {
+    if (!open) return;
+
+    function handleKeyDown(e: KeyboardEvent): void {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  const sideClasses = side === 'left' ? 'left-0' : 'right-0';
+  const maxWidth = SIZE_MAX_WIDTH[size];
+  const panelStyle: React.CSSProperties = maxWidth ? { maxWidth } : {};
+
+  const panel = (
+    // Outer wrapper: covers the viewport, handles backdrop click
+    <div
+      className="fixed inset-0 z-modal"
+      onClick={onClose}
+    >
+      {/* Semi-transparent backdrop layer (decorative, aria-hidden) */}
+      <div
+        className="absolute inset-0"
+        style={{ backgroundColor: 'var(--color-bg-overlay)' }}
+        aria-hidden="true"
+      />
+
+      {/* Panel — stop propagation so clicks inside don't close the drawer */}
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className={`absolute top-0 bottom-0 ${sideClasses} w-full bg-bg-elevated shadow-dialog flex flex-col`}
+        style={panelStyle}
+        onClick={(e) => e.stopPropagation()}
+        tabIndex={-1}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border-default">
+          <h2
+            id={titleId}
+            className="text-heading-sm font-heading text-text-heading m-0"
+          >
+            {title}
+          </h2>
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-label="Close drawer"
+            onClick={onClose}
+          >
+            <CloseIcon />
+          </Button>
+        </div>
+
+        {/* Body */}
+        <div className="px-6 py-4 flex-1 overflow-y-auto text-body-base text-text-primary">
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+
+  return ReactDOM.createPortal(panel, document.body);
+}

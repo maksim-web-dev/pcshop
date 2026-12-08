@@ -25,6 +25,10 @@ import selectScenarios from './fixtures/selectFixtures';
 import badgeScenarios from './fixtures/badgeFixtures';
 import cardScenarios from './fixtures/cardFixtures';
 import skeletonScenarios from './fixtures/skeletonFixtures';
+import dialogScenarios from './fixtures/dialogFixtures';
+import drawerScenarios from './fixtures/drawerFixtures';
+import cartBadgeScenarios from './fixtures/cartBadgeFixtures';
+import breadcrumbsScenarios from './fixtures/breadcrumbsFixtures';
 
 // ── UI Primitives (#1–11) ─────────────────────────────────────────────────────
 
@@ -40,8 +44,8 @@ const primitives: ComponentEntry[] = [
   { id: 'card', name: 'Card', catalogNumber: 7, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'implemented', scenarios: cardScenarios },
   { id: 'skeleton', name: 'Skeleton', catalogNumber: 8, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'implemented', scenarios: skeletonScenarios },
   { id: 'spinner', name: 'Spinner', catalogNumber: 9, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'implemented', scenarios: spinnerScenarios },
-  { id: 'dialog', name: 'Dialog', catalogNumber: 10, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
-  { id: 'drawer', name: 'Drawer', catalogNumber: 11, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+  { id: 'dialog', name: 'Dialog', catalogNumber: 10, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'implemented', scenarios: dialogScenarios },
+  { id: 'drawer', name: 'Drawer', catalogNumber: 11, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'implemented', scenarios: drawerScenarios },
 ];
 
 // ── Application Shell (#12–20) ────────────────────────────────────────────────
@@ -65,8 +69,8 @@ const shell: ComponentEntry[] = [
     storeConnected: true,
     scenarios: themeSwitcherScenarios,
   },
-  { id: 'cart-badge', name: 'CartBadge', catalogNumber: 19, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
-  { id: 'breadcrumbs', name: 'Breadcrumbs', catalogNumber: 20, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
+  { id: 'cart-badge', name: 'CartBadge', catalogNumber: 19, group: 'shell', specRef: SHELL_SPEC, status: 'implemented', scenarios: cartBadgeScenarios },
+  { id: 'breadcrumbs', name: 'Breadcrumbs', catalogNumber: 20, group: 'shell', specRef: SHELL_SPEC, status: 'implemented', scenarios: breadcrumbsScenarios },
 ];
 
 // ── Product & Catalog (#21–36) ────────────────────────────────────────────────
