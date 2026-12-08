@@ -114,16 +114,28 @@ describe('REGISTRY — implementation status', () => {
     }
   });
 
-  it('no non-ThemeSwitcher component is marked implemented', () => {
-    const implemented = REGISTRY.filter(
-      (e) => e.status !== 'planned' && e.id !== 'theme-switcher',
-    );
-    expect(implemented).toHaveLength(0);
+  it('Button (#1) is implemented (Step 37)', () => {
+    const entry = REGISTRY.find((e) => e.catalogNumber === 1);
+    expect(entry?.status).toBe('implemented');
   });
 
-  it('Button (#1) is planned', () => {
-    const entry = REGISTRY.find((e) => e.catalogNumber === 1);
-    expect(entry?.status).toBe('planned');
+  it('IconButton (#2) is implemented (Step 37)', () => {
+    const entry = REGISTRY.find((e) => e.catalogNumber === 2);
+    expect(entry?.status).toBe('implemented');
+  });
+
+  it('Spinner (#9) is implemented (Step 37)', () => {
+    const entry = REGISTRY.find((e) => e.catalogNumber === 9);
+    expect(entry?.status).toBe('implemented');
+  });
+
+  it('implemented components (Button, IconButton, Spinner, ThemeSwitcher) have scenarios', () => {
+    const implementedIds = ['button', 'icon-button', 'spinner', 'theme-switcher'];
+    for (const id of implementedIds) {
+      const entry = REGISTRY.find((e) => e.id === id);
+      expect(Array.isArray(entry?.scenarios), `${id} should have scenarios`).toBe(true);
+      expect(entry?.scenarios!.length, `${id} should have at least 1 scenario`).toBeGreaterThan(0);
+    }
   });
 });
 

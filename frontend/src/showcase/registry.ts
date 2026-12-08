@@ -16,21 +16,24 @@
 
 import type { ComponentEntry, ComponentGroup } from './types';
 import { themeSwitcherScenarios } from './fixtures/themeSwitcherFixtures';
+import { spinnerScenarios } from './fixtures/spinnerFixtures';
+import { buttonScenarios } from './fixtures/buttonFixtures';
+import { iconButtonScenarios } from './fixtures/iconButtonFixtures';
 
 // ── UI Primitives (#1–11) ─────────────────────────────────────────────────────
 
 const PRIMITIVES_SPEC = 'structure/design/components/ui-primitives.md';
 
 const primitives: ComponentEntry[] = [
-  { id: 'button', name: 'Button', catalogNumber: 1, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
-  { id: 'icon-button', name: 'IconButton', catalogNumber: 2, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+  { id: 'button', name: 'Button', catalogNumber: 1, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'implemented', scenarios: buttonScenarios },
+  { id: 'icon-button', name: 'IconButton', catalogNumber: 2, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'implemented', scenarios: iconButtonScenarios },
   { id: 'input', name: 'Input', catalogNumber: 3, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
   { id: 'radio', name: 'Radio', catalogNumber: 4, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
   { id: 'select', name: 'Select', catalogNumber: 5, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
   { id: 'badge', name: 'Badge', catalogNumber: 6, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
   { id: 'card', name: 'Card', catalogNumber: 7, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
   { id: 'skeleton', name: 'Skeleton', catalogNumber: 8, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
-  { id: 'spinner', name: 'Spinner', catalogNumber: 9, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
+  { id: 'spinner', name: 'Spinner', catalogNumber: 9, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'implemented', scenarios: spinnerScenarios },
   { id: 'dialog', name: 'Dialog', catalogNumber: 10, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
   { id: 'drawer', name: 'Drawer', catalogNumber: 11, group: 'primitives', specRef: PRIMITIVES_SPEC, status: 'planned' },
 ];

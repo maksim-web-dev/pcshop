@@ -89,3 +89,9 @@ body {
     gap: 1.5rem !important;
   }
 }
+
+/* ── Component animations ────────────────────────── */
+@keyframes pcshop-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}

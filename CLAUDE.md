@@ -4,7 +4,7 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 3 COMPLETE — Frontend Foundation. Steps 31–36 complete 2026-12-04; Step 36a corrections 2026-12-08. Awaiting human approval for Phase 4.
+**Current phase:** Phase 4 ACTIVE — Component Implementation. Phase 3 closed 2026-12-08. Step 37 complete 2026-12-08.
 
 - **Step 31** (Frontend Initialization): Vite 5.4.21 + React 18.3.1 + TypeScript 5.9.3 + TailwindCSS 3.4.19.
 - **Step 32** (Design Tokens): 5 CSS token files; tailwind.config.ts; index.css; Google Fonts; TokenPreview dev page.
@@ -13,9 +13,10 @@ PCShop is a computer hardware store (pet project). One React application with th
 - **Step 35** (Component Showcase): Shared `normalizeProductFilters` (queryKeys+serializer); `isValidUuid` guard on hooks; `buildBaseUrl` (no duplicate /api); showcase infrastructure (/showcase, /showcase/:group/:component); 43-component registry (1 implemented: ThemeSwitcher); ThemeSwitcher scenarios; token diagnostic fixture; three-theme comparison; viewport controls; 204/204 unit + 71/71 E2E pass. Backend integration blocked (Docker offline).
 - **Step 36** (Validation & Hardening): Sort defaults in normalizeProductFilters; path encoding in services; showcase token refs fixed; CSS validator v3 (checks 3b/12/13/14, 7 negative tests); responsive showcase layout; TD-11 resolved. 204/204 unit + 71/71 E2E pass.
 - **Step 36a** (Foundation Corrections): CSS validator v4 (checks 15/16 for primitive+component defaults; check 14 fixture isolation fixed); 2 new negative tests (9/9); UUID validation in normalizeProductFilters; 212/212 unit + 71/71 E2E pass; real backend integration verified (Docker running); security audit corrected (8 total/2 prod vulnerabilities); Phase 4 roadmap corrected per authoritative 43-component catalog.
+- **Step 37** (Foundation Primitives — Phase 4 Step 1): D8 approved (USD/en-US, Intl.NumberFormat, 2 decimals); Spinner + Button + IconButton implemented; gaming primary gradient via CSS guardian (`btn-primary` stable marker class); 4 bugs found and corrected (CRITICAL-1 btn-primary absent when disabled; MAJOR-1 Spinner double aria-label; MAJOR-2 inline-block no-op; VISUAL-1 gaming disabled transparent bg); 278/278 unit + 99/99 E2E pass; registry: 4/43 implemented.
 
 **Known limitations (see `structure/ai/technical-debt.md`):**
-- TD-05: Currency format D8 unresolved
+- TD-05: Currency format D8 decision approved 2026-12-08; implementation deferred to ProductPrice component
 - TD-10: Fonts on CDN (self-hosting deferred)
 - TD-13: Dependency vulnerabilities: react-router high (ReDoS + open redirect, prod) + vitest/vite/tinypool (dev-only); major upgrade approval required
 - Backend Dockerfile: `RUN apk add --no-cache openssl` required for Prisma v5 on node:20-alpine (uncommitted — apply before next Docker build)

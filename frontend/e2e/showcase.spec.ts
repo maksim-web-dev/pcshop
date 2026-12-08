@@ -10,7 +10,7 @@ test.describe('Component Showcase — index', () => {
 
   test('shows implemented component count in summary', async ({ page }) => {
     await page.goto('/showcase');
-    // "1 of 43 components implemented" — ThemeSwitcher is the only implemented one
+    // "4 of 43 components implemented" — ThemeSwitcher + Spinner + Button + IconButton (Step 37)
     await expect(page.getByText(/of 43 components implemented/)).toBeVisible();
   });
 
@@ -97,12 +97,13 @@ test.describe('Component Showcase — ThemeSwitcher', () => {
 
 test.describe('Component Showcase — planned components', () => {
   test('3. planned components are clearly identified', async ({ page }) => {
-    await page.goto('/showcase/primitives/button');
-    await expect(page.getByRole('heading', { name: 'Button' })).toBeVisible();
+    // Input is still planned in Step 37 — use it to verify the planned state UI
+    await page.goto('/showcase/primitives/input');
+    await expect(page.getByRole('heading', { name: 'Input' })).toBeVisible();
     // Status badge reads "Planned"
     await expect(page.getByText('Planned', { exact: true })).toBeVisible();
     // Dashed border area indicates it's not implemented
-    await expect(page.getByLabel(/Button is a planned component/i)).toBeVisible();
+    await expect(page.getByLabel(/Input is a planned component/i)).toBeVisible();
   });
 
   test('ProductCard is shown as planned', async ({ page }) => {

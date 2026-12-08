@@ -904,7 +904,7 @@ Grid column count is **context-dependent, not globally theme-specific**. The ori
 |-----------|--------|
 | Responsibility | Formatted price display (`decimal(10,2)` → `$1,799`) |
 | Pages | ProductCard, ProductPage |
-| Shared behavior | `Intl.NumberFormat` for locale-aware formatting; actual format confirmed at implementation (D8 unresolved) |
+| Shared behavior | `Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 })` — `"1799.00"` → `"$1,799.00"` (D8 approved 2026-12-08) |
 | Theme visual | Font, size, weight per theme |
 | Responsive | Same at all viewports |
 | Dependencies | None |
@@ -1744,7 +1744,7 @@ This is visual baseline approval only. Final pre-implementation approval (Design
 | D5 | Filter API request values | Original backend values authoritative | **Approved** (visual baseline 2026-12-02) |
 | D6 | Unsupported footer links | Not implemented | **Approved** (visual baseline 2026-12-02) |
 | D7 | Backend product data and images | Authoritative at runtime | **Approved** (visual baseline 2026-12-02) |
-| D8 | Currency format | Mock uses `$1,799`; actual format confirmed at implementation | **Unresolved** |
+| D8 | Currency format | USD / en-US / `$` symbol / 2 decimal digits / comma thousands / period decimal / `Intl.NumberFormat` / identical across all themes / `"1799.00"` → `"$1,799.00"` | **Approved** (Step 37, 2026-12-08) |
 
 **Selected baselines (visual baseline approved 2026-12-02):**
 

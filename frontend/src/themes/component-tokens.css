@@ -30,3 +30,28 @@
 [data-theme="premium"]      { --filter-panel-width: 240px; }
 [data-theme="gaming"]       { --filter-panel-width: 260px; }
 [data-theme="professional"] { --filter-panel-width: 280px; }
+
+/* ── Button gradient (Gaming primary only) ───────── */
+[data-theme="gaming"] .btn-primary {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-action-primary-bg),
+    var(--color-action-primary-bg-end)
+  );
+  background-color: transparent;
+}
+
+[data-theme="gaming"] .btn-primary:not([aria-disabled="true"]):hover {
+  background-image: none;
+  background-color: var(--color-action-primary-hover);
+}
+
+[data-theme="gaming"] .btn-primary:not([aria-disabled="true"]):active {
+  background-image: none;
+  background-color: var(--color-action-primary-active);
+}
+
+[data-theme="gaming"] .btn-primary[aria-disabled="true"] {
+  background-image: none;
+  background-color: var(--color-action-disabled-bg);
+}

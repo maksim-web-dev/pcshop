@@ -224,35 +224,47 @@ Controlled foreground subagent verification confirmed both Bash and MCP browser 
 
 ---
 
-## TD-05 — Currency Convention D8 Unresolved
+## TD-05 — Currency Convention D8
 
 **Recorded:** 2026-11-26 (design decisions), acknowledged in Phase 1 final approval
 **Severity:** Medium (affects all price displays)
-**Target:** Phase 3 (Frontend Foundation) or Phase 4 (Components)
-**Status:** Open — acknowledged, action deferred to implementation
+**Target:** Phase 4 — ProductPrice component implementation
+**Status:** ✅ **RESOLVED AT DECISION LEVEL** — 2026-12-08 (Step 37, project owner approval)
 
-### Description
+### Decision (D8 — approved 2026-12-08)
 
-The currency format for displaying prices has not been confirmed. The backend stores prices as
-`Decimal(10,2)` (e.g., `"1799.00"` as a string in JSON). The design mockups show `$1,799` but
-this format may not be correct for the target locale.
+- Currency: USD
+- Locale: en-US
+- Symbol: `$`
+- Exactly 2 fractional digits
+- Thousands separator: comma (`,`)
+- Decimal separator: period (`.`)
+- Use `Intl.NumberFormat`
+- Identical formatting across all three themes
+- Backend `Decimal(10,2)` string values remain unchanged
+- Currency conversion is out of scope
+- Example: `"1799.00"` → `"$1,799.00"`
 
-### Questions to resolve
+### Remaining Work
 
-1. What locale is the target? (USD? UAH? Generic?)
-2. Should the currency symbol be shown at all?
-3. What is the thousands separator? (`,` for USD, `.` for European locales, ` ` for others)
-4. Should decimals be shown? (`.00` or hidden when zero?)
+The shared `formatPrice` utility and `ProductPrice` component are **not yet implemented**.
+Implement together in the step that covers ProductPrice (Step 38 or later per component-dependencies.md).
 
-### Proposed resolution
+### Implementation Contract
 
-Use `Intl.NumberFormat` at implementation time. Confirm locale and format with the project owner
-before implementing `ProductPrice` component. Record the decision in `structure/progress.md`.
+```typescript
+const formatPrice = (value: string): string =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(parseFloat(value));
+```
 
 ### Dependencies
 
-- None (can be resolved independently of other tasks)
-- Must be resolved before implementing `ProductPrice` component in Phase 4
+Resolved before ProductPrice implementation — no blocking items remain at decision level.
 
 ---
 
@@ -263,6 +275,7 @@ before implementing `ProductPrice` component. Record the decision in `structure/
 | TD-01 | Exact token reference validation — mandatory pair validation by token name; contrast resolved from tokens (Step 26) | Steps 25–26 | 2026-12-02 |
 | TD-04 (main session) | Playwright MCP browser launch — navigation, snapshot, screenshot, resize, interaction all verified | Step 29 | 2026-12-02 |
 | TD-04b | Subagent MCP + Bash permission isolation — foreground subagent execution confirmed auto-approved; screenshot written to disk | Step 30 pre-task | 2026-12-02 |
+| TD-05 | Currency format D8 — USD/en-US/$/{2 decimals}/comma thousands — Intl.NumberFormat — "1799.00"→"$1,799.00". Decision approved. Implementation pending (ProductPrice step). | Step 37 | 2026-12-08 |
 
 ## Open Items
 
@@ -270,7 +283,7 @@ before implementing `ProductPrice` component. Record the decision in `structure/
 |----|-------------|----------|--------|
 | TD-02 | Component token reference validation in catalog specs (catalog cross-reference unimplemented) | Low | Phase 3+ |
 | TD-03 | 7 IMPL_VERIFY browser-dependent contrast pairs | Low | Phase 3–6 |
-| TD-05 | Currency convention D8 unresolved | Medium | Phase 3 |
+| TD-05 | Currency format D8 — decision approved 2026-12-08; ProductPrice implementation pending | Low | Before ProductPrice |
 | TD-06 | CatalogPage BLOCKER-1: Gaming ProductGrid column count conflict (3 vs 4 col at ≥1280px — catalog.md §9 vs responsive-design.md §4) | Medium | Before Phase 3 CatalogPage work |
 | TD-07 | CatalogPage BLOCKER-2: FilterSection `selected: string[]` (catalog spec) vs `string | null` (page behavioral spec — radio semantics) | Medium | Before Phase 3 FilterSection |
 | TD-08 | CatalogPage OPEN-6: 8 FilterChip token conflicts; Professional may need new semantic token `--color-bg-action-tint` | Medium | Before Phase 3 FilterChip |

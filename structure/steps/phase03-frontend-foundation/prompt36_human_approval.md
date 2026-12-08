@@ -1,7 +1,8 @@
 # Step 36 Human Approval — Frontend Foundation Validation
 
 **Date:** 2026-12-04  
-**Status:** ⏳ AWAITING PROJECT OWNER APPROVAL  
+**Approved:** 2026-12-08 (project owner — recorded in Step 37 prompt)  
+**Status:** ✅ APPROVED — Phase 4 authorized  
 **Phase:** 3 — Frontend Foundation  
 
 ---
@@ -128,11 +129,11 @@ Each component task will include: implementation → showcase registration → u
 
 **Project owner decisions requested:**
 
-- [ ] **Approve Phase 3 closure** — Foundation gates passed; architecture validated
-- [ ] **Authorize Phase 4** — Component implementation may begin
+- [x] **Approve Phase 3 closure** — Foundation gates passed; architecture validated *(approved 2026-12-08)*
+- [x] **Authorize Phase 4** — Component implementation may begin *(authorized 2026-12-08)*
 - [ ] **Security decisions** — See TD-13 section above (react-router-dom v7 + vitest v5)
-- [ ] **Resolve D8/TD-05** — Currency format for ProductPrice implementation
-- [ ] **Confirm Docker setup** — Copy `.env.example` to `.env` and start services when ready
+- [x] **Resolve D8/TD-05** — USD / en-US / `$` / 2 decimals / `Intl.NumberFormat` / `"1799.00"`→`"$1,799.00"` *(approved 2026-12-08)*
+- [x] **Confirm Docker setup** — Docker running; 22 products seeded; real backend verified *(confirmed 2026-12-08)*
 
 ---
 
