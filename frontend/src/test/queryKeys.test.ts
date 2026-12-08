@@ -103,10 +103,12 @@ describe('queryKeys.products', () => {
   });
 
   it('list with different productTypeId → different keys', () => {
+    const ptId1 = '123e4567-e89b-12d3-a456-426614174000';
+    const ptId2 = '223e4567-e89b-12d3-a456-426614174001';
     expect(
-      key(queryKeys.products.list({ page: 1, productTypeId: 'pt-1' })),
+      key(queryKeys.products.list({ page: 1, productTypeId: ptId1 })),
     ).not.toBe(
-      key(queryKeys.products.list({ page: 1, productTypeId: 'pt-2' })),
+      key(queryKeys.products.list({ page: 1, productTypeId: ptId2 })),
     );
   });
 

@@ -117,6 +117,51 @@ describe('normalizeProductFilters — optional fields', () => {
   });
 });
 
+// ── UUID filter validation ────────────────────────────────────────────────────
+
+describe('normalizeProductFilters — UUID validation', () => {
+  const VALID_UUID = '123e4567-e89b-12d3-a456-426614174000';
+
+  it('valid UUID productTypeId is preserved', () => {
+    expect(normalizeProductFilters({ productTypeId: VALID_UUID }).productTypeId).toBe(VALID_UUID);
+  });
+
+  it('valid UUID categoryId is preserved', () => {
+    expect(normalizeProductFilters({ categoryId: VALID_UUID }).categoryId).toBe(VALID_UUID);
+  });
+
+  it('non-UUID productTypeId is rejected (treated as undefined)', () => {
+    expect(normalizeProductFilters({ productTypeId: 'not-a-uuid' }).productTypeId).toBeUndefined();
+  });
+
+  it('non-UUID categoryId is rejected (treated as undefined)', () => {
+    expect(normalizeProductFilters({ categoryId: 'invalid-id-12345' }).categoryId).toBeUndefined();
+  });
+
+  it('empty-string productTypeId is rejected', () => {
+    expect(normalizeProductFilters({ productTypeId: '' }).productTypeId).toBeUndefined();
+  });
+
+  it('malformed UUID (wrong version digit) is rejected', () => {
+    expect(
+      normalizeProductFilters({ productTypeId: '123e4567-e89b-99d3-a456-426614174000' }).productTypeId,
+    ).toBeUndefined();
+  });
+
+  it('invalid UUID does not alter other filters', () => {
+    const result = normalizeProductFilters({ productTypeId: 'bad', sortBy: 'price', page: 2 });
+    expect(result.productTypeId).toBeUndefined();
+    expect(result.sortBy).toBe('price');
+    expect(result.page).toBe(2);
+  });
+
+  it('invalid productTypeId and valid categoryId: only categoryId preserved', () => {
+    const result = normalizeProductFilters({ productTypeId: 'bad', categoryId: VALID_UUID });
+    expect(result.productTypeId).toBeUndefined();
+    expect(result.categoryId).toBe(VALID_UUID);
+  });
+});
+
 // ── Params normalization ──────────────────────────────────────────────────────
 
 describe('normalizeProductFilters — params', () => {

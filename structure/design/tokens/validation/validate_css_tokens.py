@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PCShop CSS Token Validator v3
+PCShop CSS Token Validator v4
 Validates frontend/src/themes/*.css files against the token specification.
 
 Checks:
@@ -19,6 +19,9 @@ Checks:
   12. Spec-vs-impl value comparison for required semantic tokens (TD-11 fix-a)
   13. Component token override value comparison (TD-11 fix-c)
   14. TSX/TS/CSS var() reference scan for undefined custom tokens
+      (production themes directory only — skipped for fixture/non-default paths)
+  15. Primitive token value comparison against spec primitives.md
+  16. Component :root default value comparison against spec component-tokens.md
 
 Supported restricted CSS grammar:
   rule = selector_group '{' declarations '}'
@@ -526,6 +529,93 @@ def _validate_component_override_values(
     return errors
 
 
+def _load_spec_primitives() -> dict[str, str]:
+    """Load canonical primitive token values from spec primitives.md via token_resolver."""
+    _vdir = str(SCRIPT_DIR)
+    if _vdir not in sys.path:
+        sys.path.insert(0, _vdir)
+    try:
+        import token_resolver as _tr  # noqa: PLC0415
+    except ImportError:
+        return {}
+    spec_scopes, _ = _tr.load_all_tokens()
+    return spec_scopes.get("primitives", {})
+
+
+def _load_spec_component_defaults() -> dict[str, str]:
+    """Load canonical component :root default values from spec component-tokens.md."""
+    _vdir = str(SCRIPT_DIR)
+    if _vdir not in sys.path:
+        sys.path.insert(0, _vdir)
+    try:
+        import token_resolver as _tr  # noqa: PLC0415
+    except ImportError:
+        return {}
+    spec_scopes, _ = _tr.load_all_tokens()
+    return spec_scopes.get("component", {})
+
+
+def _validate_primitives_vs_spec(
+    all_scopes: dict[str, list[tuple[str, dict[str, str], list[str]]]],
+) -> list[str]:
+    """
+    Compare all primitive token values in primitives.css against spec primitives.md.
+    Returns VALUE_MISMATCH fatal errors.
+    """
+    errors: list[str] = []
+    spec_primitives = _load_spec_primitives()
+    if not spec_primitives:
+        return []
+
+    impl_primitives: dict[str, str] = {}
+    for _sel, tokens, _ in all_scopes["primitives"]:
+        impl_primitives.update(tokens)
+
+    for token, spec_val in spec_primitives.items():
+        impl_val = impl_primitives.get(token)
+        if impl_val is None:
+            continue  # Missing primitives are outside this check's scope
+        spec_norm = " ".join(spec_val.split()).lower()
+        impl_norm = " ".join(impl_val.split()).lower()
+        if spec_norm != impl_norm:
+            errors.append(
+                f"primitives.css: VALUE_MISMATCH: {token}: "
+                f"spec='{spec_val}' != impl='{impl_val}'"
+            )
+    return errors
+
+
+def _validate_component_root_defaults(
+    all_scopes: dict[str, list[tuple[str, dict[str, str], list[str]]]],
+) -> list[str]:
+    """
+    Compare component-tokens.css :root default values against spec component-tokens.md.
+    Returns VALUE_MISMATCH fatal errors.
+    """
+    errors: list[str] = []
+    spec_defaults = _load_spec_component_defaults()
+    if not spec_defaults:
+        return []
+
+    impl_root: dict[str, str] = {}
+    for selector, tokens, _ in all_scopes["component-tokens"]:
+        if ":root" in selector:
+            impl_root.update(tokens)
+
+    for token, spec_val in spec_defaults.items():
+        impl_val = impl_root.get(token)
+        if impl_val is None:
+            continue  # Missing handled by check 6
+        spec_norm = " ".join(spec_val.split()).lower()
+        impl_norm = " ".join(impl_val.split()).lower()
+        if spec_norm != impl_norm:
+            errors.append(
+                f"component-tokens.css: VALUE_MISMATCH [:root]: {token}: "
+                f"spec='{spec_val}' != impl='{impl_val}'"
+            )
+    return errors
+
+
 def _validate_tsx_var_refs(
     src_dir: Path,
     known_names: set[str],
@@ -720,9 +810,21 @@ def validate_themes_dir(
         comp_val_errors = _validate_component_override_values(all_scopes)
         errors.extend(comp_val_errors)
 
-    # 14. TSX/TS var() reference scan for undefined custom tokens (TD-11 fix-b)
-    tsx_errors = _validate_tsx_var_refs(themes_dir.parent, known_names)
-    errors.extend(tsx_errors)
+    # 14. TSX/TS var() reference scan — production themes directory only.
+    # Skipped for fixture or non-default paths to prevent scanning unrelated source trees.
+    if themes_dir.resolve() == _DEFAULT_THEMES_DIR.resolve():
+        tsx_errors = _validate_tsx_var_refs(themes_dir.parent, known_names)
+        errors.extend(tsx_errors)
+
+    # 15. Primitive value comparison against spec primitives.md
+    if not skip_spec_comparison:
+        prim_errors = _validate_primitives_vs_spec(all_scopes)
+        errors.extend(prim_errors)
+
+    # 16. Component :root default value comparison against spec component-tokens.md
+    if not skip_spec_comparison:
+        comp_root_errors = _validate_component_root_defaults(all_scopes)
+        errors.extend(comp_root_errors)
 
     return errors, warnings
 

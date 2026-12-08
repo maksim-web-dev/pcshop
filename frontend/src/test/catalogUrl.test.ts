@@ -205,9 +205,11 @@ describe('buildProductQueryString', () => {
   });
 
   it('productTypeId and categoryId included when provided', () => {
-    const qs = buildProductQueryString({ productTypeId: 'pt-1', categoryId: 'cat-2' });
-    expect(qs).toContain('productTypeId=pt-1');
-    expect(qs).toContain('categoryId=cat-2');
+    const ptId = '123e4567-e89b-12d3-a456-426614174000';
+    const catId = '223e4567-e89b-12d3-a456-426614174001';
+    const qs = buildProductQueryString({ productTypeId: ptId, categoryId: catId });
+    expect(qs).toContain(`productTypeId=${ptId}`);
+    expect(qs).toContain(`categoryId=${catId}`);
   });
 
   it('sortBy and sortDir included when provided', () => {

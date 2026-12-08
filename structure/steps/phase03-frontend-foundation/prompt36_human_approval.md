@@ -29,7 +29,7 @@ The following have been implemented, tested, reviewed, and validated:
 - ✅ CSS validator v3: checks 3b/12/13/14 + 7 negative fixture tests (TD-11 RESOLVED)
 
 ### Test Results (Step 36)
-- ✅ 204/204 unit tests pass
+- ✅ 212/212 unit tests pass (8 added in Step 36a: UUID validation regression)
 - ✅ 71/71 E2E tests pass (Playwright, Firefox headless)
 - ✅ TypeScript strict: exit 0
 - ✅ ESLint: exit 0
@@ -106,20 +106,19 @@ The following browser-dependent checks (TD-03 IMPL_VERIFY pairs) cannot be verif
 
 Phase 4 — Component Implementation — is proposed to begin with the following scope:
 
-**Batch 1: UI Primitives**
-Badge, Button (Primary/Secondary/Ghost), Spinner, Breadcrumb, PriceDisplay
+**Step 37: Foundation Primitives**
+Spinner, Button (Primary/Secondary/Ghost/Icon), IconButton
 
-**Batch 2: Product Components**
-ProductCard, ProductGrid, ProductImage, StockBadge, ProductPrice
+**Step 38: Form Controls**
+Input, Radio, Select
 
-**Batch 3: Navigation Shell**
-Header (all 3 theme variants), SearchInput, SearchOverlay (Gaming), Footer
+**Step 39: Surface Components**
+Badge, Card, Skeleton
 
-**Batch 4: Catalog Components**
-FilterPanel, FilterSection, FilterChip, FilterDrawer, PaginationControls
+**Step 40: Overlay Components**
+Dialog, Drawer
 
-**Batch 5: Pages**
-CatalogPage, HomePage (fully implemented), ProductPage, NotFoundPage
+Later batches (application shell → domain components → pages) follow component-dependencies.md ordering. ThemeSwitcher already implemented and registered.
 
 Each component task will include: implementation → showcase registration → unit tests → three-theme verification → code review → visual review (Mode A static; Mode B browser where applicable).
 

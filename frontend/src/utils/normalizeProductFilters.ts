@@ -1,4 +1,5 @@
 import type { ProductListFilters } from '../types/api';
+import { isValidUuid } from './isValidUuid';
 
 export const DEFAULT_PAGE = 1;
 export const DEFAULT_LIMIT = 20;
@@ -40,8 +41,8 @@ export function normalizeProductFilters(filters: ProductListFilters): ProductLis
       ? filters.limit
       : DEFAULT_LIMIT;
 
-  const productTypeId = filters.productTypeId || undefined;
-  const categoryId = filters.categoryId || undefined;
+  const productTypeId = isValidUuid(filters.productTypeId) ? filters.productTypeId : undefined;
+  const categoryId = isValidUuid(filters.categoryId) ? filters.categoryId : undefined;
   const search = filters.search || undefined;
 
   // Always include sort fields (using backend defaults when not specified) so that

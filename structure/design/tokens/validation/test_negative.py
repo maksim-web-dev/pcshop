@@ -14,7 +14,9 @@ Run:
     python3 test_negative.py [-v]
 """
 
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -343,6 +345,97 @@ class TestTD11NegativeFixtures(unittest.TestCase):
         self.assertTrue(
             any("layout.css" in e for e in relevant),
             f"Error must name the source file; got: {relevant}"
+        )
+
+
+    # ── CLI negative tests with production file copies ────────────────────────
+
+    def _copy_production_themes(self, base: Path) -> Path:
+        """Copy the actual production themes dir to base/themes/. Returns the themes path."""
+        dest = base / "themes"
+        shutil.copytree(str(vct._DEFAULT_THEMES_DIR), str(dest))
+        return dest
+
+    def test_neg_08_primitive_value_mismatch(self) -> None:
+        """
+        CLI negative test: changing --primitive-gaming-border value to #FFFFFF
+        (spec: #2A2A3E) in a complete copy of the production themes files
+        must trigger VALUE_MISMATCH (check 15) and exit code 1.
+        """
+        base = self._tmpbase()
+        themes = self._copy_production_themes(base)
+
+        prim_path = themes / "primitives.css"
+        text = prim_path.read_text(encoding="utf-8")
+        modified = re.sub(
+            r"(--primitive-gaming-border\s*:)\s*#2A2A3E",
+            r"\1 #FFFFFF",
+            text,
+        )
+        self.assertNotEqual(modified, text,
+                            "Substitution must change --primitive-gaming-border in primitives.css")
+        prim_path.write_text(modified, encoding="utf-8")
+
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT_DIR / "validate_css_tokens.py"),
+             "--themes-dir", str(themes)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(
+            result.returncode, 1,
+            f"Expected exit 1 for primitive VALUE_MISMATCH:\n{result.stdout}\n{result.stderr}",
+        )
+        self.assertIn(
+            "VALUE_MISMATCH",
+            result.stdout,
+            f"Expected VALUE_MISMATCH in stdout:\n{result.stdout}",
+        )
+        self.assertIn(
+            "--primitive-gaming-border",
+            result.stdout,
+            f"Error must name the modified token:\n{result.stdout}",
+        )
+
+    def test_neg_09_component_root_default_mismatch(self) -> None:
+        """
+        CLI negative test: changing :root --header-height-desktop to 73px
+        (spec: 64px) in a complete copy of the production themes files
+        must trigger VALUE_MISMATCH (check 16) and exit code 1.
+        """
+        base = self._tmpbase()
+        themes = self._copy_production_themes(base)
+
+        comp_path = themes / "component-tokens.css"
+        text = comp_path.read_text(encoding="utf-8")
+        # Only change the :root default line, not the [data-theme] override lines
+        modified = re.sub(
+            r"(--header-height-desktop\s*:)\s*64px(\s*;)",
+            r"\g<1> 73px\2",
+            text,
+            count=1,       # first occurrence is the :root default
+        )
+        self.assertNotEqual(modified, text,
+                            "Substitution must change --header-height-desktop :root default")
+        comp_path.write_text(modified, encoding="utf-8")
+
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT_DIR / "validate_css_tokens.py"),
+             "--themes-dir", str(themes)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(
+            result.returncode, 1,
+            f"Expected exit 1 for component VALUE_MISMATCH:\n{result.stdout}\n{result.stderr}",
+        )
+        self.assertIn(
+            "VALUE_MISMATCH",
+            result.stdout,
+            f"Expected VALUE_MISMATCH in stdout:\n{result.stdout}",
+        )
+        self.assertIn(
+            "--header-height-desktop",
+            result.stdout,
+            f"Error must name the modified token:\n{result.stdout}",
         )
 
 

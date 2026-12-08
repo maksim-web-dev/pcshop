@@ -1,8 +1,8 @@
 # PCShop Phase 3 — Frontend Foundation Summary
 
 **Phase:** 3 — Frontend Foundation  
-**Steps:** 31–36  
-**Completed:** 2026-12-04  
+**Steps:** 31–36 + 36a  
+**Completed:** 2026-12-04; Step 36a corrections 2026-12-08  
 **Status:** Complete — awaiting human approval for Phase 4  
 
 ---
@@ -54,9 +54,18 @@
 - **API infrastructure**: Sort defaults (`DEFAULT_SORT_BY/DIR = 'createdAt'/'asc'`) in `normalizeProductFilters`; path encoding (`encodeURIComponent`) in service calls; `details?: unknown` preserved in error types
 - **Showcase token fixes**: `--color-action-primary` → `--color-action-primary-bg`; `--radius-btn` → `--radius-button`; `--font-heading` → `--font-display`; `--radius-sm` → `--radius-button/input` (8 files fixed)
 - **Showcase UX**: Active nav tracking via `useLocation().pathname`; scenario state reset via `key={splat}`; responsive CSS-only layout (mobile: nav stacks above content at ≤767px; controls stack at ≤1023px)
-- **CSS validator v3**: Checks 3b (all 3 themes require all REQUIRED_SEMANTIC_TOKENS), 12 (spec-vs-impl value comparison), 13 (component override value comparison), 14 (TSX/CSS var() scan); `skip_spec_comparison` param for fixture tests; `test_negative.py` with 7 TD-11-specific negative tests
+- **CSS validator v3**: Checks 3b/12/13/14; `test_negative.py` with 7 negative tests
 - **TD-11 RESOLVED**: All 3 false-pass scenarios now detected
 - 204/204 unit + 71/71 E2E pass; all validators pass
+
+### Step 36a — Foundation Corrections (prompt36a, 2026-12-08)
+- **CSS validator v4**: Check 14 fixture isolation (skip for non-production themes-dir; prevents scanning unrelated source files in temp dirs); check 15 (primitive value comparison vs spec); check 16 (component :root default comparison vs spec); 2 new CLI negative tests with production file copies (`test_neg_08`: `--primitive-gaming-border` #FFFFFF; `test_neg_09`: `--header-height-desktop` 73px); 9/9 negative tests pass
+- **normalizeProductFilters**: UUID validation for `productTypeId` and `categoryId`; non-UUID strings stripped before cache key generation; 8 regression tests added; test fixtures in queryKeys.test.ts + catalogUrl.test.ts updated to valid UUIDs
+- **npm audit corrected**: 8 total / 2 production vulnerabilities (react-router high, react-router-dom moderate); Step 36 audit was run in wrong directory (ENOLOCK error); TD-13 updated with accurate advisories
+- **Backend integration verified**: 22 products seeded; product-types (5), categories (10), products (22 total / 20 per page), pagination, sorting, productTypeId/categoryId filters, product detail, 404 errors — all respond correctly from live Docker stack
+- **Phase 4 roadmap corrected**: PriceDisplay/ProductImage/StockBadge/PaginationControls removed (not in 43-component catalog without approval); steps 37–40 aligned to authoritative catalog
+- **TD-14 added**: backend/Dockerfile `openssl` fix is uncommitted; must commit before next Docker build
+- 212/212 unit + 71/71 E2E pass; all Python validators pass
 
 ---
 
