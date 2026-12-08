@@ -97,13 +97,13 @@ test.describe('Component Showcase — ThemeSwitcher', () => {
 
 test.describe('Component Showcase — planned components', () => {
   test('3. planned components are clearly identified', async ({ page }) => {
-    // Badge component is still planned — use it to verify the planned state UI
-    await page.goto('/showcase/primitives/badge');
-    await expect(page.getByRole('heading', { name: 'Badge' })).toBeVisible();
+    // CartBadge (shell group) is planned — use it to verify the planned state UI
+    await page.goto('/showcase/shell/cart-badge');
+    await expect(page.getByRole('heading', { name: 'CartBadge' })).toBeVisible();
     // Status badge reads "Planned"
     await expect(page.getByText('Planned', { exact: true })).toBeVisible();
     // Dashed border area indicates it's not implemented
-    await expect(page.getByLabel(/Badge is a planned component/i)).toBeVisible();
+    await expect(page.getByLabel(/CartBadge is a planned component/i)).toBeVisible();
   });
 
   test('ProductCard is shown as planned', async ({ page }) => {

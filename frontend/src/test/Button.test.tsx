@@ -215,3 +215,26 @@ describe('Button — loading state', () => {
     expect(handleSubmit).not.toHaveBeenCalled();
   });
 });
+
+describe('Button — loading announcement (Step 39)', () => {
+  it('when loading=true, a visually hidden "Loading" text exists in the button', () => {
+    render(<Button variant="primary" loading>Save</Button>);
+    const button = screen.getByRole('button');
+    const srOnly = button.querySelector('.sr-only');
+    expect(srOnly).toBeInTheDocument();
+    expect(srOnly?.textContent).toBe('Loading');
+  });
+
+  it('the existing accessible name (children text) is preserved when loading', () => {
+    render(<Button variant="primary" loading>Save</Button>);
+    const button = screen.getByRole('button');
+    expect(button).toHaveTextContent('Save');
+  });
+
+  it('sr-only "Loading" span is not present when not loading', () => {
+    render(<Button variant="primary">Save</Button>);
+    const button = screen.getByRole('button');
+    const srOnly = button.querySelector('.sr-only');
+    expect(srOnly).toBeNull();
+  });
+});

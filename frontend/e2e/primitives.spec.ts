@@ -821,3 +821,347 @@ test.describe('47. Nested theme isolation regression — Gaming global + profess
     expect(gamingBgImage, 'Gaming-scoped btn-primary should have linear-gradient').toMatch(/linear-gradient/i);
   });
 });
+
+// ── Badge tests ───────────────────────────────────────────────────────────────
+
+test.describe('Badge — showcase route', () => {
+  test('48. /showcase/primitives/badge loads without JS errors', async ({ page }) => {
+    const jsErrors: string[] = [];
+    page.on('pageerror', (err) => jsErrors.push(err.message));
+
+    await page.goto('/showcase/primitives/badge');
+    await expect(page.getByRole('heading', { name: 'Badge' })).toBeVisible();
+
+    expect(jsErrors, `JS errors: ${jsErrors.join(', ')}`).toHaveLength(0);
+  });
+
+  test('49. All variants scenario renders 5 badges', async ({ page }) => {
+    await page.goto('/showcase/primitives/badge');
+
+    const preview = page.getByLabel('All variants');
+    await expect(preview).toBeVisible();
+
+    // 5 badges: Default, Success, Warning, Error, Info
+    for (const label of ['Default', 'Success', 'Warning', 'Error', 'Info']) {
+      await expect(preview.getByText(label, { exact: true })).toBeVisible();
+    }
+  });
+
+  test('50. All sizes scenario renders Small and Medium badges', async ({ page }) => {
+    await page.goto('/showcase/primitives/badge');
+
+    await page.getByRole('button', { name: 'All sizes', exact: true }).click();
+
+    const preview = page.getByLabel('All sizes');
+    await expect(preview).toBeVisible();
+
+    await expect(preview.getByText('Small', { exact: true })).toBeVisible();
+    await expect(preview.getByText('Medium', { exact: true })).toBeVisible();
+  });
+
+  test('51. Badge has no interactive role (not a button, not a link)', async ({ page }) => {
+    await page.goto('/showcase/primitives/badge');
+
+    const preview = page.getByLabel('All variants');
+    await expect(preview).toBeVisible();
+
+    // Badge must not be interactive — no buttons or links in the preview
+    const buttonCount = await preview.getByRole('button').count();
+    const linkCount = await preview.getByRole('link').count();
+
+    expect(buttonCount).toBe(0);
+    expect(linkCount).toBe(0);
+  });
+
+  test('52. Badge is a <span> element', async ({ page }) => {
+    await page.goto('/showcase/primitives/badge');
+
+    const preview = page.getByLabel('All variants');
+    await expect(preview).toBeVisible();
+
+    // The first badge should be a <span>
+    const badge = preview.locator('span').filter({ hasText: 'Default' }).first();
+    const tagName = await badge.evaluate((el) => el.tagName);
+    expect(tagName).toBe('SPAN');
+  });
+
+  test('53. Category examples renders 5 category badges', async ({ page }) => {
+    await page.goto('/showcase/primitives/badge');
+
+    await page.getByRole('button', { name: 'Category examples', exact: true }).click();
+
+    const preview = page.getByLabel('Category examples');
+    await expect(preview).toBeVisible();
+
+    for (const cat of ['CPUs', 'GPUs', 'Memory', 'Storage', 'Accessories']) {
+      await expect(preview.getByText(cat, { exact: true })).toBeVisible();
+    }
+  });
+
+  test('54. Status examples renders In stock, Low stock, Out of stock badges', async ({ page }) => {
+    await page.goto('/showcase/primitives/badge');
+
+    await page.getByRole('button', { name: 'Status examples', exact: true }).click();
+
+    const preview = page.getByLabel('Status examples');
+    await expect(preview).toBeVisible();
+
+    await expect(preview.getByText('In stock')).toBeVisible();
+    await expect(preview.getByText('Low stock')).toBeVisible();
+    await expect(preview.getByText('Out of stock')).toBeVisible();
+  });
+});
+
+// ── Card tests ────────────────────────────────────────────────────────────────
+
+test.describe('Card — showcase route', () => {
+  test('55. /showcase/primitives/card loads without JS errors', async ({ page }) => {
+    const jsErrors: string[] = [];
+    page.on('pageerror', (err) => jsErrors.push(err.message));
+
+    await page.goto('/showcase/primitives/card');
+    await expect(page.getByRole('heading', { name: 'Card' })).toBeVisible();
+
+    expect(jsErrors, `JS errors: ${jsErrors.join(', ')}`).toHaveLength(0);
+  });
+
+  test('56. Static div card has no role="button"', async ({ page }) => {
+    await page.goto('/showcase/primitives/card');
+
+    const preview = page.getByLabel('Static div');
+    await expect(preview).toBeVisible();
+
+    // Static card must not expose role="button"
+    const buttonCount = await preview.getByRole('button').count();
+    expect(buttonCount).toBe(0);
+  });
+
+  test('57. Article card renders as an <article> element', async ({ page }) => {
+    await page.goto('/showcase/primitives/card');
+
+    await page.getByRole('button', { name: 'Article card', exact: true }).click();
+
+    const preview = page.getByLabel('Article card');
+    await expect(preview).toBeVisible();
+
+    const article = preview.locator('article').first();
+    await expect(article).toBeVisible();
+    await expect(preview.getByText('Article heading')).toBeVisible();
+  });
+
+  test('58. List items scenario renders 3 <li> cards', async ({ page }) => {
+    await page.goto('/showcase/primitives/card');
+
+    await page.getByRole('button', { name: 'List items', exact: true }).click();
+
+    const preview = page.getByLabel('List items');
+    await expect(preview).toBeVisible();
+
+    const listItems = preview.locator('li');
+    await expect(listItems).toHaveCount(3);
+  });
+
+  test('59. Interactive card has role="button" and tabIndex=0', async ({ page }) => {
+    await page.goto('/showcase/primitives/card');
+
+    await page.getByRole('button', { name: 'Interactive card', exact: true }).click();
+
+    const preview = page.getByLabel('Interactive card', { exact: true });
+    await expect(preview).toBeVisible();
+
+    const card = preview.getByRole('button', { name: 'Interactive card example' });
+    await expect(card).toBeVisible();
+    await expect(card).toHaveAttribute('tabindex', '0');
+  });
+
+  test('60. Interactive card click increments counter', async ({ page }) => {
+    await page.goto('/showcase/primitives/card');
+
+    await page.getByRole('button', { name: 'Interactive card', exact: true }).click();
+
+    const preview = page.getByLabel('Interactive card', { exact: true });
+    await expect(preview).toBeVisible();
+
+    await expect(preview.getByText(/clicked 0 times/i)).toBeVisible();
+
+    const card = preview.getByRole('button', { name: 'Interactive card example' });
+    await card.click();
+
+    await expect(preview.getByText(/clicked 1 time/i)).toBeVisible();
+  });
+
+  test('61. Interactive card Enter key activates the card', async ({ page }) => {
+    await page.goto('/showcase/primitives/card');
+
+    await page.getByRole('button', { name: 'Keyboard interaction', exact: true }).click();
+
+    const preview = page.getByLabel('Keyboard interaction');
+    await expect(preview).toBeVisible();
+
+    await expect(preview.getByText(/activated 0 times/i)).toBeVisible();
+
+    const card = preview.getByRole('button', { name: 'Keyboard-navigable card' });
+    await card.focus();
+    await page.keyboard.press('Enter');
+
+    await expect(preview.getByText(/activated 1 time/i)).toBeVisible();
+  });
+
+  test('62. Interactive card Space key activates the card', async ({ page }) => {
+    await page.goto('/showcase/primitives/card');
+
+    await page.getByRole('button', { name: 'Keyboard interaction', exact: true }).click();
+
+    const preview = page.getByLabel('Keyboard interaction');
+    await expect(preview).toBeVisible();
+
+    const card = preview.getByRole('button', { name: 'Keyboard-navigable card' });
+    await card.focus();
+    await page.keyboard.press('Space');
+
+    await expect(preview.getByText(/activated 1 time/i)).toBeVisible();
+  });
+
+  test('63. Card with button: nested button fires click independently', async ({ page }) => {
+    await page.goto('/showcase/primitives/card');
+
+    await page.getByRole('button', { name: 'Card with button', exact: true }).click();
+
+    const preview = page.getByLabel('Card with button');
+    await expect(preview).toBeVisible();
+
+    const btn = preview.getByRole('button', { name: 'Activate button' });
+    await btn.click();
+
+    await expect(preview.getByRole('button', { name: 'Activated!' })).toBeVisible();
+  });
+});
+
+// ── Skeleton tests ────────────────────────────────────────────────────────────
+
+test.describe('Skeleton — showcase route', () => {
+  test('64. /showcase/primitives/skeleton loads without JS errors', async ({ page }) => {
+    const jsErrors: string[] = [];
+    page.on('pageerror', (err) => jsErrors.push(err.message));
+
+    await page.goto('/showcase/primitives/skeleton');
+    await expect(page.getByRole('heading', { name: 'Skeleton' })).toBeVisible();
+
+    expect(jsErrors, `JS errors: ${jsErrors.join(', ')}`).toHaveLength(0);
+  });
+
+  test('65. Single text line skeleton is aria-hidden="true"', async ({ page }) => {
+    await page.goto('/showcase/primitives/skeleton');
+
+    const preview = page.getByLabel('Single text line');
+    await expect(preview).toBeVisible();
+
+    const skeleton = preview.locator('[aria-hidden="true"]').first();
+    await expect(skeleton).toBeVisible();
+  });
+
+  test('66. Rectangular skeleton has non-zero height', async ({ page }) => {
+    await page.goto('/showcase/primitives/skeleton');
+
+    await page.getByRole('button', { name: 'Rectangular', exact: true }).click();
+
+    const preview = page.getByLabel('Rectangular');
+    await expect(preview).toBeVisible();
+
+    const skeleton = preview.locator('[aria-hidden="true"]').first();
+    const height = await skeleton.evaluate((el) => el.getBoundingClientRect().height);
+    expect(height).toBeGreaterThan(0);
+  });
+
+  test('67. Circular skeleton has rounded-full class', async ({ page }) => {
+    await page.goto('/showcase/primitives/skeleton');
+
+    await page.getByRole('button', { name: 'Circular', exact: true }).click();
+
+    const preview = page.getByLabel('Circular');
+    await expect(preview).toBeVisible();
+
+    const circular = preview.locator('.rounded-full').first();
+    await expect(circular).toBeVisible();
+  });
+
+  test('68. Multi-line text skeleton renders 4 line spans', async ({ page }) => {
+    await page.goto('/showcase/primitives/skeleton');
+
+    await page.getByRole('button', { name: 'Multiple text lines', exact: true }).click();
+
+    const preview = page.getByLabel('Multiple text lines');
+    await expect(preview).toBeVisible();
+
+    // The multi-line variant renders a wrapper <span> with line <span> children
+    const lineSpans = preview.locator('span[aria-hidden="true"] > span');
+    await expect(lineSpans).toHaveCount(4);
+  });
+
+  test('69. No animation skeleton has no backgroundImage (uses solid bg-color)', async ({ page }) => {
+    await page.goto('/showcase/primitives/skeleton');
+
+    await page.getByRole('button', { name: 'No animation', exact: true }).click();
+
+    const preview = page.getByLabel('No animation');
+    await expect(preview).toBeVisible();
+
+    // With animate={false}, the skeleton uses backgroundColor only
+    const skeleton = preview.locator('[aria-hidden="true"] > span').first();
+    const bgImage = await skeleton.evaluate((el) =>
+      window.getComputedStyle(el).backgroundImage,
+    );
+    expect(bgImage).toBe('none');
+  });
+
+  test('70. Product layout loading renders at least 4 skeleton elements', async ({ page }) => {
+    await page.goto('/showcase/primitives/skeleton');
+
+    await page.getByRole('button', { name: 'Product layout loading', exact: true }).click();
+
+    const preview = page.getByLabel('Product layout loading');
+    await expect(preview).toBeVisible();
+
+    const skeletons = preview.locator('[aria-hidden="true"]');
+    const count = await skeletons.count();
+    expect(count).toBeGreaterThanOrEqual(4);
+  });
+});
+
+// ── Step 38 regression tests ──────────────────────────────────────────────────
+
+test.describe('Step 38 regressions', () => {
+  test('71. Radio: clicking label text (not circle) triggers selection change', async ({ page }) => {
+    await page.goto('/showcase/primitives/radio');
+
+    await page.getByRole('button', { name: 'Controlled group', exact: true }).click();
+
+    const preview = page.getByLabel('Controlled group');
+    await expect(preview).toBeVisible();
+
+    // "32 GB" is initially checked
+    const radio32 = preview.locator('#memory-showcase-32');
+    await expect(radio32).toBeChecked();
+
+    // Click the text span of the "16 GB" option (not the radio circle)
+    // span.select-none is the label text span inside the Radio component's <label> wrapper
+    await preview.locator('span.select-none', { hasText: '16 GB' }).click();
+
+    await expect(radio32).not.toBeChecked();
+    const radio16 = preview.locator('#memory-showcase-16');
+    await expect(radio16).toBeChecked();
+  });
+
+  test('72. Button loading state has sr-only "Loading" text in DOM', async ({ page }) => {
+    await page.goto('/showcase/primitives/button');
+
+    await page.getByRole('button', { name: 'Loading state', exact: true }).click();
+
+    const preview = page.getByLabel('Loading state');
+    await expect(preview).toBeVisible();
+
+    // sr-only "Loading" span must be present for screen reader announcement
+    const srOnly = preview.locator('.sr-only').filter({ hasText: 'Loading' }).first();
+    await expect(srOnly).toBeAttached();
+  });
+});

@@ -113,6 +113,7 @@ export function Select({
         </span>
       </div>
 
+      {/* When error is set, helper text is hidden — error takes visual/ARIA priority */}
       {helperText && !error && (
         <p id={helperId} className="text-body-sm text-text-muted">
           {helperText}

@@ -14,12 +14,17 @@ describe('Radio — basic rendering', () => {
     expect(screen.getByRole('radio')).toBeInTheDocument();
   });
 
-  it('renders a <label> associated with the input', () => {
+  it('renders an implicit <label> that wraps the input (Step 39 fix: outer label is wrapper)', () => {
     render(
       <Radio id="my-radio" name="group" value="a" label="Option A" checked={false} onChange={() => undefined} />,
     );
+    // The outer wrapper is a <label> that wraps the input (implicit association).
+    // No htmlFor is needed; the label text is in a <span> inside the label.
     const label = screen.getByText('Option A').closest('label');
-    expect(label).toHaveAttribute('for', 'my-radio');
+    expect(label).toBeInTheDocument();
+    // The input is inside the label (implicit association)
+    const input = label?.querySelector('input[type="radio"]');
+    expect(input).toBeInTheDocument();
   });
 
   it('label text is rendered', () => {
@@ -131,5 +136,59 @@ describe('Radio — touch target', () => {
     );
     const wrapper = container.firstChild as HTMLElement;
     expect(wrapper.className).toContain('min-h-[44px]');
+  });
+});
+
+describe('Radio — interactive target fix (Step 39)', () => {
+  it('outer wrapper is a <label> element (entire row is click target)', () => {
+    const { container } = render(
+      <Radio id="test" name="group" value="a" label="Option A" checked={false} onChange={() => undefined} />,
+    );
+    expect(container.firstChild?.nodeName).toBe('LABEL');
+  });
+
+  it('label text is rendered in a <span> inside the label', () => {
+    const { container } = render(
+      <Radio id="test" name="group" value="a" label="Option A" checked={false} onChange={() => undefined} />,
+    );
+    const labelEl = container.firstChild as HTMLElement;
+    // The label text span is a direct child of the outer label (not inside the indicator div)
+    const directSpanChildren = Array.from(labelEl.children).filter((el) => el.tagName === 'SPAN');
+    expect(directSpanChildren.length).toBeGreaterThan(0);
+    const textSpan = directSpanChildren[directSpanChildren.length - 1];
+    expect(textSpan?.textContent).toBe('Option A');
+  });
+
+  it('the input is nested inside the outer label (implicit association)', () => {
+    const { container } = render(
+      <Radio id="test" name="group" value="a" label="Option A" checked={false} onChange={() => undefined} />,
+    );
+    const labelEl = container.firstChild as HTMLElement;
+    expect(labelEl.nodeName).toBe('LABEL');
+    const input = labelEl.querySelector('input[type="radio"]');
+    expect(input).toBeInTheDocument();
+  });
+
+  it('outer label has no htmlFor (implicit association does not need it)', () => {
+    const { container } = render(
+      <Radio id="test" name="group" value="a" label="Option A" checked={false} onChange={() => undefined} />,
+    );
+    const labelEl = container.firstChild as HTMLElement;
+    expect(labelEl).not.toHaveAttribute('for');
+  });
+
+  it('input retains id for external aria-describedby references', () => {
+    render(
+      <Radio id="radio-aria" name="group" value="a" label="Option A" checked={false} onChange={() => undefined} />,
+    );
+    expect(screen.getByRole('radio')).toHaveAttribute('id', 'radio-aria');
+  });
+
+  it('disabled label has opacity-50 applied to entire label (not just text)', () => {
+    const { container } = render(
+      <Radio id="test" name="group" value="a" label="Option A" checked={false} onChange={() => undefined} disabled />,
+    );
+    const labelEl = container.firstChild as HTMLElement;
+    expect(labelEl.className).toContain('opacity-50');
   });
 });

@@ -107,13 +107,14 @@ export function Button({
       {loading && (
         <Spinner size={spinnerSize} aria-hidden={true} />
       )}
+      {loading && <span className="sr-only">Loading</span>}
       {leadingIcon && !loading && (
         <span aria-hidden="true" className="inline-flex items-center">
           {leadingIcon}
         </span>
       )}
       <span>{children}</span>
-      {trailingIcon && (
+      {trailingIcon && !loading && (
         <span aria-hidden="true" className="inline-flex items-center">
           {trailingIcon}
         </span>

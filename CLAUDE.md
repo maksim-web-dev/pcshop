@@ -4,7 +4,7 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 4 ACTIVE — Component Implementation. Phase 3 closed 2026-12-08. Step 38 complete 2026-12-08.
+**Current phase:** Phase 4 ACTIVE — Component Implementation. Phase 3 closed 2026-12-08. Step 39 complete 2026-12-08.
 
 - **Step 31** (Frontend Initialization): Vite 5.4.21 + React 18.3.1 + TypeScript 5.9.3 + TailwindCSS 3.4.19.
 - **Step 32** (Design Tokens): 5 CSS token files; tailwind.config.ts; index.css; Google Fonts; TokenPreview dev page.
@@ -15,6 +15,7 @@ PCShop is a computer hardware store (pet project). One React application with th
 - **Step 36a** (Foundation Corrections): CSS validator v4 (checks 15/16 for primitive+component defaults; check 14 fixture isolation fixed); 2 new negative tests (9/9); UUID validation in normalizeProductFilters; 212/212 unit + 71/71 E2E pass; real backend integration verified (Docker running); security audit corrected (8 total/2 prod vulnerabilities); Phase 4 roadmap corrected per authoritative 43-component catalog.
 - **Step 37** (Foundation Primitives — Phase 4 Step 1): D8 approved (USD/en-US, Intl.NumberFormat, 2 decimals); Spinner + Button + IconButton implemented; gaming primary gradient via CSS guardian (`btn-primary` stable marker class); 4 bugs found and corrected (CRITICAL-1 btn-primary absent when disabled; MAJOR-1 Spinner double aria-label; MAJOR-2 inline-block no-op; VISUAL-1 gaming disabled transparent bg); 278/278 unit + 99/99 E2E pass; registry: 4/43 implemented.
 - **Step 38** (Form Control Primitives): Input + Radio + Select implemented; Step 37 corrections applied (nested theme isolation via `--btn-primary-gradient` CSS custom property; Spinner div→span; font-body-weight tailwind utility; IconButton active state; Button JSDoc); D9 decision: `--color-status-error-fg` as error border token (no dedicated error-border exists); 339/339 unit + 126/126 E2E pass; registry: 7/43 implemented; 36 visual screenshots; TD-15 added.
+- **Step 39** (Display Primitives): Badge + Card + Skeleton implemented; Step 38 corrections applied (Radio `<label>` wrapper full-row click target; Button sr-only Loading text + trailing icon suppressed during loading; Card discriminated union enforcing `aria-label` when onClick present; Skeleton text default height `1em`; Radio `bg-action-disabled-bg` semantic fix); `pcshop-shimmer` keyframe added to index.css; 402/402 unit + 151/151 E2E pass; registry: 10/43 implemented; 11 visual screenshots; showcase.spec.ts updated to CartBadge for planned-component test.
 
 **Known limitations (see `structure/ai/technical-debt.md`):**
 - TD-05: Currency format D8 decision approved 2026-12-08; implementation deferred to ProductPrice component

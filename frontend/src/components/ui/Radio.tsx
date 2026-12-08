@@ -1,6 +1,11 @@
 /**
  * Radio — single radio option with custom visual indicator.
  *
+ * The outer <label> wrapper makes the entire row (including label text) a click
+ * target for the radio, satisfying the 44px touch target requirement. Implicit
+ * label association is used (label wraps the input); the `id` is kept on the
+ * input so external `aria-describedby` references (e.g., from RadioGroup) work.
+ *
  * The native `<input type="radio">` is visually hidden (opacity-0) but
  * fully present in the accessibility tree. This preserves:
  * - Native radio keyboard behavior (arrow keys for group navigation)
@@ -43,7 +48,7 @@ export function Radio({
     'peer-focus-visible:ring-2 peer-focus-visible:ring-focus-ring peer-focus-visible:ring-offset-2',
     checked
       ? disabled
-        ? 'border-action-disabled-fg bg-action-disabled-fg'
+        ? 'border-action-disabled-fg bg-action-disabled-bg'
         : 'border-action-primary bg-action-primary'
       : disabled
         ? 'border-action-disabled-fg opacity-50'
@@ -53,9 +58,15 @@ export function Radio({
     .join(' ');
 
   return (
-    <div className="flex items-center gap-3 min-h-[44px]">
+    <label
+      className={[
+        'flex items-center gap-3 min-h-[44px]',
+        disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
+      ].filter(Boolean).join(' ')}
+    >
       <div className="relative flex-shrink-0 w-5 h-5">
-        {/* Native radio: fully transparent, covers the whole area for a11y and native keyboard */}
+        {/* Native radio: fully transparent, covers the whole area for a11y and native keyboard.
+            id is kept so external aria-describedby references work. */}
         <input
           type="radio"
           id={id}
@@ -72,25 +83,14 @@ export function Radio({
           className={visualClasses}
         >
           {checked && (
-            <span
-              className="block w-2 h-2 rounded-full bg-action-fg m-auto"
-              aria-hidden="true"
-            />
+            <span className="block w-2 h-2 rounded-full bg-action-fg m-auto" aria-hidden="true" />
           )}
         </span>
       </div>
 
-      <label
-        htmlFor={id}
-        className={[
-          'text-body-base text-text-primary cursor-pointer select-none',
-          disabled ? 'opacity-50 cursor-not-allowed' : '',
-        ]
-          .filter(Boolean)
-          .join(' ')}
-      >
+      <span className="text-body-base text-text-primary select-none">
         {label}
-      </label>
-    </div>
+      </span>
+    </label>
   );
 }

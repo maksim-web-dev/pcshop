@@ -4,3 +4,6 @@ export { IconButton } from './IconButton';
 export { Input } from './Input';
 export { Radio } from './Radio';
 export { Select } from './Select';
+export { Badge } from './Badge';
+export { Card } from './Card';
+export { Skeleton } from './Skeleton';
