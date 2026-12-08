@@ -192,24 +192,24 @@ describe('Dialog — size variants', () => {
     expect(panel.style.maxWidth).toBe('320px');
   });
 
-  it('size="md" sets maxWidth to 480px (default)', () => {
+  it('size="md" sets maxWidth to var(--dialog-max-width) token', () => {
     render(
       <Dialog open={true} onClose={() => undefined} title="Test" size="md">
         <p>Content</p>
       </Dialog>,
     );
     const panel = screen.getByRole('dialog');
-    expect(panel.style.maxWidth).toBe('480px');
+    expect(panel.style.maxWidth).toBe('var(--dialog-max-width)');
   });
 
-  it('default size (no size prop) sets maxWidth to 480px', () => {
+  it('default size (no size prop) sets maxWidth to var(--dialog-max-width) token', () => {
     render(
       <Dialog open={true} onClose={() => undefined} title="Test">
         <p>Content</p>
       </Dialog>,
     );
     const panel = screen.getByRole('dialog');
-    expect(panel.style.maxWidth).toBe('480px');
+    expect(panel.style.maxWidth).toBe('var(--dialog-max-width)');
   });
 
   it('size="lg" sets maxWidth to 640px', () => {

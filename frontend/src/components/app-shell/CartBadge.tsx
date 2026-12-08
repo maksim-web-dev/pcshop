@@ -40,6 +40,7 @@ export function CartBadge({ count, onClick }: CartBadgeProps) {
             'flex items-center justify-center',
             'rounded-full text-[0.625rem] font-medium leading-none',
             'bg-action-primary text-[color:var(--color-action-primary-fg)]',
+            'pointer-events-none',
           ].join(' ')}
         >
           {count > 99 ? '99+' : count}

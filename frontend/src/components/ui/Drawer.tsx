@@ -26,15 +26,8 @@ interface DrawerProps {
   title: string;
   children: React.ReactNode;
   size?: 'sm' | 'md' | 'full';
+  'data-theme'?: 'professional' | 'gaming' | 'premium';
 }
-
-// ── Size map ──────────────────────────────────────────────────────────────────
-
-const SIZE_MAX_WIDTH: Record<NonNullable<DrawerProps['size']>, string | undefined> = {
-  sm: '280px',
-  md: 'var(--drawer-max-width-tablet)',
-  full: undefined, // no max-width constraint
-};
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
@@ -45,6 +38,7 @@ export function Drawer({
   title,
   children,
   size = 'md',
+  'data-theme': dataTheme,
 }: DrawerProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -71,13 +65,21 @@ export function Drawer({
   if (!open) return null;
 
   const sideClasses = side === 'left' ? 'left-0' : 'right-0';
-  const maxWidth = SIZE_MAX_WIDTH[size];
-  const panelStyle: React.CSSProperties = maxWidth ? { maxWidth } : {};
+  // Size CSS class controls max-width responsively (full-width on mobile, constrained on tablet+)
+  const sizeClass = size !== 'full' ? `drawer-panel-${size}` : '';
+  // Slide animation — keyframes defined in index.css; reduced-motion collapsed globally
+  const slideStyle: React.CSSProperties = {
+    animationName: side === 'left' ? 'pcshop-slide-in-left' : 'pcshop-slide-in-right',
+    animationDuration: 'var(--motion-duration-slow)',
+    animationTimingFunction: 'var(--motion-easing-out)',
+    animationFillMode: 'both',
+  };
 
   const panel = (
     // Outer wrapper: covers the viewport, handles backdrop click
     <div
       className="fixed inset-0 z-modal"
+      data-theme={dataTheme}
       onClick={onClose}
     >
       {/* Semi-transparent backdrop layer (decorative, aria-hidden) */}
@@ -93,8 +95,8 @@ export function Drawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`absolute top-0 bottom-0 ${sideClasses} w-full bg-bg-elevated shadow-dialog flex flex-col`}
-        style={panelStyle}
+        className={`absolute top-0 bottom-0 ${sideClasses} ${sizeClass} w-full bg-bg-elevated shadow-dialog flex flex-col`}
+        style={slideStyle}
         onClick={(e) => e.stopPropagation()}
         tabIndex={-1}
       >

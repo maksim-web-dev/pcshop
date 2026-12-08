@@ -25,13 +25,14 @@ interface DialogProps {
   actions?: React.ReactNode;
   size?: 'sm' | 'md' | 'lg';
   'aria-describedby'?: string;
+  'data-theme'?: 'professional' | 'gaming' | 'premium';
 }
 
 // ── Size map ──────────────────────────────────────────────────────────────────
 
 const SIZE_MAX_WIDTH: Record<NonNullable<DialogProps['size']>, string> = {
   sm: '320px',
-  md: '480px',
+  md: 'var(--dialog-max-width)',
   lg: '640px',
 };
 
@@ -45,6 +46,7 @@ export function Dialog({
   actions,
   size = 'md',
   'aria-describedby': ariaDescribedby,
+  'data-theme': dataTheme,
 }: DialogProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -76,6 +78,7 @@ export function Dialog({
     // Outer wrapper: positions over viewport, handles backdrop click
     <div
       className="fixed inset-0 z-modal flex items-center justify-center p-4"
+      data-theme={dataTheme}
       onClick={onClose}
     >
       {/* Semi-transparent backdrop layer (decorative, aria-hidden) */}
@@ -92,7 +95,7 @@ export function Dialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={ariaDescribedby}
-        className="relative bg-bg-elevated shadow-dialog rounded-card w-full flex flex-col"
+        className="relative bg-bg-elevated shadow-dialog rounded-card w-full flex flex-col max-h-[85vh]"
         style={{ maxWidth }}
         onClick={(e) => e.stopPropagation()}
         tabIndex={-1}

@@ -29,6 +29,8 @@ import dialogScenarios from './fixtures/dialogFixtures';
 import drawerScenarios from './fixtures/drawerFixtures';
 import cartBadgeScenarios from './fixtures/cartBadgeFixtures';
 import breadcrumbsScenarios from './fixtures/breadcrumbsFixtures';
+import searchInputScenarios from './fixtures/searchInputFixtures';
+import searchOverlayScenarios from './fixtures/searchOverlayFixtures';
 
 // ── UI Primitives (#1–11) ─────────────────────────────────────────────────────
 
@@ -57,8 +59,8 @@ const shell: ComponentEntry[] = [
   { id: 'navigation', name: 'Navigation', catalogNumber: 13, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
   { id: 'navigation-drawer', name: 'NavigationDrawer', catalogNumber: 14, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
   { id: 'footer', name: 'Footer', catalogNumber: 15, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
-  { id: 'search-input', name: 'SearchInput', catalogNumber: 16, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
-  { id: 'search-overlay', name: 'SearchOverlay', catalogNumber: 17, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
+  { id: 'search-input', name: 'SearchInput', catalogNumber: 16, group: 'shell', specRef: SHELL_SPEC, status: 'implemented', scenarios: searchInputScenarios },
+  { id: 'search-overlay', name: 'SearchOverlay', catalogNumber: 17, group: 'shell', specRef: SHELL_SPEC, status: 'implemented', scenarios: searchOverlayScenarios },
   {
     id: 'theme-switcher',
     name: 'ThemeSwitcher',

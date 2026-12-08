@@ -84,16 +84,12 @@ export function useFocusTrap(
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
+      // Restore focus on deactivation OR on unmount while active
+      const saved = savedFocusRef.current;
+      if (saved && 'focus' in saved) {
+        (saved as HTMLElement).focus();
+        savedFocusRef.current = null;
+      }
     };
   }, [isActive, containerRef]);
-
-  // Restore focus when deactivated
-  useEffect(() => {
-    if (isActive) return;
-    const saved = savedFocusRef.current;
-    if (saved && 'focus' in saved) {
-      (saved as HTMLElement).focus();
-    }
-    savedFocusRef.current = null;
-  }, [isActive]);
 }

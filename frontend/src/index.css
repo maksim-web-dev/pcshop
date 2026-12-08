@@ -100,3 +100,19 @@ body {
   0%   { background-position: -200% 0; }
   100% { background-position:  200% 0; }
 }
+
+@keyframes pcshop-slide-in-right {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes pcshop-slide-in-left {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+/* Drawer responsive max-width — full-width on mobile, constrained on tablet+ */
+@media (min-width: 768px) {
+  .drawer-panel-sm { max-width: 280px; }
+  .drawer-panel-md { max-width: var(--drawer-max-width-tablet); }
+}

@@ -1396,3 +1396,179 @@ test.describe('Drawer — showcase route', () => {
     await expect(preview.getByText('Result: applied')).toBeVisible();
   });
 });
+
+// ── SearchInput — showcase route ──────────────────────────────────────────────
+
+test.describe('SearchInput — showcase route', () => {
+  test('90. /showcase/shell/search-input loads without JS errors', async ({ page }) => {
+    const jsErrors: string[] = [];
+    page.on('pageerror', (err) => jsErrors.push(err.message));
+
+    await page.goto('/showcase/shell/search-input');
+    await expect(page.getByRole('heading', { name: 'SearchInput' })).toBeVisible();
+
+    expect(jsErrors).toHaveLength(0);
+  });
+
+  test('91. Default scenario renders search form with accessible input', async ({ page }) => {
+    await page.goto('/showcase/shell/search-input');
+
+    const preview = page.getByLabel('Default');
+    await expect(preview).toBeVisible();
+
+    await expect(preview.getByRole('search')).toBeVisible();
+    await expect(preview.getByRole('searchbox', { name: 'Search products' })).toBeVisible();
+    await expect(preview.getByRole('button', { name: 'Search' })).toBeVisible();
+  });
+
+  test('92. With-clear scenario shows clear button when value is pre-filled', async ({ page }) => {
+    await page.goto('/showcase/shell/search-input');
+
+    await page.getByRole('button', { name: 'With value and clear button', exact: true }).click();
+
+    const preview = page.getByLabel('With value and clear button');
+    await expect(preview).toBeVisible();
+
+    await expect(preview.getByRole('button', { name: 'Clear search' })).toBeVisible();
+  });
+
+  test('93. Clear button clears the input value', async ({ page }) => {
+    await page.goto('/showcase/shell/search-input');
+
+    await page.getByRole('button', { name: 'With value and clear button', exact: true }).click();
+
+    const preview = page.getByLabel('With value and clear button');
+    const clearBtn = preview.getByRole('button', { name: 'Clear search' });
+    await clearBtn.click();
+
+    await expect(preview.getByRole('searchbox')).toHaveValue('');
+    await expect(preview.getByRole('button', { name: 'Clear search' })).not.toBeVisible();
+  });
+
+  test('94. Loading state disables input and hides clear button', async ({ page }) => {
+    await page.goto('/showcase/shell/search-input');
+
+    await page.getByRole('button', { name: 'Loading state', exact: true }).click();
+
+    const preview = page.getByLabel('Loading state');
+    await expect(preview).toBeVisible();
+
+    await expect(preview.getByRole('searchbox')).toBeDisabled();
+    await expect(preview.getByRole('button', { name: 'Clear search' })).not.toBeVisible();
+  });
+
+  test('95. Submitting form via Enter shows submitted text', async ({ page }) => {
+    await page.goto('/showcase/shell/search-input');
+
+    const preview = page.getByLabel('Default');
+    await expect(preview).toBeVisible();
+
+    const input = preview.getByRole('searchbox');
+    await input.fill('RTX 4090');
+    await input.press('Enter');
+
+    await expect(preview.getByText(/Submitted:.*RTX 4090/)).toBeVisible();
+  });
+});
+
+// ── SearchOverlay — showcase route ────────────────────────────────────────────
+
+test.describe('SearchOverlay — showcase route', () => {
+  test('96. /showcase/shell/search-overlay loads without JS errors', async ({ page }) => {
+    const jsErrors: string[] = [];
+    page.on('pageerror', (err) => jsErrors.push(err.message));
+
+    await page.goto('/showcase/shell/search-overlay');
+    await expect(page.getByRole('heading', { name: 'SearchOverlay' })).toBeVisible();
+
+    expect(jsErrors).toHaveLength(0);
+  });
+
+  test('97. Opening the overlay renders dialog with aria-modal', async ({ page }) => {
+    await page.goto('/showcase/shell/search-overlay');
+
+    const preview = page.getByLabel('Interactive');
+    await expect(preview).toBeVisible();
+
+    await preview.getByRole('button', { name: 'Open search' }).click();
+
+    const dialog = page.getByRole('dialog', { name: 'Search' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute('aria-modal', 'true');
+  });
+
+  test('98. Close button dismisses the overlay', async ({ page }) => {
+    await page.goto('/showcase/shell/search-overlay');
+
+    const preview = page.getByLabel('Interactive');
+    await preview.getByRole('button', { name: 'Open search' }).click();
+
+    await expect(page.getByRole('dialog', { name: 'Search' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Close search' }).click();
+
+    await expect(page.getByRole('dialog', { name: 'Search' })).not.toBeVisible();
+  });
+
+  test('99. Escape key dismisses the overlay', async ({ page }) => {
+    await page.goto('/showcase/shell/search-overlay');
+
+    const preview = page.getByLabel('Interactive');
+    await preview.getByRole('button', { name: 'Open search' }).click();
+
+    await expect(page.getByRole('dialog', { name: 'Search' })).toBeVisible();
+
+    await page.keyboard.press('Escape');
+
+    await expect(page.getByRole('dialog', { name: 'Search' })).not.toBeVisible();
+  });
+
+  test('100. Search input is focused when overlay opens', async ({ page }) => {
+    await page.goto('/showcase/shell/search-overlay');
+
+    const preview = page.getByLabel('Interactive');
+    await preview.getByRole('button', { name: 'Open search' }).click();
+
+    // useFocusTrap focuses the first focusable element (the search input)
+    const searchInput = page.getByRole('searchbox', { name: 'Search products' });
+    await expect(searchInput).toBeVisible();
+    await expect(searchInput).toBeFocused();
+  });
+
+  test('101. Submitting a query calls onSubmit and closes the overlay', async ({ page }) => {
+    await page.goto('/showcase/shell/search-overlay');
+
+    const preview = page.getByLabel('Interactive');
+    await preview.getByRole('button', { name: 'Open search' }).click();
+
+    await page.getByRole('searchbox', { name: 'Search products' }).fill('CPU');
+    await page.keyboard.press('Enter');
+
+    await expect(page.getByRole('dialog', { name: 'Search' })).not.toBeVisible();
+    await expect(preview.getByText(/Search submitted:.*CPU/)).toBeVisible();
+  });
+
+  test('102. Pre-filled scenario opens with initialQuery in input', async ({ page }) => {
+    await page.goto('/showcase/shell/search-overlay');
+
+    await page.getByRole('button', { name: 'Pre-filled query', exact: true }).click();
+
+    const preview = page.getByLabel('Pre-filled query');
+    await preview.getByRole('button', { name: 'Open search with pre-filled query' }).click();
+
+    await expect(page.getByRole('searchbox', { name: 'Search products' })).toHaveValue('RTX 4090');
+  });
+
+  test('103. Overlay is portaled — rendered in document.body', async ({ page }) => {
+    await page.goto('/showcase/shell/search-overlay');
+
+    const preview = page.getByLabel('Interactive');
+    await preview.getByRole('button', { name: 'Open search' }).click();
+
+    // The fixed overlay wrapper should be a direct child of body
+    const isPortaled = await page.locator('.fixed.inset-0.z-modal').evaluate(
+      (el) => el.parentElement?.tagName === 'BODY',
+    );
+    expect(isPortaled).toBe(true);
+  });
+});
