@@ -201,20 +201,20 @@ Follow the approved InputProps contract:
 
 ```typescript
 interface InputProps {
-  id: string;
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  type?: 'text' | 'search' | 'email' | 'number';
-  placeholder?: string;
-  helperText?: string;
-  error?: string;
-  disabled?: boolean;
-  required?: boolean;
-  maxLength?: number;
-  leadingIcon?: ReactNode;
-  trailingIcon?: ReactNode;
-  'aria-describedby'?: string;
+    id: string;
+    label: string;
+    value: string;
+    onChange: (value: string) => void;
+    type?: 'text' | 'search' | 'email' | 'number';
+    placeholder?: string;
+    helperText?: string;
+    error?: string;
+    disabled?: boolean;
+    required?: boolean;
+    maxLength?: number;
+    leadingIcon?: ReactNode;
+    trailingIcon?: ReactNode;
+    'aria-describedby'?: string;
 }
 ```
 
@@ -275,13 +275,13 @@ Follow the approved RadioProps contract:
 
 ```typescript
 interface RadioProps {
-  id: string;
-  name: string;
-  value: string;
-  label: string;
-  checked: boolean;
-  onChange: (value: string) => void;
-  disabled?: boolean;
+    id: string;
+    name: string;
+    value: string;
+    label: string;
+    checked: boolean;
+    onChange: (value: string) => void;
+    disabled?: boolean;
 }
 ```
 
@@ -327,19 +327,19 @@ Follow the approved SelectProps contract:
 
 ```typescript
 interface SelectProps {
-  id: string;
-  label: string;
-  value: string;
-  options: Array<{
-    value: string;
+    id: string;
     label: string;
+    value: string;
+    options: Array<{
+        value: string;
+        label: string;
+        disabled?: boolean;
+    }>;
+    onChange: (value: string) => void;
     disabled?: boolean;
-  }>;
-  onChange: (value: string) => void;
-  disabled?: boolean;
-  helperText?: string;
-  error?: string;
-  'aria-label'?: string;
+    helperText?: string;
+    error?: string;
+    'aria-label'?: string;
 }
 ```
 
@@ -375,4 +375,255 @@ Document native rendering limitations.
 
 ### Accessibility
 
-- Explicit
+- Explicit label association.
+- Native select semantics.
+- Preserve native keyboard behavior.
+- Associate helper and error descriptions.
+- aria-invalid for errors.
+- Native disabled behavior.
+- Visible focus ring.
+
+## 8. Architecture constraints
+
+All components belong to frontend/src/components/ui/.
+
+Requirements:
+
+- Strict TypeScript.
+- Explicit props contracts.
+- No any.
+- No backend imports.
+- No Zustand.
+- No TanStack Query.
+- No routing.
+- No duplicated per-theme components.
+- No hardcoded theme colors.
+- No unapproved dependencies.
+
+Reuse small shared presentation or accessibility helpers only where meaningful.
+
+Avoid building a general form framework.
+
+Preserve D8 currency decision. Do not implement ProductPrice or currency formatting in this step.
+
+## 9. Component Showcase
+
+Update the existing registry and UI barrel exports.
+
+Canonical routes:
+
+- /showcase/primitives/input
+- /showcase/primitives/radio
+- /showcase/primitives/select
+
+Create isolated, interactive fixtures.
+
+### Input scenarios
+
+- Default.
+- Controlled value.
+- Placeholder.
+- Search input.
+- Email input.
+- Number input.
+- Helper text.
+- Error.
+- Helper and error descriptions.
+- Required.
+- Disabled.
+- Maximum length.
+- Leading and trailing decorative icons.
+
+### Radio scenarios
+
+- Single selected option.
+- Unselected option.
+- Disabled option.
+- Disabled selected option.
+- Controlled group.
+- Keyboard navigation.
+
+Use realistic raw values such as "16", "32" and "64", with labels such as "16 GB", "32 GB" and "64 GB".
+
+### Select scenarios
+
+- Default.
+- Controlled selection.
+- Disabled option.
+- Disabled control.
+- Helper text.
+- Error.
+- Long option label.
+- Native keyboard navigation.
+
+Support both global theme mode and three-theme comparison mode.
+
+Prevent duplicated element IDs across comparison scopes.
+
+Use unique radio group names for each independent comparison scope.
+
+Ensure selecting a radio in one theme preview does not deselect a radio in another independent preview.
+
+Do not change the global theme when interacting with a nested theme preview.
+
+Preserve existing ThemeSwitcher, Spinner, Button and IconButton fixtures.
+
+## 10. Automated testing
+
+Add Vitest and React Testing Library tests.
+
+Cover:
+
+- Props and defaults.
+- Controlled values and event callbacks.
+- Native input types.
+- Label association.
+- Helper and error descriptions.
+- Multiple aria-describedby references.
+- Required and disabled behavior.
+- Radio grouping.
+- Disabled radio interaction.
+- Select options.
+- Disabled options.
+- Accessible names.
+- Showcase registry consistency.
+
+Add targeted Playwright E2E tests for:
+
+- Actual computed colors and interactive borders.
+- Focus visibility across all themes.
+- Input typing.
+- Native radio arrow-key navigation.
+- Native select keyboard navigation.
+- Disabled controls.
+- Minimum interactive dimensions.
+- Nested theme isolation.
+- Independent radio group behavior across comparison scopes.
+- Direct navigation and browser reload.
+- Step 37 regression findings.
+
+Use real browser viewport dimensions for responsive checks.
+
+Do not rely only on JSDOM to verify visual or native browser behavior.
+
+## 11. Visual review
+
+Use Playwright MCP and the visual-review workflow.
+
+Verify the three new components in:
+
+- Professional.
+- Premium.
+- Gaming.
+
+At:
+
+- 1440×900.
+- 768×1024.
+- 390×844.
+
+Inspect:
+
+- Interactive borders.
+- Selected indicators.
+- Background colors.
+- Typography.
+- Spacing.
+- Label readability.
+- Error states.
+- Disabled states.
+- Focus rings.
+- Contrast.
+- Touch targets.
+- Long labels and narrow layouts.
+
+Save representative screenshots in:
+
+structure/steps/phase04-component-implementation/artifacts/step38/
+
+Include a screenshot inventory matching the actual files.
+
+Use the documented fallback if MCP is unavailable.
+
+Evaluate applicable TD-03 browser-dependent checks using actual evidence.
+
+Do not close checks requiring future components.
+
+## 12. Regression validation
+
+From frontend/ execute:
+
+- npx tsc --noEmit
+- npm run lint
+- npm test
+- npm run build
+- npm run test:e2e
+
+From structure/design/tokens/validation/ execute:
+
+- python3 token_resolver.py
+- python3 validate_contrast.py
+- python3 validate_css_tokens.py --strict
+- python3 test_validation.py -q
+- python3 test_negative.py -q
+
+Verify development-only showcase code remains excluded from production builds.
+
+Report exact test counts, exit codes and unresolved warnings.
+
+Do not weaken previous tests.
+
+## 13. Deliverables
+
+Create:
+
+structure/steps/phase04-component-implementation/result38.md
+
+Include:
+
+1. Executive summary.
+2. Actual agent and skill invocations.
+3. Step 37 findings and corrections.
+4. Component contracts.
+5. Implementation details.
+6. Token mapping.
+7. Accessibility decisions.
+8. Showcase routes and fixtures.
+9. Unit and E2E test results.
+10. Visual review findings.
+11. Screenshot inventory.
+12. Code review findings.
+13. Remaining technical debt.
+14. Changed files.
+15. Acceptance criteria checklist.
+16. Readiness for Step 39.
+
+Update CLAUDE.md, structure/progress.md and relevant technical debt documentation.
+
+Ensure the report is complete and not truncated.
+
+## 14. Scope restrictions
+
+Do not implement Badge, Card or Skeleton.
+
+Do not implement FilterSection, SearchInput or SortSelect.
+
+Do not implement complete pages.
+
+Do not change backend business logic or database schema.
+
+Do not delete Docker volumes.
+
+Do not install unapproved dependencies.
+
+Do not perform major dependency upgrades.
+
+Do not rewrite historical reports.
+
+Do not modify original Stitch artifacts.
+
+Do not create Git commits.
+
+Do not start Step 39 automatically.
+
+Stop after implementation, validation and reporting.
