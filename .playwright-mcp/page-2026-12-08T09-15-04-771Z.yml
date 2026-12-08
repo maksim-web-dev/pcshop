@@ -1,0 +1,37 @@
+- generic [ref=f3e3]:
+  - heading "PCShop — API Inspector" [level=1] [ref=f3e4]
+  - note [ref=f3e5]: Development-only tool — not included in production build
+  - generic [ref=f3e6]:
+    - heading "Theme" [level=2] [ref=f3e7]
+    - paragraph [ref=f3e8]:
+      - text: "Current:"
+      - strong [ref=f3e9]: gaming
+    - listbox "Select theme" [ref=f3e10]:
+      - option "Professional" [ref=f3e11] [cursor=pointer]
+      - option "Premium" [ref=f3e12] [cursor=pointer]
+      - option "Gaming" [selected] [ref=f3e13] [cursor=pointer]
+  - generic [ref=f3e14]:
+    - heading "Counter (persists across theme switches)" [level=2] [ref=f3e15]
+    - button "Increment" [ref=f3e16] [cursor=pointer]
+    - button "Reset" [ref=f3e17] [cursor=pointer]
+    - generic [ref=f3e18]:
+      - text: "Value:"
+      - strong [ref=f3e19]: "0"
+  - generic [ref=f3e20]:
+    - heading "Product Types" [level=2] [ref=f3e21]
+    - paragraph [ref=f3e22]: Loading...
+  - generic [ref=f3e23]:
+    - heading "Categories" [level=2] [ref=f3e24]
+    - paragraph [ref=f3e25]: Loading...
+  - generic [ref=f3e26]:
+    - heading "Products (page 1, limit 6, sorted by newest)" [level=2] [ref=f3e27]
+    - paragraph [ref=f3e28]: Loading...
+  - generic [ref=f3e29]:
+    - heading "Product Detail" [level=2] [ref=f3e30]
+    - generic [ref=f3e31]:
+      - text: "Product UUID:"
+      - textbox "Product UUID:" [ref=f3e32]:
+        - /placeholder: Enter product UUID
+  - generic [ref=f3e33]:
+    - heading "Current Query Parameters" [level=2] [ref=f3e34]
+    - generic [ref=f3e35]: "{ \"selectedId\": \"\", \"theme\": \"gaming\" }"

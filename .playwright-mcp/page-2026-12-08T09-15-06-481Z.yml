@@ -1,0 +1,97 @@
+- generic [ref=f4e3]:
+  - note [ref=f4e4]: ⚠ Development tool — not a production page
+  - heading "PCShop — Token Preview" [level=1] [ref=f4e5]
+  - paragraph [ref=f4e6]:
+    - text: "Active theme:"
+    - strong [ref=f4e7]: gaming
+  - generic [ref=f4e8]:
+    - generic [ref=f4e9]: "Theme controls:"
+    - listbox "Select theme" [ref=f4e10]:
+      - option "Professional" [ref=f4e11] [cursor=pointer]
+      - option "Premium" [ref=f4e12] [cursor=pointer]
+      - option "Gaming" [selected] [ref=f4e13] [cursor=pointer]
+  - generic [ref=f4e14]:
+    - heading "Color Tokens" [level=2] [ref=f4e15]
+    - generic [ref=f4e16]:
+      - generic [ref=f4e19]:
+        - strong [ref=f4e20]: bg-page
+        - text: "= #0A0A0F"
+      - generic [ref=f4e23]:
+        - strong [ref=f4e24]: bg-card
+        - text: "= #16161E"
+      - generic [ref=f4e27]:
+        - strong [ref=f4e28]: bg-elevated
+        - text: "= #1A1A2E"
+      - generic [ref=f4e31]:
+        - strong [ref=f4e32]: bg-secondary
+        - text: "= #13131F"
+      - generic [ref=f4e35]:
+        - strong [ref=f4e36]: bg-footer
+        - text: "= #0A0A0F"
+      - generic [ref=f4e39]:
+        - strong [ref=f4e40]: text-primary
+        - text: "= #F0F0FF"
+      - generic [ref=f4e43]:
+        - strong [ref=f4e44]: text-secondary
+        - text: "= #B0B0CC"
+      - generic [ref=f4e47]:
+        - strong [ref=f4e48]: text-muted
+        - text: "= #8989A5"
+      - generic [ref=f4e51]:
+        - strong [ref=f4e52]: text-link
+        - text: "= #22D3EE"
+      - generic [ref=f4e55]:
+        - strong [ref=f4e56]: text-disabled
+        - text: "= #505070"
+      - generic [ref=f4e59]:
+        - strong [ref=f4e60]: action-primary
+        - text: "= #7C3AED"
+      - generic [ref=f4e63]:
+        - strong [ref=f4e64]: action-fg
+        - text: "= #F0F0FF"
+      - generic [ref=f4e67]:
+        - strong [ref=f4e68]: action-hover
+        - text: "= #6D28D9"
+      - generic [ref=f4e71]:
+        - strong [ref=f4e72]: border-default
+        - text: "= #2A2A3E"
+      - generic [ref=f4e75]:
+        - strong [ref=f4e76]: border-interactive
+        - text: "= #7070B0"
+      - generic [ref=f4e79]:
+        - strong [ref=f4e80]: border-active
+        - text: "= #8B5CF6"
+      - generic [ref=f4e83]:
+        - strong [ref=f4e84]: focus-ring
+        - text: "= #22D3EE"
+      - generic [ref=f4e87]:
+        - strong [ref=f4e88]: instock-fg
+        - text: "= #22D3EE"
+      - generic [ref=f4e91]:
+        - strong [ref=f4e92]: error-fg
+        - text: "= #F87171"
+      - generic [ref=f4e95]:
+        - strong [ref=f4e96]: warning-fg
+        - text: "= #FCD34D"
+  - generic [ref=f4e97]:
+    - heading "Typography" [level=2] [ref=f4e98]
+    - generic [ref=f4e99]:
+      - paragraph [ref=f4e100]: Heading XL — display font
+      - paragraph [ref=f4e101]: Heading LG — display font
+      - paragraph [ref=f4e102]: Heading MD — display font
+      - paragraph [ref=f4e103]: Body LG — body font
+      - paragraph [ref=f4e104]: Body Base — body font
+      - paragraph [ref=f4e105]: Body SM muted — body font
+  - generic [ref=f4e106]:
+    - heading "Action Tokens(gradient CTA — gaming only)" [level=2] [ref=f4e107]
+    - generic [ref=f4e108]:
+      - button "Primary CTA (gradient)" [ref=f4e109] [cursor=pointer]
+      - button "Secondary CTA" [ref=f4e110] [cursor=pointer]
+      - button "Disabled" [disabled] [ref=f4e111]
+  - generic [ref=f4e112]:
+    - heading "Status Tokens" [level=2] [ref=f4e113]
+    - generic [ref=f4e114]:
+      - generic [ref=f4e115]: success
+      - generic [ref=f4e116]: warning
+      - generic [ref=f4e117]: error
+      - generic [ref=f4e118]: info
