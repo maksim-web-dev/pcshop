@@ -84,3 +84,34 @@ describe('SearchInput', () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 });
+
+// ── 44px touch target regression ─────────────────────────────────────────────
+
+describe('SearchInput — 44px touch targets', () => {
+  const baseProps = { value: '', onChange: vi.fn(), onSubmit: vi.fn() };
+
+  it('search input has h-11 class (44px height)', () => {
+    const { container } = render(<SearchInput {...baseProps} />);
+    const input = container.querySelector('input[type="search"]');
+    expect(input?.className).toMatch(/\bh-11\b/);
+  });
+
+  it('search submit button has w-11 class (44px width)', () => {
+    const { container } = render(<SearchInput {...baseProps} />);
+    const submitBtn = container.querySelector('button[type="submit"]');
+    expect(submitBtn?.className).toMatch(/\bw-11\b/);
+  });
+
+  it('right action span has w-11 class (44px width)', () => {
+    const { container } = render(<SearchInput {...baseProps} value="gpu" onClear={vi.fn()} />);
+    const rightSpan = container.querySelector('span.absolute.right-0');
+    expect(rightSpan?.className).toMatch(/\bw-11\b/);
+  });
+
+  it('clear button fills right action area (w-full h-full)', () => {
+    const { container } = render(<SearchInput {...baseProps} value="gpu" onClear={vi.fn()} />);
+    const clearBtn = container.querySelector('button[aria-label="Clear search"]');
+    expect(clearBtn?.className).toMatch(/\bw-full\b/);
+    expect(clearBtn?.className).toMatch(/\bh-full\b/);
+  });
+});

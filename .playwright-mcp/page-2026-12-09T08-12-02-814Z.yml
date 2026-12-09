@@ -1,0 +1,209 @@
+- generic [ref=f1e1]:
+  - generic [ref=f1e4]:
+    - banner [ref=f1e5]:
+      - generic [ref=f1e6]: DEV TOOL
+      - link "PCShop Component Showcase" [ref=f1e7] [cursor=pointer]:
+        - /url: /showcase
+      - navigation "Dev tools" [ref=f1e8]:
+        - link "/dev/tokens" [ref=f1e9] [cursor=pointer]:
+          - /url: /dev/tokens
+        - link "/dev/api" [ref=f1e10] [cursor=pointer]:
+          - /url: /dev/api
+    - generic [ref=f1e11]:
+      - navigation "Component showcase navigation" [ref=f1e12]:
+        - searchbox "Search components" [ref=f1e14]
+        - generic [ref=f1e15]:
+          - generic [ref=f1e16]: UI Primitives
+          - link "Button impl" [ref=f1e17] [cursor=pointer]:
+            - /url: /showcase/primitives/button
+            - generic [ref=f1e18]: Button
+            - generic [ref=f1e19]: impl
+          - link "IconButton impl" [ref=f1e20] [cursor=pointer]:
+            - /url: /showcase/primitives/icon-button
+            - generic [ref=f1e21]: IconButton
+            - generic [ref=f1e22]: impl
+          - link "Input impl" [ref=f1e23] [cursor=pointer]:
+            - /url: /showcase/primitives/input
+            - generic [ref=f1e24]: Input
+            - generic [ref=f1e25]: impl
+          - link "Radio impl" [ref=f1e26] [cursor=pointer]:
+            - /url: /showcase/primitives/radio
+            - generic [ref=f1e27]: Radio
+            - generic [ref=f1e28]: impl
+          - link "Select impl" [ref=f1e29] [cursor=pointer]:
+            - /url: /showcase/primitives/select
+            - generic [ref=f1e30]: Select
+            - generic [ref=f1e31]: impl
+          - link "Badge impl" [ref=f1e32] [cursor=pointer]:
+            - /url: /showcase/primitives/badge
+            - generic [ref=f1e33]: Badge
+            - generic [ref=f1e34]: impl
+          - link "Card impl" [ref=f1e35] [cursor=pointer]:
+            - /url: /showcase/primitives/card
+            - generic [ref=f1e36]: Card
+            - generic [ref=f1e37]: impl
+          - link "Skeleton impl" [ref=f1e38] [cursor=pointer]:
+            - /url: /showcase/primitives/skeleton
+            - generic [ref=f1e39]: Skeleton
+            - generic [ref=f1e40]: impl
+          - link "Spinner impl" [ref=f1e41] [cursor=pointer]:
+            - /url: /showcase/primitives/spinner
+            - generic [ref=f1e42]: Spinner
+            - generic [ref=f1e43]: impl
+          - link "Dialog impl" [ref=f1e44] [cursor=pointer]:
+            - /url: /showcase/primitives/dialog
+            - generic [ref=f1e45]: Dialog
+            - generic [ref=f1e46]: impl
+          - link "Drawer impl" [ref=f1e47] [cursor=pointer]:
+            - /url: /showcase/primitives/drawer
+            - generic [ref=f1e48]: Drawer
+            - generic [ref=f1e49]: impl
+        - generic [ref=f1e50]:
+          - generic [ref=f1e51]: Application Shell
+          - link "Header" [ref=f1e52] [cursor=pointer]:
+            - /url: /showcase/shell/header
+          - link "Navigation impl" [ref=f1e54] [cursor=pointer]:
+            - /url: /showcase/shell/navigation
+            - generic [ref=f1e55]: Navigation
+            - generic [ref=f1e56]: impl
+          - link "NavigationDrawer impl" [ref=f1e57] [cursor=pointer]:
+            - /url: /showcase/shell/navigation-drawer
+            - generic [ref=f1e58]: NavigationDrawer
+            - generic [ref=f1e59]: impl
+          - link "Footer" [ref=f1e60] [cursor=pointer]:
+            - /url: /showcase/shell/footer
+          - link "SearchInput impl" [ref=f1e62] [cursor=pointer]:
+            - /url: /showcase/shell/search-input
+            - generic [ref=f1e63]: SearchInput
+            - generic [ref=f1e64]: impl
+          - link "SearchOverlay impl" [ref=f1e65] [cursor=pointer]:
+            - /url: /showcase/shell/search-overlay
+            - generic [ref=f1e66]: SearchOverlay
+            - generic [ref=f1e67]: impl
+          - link "ThemeSwitcher impl" [ref=f1e68] [cursor=pointer]:
+            - /url: /showcase/shell/theme-switcher
+            - generic [ref=f1e69]: ThemeSwitcher
+            - generic [ref=f1e70]: impl
+          - link "CartBadge impl" [ref=f1e71] [cursor=pointer]:
+            - /url: /showcase/shell/cart-badge
+            - generic [ref=f1e72]: CartBadge
+            - generic [ref=f1e73]: impl
+          - link "Breadcrumbs impl" [ref=f1e74] [cursor=pointer]:
+            - /url: /showcase/shell/breadcrumbs
+            - generic [ref=f1e75]: Breadcrumbs
+            - generic [ref=f1e76]: impl
+        - generic [ref=f1e77]:
+          - generic [ref=f1e78]: Product & Catalog
+          - link "ProductCard" [ref=f1e79] [cursor=pointer]:
+            - /url: /showcase/product/product-card
+          - link "ProductGrid" [ref=f1e81] [cursor=pointer]:
+            - /url: /showcase/product/product-grid
+          - link "ProductPrice" [ref=f1e83] [cursor=pointer]:
+            - /url: /showcase/product/product-price
+          - link "AvailabilityIndicator" [ref=f1e85] [cursor=pointer]:
+            - /url: /showcase/product/availability-indicator
+          - link "FilterPanel" [ref=f1e87] [cursor=pointer]:
+            - /url: /showcase/product/filter-panel
+          - link "FilterDrawer" [ref=f1e89] [cursor=pointer]:
+            - /url: /showcase/product/filter-drawer
+          - link "FilterSection" [ref=f1e91] [cursor=pointer]:
+            - /url: /showcase/product/filter-section
+          - link "FilterChip" [ref=f1e93] [cursor=pointer]:
+            - /url: /showcase/product/filter-chip
+          - link "SortSelect" [ref=f1e95] [cursor=pointer]:
+            - /url: /showcase/product/sort-select
+          - link "ResultsCount" [ref=f1e97] [cursor=pointer]:
+            - /url: /showcase/product/results-count
+          - link "Pagination" [ref=f1e99] [cursor=pointer]:
+            - /url: /showcase/product/pagination
+          - link "ProductGallery" [ref=f1e101] [cursor=pointer]:
+            - /url: /showcase/product/product-gallery
+          - link "QuantitySelector" [ref=f1e103] [cursor=pointer]:
+            - /url: /showcase/product/quantity-selector
+          - link "SpecificationTable" [ref=f1e105] [cursor=pointer]:
+            - /url: /showcase/product/specification-table
+          - link "ProductDescription" [ref=f1e107] [cursor=pointer]:
+            - /url: /showcase/product/product-description
+          - link "RelatedProducts" [ref=f1e109] [cursor=pointer]:
+            - /url: /showcase/product/related-products
+        - generic [ref=f1e111]:
+          - generic [ref=f1e112]: Page Sections
+          - link "HeroBanner" [ref=f1e113] [cursor=pointer]:
+            - /url: /showcase/sections/hero-banner
+          - link "CategoryGrid" [ref=f1e115] [cursor=pointer]:
+            - /url: /showcase/sections/category-grid
+          - link "FeaturedProducts" [ref=f1e117] [cursor=pointer]:
+            - /url: /showcase/sections/featured-products
+          - link "PurchaseSection" [ref=f1e119] [cursor=pointer]:
+            - /url: /showcase/sections/purchase-section
+          - link "EmptyState" [ref=f1e121] [cursor=pointer]:
+            - /url: /showcase/sections/empty-state
+          - link "ErrorState" [ref=f1e123] [cursor=pointer]:
+            - /url: /showcase/sections/error-state
+          - link "NotFoundContent" [ref=f1e125] [cursor=pointer]:
+            - /url: /showcase/sections/not-found-content
+      - main "Component preview" [ref=f1e127]:
+        - generic [ref=f1e128]:
+          - generic [ref=f1e129]:
+            - generic [ref=f1e130]:
+              - generic [ref=f1e131]: "Application Shell · #14"
+              - heading "NavigationDrawer" [level=1] [ref=f1e132]
+              - generic [ref=f1e133]:
+                - generic [ref=f1e134]: Implemented
+                - generic "This component reads from Zustand store. Isolated theme comparison is not available." [ref=f1e135]: store-connected
+                - generic [ref=f1e136]:
+                  - text: "Spec:"
+                  - code [ref=f1e137]: structure/design/components/application-shell.md
+            - generic "NavigationDrawer scenarios" [ref=f1e138]:
+              - button "Open (home active)" [pressed] [ref=f1e139] [cursor=pointer]
+              - button "Open (catalog active)" [ref=f1e140] [cursor=pointer]
+            - paragraph [ref=f1e141]: NavigationDrawer open with Home as the active route.
+            - generic [ref=f1e142]:
+              - strong [ref=f1e143]: "Interaction:"
+              - text: Drawer slides in from left. Navigation shows Home as active. ThemeSwitcher list variant below separator. Close via × button, Escape, or backdrop.
+            - generic "Open (home active)" [ref=f1e144]:
+              - button "Open Drawer" [ref=f1e147] [cursor=pointer]
+          - generic [ref=f1e148]:
+            - generic [ref=f1e149]:
+              - paragraph [ref=f1e150]: Theme
+              - generic [ref=f1e151]:
+                - paragraph [ref=f1e152]:
+                  - text: "Global:"
+                  - strong [ref=f1e153]: premium
+                - listbox "Select theme" [ref=f1e154]:
+                  - option "Professional" [ref=f1e155] [cursor=pointer]
+                  - option "Premium" [selected] [ref=f1e156] [cursor=pointer]
+                  - option "Gaming" [ref=f1e157] [cursor=pointer]
+              - generic [ref=f1e158]:
+                - button "Three-theme comparison" [disabled] [ref=f1e159]
+                - paragraph [ref=f1e160]: Not available for store-connected components. Use global theme mode.
+            - generic [ref=f1e161]:
+              - paragraph [ref=f1e162]: Container width
+              - paragraph [ref=f1e163]: "Note: sets container width, not browser viewport. Media queries are not affected."
+              - generic [ref=f1e164]:
+                - button "375px" [ref=f1e165] [cursor=pointer]
+                - button "390px" [ref=f1e166] [cursor=pointer]
+                - button "428px" [ref=f1e167] [cursor=pointer]
+                - button "768px" [ref=f1e168] [cursor=pointer]
+                - button "1280px" [ref=f1e169] [cursor=pointer]
+                - button "1440px" [ref=f1e170] [cursor=pointer]
+                - button "Full" [pressed] [ref=f1e171] [cursor=pointer]
+  - dialog "Menu" [ref=f1e174]:
+    - generic [ref=f1e175]:
+      - heading "Menu" [level=2] [ref=f1e176]
+      - button "Close drawer" [active] [ref=f1e177] [cursor=pointer]
+    - generic [ref=f1e182]:
+      - navigation "Main navigation" [ref=f1e183]:
+        - list [ref=f1e184]:
+          - listitem [ref=f1e185]:
+            - link "Home" [ref=f1e186] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f1e187]:
+            - link "Catalog" [ref=f1e188] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=f1e189]:
+        - paragraph [ref=f1e190]: Theme
+        - listbox "Select theme" [ref=f1e191]:
+          - option "Professional" [ref=f1e192] [cursor=pointer]
+          - option "Premium" [selected] [ref=f1e193] [cursor=pointer]
+          - option "Gaming" [ref=f1e194] [cursor=pointer]

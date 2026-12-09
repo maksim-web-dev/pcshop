@@ -4,7 +4,7 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 4 ACTIVE — Component Implementation. Phase 3 closed 2026-12-08. Step 42 complete 2026-12-08.
+**Current phase:** Phase 4 ACTIVE — Component Implementation. Phase 3 closed 2026-12-08. Step 43 complete 2026-12-09.
 
 - **Step 31** (Frontend Initialization): Vite 5.4.21 + React 18.3.1 + TypeScript 5.9.3 + TailwindCSS 3.4.19.
 - **Step 32** (Design Tokens): 5 CSS token files; tailwind.config.ts; index.css; Google Fonts; TokenPreview dev page.
@@ -19,6 +19,7 @@ PCShop is a computer hardware store (pet project). One React application with th
 - **Step 40** (Modal Primitives + Workflow Optimization): Execution Profiles (FAST/STANDARD/FULL) added to orchestration.md v1.1; `useFocusTrap` + `useScrollLock` hooks created; Dialog (#10) + Drawer (#11) implemented (ReactDOM portal, focus trap, scroll lock, Escape, backdrop click); shared `CloseIcon` extracted to `icons.tsx`; Step 39 code-review corrections applied (import style, visibility filter, dead animation code removed, duplicate CloseIcon extracted, duplicate test removed); 437/437 unit + 168/168 E2E pass; registry: 12/43 implemented; 10 visual screenshots.
 - **Step 41** (Application Shell Foundations — FAST): CartBadge (#19) + Breadcrumbs (#20) implemented; `CartIcon` added to `icons.tsx`; ThemeSwitcher reviewed — no changes required; showcase fixtures + registry updated (14/43 implemented); 461/461 unit pass; E2E individual spec files all pass (pre-existing parallel timeout under Docker load not introduced by Step 41); 2 visual screenshots.
 - **Step 42** (Search Components — STANDARD): SearchInput (#16) + SearchOverlay (#17) implemented; `SearchIcon` added to `icons.tsx`; shared modal corrections applied (useFocusTrap unmount bug, Dialog `data-theme` prop + max-h + --dialog-max-width token, Drawer slide animation + responsive width + data-theme, CartBadge pointer-events-none on badge); Playwright local workers set to 2; 490/490 unit + 182/182 E2E pass; registry: 16/43 implemented; 2 visual screenshots.
+- **Step 43** (Navigation + NavigationDrawer — STANDARD): Navigation (#13) + NavigationDrawer (#14) implemented; desktop auto-close (matchMedia ≥1024px) prevents scroll lock + focus trap on desktop; targeted corrections: SearchInput 44×44px touch targets (h-11/w-11), SearchOverlay data-theme prop + 44×44px close button, query-string-aware active path matching; regression tests added; 529/529 unit + 216/216 E2E pass; registry: 18/43 implemented; 2 visual screenshots.
 
 **Known limitations (see `structure/ai/technical-debt.md`):**
 - TD-05: Currency format D8 decision approved 2026-12-08; implementation deferred to ProductPrice component

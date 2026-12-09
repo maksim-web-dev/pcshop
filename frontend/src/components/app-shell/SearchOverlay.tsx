@@ -21,6 +21,7 @@ interface SearchOverlayProps {
   onClose: () => void;
   initialQuery?: string;
   onSubmit: (query: string) => void;
+  'data-theme'?: 'professional' | 'gaming' | 'premium';
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -30,6 +31,7 @@ export function SearchOverlay({
   onClose,
   initialQuery = '',
   onSubmit,
+  'data-theme': dataTheme,
 }: SearchOverlayProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState(initialQuery);
@@ -65,9 +67,10 @@ export function SearchOverlay({
   }
 
   const overlay = (
-    // Outer: full-screen, handles backdrop click
+    // Outer: full-screen, handles backdrop click; data-theme scopes CSS tokens in portal
     <div
       className="fixed inset-0 z-modal flex items-start justify-center pt-16 px-4"
+      data-theme={dataTheme}
       onClick={onClose}
     >
       {/* Semi-transparent backdrop (decorative) */}
@@ -114,13 +117,14 @@ export function SearchOverlay({
             />
           </form>
 
-          {/* Close button */}
+          {/* Close button — w-11/h-11 meets 44×44px minimum touch target */}
           <button
             type="button"
             aria-label="Close search"
             onClick={onClose}
             className={[
-              'flex-shrink-0 p-2',
+              'flex-shrink-0 w-11 h-11',
+              'flex items-center justify-center',
               'text-text-muted hover:text-text-primary',
               'rounded-sm',
             ].join(' ')}

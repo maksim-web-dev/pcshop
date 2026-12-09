@@ -42,13 +42,13 @@ export function SearchInput({
 
   return (
     <form role="search" onSubmit={handleSubmit} className="relative flex items-center">
-      {/* Search submit button (left icon) */}
+      {/* Search submit button (left icon) — w-11/h-11 meets 44×44px minimum */}
       <button
         type="submit"
         aria-label="Search"
         disabled={isLoading}
         className={[
-          'absolute left-0 top-0 bottom-0 w-10',
+          'absolute left-0 top-0 bottom-0 w-11',
           'flex items-center justify-center',
           'text-text-muted',
           'disabled:cursor-not-allowed',
@@ -59,7 +59,7 @@ export function SearchInput({
         </span>
       </button>
 
-      {/* Input */}
+      {/* Input — h-11 (44px) meets minimum touch target height; pl-11/pr-11 match icon areas */}
       <input
         type="search"
         aria-label="Search products"
@@ -68,7 +68,7 @@ export function SearchInput({
         placeholder={placeholder}
         disabled={isLoading}
         className={[
-          'w-full h-10 pl-10 pr-10',
+          'w-full h-11 pl-11 pr-11',
           'bg-bg-input border border-border-interactive',
           'rounded-input text-body-base text-text-primary',
           'placeholder:text-text-muted',
@@ -78,8 +78,8 @@ export function SearchInput({
         ].join(' ')}
       />
 
-      {/* Right action: loading spinner or clear button */}
-      <span className="absolute right-0 top-0 bottom-0 w-10 flex items-center justify-center">
+      {/* Right action: loading spinner or clear button — w-11 meets 44×44px minimum */}
+      <span className="absolute right-0 top-0 bottom-0 w-11 flex items-center justify-center">
         {isLoading ? (
           <Spinner size="sm" aria-hidden={true} />
         ) : value && onClear ? (
@@ -87,7 +87,7 @@ export function SearchInput({
             type="button"
             aria-label="Clear search"
             onClick={onClear}
-            className="text-text-muted hover:text-text-primary flex items-center justify-center w-5 h-5"
+            className="text-text-muted hover:text-text-primary flex items-center justify-center w-full h-full"
           >
             <CloseIcon />
           </button>

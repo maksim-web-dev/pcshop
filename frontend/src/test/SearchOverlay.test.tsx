@@ -111,3 +111,45 @@ describe('SearchOverlay', () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 });
+
+// ── data-theme nested scope regression ───────────────────────────────────────
+
+describe('SearchOverlay — data-theme', () => {
+  const baseProps = { open: true, onClose: vi.fn(), onSubmit: vi.fn() };
+
+  it('outer fixed div has no data-theme when prop is omitted', () => {
+    render(<SearchOverlay {...baseProps} />);
+    const outer = document.body.querySelector('.fixed.inset-0');
+    expect(outer).not.toHaveAttribute('data-theme');
+  });
+
+  it('outer fixed div has data-theme when prop is provided', () => {
+    render(<SearchOverlay {...baseProps} data-theme="gaming" />);
+    const outer = document.body.querySelector('.fixed.inset-0');
+    expect(outer).toHaveAttribute('data-theme', 'gaming');
+  });
+
+  it('applies premium data-theme correctly', () => {
+    render(<SearchOverlay {...baseProps} data-theme="premium" />);
+    const outer = document.body.querySelector('.fixed.inset-0');
+    expect(outer).toHaveAttribute('data-theme', 'premium');
+  });
+});
+
+// ── 44px close button regression ─────────────────────────────────────────────
+
+describe('SearchOverlay — 44px close button', () => {
+  const baseProps = { open: true, onClose: vi.fn(), onSubmit: vi.fn() };
+
+  it('close button has w-11 class (44px width)', () => {
+    render(<SearchOverlay {...baseProps} />);
+    const closeBtn = screen.getByRole('button', { name: 'Close search' });
+    expect(closeBtn.className).toMatch(/\bw-11\b/);
+  });
+
+  it('close button has h-11 class (44px height)', () => {
+    render(<SearchOverlay {...baseProps} />);
+    const closeBtn = screen.getByRole('button', { name: 'Close search' });
+    expect(closeBtn.className).toMatch(/\bh-11\b/);
+  });
+});

@@ -242,6 +242,95 @@ test.describe('Component Showcase — API isolation', () => {
   });
 });
 
+// ── Navigation component ──────────────────────────────────────────────────────
+
+test.describe('Component Showcase — Navigation', () => {
+  test('Navigation is listed as implemented', async ({ page }) => {
+    await page.goto('/showcase');
+    // Use word-boundary to avoid matching NavigationDrawer
+    await expect(page.getByRole('link', { name: /\bNavigation\b.*impl/i })).toBeVisible();
+  });
+
+  test('Navigation detail page loads', async ({ page }) => {
+    await page.goto('/showcase/shell/navigation');
+    await expect(page.getByRole('heading', { name: 'Navigation' })).toBeVisible();
+  });
+
+  test('home-active scenario renders nav landmark', async ({ page }) => {
+    await page.goto('/showcase/shell/navigation');
+    await page.getByRole('button', { name: 'Home active', exact: true }).click();
+    const preview = page.getByLabel('Home active');
+    await expect(preview.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
+  });
+
+  test('home-active scenario has aria-current on Home link', async ({ page }) => {
+    await page.goto('/showcase/shell/navigation');
+    await page.getByRole('button', { name: 'Home active', exact: true }).click();
+    const preview = page.getByLabel('Home active');
+    const homeLink = preview.getByRole('link', { name: 'Home' });
+    await expect(homeLink).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('catalog-active scenario has aria-current on Catalog link', async ({ page }) => {
+    await page.goto('/showcase/shell/navigation');
+    await page.getByRole('button', { name: 'Catalog active', exact: true }).click();
+    const preview = page.getByLabel('Catalog active');
+    const catalogLink = preview.getByRole('link', { name: 'Catalog' });
+    await expect(catalogLink).toHaveAttribute('aria-current', 'page');
+  });
+});
+
+// ── NavigationDrawer component ────────────────────────────────────────────────
+// Tests run at mobile viewport (390px) — NavigationDrawer auto-closes on desktop ≥1024px.
+
+test.describe('Component Showcase — NavigationDrawer', () => {
+  test('NavigationDrawer is listed as implemented', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /NavigationDrawer.*impl/i })).toBeVisible();
+  });
+
+  test('NavigationDrawer detail page loads', async ({ page }) => {
+    await page.goto('/showcase/shell/navigation-drawer');
+    await expect(page.getByRole('heading', { name: 'NavigationDrawer' })).toBeVisible();
+  });
+
+  test('open-home scenario renders drawer with navigation links at mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/showcase/shell/navigation-drawer');
+    // Click fixture's "Open Drawer" button (not the scenario selector)
+    await page.getByRole('button', { name: 'Open Drawer', exact: true }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Catalog' })).toBeVisible();
+  });
+
+  test('drawer contains ThemeSwitcher listbox at mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/showcase/shell/navigation-drawer');
+    await page.getByRole('button', { name: 'Open Drawer', exact: true }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByRole('listbox', { name: 'Select theme' })).toBeVisible();
+  });
+
+  test('drawer closes on Escape key at mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/showcase/shell/navigation-drawer');
+    await page.getByRole('button', { name: 'Open Drawer', exact: true }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).not.toBeVisible();
+  });
+
+  test('drawer closes on close button click at mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/showcase/shell/navigation-drawer');
+    await page.getByRole('button', { name: 'Open Drawer', exact: true }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.getByRole('button', { name: 'Close drawer' }).click();
+    await expect(page.getByRole('dialog')).not.toBeVisible();
+  });
+});
+
 // ── Production exclusion verification ─────────────────────────────────────────
 
 test.describe('Production exclusion', () => {

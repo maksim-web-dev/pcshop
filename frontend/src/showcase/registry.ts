@@ -31,6 +31,8 @@ import cartBadgeScenarios from './fixtures/cartBadgeFixtures';
 import breadcrumbsScenarios from './fixtures/breadcrumbsFixtures';
 import searchInputScenarios from './fixtures/searchInputFixtures';
 import searchOverlayScenarios from './fixtures/searchOverlayFixtures';
+import navigationScenarios from './fixtures/navigationFixtures';
+import navigationDrawerScenarios from './fixtures/navigationDrawerFixtures';
 
 // ── UI Primitives (#1–11) ─────────────────────────────────────────────────────
 
@@ -56,8 +58,17 @@ const SHELL_SPEC = 'structure/design/components/application-shell.md';
 
 const shell: ComponentEntry[] = [
   { id: 'header', name: 'Header', catalogNumber: 12, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
-  { id: 'navigation', name: 'Navigation', catalogNumber: 13, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
-  { id: 'navigation-drawer', name: 'NavigationDrawer', catalogNumber: 14, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
+  { id: 'navigation', name: 'Navigation', catalogNumber: 13, group: 'shell', specRef: SHELL_SPEC, status: 'implemented', scenarios: navigationScenarios },
+  {
+    id: 'navigation-drawer',
+    name: 'NavigationDrawer',
+    catalogNumber: 14,
+    group: 'shell',
+    specRef: SHELL_SPEC,
+    status: 'implemented',
+    storeConnected: true,
+    scenarios: navigationDrawerScenarios,
+  },
   { id: 'footer', name: 'Footer', catalogNumber: 15, group: 'shell', specRef: SHELL_SPEC, status: 'planned' },
   { id: 'search-input', name: 'SearchInput', catalogNumber: 16, group: 'shell', specRef: SHELL_SPEC, status: 'implemented', scenarios: searchInputScenarios },
   { id: 'search-overlay', name: 'SearchOverlay', catalogNumber: 17, group: 'shell', specRef: SHELL_SPEC, status: 'implemented', scenarios: searchOverlayScenarios },
