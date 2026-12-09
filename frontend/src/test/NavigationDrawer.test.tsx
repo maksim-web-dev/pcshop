@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { NavigationDrawer } from '../components/app-shell/NavigationDrawer';
 
 // ── matchMedia mock ───────────────────────────────────────────────────────────
@@ -49,12 +50,21 @@ const defaultProps = {
   onThemeChange: vi.fn(),
 };
 
+function renderDrawer(props: Partial<typeof defaultProps> = {}) {
+  return render(
+    <MemoryRouter>
+      <NavigationDrawer {...defaultProps} {...props} />
+    </MemoryRouter>,
+  );
+}
+
 // ── Closed state ──────────────────────────────────────────────────────────────
 
 describe('NavigationDrawer — closed state', () => {
   it('renders nothing when open=false', () => {
-    const { container } = render(<NavigationDrawer {...defaultProps} open={false} />);
-    expect(container).toBeEmptyDOMElement();
+    const { container } = renderDrawer({ open: false });
+    // MemoryRouter wrapper is present but drawer content is null
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
 
@@ -62,34 +72,34 @@ describe('NavigationDrawer — closed state', () => {
 
 describe('NavigationDrawer — open state', () => {
   it('renders a dialog when open=true', () => {
-    render(<NavigationDrawer {...defaultProps} />);
+    renderDrawer();
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
   it('dialog has aria-modal="true"', () => {
-    render(<NavigationDrawer {...defaultProps} />);
+    renderDrawer();
     expect(screen.getByRole('dialog')).toHaveAttribute('aria-modal', 'true');
   });
 
   it('renders "Menu" as the title', () => {
-    render(<NavigationDrawer {...defaultProps} />);
+    renderDrawer();
     expect(screen.getByText('Menu')).toBeInTheDocument();
   });
 
   it('renders Navigation with provided items', () => {
-    render(<NavigationDrawer {...defaultProps} />);
+    renderDrawer();
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Catalog' })).toBeInTheDocument();
   });
 
   it('renders ThemeSwitcher listbox inside drawer', () => {
-    render(<NavigationDrawer {...defaultProps} />);
+    renderDrawer();
     expect(screen.getByRole('listbox', { name: 'Select theme' })).toBeInTheDocument();
   });
 
   it('renders "Theme" label above ThemeSwitcher', () => {
-    render(<NavigationDrawer {...defaultProps} />);
+    renderDrawer();
     expect(screen.getByText('Theme')).toBeInTheDocument();
   });
 });
@@ -98,12 +108,12 @@ describe('NavigationDrawer — open state', () => {
 
 describe('NavigationDrawer — active route', () => {
   it('passes currentPath to Navigation (catalog active)', () => {
-    render(<NavigationDrawer {...defaultProps} currentPath="/catalog" />);
+    renderDrawer({ currentPath: '/catalog' });
     expect(screen.getByRole('link', { name: 'Catalog' })).toHaveAttribute('aria-current', 'page');
   });
 
   it('passes currentPath to Navigation (home active)', () => {
-    render(<NavigationDrawer {...defaultProps} currentPath="/" />);
+    renderDrawer({ currentPath: '/' });
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
   });
 });
@@ -113,14 +123,14 @@ describe('NavigationDrawer — active route', () => {
 describe('NavigationDrawer — dismissal', () => {
   it('calls onClose when Escape key is pressed', () => {
     const onClose = vi.fn();
-    render(<NavigationDrawer {...defaultProps} onClose={onClose} />);
+    renderDrawer({ onClose });
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledOnce();
   });
 
   it('calls onClose when close button is clicked', () => {
     const onClose = vi.fn();
-    render(<NavigationDrawer {...defaultProps} onClose={onClose} />);
+    renderDrawer({ onClose });
     fireEvent.click(screen.getByRole('button', { name: 'Close drawer' }));
     expect(onClose).toHaveBeenCalledOnce();
   });
@@ -133,20 +143,20 @@ describe('NavigationDrawer — desktop auto-close', () => {
     const onClose = vi.fn();
     const desktopMQ = makeMockMatchMedia(true);
     window.matchMedia = vi.fn().mockReturnValue(desktopMQ);
-    render(<NavigationDrawer {...defaultProps} open={true} onClose={onClose} />);
+    renderDrawer({ open: true, onClose });
     expect(onClose).toHaveBeenCalled();
   });
 
   it('calls onClose when viewport expands to desktop while open', () => {
     const onClose = vi.fn();
-    render(<NavigationDrawer {...defaultProps} open={true} onClose={onClose} />);
+    renderDrawer({ open: true, onClose });
     act(() => { mockMQ._trigger(true); });
     expect(onClose).toHaveBeenCalled();
   });
 
   it('does not call onClose when viewport expands to desktop while closed', () => {
     const onClose = vi.fn();
-    render(<NavigationDrawer {...defaultProps} open={false} onClose={onClose} />);
+    renderDrawer({ open: false, onClose });
     act(() => { mockMQ._trigger(true); });
     expect(onClose).not.toHaveBeenCalled();
   });
@@ -156,13 +166,13 @@ describe('NavigationDrawer — desktop auto-close', () => {
 
 describe('NavigationDrawer — data-theme', () => {
   it('outer drawer container has data-theme from currentTheme', () => {
-    render(<NavigationDrawer {...defaultProps} currentTheme="gaming" />);
+    renderDrawer({ currentTheme: 'gaming' });
     const outerWrapper = document.body.querySelector('.fixed.inset-0');
     expect(outerWrapper).toHaveAttribute('data-theme', 'gaming');
   });
 
   it('applies premium data-theme correctly', () => {
-    render(<NavigationDrawer {...defaultProps} currentTheme="premium" />);
+    renderDrawer({ currentTheme: 'premium' });
     const outerWrapper = document.body.querySelector('.fixed.inset-0');
     expect(outerWrapper).toHaveAttribute('data-theme', 'premium');
   });

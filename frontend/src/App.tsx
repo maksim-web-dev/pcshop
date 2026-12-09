@@ -75,10 +75,12 @@ function AppShell() {
     .filter(Boolean)
     .join(' ');
 
+  // Pages already provide <main id="main-content"> — AppShell uses a neutral div
+  // so there is exactly one main landmark per page (the page component's own <main>).
   return (
     <>
       {showShell && <Header />}
-      <main id="main-content" className={mainClass}>
+      <div className={mainClass}>
         <Suspense fallback={<LoadingFallback />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -91,7 +93,7 @@ function AppShell() {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
-      </main>
+      </div>
       {showShell && <Footer />}
     </>
   );

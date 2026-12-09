@@ -5,8 +5,10 @@
  * Theme differences handled entirely via CSS tokens — no structural JSX variants.
  * Implements D6: only in-scope navigation links (Home, Catalog).
  *
- * app-shell/ component — no store, router, or API knowledge.
+ * app-shell/ component — uses react-router-dom Link for SPA navigation.
  */
+
+import { Link } from 'react-router-dom';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -27,8 +29,8 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2 list-none m-0 p-0">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
+                <Link
+                  to={link.href}
                   className={[
                     'text-body-sm text-footer',
                     'no-underline hover:opacity-80 transition-opacity',
@@ -36,7 +38,7 @@ export function Footer() {
                   ].join(' ')}
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

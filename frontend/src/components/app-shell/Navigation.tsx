@@ -5,8 +5,10 @@
  * Active route indicated by aria-current="page" and bottom border underline.
  * Exact match for "/" (home); prefix match for all other paths.
  *
- * app-shell/ component — no store, router, or API knowledge.
+ * app-shell/ component — uses react-router-dom Link for SPA navigation.
  */
+
+import { Link } from 'react-router-dom';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -36,8 +38,8 @@ export function Navigation({ items, currentPath }: NavigationProps) {
 
           return (
             <li key={item.href}>
-              <a
-                href={item.href}
+              <Link
+                to={item.href}
                 aria-current={isActive ? 'page' : undefined}
                 className={[
                   'inline-flex items-center pb-0.5 text-body-base font-body',
@@ -49,7 +51,7 @@ export function Navigation({ items, currentPath }: NavigationProps) {
                 ].join(' ')}
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           );
         })}

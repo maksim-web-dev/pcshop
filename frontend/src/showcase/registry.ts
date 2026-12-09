@@ -35,6 +35,8 @@ import navigationScenarios from './fixtures/navigationFixtures';
 import navigationDrawerScenarios from './fixtures/navigationDrawerFixtures';
 import headerScenarios from './fixtures/headerFixtures';
 import footerScenarios from './fixtures/footerFixtures';
+import productPriceScenarios from './fixtures/productPriceFixtures';
+import availabilityIndicatorScenarios from './fixtures/availabilityIndicatorFixtures';
 
 // ── UI Primitives (#1–11) ─────────────────────────────────────────────────────
 
@@ -104,8 +106,8 @@ const PRODUCT_SPEC = 'structure/design/components/product-and-catalog.md';
 const product: ComponentEntry[] = [
   { id: 'product-card', name: 'ProductCard', catalogNumber: 21, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
   { id: 'product-grid', name: 'ProductGrid', catalogNumber: 22, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
-  { id: 'product-price', name: 'ProductPrice', catalogNumber: 23, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
-  { id: 'availability-indicator', name: 'AvailabilityIndicator', catalogNumber: 24, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'product-price', name: 'ProductPrice', catalogNumber: 23, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: productPriceScenarios },
+  { id: 'availability-indicator', name: 'AvailabilityIndicator', catalogNumber: 24, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: availabilityIndicatorScenarios },
   { id: 'filter-panel', name: 'FilterPanel', catalogNumber: 25, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
   { id: 'filter-drawer', name: 'FilterDrawer', catalogNumber: 26, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
   { id: 'filter-section', name: 'FilterSection', catalogNumber: 27, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },

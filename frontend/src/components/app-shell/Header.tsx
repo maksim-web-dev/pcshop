@@ -16,7 +16,7 @@
  */
 
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useThemeStore } from '../../store/themeStore';
 import { useCartStore } from '../../store/cartStore';
 import { Navigation } from './Navigation';
@@ -103,8 +103,8 @@ export function Header() {
           />
 
           {/* Logo */}
-          <a
-            href="/"
+          <Link
+            to="/"
             className={[
               'inline-flex items-center gap-1.5',
               'font-display font-heading text-heading-sm text-text-primary',
@@ -117,7 +117,7 @@ export function Header() {
               <span aria-hidden="true" className="text-action-selected">⚡</span>
             )}
             PCShop
-          </a>
+          </Link>
         </div>
 
         {/* ── Center: desktop navigation ────────────────────────────────────── */}

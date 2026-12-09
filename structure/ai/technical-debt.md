@@ -229,7 +229,7 @@ Controlled foreground subagent verification confirmed both Bash and MCP browser 
 **Recorded:** 2026-11-26 (design decisions), acknowledged in Phase 1 final approval
 **Severity:** Medium (affects all price displays)
 **Target:** Phase 4 — ProductPrice component implementation
-**Status:** ✅ **RESOLVED AT DECISION LEVEL** — 2026-12-08 (Step 37, project owner approval)
+**Status:** ✅ **FULLY RESOLVED** — 2026-12-09 (Step 45)
 
 ### Decision (D8 — approved 2026-12-08)
 
@@ -245,26 +245,15 @@ Controlled foreground subagent verification confirmed both Bash and MCP browser 
 - Currency conversion is out of scope
 - Example: `"1799.00"` → `"$1,799.00"`
 
-### Remaining Work
+### Implementation (Step 45 — 2026-12-09)
 
-The shared `formatPrice` utility and `ProductPrice` component are **not yet implemented**.
-Implement together in the step that covers ProductPrice (Step 38 or later per component-dependencies.md).
+`frontend/src/utils/formatPrice.ts` — shared utility, `formatPrice(price: string | number): string`:
+- Module-level `Intl.NumberFormat` instance (en-US, USD, 2 decimal places) — avoids per-call construction
+- Accepts `string | number` to handle backend `Decimal` string boundary
+- Returns `'—'` for non-finite values (NaN, Infinity)
+- 7/7 unit tests pass
 
-### Implementation Contract
-
-```typescript
-const formatPrice = (value: string): string =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(parseFloat(value));
-```
-
-### Dependencies
-
-Resolved before ProductPrice implementation — no blocking items remain at decision level.
+`frontend/src/components/domain/ProductPrice.tsx` — component that consumes `formatPrice`.
 
 ---
 
@@ -275,7 +264,7 @@ Resolved before ProductPrice implementation — no blocking items remain at deci
 | TD-01 | Exact token reference validation — mandatory pair validation by token name; contrast resolved from tokens (Step 26) | Steps 25–26 | 2026-12-02 |
 | TD-04 (main session) | Playwright MCP browser launch — navigation, snapshot, screenshot, resize, interaction all verified | Step 29 | 2026-12-02 |
 | TD-04b | Subagent MCP + Bash permission isolation — foreground subagent execution confirmed auto-approved; screenshot written to disk | Step 30 pre-task | 2026-12-02 |
-| TD-05 | Currency format D8 — USD/en-US/$/{2 decimals}/comma thousands — Intl.NumberFormat — "1799.00"→"$1,799.00". Decision approved. Implementation pending (ProductPrice step). | Step 37 | 2026-12-08 |
+| TD-05 | Currency format D8 — USD/en-US/$/{2 decimals}/comma thousands — Intl.NumberFormat — "1799.00"→"$1,799.00". Decision approved Step 37; `formatPrice` utility + ProductPrice implemented Step 45. | Steps 37+45 | 2026-12-09 |
 
 ## Open Items
 
@@ -283,7 +272,6 @@ Resolved before ProductPrice implementation — no blocking items remain at deci
 |----|-------------|----------|--------|
 | TD-02 | Component token reference validation in catalog specs (catalog cross-reference unimplemented) | Low | Phase 3+ |
 | TD-03 | 7 IMPL_VERIFY browser-dependent contrast pairs | Low | Phase 3–6 |
-| TD-05 | Currency format D8 — decision approved 2026-12-08; ProductPrice implementation pending | Low | Before ProductPrice |
 | TD-06 | CatalogPage BLOCKER-1: Gaming ProductGrid column count conflict (3 vs 4 col at ≥1280px — catalog.md §9 vs responsive-design.md §4) | Medium | Before Phase 3 CatalogPage work |
 | TD-07 | CatalogPage BLOCKER-2: FilterSection `selected: string[]` (catalog spec) vs `string | null` (page behavioral spec — radio semantics) | Medium | Before Phase 3 FilterSection |
 | TD-08 | CatalogPage OPEN-6: 8 FilterChip token conflicts; Professional may need new semantic token `--color-bg-action-tint` | Medium | Before Phase 3 FilterChip |
