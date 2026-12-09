@@ -1,0 +1,121 @@
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { PurchaseSection } from '../components/domain/PurchaseSection';
+
+const IN_STOCK_PRODUCT = {
+  id: 'prod-apex',
+  name: 'APEX Gaming Laptop',
+  price: 1799,
+  stockStatus: 'in_stock' as const,
+  stockCount: 5,
+};
+
+const OUT_OF_STOCK_PRODUCT = {
+  id: 'prod-nova',
+  name: 'NOVA Ultrabook',
+  price: 1199,
+  stockStatus: 'out_of_stock' as const,
+};
+
+const DISCONTINUED_PRODUCT = {
+  id: 'prod-old',
+  name: 'Legacy PC Tower',
+  price: 999,
+  stockStatus: 'discontinued' as const,
+};
+
+describe('PurchaseSection', () => {
+  it('renders a section with accessible label', () => {
+    render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={() => {}} />);
+    expect(screen.getByRole('region', { name: /Purchase APEX Gaming Laptop/i })).toBeInTheDocument();
+  });
+
+  it('renders ProductPrice with the product price', () => {
+    render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={() => {}} />);
+    expect(screen.getByText('$1,799.00')).toBeInTheDocument();
+  });
+
+  it('renders AvailabilityIndicator for in_stock', () => {
+    render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={() => {}} />);
+    expect(screen.getByText('5 in stock')).toBeInTheDocument();
+  });
+
+  it('renders QuantitySelector for in_stock product', () => {
+    render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={() => {}} />);
+    expect(screen.getByRole('spinbutton', { name: 'Quantity' })).toBeInTheDocument();
+  });
+
+  it('does not render QuantitySelector for out_of_stock', () => {
+    render(<PurchaseSection product={OUT_OF_STOCK_PRODUCT} onAddToCart={() => {}} />);
+    expect(screen.queryByRole('spinbutton', { name: 'Quantity' })).not.toBeInTheDocument();
+  });
+
+  it('does not render QuantitySelector for discontinued', () => {
+    render(<PurchaseSection product={DISCONTINUED_PRODUCT} onAddToCart={() => {}} />);
+    expect(screen.queryByRole('spinbutton', { name: 'Quantity' })).not.toBeInTheDocument();
+  });
+
+  it('CTA button enabled for in_stock', () => {
+    render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={() => {}} />);
+    const btn = screen.getByRole('button', { name: /Add APEX Gaming Laptop to cart/i });
+    expect(btn).not.toHaveAttribute('aria-disabled', 'true');
+    expect(btn).toHaveTextContent('Add to Cart');
+  });
+
+  it('CTA button disabled for out_of_stock', () => {
+    render(<PurchaseSection product={OUT_OF_STOCK_PRODUCT} onAddToCart={() => {}} />);
+    const btn = screen.getByRole('button', { name: /Add NOVA Ultrabook to cart/i });
+    expect(btn).toHaveAttribute('aria-disabled', 'true');
+    expect(btn).toHaveTextContent('Out of Stock');
+  });
+
+  it('CTA button disabled for discontinued', () => {
+    render(<PurchaseSection product={DISCONTINUED_PRODUCT} onAddToCart={() => {}} />);
+    const btn = screen.getByRole('button', { name: /Add Legacy PC Tower to cart/i });
+    expect(btn).toHaveAttribute('aria-disabled', 'true');
+    expect(btn).toHaveTextContent('Discontinued');
+  });
+
+  it('calls onAddToCart with product id and default quantity 1', async () => {
+    const onAddToCart = vi.fn();
+    render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={onAddToCart} />);
+    const btn = screen.getByRole('button', { name: /Add APEX Gaming Laptop to cart/i });
+    await userEvent.click(btn);
+    expect(onAddToCart).toHaveBeenCalledWith('prod-apex', 1);
+  });
+
+  it('does not call onAddToCart for out_of_stock', async () => {
+    const onAddToCart = vi.fn();
+    render(<PurchaseSection product={OUT_OF_STOCK_PRODUCT} onAddToCart={onAddToCart} />);
+    const btn = screen.getByRole('button', { name: /Add NOVA Ultrabook to cart/i });
+    await userEvent.click(btn);
+    expect(onAddToCart).not.toHaveBeenCalled();
+  });
+
+  it('loading state renders aria-busy container', () => {
+    render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={() => {}} loading />);
+    expect(document.querySelector('[aria-busy="true"]')).toBeInTheDocument();
+  });
+
+  it('loading state does not render price or CTA', () => {
+    render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={() => {}} loading />);
+    expect(screen.queryByText('$1,799.00')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Add.*to cart/i })).not.toBeInTheDocument();
+  });
+
+  it('renders stock count in availability indicator', () => {
+    render(
+      <PurchaseSection
+        product={{ ...IN_STOCK_PRODUCT, stockCount: 3 }}
+        onAddToCart={() => {}}
+      />,
+    );
+    expect(screen.getByText('3 in stock')).toBeInTheDocument();
+  });
+
+  it('renders "Out of stock" in availability indicator', () => {
+    render(<PurchaseSection product={OUT_OF_STOCK_PRODUCT} onAddToCart={() => {}} />);
+    expect(screen.getByText('Out of stock')).toBeInTheDocument();
+  });
+});

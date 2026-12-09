@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Routing', () => {
   test('home page loads at /', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'PCShop' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /build your perfect pc/i })).toBeVisible();
     await expect(page).toHaveURL('/');
   });
 
@@ -20,7 +20,7 @@ test.describe('Routing', () => {
 
   test('unknown route shows 404 page', async ({ page }) => {
     await page.goto('/this-does-not-exist');
-    await expect(page.getByRole('heading', { name: /404/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /page not found/i })).toBeVisible();
   });
 
   test('catalog preserves search params in URL', async ({ page }) => {
@@ -34,7 +34,7 @@ test.describe('Routing', () => {
     await page.goto('/catalog');
     await page.goBack();
     await expect(page).toHaveURL('/');
-    await expect(page.getByRole('heading', { name: 'PCShop' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /build your perfect pc/i })).toBeVisible();
     await page.goForward();
     await expect(page.getByRole('heading', { name: 'Catalog' })).toBeVisible();
   });

@@ -39,11 +39,25 @@ import productPriceScenarios from './fixtures/productPriceFixtures';
 import availabilityIndicatorScenarios from './fixtures/availabilityIndicatorFixtures';
 import productCardScenarios from './fixtures/productCardFixtures';
 import productGridScenarios from './fixtures/productGridFixtures';
+import filterPanelScenarios from './fixtures/filterPanelFixtures';
+import filterDrawerScenarios from './fixtures/filterDrawerFixtures';
 import filterChipScenarios from './fixtures/filterChipFixtures';
 import filterSectionScenarios from './fixtures/filterSectionFixtures';
 import sortSelectScenarios from './fixtures/sortSelectFixtures';
 import resultsCountScenarios from './fixtures/resultsCountFixtures';
 import paginationScenarios from './fixtures/paginationFixtures';
+import productGalleryScenarios from './fixtures/productGalleryFixtures';
+import quantitySelectorScenarios from './fixtures/quantitySelectorFixtures';
+import specificationTableScenarios from './fixtures/specificationTableFixtures';
+import productDescriptionScenarios from './fixtures/productDescriptionFixtures';
+import relatedProductsScenarios from './fixtures/relatedProductsFixtures';
+import emptyStateScenarios from './fixtures/emptyStateFixtures';
+import errorStateScenarios from './fixtures/errorStateFixtures';
+import notFoundContentScenarios from './fixtures/notFoundContentFixtures';
+import heroBannerScenarios from './fixtures/heroBannerFixtures';
+import categoryGridScenarios from './fixtures/categoryGridFixtures';
+import featuredProductsScenarios from './fixtures/featuredProductsFixtures';
+import purchaseSectionScenarios from './fixtures/purchaseSectionFixtures';
 
 // ── UI Primitives (#1–11) ─────────────────────────────────────────────────────
 
@@ -115,18 +129,18 @@ const product: ComponentEntry[] = [
   { id: 'product-grid', name: 'ProductGrid', catalogNumber: 22, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: productGridScenarios },
   { id: 'product-price', name: 'ProductPrice', catalogNumber: 23, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: productPriceScenarios },
   { id: 'availability-indicator', name: 'AvailabilityIndicator', catalogNumber: 24, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: availabilityIndicatorScenarios },
-  { id: 'filter-panel', name: 'FilterPanel', catalogNumber: 25, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
-  { id: 'filter-drawer', name: 'FilterDrawer', catalogNumber: 26, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'filter-panel', name: 'FilterPanel', catalogNumber: 25, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: filterPanelScenarios },
+  { id: 'filter-drawer', name: 'FilterDrawer', catalogNumber: 26, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: filterDrawerScenarios },
   { id: 'filter-section', name: 'FilterSection', catalogNumber: 27, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: filterSectionScenarios },
   { id: 'filter-chip', name: 'FilterChip', catalogNumber: 28, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: filterChipScenarios },
   { id: 'sort-select', name: 'SortSelect', catalogNumber: 29, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: sortSelectScenarios },
   { id: 'results-count', name: 'ResultsCount', catalogNumber: 30, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: resultsCountScenarios },
   { id: 'pagination', name: 'Pagination', catalogNumber: 31, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: paginationScenarios },
-  { id: 'product-gallery', name: 'ProductGallery', catalogNumber: 32, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
-  { id: 'quantity-selector', name: 'QuantitySelector', catalogNumber: 33, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
-  { id: 'specification-table', name: 'SpecificationTable', catalogNumber: 34, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
-  { id: 'product-description', name: 'ProductDescription', catalogNumber: 35, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
-  { id: 'related-products', name: 'RelatedProducts', catalogNumber: 36, group: 'product', specRef: PRODUCT_SPEC, status: 'planned' },
+  { id: 'product-gallery', name: 'ProductGallery', catalogNumber: 32, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: productGalleryScenarios },
+  { id: 'quantity-selector', name: 'QuantitySelector', catalogNumber: 33, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: quantitySelectorScenarios },
+  { id: 'specification-table', name: 'SpecificationTable', catalogNumber: 34, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: specificationTableScenarios },
+  { id: 'product-description', name: 'ProductDescription', catalogNumber: 35, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: productDescriptionScenarios },
+  { id: 'related-products', name: 'RelatedProducts', catalogNumber: 36, group: 'product', specRef: PRODUCT_SPEC, status: 'implemented', scenarios: relatedProductsScenarios },
 ];
 
 // ── Page Sections (#37–43) ────────────────────────────────────────────────────
@@ -134,13 +148,13 @@ const product: ComponentEntry[] = [
 const SECTIONS_SPEC = 'structure/design/components/page-sections.md';
 
 const sections: ComponentEntry[] = [
-  { id: 'hero-banner', name: 'HeroBanner', catalogNumber: 37, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
-  { id: 'category-grid', name: 'CategoryGrid', catalogNumber: 38, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
-  { id: 'featured-products', name: 'FeaturedProducts', catalogNumber: 39, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
-  { id: 'purchase-section', name: 'PurchaseSection', catalogNumber: 40, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
-  { id: 'empty-state', name: 'EmptyState', catalogNumber: 41, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
-  { id: 'error-state', name: 'ErrorState', catalogNumber: 42, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
-  { id: 'not-found-content', name: 'NotFoundContent', catalogNumber: 43, group: 'sections', specRef: SECTIONS_SPEC, status: 'planned' },
+  { id: 'hero-banner', name: 'HeroBanner', catalogNumber: 37, group: 'sections', specRef: SECTIONS_SPEC, status: 'implemented', scenarios: heroBannerScenarios },
+  { id: 'category-grid', name: 'CategoryGrid', catalogNumber: 38, group: 'sections', specRef: SECTIONS_SPEC, status: 'implemented', scenarios: categoryGridScenarios },
+  { id: 'featured-products', name: 'FeaturedProducts', catalogNumber: 39, group: 'sections', specRef: SECTIONS_SPEC, status: 'implemented', scenarios: featuredProductsScenarios },
+  { id: 'purchase-section', name: 'PurchaseSection', catalogNumber: 40, group: 'sections', specRef: SECTIONS_SPEC, status: 'implemented', scenarios: purchaseSectionScenarios },
+  { id: 'empty-state', name: 'EmptyState', catalogNumber: 41, group: 'sections', specRef: SECTIONS_SPEC, status: 'implemented', scenarios: emptyStateScenarios },
+  { id: 'error-state', name: 'ErrorState', catalogNumber: 42, group: 'sections', specRef: SECTIONS_SPEC, status: 'implemented', scenarios: errorStateScenarios },
+  { id: 'not-found-content', name: 'NotFoundContent', catalogNumber: 43, group: 'sections', specRef: SECTIONS_SPEC, status: 'implemented', scenarios: notFoundContentScenarios },
 ];
 
 // ── Combined registry ─────────────────────────────────────────────────────────

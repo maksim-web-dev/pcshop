@@ -36,17 +36,19 @@ describe('App', () => {
     expect(screen.getByRole('option', { name: 'Gaming' })).toBeInTheDocument();
   });
 
-  it('renders home page heading at /', async () => {
+  it('renders home page hero heading at /', async () => {
     renderAt('/');
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: 'PCShop' })).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: /build your perfect pc/i }),
+      ).toBeInTheDocument();
     });
   });
 
   it('renders 404 page for unknown route', async () => {
     renderAt('/does-not-exist');
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /404/i })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /page not found/i })).toBeInTheDocument();
     });
   });
 });

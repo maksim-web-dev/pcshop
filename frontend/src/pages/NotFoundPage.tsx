@@ -1,28 +1,12 @@
-import { Link } from 'react-router-dom';
+import { NotFoundContent } from '../components/domain/NotFoundContent';
 
 export function NotFoundPage() {
   return (
     <main
       id="main-content"
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: '100vh',
-        background: 'var(--color-bg-page)',
-        color: 'var(--color-text-primary)',
-        fontFamily: 'var(--font-body)',
-        gap: '1rem',
-      }}
+      className="flex-1 bg-bg-page flex flex-col items-center justify-center"
     >
-      <h1>404 — Page Not Found</h1>
-      <Link
-        to="/"
-        style={{ color: 'var(--color-action-primary-bg)', textDecoration: 'underline' }}
-      >
-        Go to Home
-      </Link>
+      <NotFoundContent />
     </main>
   );
 }

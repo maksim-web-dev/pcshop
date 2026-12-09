@@ -2,7 +2,7 @@
  * ProductPrice — formatted price display.
  *
  * D8: USD, en-US locale, 2 decimal places via formatPrice() utility.
- * Backend sends price as Decimal string; callers convert to number at the boundary.
+ * Accepts string (backend Decimal) or number — no coercion at the call site.
  * Out of scope: sale prices, strikethrough, discounts, currency conversion.
  *
  * domain/ component — no store, router, or API knowledge.
@@ -13,7 +13,7 @@ import { formatPrice } from '../../utils/formatPrice';
 // ── Types ─────────────────────────────────────────────────────────────────────
 
 interface ProductPriceProps {
-  price: number;
+  price: string | number;
   size?: 'sm' | 'md' | 'lg';
   unavailable?: boolean;
 }

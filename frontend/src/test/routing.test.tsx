@@ -17,10 +17,12 @@ function renderAt(path: string) {
 }
 
 describe('Routing', () => {
-  it('route / renders heading PCShop', async () => {
+  it('route / renders HomePage hero heading', async () => {
     renderAt('/');
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: 'PCShop' })).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: /build your perfect pc/i }),
+      ).toBeInTheDocument();
     });
   });
 
@@ -42,7 +44,7 @@ describe('Routing', () => {
   it('unknown route shows 404 heading', async () => {
     renderAt('/unknown-path');
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /404/i })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /page not found/i })).toBeInTheDocument();
     });
   });
 

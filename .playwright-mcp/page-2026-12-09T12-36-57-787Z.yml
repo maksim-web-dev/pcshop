@@ -1,0 +1,256 @@
+- generic [ref=f2e5]:
+  - banner [ref=f2e6]:
+    - generic [ref=f2e7]: DEV TOOL
+    - link "PCShop Component Showcase" [ref=f2e8] [cursor=pointer]:
+      - /url: /showcase
+    - navigation "Dev tools" [ref=f2e9]:
+      - link "/dev/tokens" [ref=f2e10] [cursor=pointer]:
+        - /url: /dev/tokens
+      - link "/dev/api" [ref=f2e11] [cursor=pointer]:
+        - /url: /dev/api
+  - generic [ref=f2e12]:
+    - navigation "Component showcase navigation" [ref=f2e13]:
+      - searchbox "Search components" [ref=f2e15]
+      - generic [ref=f2e16]:
+        - generic [ref=f2e17]: UI Primitives
+        - link "Button impl" [ref=f2e18] [cursor=pointer]:
+          - /url: /showcase/primitives/button
+          - generic [ref=f2e19]: Button
+          - generic [ref=f2e20]: impl
+        - link "IconButton impl" [ref=f2e21] [cursor=pointer]:
+          - /url: /showcase/primitives/icon-button
+          - generic [ref=f2e22]: IconButton
+          - generic [ref=f2e23]: impl
+        - link "Input impl" [ref=f2e24] [cursor=pointer]:
+          - /url: /showcase/primitives/input
+          - generic [ref=f2e25]: Input
+          - generic [ref=f2e26]: impl
+        - link "Radio impl" [ref=f2e27] [cursor=pointer]:
+          - /url: /showcase/primitives/radio
+          - generic [ref=f2e28]: Radio
+          - generic [ref=f2e29]: impl
+        - link "Select impl" [ref=f2e30] [cursor=pointer]:
+          - /url: /showcase/primitives/select
+          - generic [ref=f2e31]: Select
+          - generic [ref=f2e32]: impl
+        - link "Badge impl" [ref=f2e33] [cursor=pointer]:
+          - /url: /showcase/primitives/badge
+          - generic [ref=f2e34]: Badge
+          - generic [ref=f2e35]: impl
+        - link "Card impl" [ref=f2e36] [cursor=pointer]:
+          - /url: /showcase/primitives/card
+          - generic [ref=f2e37]: Card
+          - generic [ref=f2e38]: impl
+        - link "Skeleton impl" [ref=f2e39] [cursor=pointer]:
+          - /url: /showcase/primitives/skeleton
+          - generic [ref=f2e40]: Skeleton
+          - generic [ref=f2e41]: impl
+        - link "Spinner impl" [ref=f2e42] [cursor=pointer]:
+          - /url: /showcase/primitives/spinner
+          - generic [ref=f2e43]: Spinner
+          - generic [ref=f2e44]: impl
+        - link "Dialog impl" [ref=f2e45] [cursor=pointer]:
+          - /url: /showcase/primitives/dialog
+          - generic [ref=f2e46]: Dialog
+          - generic [ref=f2e47]: impl
+        - link "Drawer impl" [ref=f2e48] [cursor=pointer]:
+          - /url: /showcase/primitives/drawer
+          - generic [ref=f2e49]: Drawer
+          - generic [ref=f2e50]: impl
+      - generic [ref=f2e51]:
+        - generic [ref=f2e52]: Application Shell
+        - link "Header impl" [ref=f2e53] [cursor=pointer]:
+          - /url: /showcase/shell/header
+          - generic [ref=f2e54]: Header
+          - generic [ref=f2e55]: impl
+        - link "Navigation impl" [ref=f2e56] [cursor=pointer]:
+          - /url: /showcase/shell/navigation
+          - generic [ref=f2e57]: Navigation
+          - generic [ref=f2e58]: impl
+        - link "NavigationDrawer impl" [ref=f2e59] [cursor=pointer]:
+          - /url: /showcase/shell/navigation-drawer
+          - generic [ref=f2e60]: NavigationDrawer
+          - generic [ref=f2e61]: impl
+        - link "Footer impl" [ref=f2e62] [cursor=pointer]:
+          - /url: /showcase/shell/footer
+          - generic [ref=f2e63]: Footer
+          - generic [ref=f2e64]: impl
+        - link "SearchInput impl" [ref=f2e65] [cursor=pointer]:
+          - /url: /showcase/shell/search-input
+          - generic [ref=f2e66]: SearchInput
+          - generic [ref=f2e67]: impl
+        - link "SearchOverlay impl" [ref=f2e68] [cursor=pointer]:
+          - /url: /showcase/shell/search-overlay
+          - generic [ref=f2e69]: SearchOverlay
+          - generic [ref=f2e70]: impl
+        - link "ThemeSwitcher impl" [ref=f2e71] [cursor=pointer]:
+          - /url: /showcase/shell/theme-switcher
+          - generic [ref=f2e72]: ThemeSwitcher
+          - generic [ref=f2e73]: impl
+        - link "CartBadge impl" [ref=f2e74] [cursor=pointer]:
+          - /url: /showcase/shell/cart-badge
+          - generic [ref=f2e75]: CartBadge
+          - generic [ref=f2e76]: impl
+        - link "Breadcrumbs impl" [ref=f2e77] [cursor=pointer]:
+          - /url: /showcase/shell/breadcrumbs
+          - generic [ref=f2e78]: Breadcrumbs
+          - generic [ref=f2e79]: impl
+      - generic [ref=f2e80]:
+        - generic [ref=f2e81]: Product & Catalog
+        - link "ProductCard impl" [ref=f2e82] [cursor=pointer]:
+          - /url: /showcase/product/product-card
+          - generic [ref=f2e83]: ProductCard
+          - generic [ref=f2e84]: impl
+        - link "ProductGrid impl" [ref=f2e85] [cursor=pointer]:
+          - /url: /showcase/product/product-grid
+          - generic [ref=f2e86]: ProductGrid
+          - generic [ref=f2e87]: impl
+        - link "ProductPrice impl" [ref=f2e88] [cursor=pointer]:
+          - /url: /showcase/product/product-price
+          - generic [ref=f2e89]: ProductPrice
+          - generic [ref=f2e90]: impl
+        - link "AvailabilityIndicator impl" [ref=f2e91] [cursor=pointer]:
+          - /url: /showcase/product/availability-indicator
+          - generic [ref=f2e92]: AvailabilityIndicator
+          - generic [ref=f2e93]: impl
+        - link "FilterPanel impl" [ref=f2e94] [cursor=pointer]:
+          - /url: /showcase/product/filter-panel
+          - generic [ref=f2e95]: FilterPanel
+          - generic [ref=f2e96]: impl
+        - link "FilterDrawer impl" [ref=f2e97] [cursor=pointer]:
+          - /url: /showcase/product/filter-drawer
+          - generic [ref=f2e98]: FilterDrawer
+          - generic [ref=f2e99]: impl
+        - link "FilterSection impl" [ref=f2e100] [cursor=pointer]:
+          - /url: /showcase/product/filter-section
+          - generic [ref=f2e101]: FilterSection
+          - generic [ref=f2e102]: impl
+        - link "FilterChip impl" [ref=f2e103] [cursor=pointer]:
+          - /url: /showcase/product/filter-chip
+          - generic [ref=f2e104]: FilterChip
+          - generic [ref=f2e105]: impl
+        - link "SortSelect impl" [ref=f2e106] [cursor=pointer]:
+          - /url: /showcase/product/sort-select
+          - generic [ref=f2e107]: SortSelect
+          - generic [ref=f2e108]: impl
+        - link "ResultsCount impl" [ref=f2e109] [cursor=pointer]:
+          - /url: /showcase/product/results-count
+          - generic [ref=f2e110]: ResultsCount
+          - generic [ref=f2e111]: impl
+        - link "Pagination impl" [ref=f2e112] [cursor=pointer]:
+          - /url: /showcase/product/pagination
+          - generic [ref=f2e113]: Pagination
+          - generic [ref=f2e114]: impl
+        - link "ProductGallery impl" [ref=f2e115] [cursor=pointer]:
+          - /url: /showcase/product/product-gallery
+          - generic [ref=f2e116]: ProductGallery
+          - generic [ref=f2e117]: impl
+        - link "QuantitySelector impl" [ref=f2e118] [cursor=pointer]:
+          - /url: /showcase/product/quantity-selector
+          - generic [ref=f2e119]: QuantitySelector
+          - generic [ref=f2e120]: impl
+        - link "SpecificationTable impl" [ref=f2e121] [cursor=pointer]:
+          - /url: /showcase/product/specification-table
+          - generic [ref=f2e122]: SpecificationTable
+          - generic [ref=f2e123]: impl
+        - link "ProductDescription impl" [ref=f2e124] [cursor=pointer]:
+          - /url: /showcase/product/product-description
+          - generic [ref=f2e125]: ProductDescription
+          - generic [ref=f2e126]: impl
+        - link "RelatedProducts impl" [ref=f2e127] [cursor=pointer]:
+          - /url: /showcase/product/related-products
+          - generic [ref=f2e128]: RelatedProducts
+          - generic [ref=f2e129]: impl
+      - generic [ref=f2e130]:
+        - generic [ref=f2e131]: Page Sections
+        - link "HeroBanner" [ref=f2e132] [cursor=pointer]:
+          - /url: /showcase/sections/hero-banner
+        - link "CategoryGrid" [ref=f2e134] [cursor=pointer]:
+          - /url: /showcase/sections/category-grid
+        - link "FeaturedProducts" [ref=f2e136] [cursor=pointer]:
+          - /url: /showcase/sections/featured-products
+        - link "PurchaseSection" [ref=f2e138] [cursor=pointer]:
+          - /url: /showcase/sections/purchase-section
+        - link "EmptyState" [ref=f2e140] [cursor=pointer]:
+          - /url: /showcase/sections/empty-state
+        - link "ErrorState" [ref=f2e142] [cursor=pointer]:
+          - /url: /showcase/sections/error-state
+        - link "NotFoundContent" [ref=f2e144] [cursor=pointer]:
+          - /url: /showcase/sections/not-found-content
+    - main "Component preview" [ref=f2e146]:
+      - generic [ref=f2e147]:
+        - generic [ref=f2e148]:
+          - generic [ref=f2e149]:
+            - generic [ref=f2e150]: "Product & Catalog · #36"
+            - heading "RelatedProducts" [level=1] [ref=f2e151]
+            - generic [ref=f2e152]:
+              - generic [ref=f2e153]: Implemented
+              - generic [ref=f2e154]:
+                - text: "Spec:"
+                - code [ref=f2e155]: structure/design/components/product-and-catalog.md
+          - generic "RelatedProducts scenarios" [ref=f2e156]:
+            - button "Three products" [pressed] [ref=f2e157] [cursor=pointer]
+            - button "One product" [ref=f2e158] [cursor=pointer]
+            - button "Loading" [ref=f2e159] [cursor=pointer]
+            - button "Empty (hidden)" [ref=f2e160] [cursor=pointer]
+          - paragraph [ref=f2e161]: Related products section with 3 cards (the maximum).
+          - generic "Three products" [ref=f2e162]:
+            - region "Related Products" [ref=f2e165]:
+              - heading "Related Products" [level=2] [ref=f2e166]
+              - list [ref=f2e167]:
+                - listitem [ref=f2e168]:
+                  - article "Corsair Vengeance DDR5 32GB" [ref=f2e169]:
+                    - generic [ref=f2e176]:
+                      - paragraph [ref=f2e177]: RAM
+                      - heading [level=2] [ref=f2e178]:
+                        - link "Corsair Vengeance DDR5 32GB" [ref=f2e179] [cursor=pointer]:
+                          - /url: /product/prod-1
+                      - generic [ref=f2e180]: 10 in stock
+                      - generic [ref=f2e183]: $159.99
+                    - button "Add Corsair Vengeance DDR5 32GB to cart" [ref=f2e185] [cursor=pointer]:
+                      - generic [ref=f2e186]: Add to cart
+                - listitem [ref=f2e187]:
+                  - article "Kingston Fury Beast DDR5 16GB" [ref=f2e188]:
+                    - generic [ref=f2e195]:
+                      - paragraph [ref=f2e196]: RAM
+                      - heading [level=2] [ref=f2e197]:
+                        - link "Kingston Fury Beast DDR5 16GB" [ref=f2e198] [cursor=pointer]:
+                          - /url: /product/prod-2
+                      - generic [ref=f2e199]: 5 in stock
+                      - generic [ref=f2e202]: $89.99
+                    - button "Add Kingston Fury Beast DDR5 16GB to cart" [ref=f2e204] [cursor=pointer]:
+                      - generic [ref=f2e205]: Add to cart
+                - listitem [ref=f2e206]:
+                  - article "G.Skill Trident Z5 DDR5 64GB" [ref=f2e207]:
+                    - generic [ref=f2e214]:
+                      - paragraph [ref=f2e215]: RAM
+                      - heading [level=2] [ref=f2e216]:
+                        - link "G.Skill Trident Z5 DDR5 64GB" [ref=f2e217] [cursor=pointer]:
+                          - /url: /product/prod-3
+                      - generic [ref=f2e218]: Out of stock
+                      - generic [ref=f2e220]: $299.99
+                    - button "Add G.Skill Trident Z5 DDR5 64GB to cart" [disabled] [ref=f2e222]:
+                      - generic [ref=f2e223]: Add to cart
+        - generic [ref=f2e224]:
+          - generic [ref=f2e225]:
+            - paragraph [ref=f2e226]: Theme
+            - generic [ref=f2e227]:
+              - paragraph [ref=f2e228]:
+                - text: "Global:"
+                - strong [ref=f2e229]: gaming
+              - listbox "Select theme" [ref=f2e230]:
+                - option "Professional" [ref=f2e231] [cursor=pointer]
+                - option "Premium" [ref=f2e232] [cursor=pointer]
+                - option "Gaming" [active] [selected] [ref=f2e233] [cursor=pointer]
+            - button "Three-theme comparison" [ref=f2e235] [cursor=pointer]
+          - generic [ref=f2e236]:
+            - paragraph [ref=f2e237]: Container width
+            - paragraph [ref=f2e238]: "Note: sets container width, not browser viewport. Media queries are not affected."
+            - generic [ref=f2e239]:
+              - button "375px" [ref=f2e240] [cursor=pointer]
+              - button "390px" [ref=f2e241] [cursor=pointer]
+              - button "428px" [ref=f2e242] [cursor=pointer]
+              - button "768px" [ref=f2e243] [cursor=pointer]
+              - button "1280px" [ref=f2e244] [cursor=pointer]
+              - button "1440px" [ref=f2e245] [cursor=pointer]
+              - button "Full" [pressed] [ref=f2e246] [cursor=pointer]

@@ -10,8 +10,10 @@ import { create } from 'zustand';
 
 interface CartState {
   count: number;
+  addItem: (productId: string) => void;
 }
 
-export const useCartStore = create<CartState>(() => ({
+export const useCartStore = create<CartState>((set) => ({
   count: 0,
+  addItem: (_productId: string) => set((s) => ({ count: s.count + 1 })),
 }));

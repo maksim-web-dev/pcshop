@@ -93,22 +93,123 @@ test.describe('Component Showcase — ThemeSwitcher', () => {
   });
 });
 
-// ── Planned components ────────────────────────────────────────────────────────
+// ── HeroBanner (#37) ─────────────────────────────────────────────────────────
 
-test.describe('Component Showcase — planned components', () => {
-  test('3. planned components are clearly identified', async ({ page }) => {
-    // FilterPanel (product group) is planned — use it to verify the planned state UI
-    await page.goto('/showcase/product/filter-panel');
-    await expect(page.getByRole('heading', { name: 'FilterPanel' })).toBeVisible();
-    // Status badge reads "Planned"
-    await expect(page.getByText('Planned', { exact: true })).toBeVisible();
-    // Dashed border area indicates it's not implemented
-    await expect(page.getByLabel(/FilterPanel is a planned component/i)).toBeVisible();
+test.describe('Component Showcase — HeroBanner', () => {
+  test('3. HeroBanner is listed as implemented', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /HeroBanner.*impl/i })).toBeVisible();
   });
 
-  test('FilterPanel is shown as planned', async ({ page }) => {
-    await page.goto('/showcase/product/filter-panel');
-    await expect(page.getByText('Planned', { exact: true })).toBeVisible();
+  test('HeroBanner showcase page loads', async ({ page }) => {
+    await page.goto('/showcase/sections/hero-banner');
+    await expect(page.getByRole('heading', { name: 'HeroBanner' })).toBeVisible();
+  });
+
+  test('default scenario renders h1 hero heading', async ({ page }) => {
+    await page.goto('/showcase/sections/hero-banner');
+    const preview = page.getByLabel('Default');
+    await expect(preview.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+
+  test('with-secondary-cta scenario renders two links', async ({ page }) => {
+    await page.goto('/showcase/sections/hero-banner');
+    await page.getByRole('button', { name: 'With secondary CTA', exact: true }).click();
+    const preview = page.getByLabel('With secondary CTA');
+    await expect(preview.getByRole('link', { name: 'Shop Now' })).toBeVisible();
+    await expect(preview.getByRole('link', { name: 'Browse All Products' })).toBeVisible();
+  });
+});
+
+// ── CategoryGrid (#38) ───────────────────────────────────────────────────────
+
+test.describe('Component Showcase — CategoryGrid', () => {
+  test('CategoryGrid is listed as implemented', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /CategoryGrid.*impl/i })).toBeVisible();
+  });
+
+  test('CategoryGrid showcase page loads', async ({ page }) => {
+    await page.goto('/showcase/sections/category-grid');
+    await expect(page.getByRole('heading', { name: 'CategoryGrid' })).toBeVisible();
+  });
+
+  test('default scenario renders category tiles', async ({ page }) => {
+    await page.goto('/showcase/sections/category-grid');
+    const preview = page.getByLabel('Default');
+    await expect(preview.getByText('Laptops')).toBeVisible();
+    await expect(preview.getByText('Browse →').first()).toBeVisible();
+  });
+
+  test('loading scenario renders aria-busy container', async ({ page }) => {
+    await page.goto('/showcase/sections/category-grid');
+    await page.getByRole('button', { name: 'Loading', exact: true }).click();
+    const preview = page.getByLabel('Loading');
+    await expect(preview.locator('[aria-busy="true"]')).toBeVisible();
+  });
+});
+
+// ── FeaturedProducts (#39) ───────────────────────────────────────────────────
+
+test.describe('Component Showcase — FeaturedProducts', () => {
+  test('FeaturedProducts is listed as implemented', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /FeaturedProducts.*impl/i })).toBeVisible();
+  });
+
+  test('FeaturedProducts showcase page loads', async ({ page }) => {
+    await page.goto('/showcase/sections/featured-products');
+    await expect(page.getByRole('heading', { name: 'FeaturedProducts' })).toBeVisible();
+  });
+
+  test('default scenario renders Featured Products heading', async ({ page }) => {
+    await page.goto('/showcase/sections/featured-products');
+    const preview = page.getByLabel('Default — 6 products');
+    await expect(preview.getByRole('heading', { name: 'Featured Products' })).toBeVisible();
+  });
+
+  test('loading scenario renders aria-busy product list', async ({ page }) => {
+    await page.goto('/showcase/sections/featured-products');
+    await page.getByRole('button', { name: 'Loading', exact: true }).click();
+    const preview = page.getByLabel('Loading');
+    await expect(preview.getByRole('list')).toHaveAttribute('aria-busy', 'true');
+  });
+});
+
+// ── PurchaseSection (#40) ────────────────────────────────────────────────────
+
+test.describe('Component Showcase — PurchaseSection', () => {
+  test('PurchaseSection is listed as implemented', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /PurchaseSection.*impl/i })).toBeVisible();
+  });
+
+  test('PurchaseSection showcase page loads', async ({ page }) => {
+    await page.goto('/showcase/sections/purchase-section');
+    await expect(page.getByRole('heading', { name: 'PurchaseSection' })).toBeVisible();
+  });
+
+  test('in-stock scenario renders Add to Cart button', async ({ page }) => {
+    await page.goto('/showcase/sections/purchase-section');
+    const preview = page.getByLabel('In stock');
+    await expect(preview.getByRole('button', { name: /Add.*to cart/i })).toBeVisible();
+    const btn = preview.getByRole('button', { name: /Add.*to cart/i });
+    await expect(btn).not.toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('out-of-stock scenario CTA is disabled', async ({ page }) => {
+    await page.goto('/showcase/sections/purchase-section');
+    await page.getByRole('button', { name: 'Out of stock', exact: true }).click();
+    const preview = page.getByLabel('Out of stock');
+    const btn = preview.getByRole('button', { name: /Add.*to cart/i });
+    await expect(btn).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('loading scenario renders aria-busy container', async ({ page }) => {
+    await page.goto('/showcase/sections/purchase-section');
+    await page.getByRole('button', { name: 'Loading', exact: true }).click();
+    const preview = page.getByLabel('Loading');
+    await expect(preview.locator('[aria-busy="true"]')).toBeVisible();
   });
 });
 
@@ -504,14 +605,17 @@ test.describe('Component Showcase — FilterSection', () => {
   test('collapsible-expanded scenario toggle button has aria-expanded=true', async ({ page }) => {
     await page.goto('/showcase/product/filter-section');
     await page.getByRole('button', { name: 'Collapsible — expanded', exact: true }).click();
-    const toggleBtn = page.locator('[aria-controls="filter-section-capacity-panel"]');
+    const preview = page.getByLabel('Collapsible — expanded');
+    // Find the section toggle button by its aria-expanded attribute and content
+    const toggleBtn = preview.getByRole('button', { name: /capacity/i });
     await expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
   });
 
   test('collapsible toggle button collapses section on click', async ({ page }) => {
     await page.goto('/showcase/product/filter-section');
     await page.getByRole('button', { name: 'Collapsible — expanded', exact: true }).click();
-    const toggleBtn = page.locator('[aria-controls="filter-section-capacity-panel"]');
+    const preview = page.getByLabel('Collapsible — expanded');
+    const toggleBtn = preview.getByRole('button', { name: /capacity/i });
     await expect(toggleBtn).toHaveAttribute('aria-expanded', 'true');
     await toggleBtn.click();
     await expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
@@ -599,6 +703,264 @@ test.describe('Component Showcase — Pagination', () => {
     await expect(
       preview.getByRole('button', { name: 'Page 5' }),
     ).toHaveAttribute('aria-current', 'page');
+  });
+});
+
+// ── FilterPanel component ─────────────────────────────────────────────────────
+
+test.describe('Component Showcase — FilterPanel', () => {
+  test('FilterPanel is listed as implemented', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /FilterPanel.*impl/i })).toBeVisible();
+  });
+
+  test('FilterPanel showcase page loads', async ({ page }) => {
+    await page.goto('/showcase/product/filter-panel');
+    await expect(page.getByRole('heading', { name: 'FilterPanel' })).toBeVisible();
+  });
+
+  test('default scenario renders filter sections', async ({ page }) => {
+    await page.goto('/showcase/product/filter-panel');
+    const preview = page.getByLabel('Default (no selections)');
+    await expect(preview.getByRole('complementary', { name: 'Product filters' })).toBeVisible();
+  });
+
+  test('with-active scenario shows active chips', async ({ page }) => {
+    await page.goto('/showcase/product/filter-panel');
+    await page.getByRole('button', { name: 'With active filters', exact: true }).click();
+    const preview = page.getByLabel('With active filters');
+    await expect(preview.getByText('Active filters')).toBeVisible();
+  });
+
+  test('clicking radio in default scenario shows chip', async ({ page }) => {
+    await page.goto('/showcase/product/filter-panel');
+    const preview = page.getByLabel('Default (no selections)');
+    await preview.getByRole('radio', { name: 'DDR5 (8)' }).click();
+    await expect(preview.getByText('Active filters')).toBeVisible();
+  });
+});
+
+// ── FilterDrawer component ────────────────────────────────────────────────────
+
+test.describe('Component Showcase — FilterDrawer', () => {
+  test('FilterDrawer is listed as implemented', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /FilterDrawer.*impl/i })).toBeVisible();
+  });
+
+  test('FilterDrawer showcase page loads', async ({ page }) => {
+    await page.goto('/showcase/product/filter-drawer');
+    await expect(page.getByRole('heading', { name: 'FilterDrawer' })).toBeVisible();
+  });
+
+  test('trigger button opens the drawer', async ({ page }) => {
+    await page.goto('/showcase/product/filter-drawer');
+    const preview = page.getByLabel('Default');
+    await preview.getByRole('button', { name: /filters/i }).click();
+    await expect(page.getByRole('dialog', { name: 'Filters' })).toBeVisible();
+  });
+
+  test('Apply button calls onFilterChange and closes drawer', async ({ page }) => {
+    await page.goto('/showcase/product/filter-drawer');
+    const preview = page.getByLabel('Default');
+    await preview.getByRole('button', { name: /filters/i }).click();
+    // Select a radio in the drawer (use exact name to avoid matching LPDDR5)
+    await page.getByRole('radio', { name: 'DDR5 (8)' }).click();
+    // Apply
+    await page.getByRole('button', { name: /apply/i }).click();
+    // Drawer should close
+    await expect(page.getByRole('dialog', { name: 'Filters' })).not.toBeVisible();
+  });
+
+  test('Cancel closes drawer without applying', async ({ page }) => {
+    await page.goto('/showcase/product/filter-drawer');
+    const preview = page.getByLabel('Default');
+    await preview.getByRole('button', { name: /^filters$/i }).click();
+    // Select a radio (use exact name to avoid matching LPDDR5)
+    await page.getByRole('radio', { name: 'DDR5 (8)' }).click();
+    // Cancel
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+    // Drawer should close
+    await expect(page.getByRole('dialog', { name: 'Filters' })).not.toBeVisible();
+    // Applied count on trigger button remains 0 (no filters applied)
+    await expect(preview.getByRole('button', { name: /^filters$/i })).toBeVisible();
+  });
+});
+
+// ── ProductGallery ────────────────────────────────────────────────────────────
+
+test.describe('Component Showcase — ProductGallery', () => {
+  test('ProductGallery is listed as implemented', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /ProductGallery.*impl/i })).toBeVisible();
+  });
+
+  test('ProductGallery showcase page loads', async ({ page }) => {
+    await page.goto('/showcase/product/product-gallery');
+    await expect(page.getByRole('heading', { name: 'ProductGallery' })).toBeVisible();
+  });
+
+  test('default scenario renders main image and thumbnails', async ({ page }) => {
+    await page.goto('/showcase/product/product-gallery');
+    const preview = page.getByLabel('Multiple images');
+    await expect(preview.getByRole('img', { name: 'RTX 4080 front view' })).toBeVisible();
+    await expect(preview.getByRole('button', { name: /RTX 4080 Graphics Card image 1 of 4/i })).toBeVisible();
+  });
+
+  test('clicking second thumbnail changes main image', async ({ page }) => {
+    await page.goto('/showcase/product/product-gallery');
+    const preview = page.getByLabel('Multiple images');
+    await preview.getByRole('button', { name: 'RTX 4080 Graphics Card image 2 of 4' }).click();
+    await expect(preview.getByRole('button', { name: 'RTX 4080 Graphics Card image 2 of 4' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(preview.getByRole('button', { name: 'RTX 4080 Graphics Card image 1 of 4' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('empty scenario shows no-image placeholder', async ({ page }) => {
+    await page.goto('/showcase/product/product-gallery');
+    await page.getByRole('button', { name: 'No images', exact: true }).click();
+    const preview = page.getByLabel('No images');
+    await expect(preview.getByRole('img', { name: /no image/i })).toBeVisible();
+  });
+});
+
+// ── QuantitySelector ──────────────────────────────────────────────────────────
+
+test.describe('Component Showcase — QuantitySelector', () => {
+  test('QuantitySelector is listed as implemented', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /QuantitySelector.*impl/i })).toBeVisible();
+  });
+
+  test('QuantitySelector showcase page loads', async ({ page }) => {
+    await page.goto('/showcase/product/quantity-selector');
+    await expect(page.getByRole('heading', { name: 'QuantitySelector' })).toBeVisible();
+    const preview = page.getByLabel('Default');
+    await expect(preview.getByRole('spinbutton', { name: 'Quantity' })).toBeVisible();
+  });
+
+  test('increment button increases value', async ({ page }) => {
+    await page.goto('/showcase/product/quantity-selector');
+    const preview = page.getByLabel('Default');
+    await preview.getByRole('button', { name: 'Increase quantity' }).click();
+    await expect(preview.getByRole('spinbutton', { name: 'Quantity' })).toHaveValue('2');
+  });
+
+  test('decrement button at min is disabled', async ({ page }) => {
+    await page.goto('/showcase/product/quantity-selector');
+    await page.getByRole('button', { name: 'At minimum', exact: true }).click();
+    const preview = page.getByLabel('At minimum');
+    await expect(preview.getByRole('button', { name: 'Decrease quantity' })).toBeDisabled();
+  });
+
+  test('disabled scenario has all controls disabled', async ({ page }) => {
+    await page.goto('/showcase/product/quantity-selector');
+    await page.getByRole('button', { name: 'Disabled', exact: true }).click();
+    const preview = page.getByLabel('Disabled');
+    await expect(preview.getByRole('button', { name: 'Decrease quantity' })).toBeDisabled();
+    await expect(preview.getByRole('button', { name: 'Increase quantity' })).toBeDisabled();
+  });
+});
+
+// ── SpecificationTable component ──────────────────────────────────────────────
+
+test.describe('Component Showcase — SpecificationTable', () => {
+  test('SpecificationTable is listed as implemented', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /SpecificationTable.*impl/i })).toBeVisible();
+  });
+
+  test('SpecificationTable showcase page loads', async ({ page }) => {
+    await page.goto('/showcase/product/specification-table');
+    await expect(page.getByRole('heading', { name: 'SpecificationTable' })).toBeVisible();
+  });
+
+  test('default scenario renders a table with caption', async ({ page }) => {
+    await page.goto('/showcase/product/specification-table');
+    const preview = page.getByLabel('Default');
+    await expect(preview.getByRole('table', { name: 'Technical Specifications' })).toBeVisible();
+  });
+
+  test('no-caption scenario renders a table without caption', async ({ page }) => {
+    await page.goto('/showcase/product/specification-table');
+    await page.getByRole('button', { name: 'No caption', exact: true }).click();
+    const preview = page.getByLabel('No caption');
+    await expect(preview.getByRole('table')).toBeVisible();
+    await expect(preview.getByText('Technical Specifications')).not.toBeVisible();
+  });
+
+  test('loading scenario renders skeleton content', async ({ page }) => {
+    await page.goto('/showcase/product/specification-table');
+    await page.getByRole('button', { name: 'Loading', exact: true }).click();
+    const preview = page.getByLabel('Loading');
+    // Loading renders skeleton divs, not a table
+    await expect(preview.locator('[aria-busy="true"]')).toBeVisible();
+  });
+});
+
+// ── ProductDescription component ──────────────────────────────────────────────
+
+test.describe('Component Showcase — ProductDescription', () => {
+  test('ProductDescription is listed as implemented', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /ProductDescription.*impl/i })).toBeVisible();
+  });
+
+  test('ProductDescription showcase page loads', async ({ page }) => {
+    await page.goto('/showcase/product/product-description');
+    await expect(page.getByRole('heading', { name: 'ProductDescription' })).toBeVisible();
+  });
+
+  test('multi-paragraph scenario renders text content', async ({ page }) => {
+    await page.goto('/showcase/product/product-description');
+    const preview = page.getByLabel('Multi-paragraph');
+    await expect(preview.getByText(/APEX Gaming Laptop/)).toBeVisible();
+  });
+
+  test('single-paragraph scenario renders text', async ({ page }) => {
+    await page.goto('/showcase/product/product-description');
+    await page.getByRole('button', { name: 'Single paragraph', exact: true }).click();
+    const preview = page.getByLabel('Single paragraph');
+    await expect(preview.getByText(/High-performance DDR5/)).toBeVisible();
+  });
+
+  test('empty scenario renders nothing from the component', async ({ page }) => {
+    await page.goto('/showcase/product/product-description');
+    await page.getByRole('button', { name: 'Null/empty', exact: true }).click();
+    const preview = page.getByLabel('Null/empty');
+    await expect(preview.getByText(/nothing rendered/i)).toBeVisible();
+  });
+});
+
+// ── RelatedProducts component ─────────────────────────────────────────────────
+
+test.describe('Component Showcase — RelatedProducts', () => {
+  test('RelatedProducts is listed as implemented', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /RelatedProducts.*impl/i })).toBeVisible();
+  });
+
+  test('RelatedProducts showcase page loads', async ({ page }) => {
+    await page.goto('/showcase/product/related-products');
+    await expect(page.getByRole('heading', { name: 'RelatedProducts' })).toBeVisible();
+  });
+
+  test('default scenario renders "Related Products" section', async ({ page }) => {
+    await page.goto('/showcase/product/related-products');
+    const preview = page.getByLabel('Three products');
+    await expect(preview.getByRole('region', { name: 'Related Products' })).toBeVisible();
+  });
+
+  test('default scenario has heading "Related Products"', async ({ page }) => {
+    await page.goto('/showcase/product/related-products');
+    const preview = page.getByLabel('Three products');
+    await expect(preview.getByRole('heading', { name: 'Related Products' })).toBeVisible();
+  });
+
+  test('one-product scenario has custom title', async ({ page }) => {
+    await page.goto('/showcase/product/related-products');
+    await page.getByRole('button', { name: 'One product', exact: true }).click();
+    const preview = page.getByLabel('One product');
+    await expect(preview.getByRole('heading', { name: 'You may also like' })).toBeVisible();
   });
 });
 

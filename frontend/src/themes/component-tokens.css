@@ -60,3 +60,24 @@
 .btn-primary[aria-disabled="true"] {
   background-image: none;
 }
+
+/* ── HeroBanner background ───────────────────────────── */
+:root,
+[data-theme="professional"] {
+  --color-hero-bg:     #EFF6FF;
+  --color-hero-bg-end: #EFF6FF;
+}
+[data-theme="premium"] {
+  --color-hero-bg:     #FAFAF8;
+  --color-hero-bg-end: #FAFAF8;
+}
+[data-theme="gaming"] {
+  --color-hero-bg:     #0A0A0F;
+  --color-hero-bg-end: #12101F;
+}
+
+/* ── NotFoundContent 404 indicator color ──────────── */
+:root,
+[data-theme="professional"] { --color-not-found-indicator: #E5E7EB; }
+[data-theme="premium"]      { --color-not-found-indicator: #E5E0DB; }
+[data-theme="gaming"]       { --color-not-found-indicator: #8B5CF6; }

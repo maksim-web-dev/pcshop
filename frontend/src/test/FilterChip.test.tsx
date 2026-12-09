@@ -69,6 +69,22 @@ describe('FilterChip — interaction', () => {
   });
 });
 
+// ── Touch target ─────────────────────────────────────────────────────────────
+
+describe('FilterChip — touch target', () => {
+  it('remove button has min-h-[44px] class for 44px touch target', () => {
+    renderChip();
+    const btn = screen.getByRole('button');
+    expect(btn.className).toContain('min-h-[44px]');
+  });
+
+  it('remove button has min-w-[44px] class for 44px touch target', () => {
+    renderChip();
+    const btn = screen.getByRole('button');
+    expect(btn.className).toContain('min-w-[44px]');
+  });
+});
+
 // ── Long label ────────────────────────────────────────────────────────────────
 
 describe('FilterChip — long label', () => {

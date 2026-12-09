@@ -23,13 +23,14 @@ interface FilterChipProps {
 
 export function FilterChip({ label, filterKey, value, onRemove }: FilterChipProps) {
   return (
-    <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-bg-secondary border border-border-default rounded-badge text-body-sm font-body text-text-secondary">
-      <span>{label}</span>
+    <span className="inline-flex items-center gap-0.5 pl-2.5 bg-bg-secondary border border-border-default rounded-badge text-body-sm font-body text-text-secondary">
+      <span className="py-1">{label}</span>
+      {/* 44×44px touch target per responsive-design.md §10 */}
       <button
         type="button"
         aria-label={`Remove filter: ${label}`}
         onClick={() => onRemove(filterKey, value)}
-        className="flex-shrink-0 h-4 w-4 inline-flex items-center justify-center rounded hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+        className="flex-shrink-0 inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-r-badge hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
       >
         <CloseIcon />
       </button>

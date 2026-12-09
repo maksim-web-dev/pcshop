@@ -13,12 +13,14 @@
 
 import { Select } from '../ui/Select';
 
+// createdAt_asc is the backend API default (matches DEFAULT_SORT_BY/DIR in normalizeProductFilters)
 export const SORT_OPTIONS: Array<{ value: string; label: string }> = [
+  { value: 'createdAt_asc',  label: 'Oldest first' },
+  { value: 'createdAt_desc', label: 'Newest first' },
   { value: 'name_asc',       label: 'Name (A–Z)' },
   { value: 'name_desc',      label: 'Name (Z–A)' },
   { value: 'price_asc',      label: 'Price (Low–High)' },
   { value: 'price_desc',     label: 'Price (High–Low)' },
-  { value: 'createdAt_desc', label: 'Newest first' },
 ];
 
 interface SortSelectProps {

@@ -5,15 +5,15 @@
  * supports one selected value per parameter. This implementation uses
  * `selected: string | null` per the page behavioral spec (radio semantics).
  *
- * Uses the Radio primitive for each option. Each FilterSection renders an
- * independent radio group via the `name={filterKey}` attribute — multiple
- * FilterSections on the same page do not interfere.
+ * Uses useId() for unique radio group names and panel IDs. This ensures
+ * independent radio groups when multiple FilterSection instances with the
+ * same filterKey are present on the page (e.g., FilterPanel + FilterDrawer).
  *
  * Parent (FilterPanel/FilterDrawer) owns state and URL params.
  * domain/ component — no store or router knowledge.
  */
 
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Radio } from '../ui/Radio';
 import { Skeleton } from '../ui/Skeleton';
 import { ChevronDownIcon } from '../ui/icons';
@@ -52,33 +52,51 @@ export function FilterSection({
   disabled = false,
 }: FilterSectionProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);
-  const panelId = `filter-section-${filterKey}-panel`;
+  const uid = useId();
+  const panelId = `${uid}-panel`;
 
   const isVisible = !collapsible || expanded;
+
+  const clearButton = selected !== null && (
+    <button
+      type="button"
+      onClick={() => onChange(filterKey, null)}
+      aria-label={`Clear ${title} filter`}
+      className="flex-shrink-0 text-body-sm font-body text-text-link hover:text-text-primary ml-2 px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded"
+    >
+      Clear
+    </button>
+  );
 
   return (
     <div className="flex flex-col">
       {/* Section header */}
       {collapsible ? (
-        <button
-          type="button"
-          aria-expanded={expanded}
-          aria-controls={panelId}
-          onClick={() => setExpanded((prev) => !prev)}
-          className="flex items-center justify-between w-full py-2 text-left text-body-base font-body font-medium text-text-heading hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-1 rounded"
-        >
-          <span>{title}</span>
-          <span
-            className={[
-              'h-4 w-4 flex-shrink-0 transition-transform duration-base',
-              expanded ? 'rotate-180' : '',
-            ].join(' ')}
+        <div className="flex items-center">
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-controls={panelId}
+            onClick={() => setExpanded((prev) => !prev)}
+            className="flex-1 flex items-center justify-between min-h-[44px] py-2 text-left text-body-base font-body font-medium text-text-heading hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-1 rounded"
           >
-            <ChevronDownIcon />
-          </span>
-        </button>
+            <span>{title}</span>
+            <span
+              className={[
+                'h-4 w-4 flex-shrink-0 transition-transform duration-base',
+                expanded ? 'rotate-180' : '',
+              ].join(' ')}
+            >
+              <ChevronDownIcon />
+            </span>
+          </button>
+          {clearButton}
+        </div>
       ) : (
-        <p className="py-2 text-body-base font-body font-medium text-text-heading">{title}</p>
+        <div className="flex items-center justify-between min-h-[44px] py-2">
+          <p className="text-body-base font-body font-medium text-text-heading m-0">{title}</p>
+          {clearButton}
+        </div>
       )}
 
       {/* Panel */}
@@ -98,8 +116,8 @@ export function FilterSection({
               {options.map((opt) => (
                 <Radio
                   key={opt.value}
-                  id={`${filterKey}-${opt.value}`}
-                  name={filterKey}
+                  id={`${uid}-${opt.value}`}
+                  name={uid}
                   value={opt.value}
                   label={opt.count !== undefined ? `${opt.label} (${opt.count})` : opt.label}
                   checked={selected === opt.value}

@@ -27,7 +27,7 @@ export interface ProductCardData {
   id: string;
   name: string;
   slug: string;
-  price: number;
+  price: string | number;
   imageUrl?: string;
   imageAlt?: string;
   categoryName: string;
@@ -105,7 +105,8 @@ export function ProductCard(props: ProductCardProps) {
   const compact = props.variant === 'compact';
   const pad = compact ? 'p-3' : 'p-4';
 
-  const [imgError, setImgError] = useState(false);
+  // Track which URL errored so the error clears automatically when imageUrl changes
+  const [erroredUrl, setErroredUrl] = useState<string | undefined>(undefined);
 
   if (props.loading) {
     return <ProductCardSkeleton compact={compact} />;
@@ -128,12 +129,12 @@ export function ProductCard(props: ProductCardProps) {
         className="overflow-hidden bg-bg-secondary"
         style={{ aspectRatio: 'var(--product-card-image-aspect)' }}
       >
-        {product.imageUrl && !imgError ? (
+        {product.imageUrl && erroredUrl !== product.imageUrl ? (
           <img
             src={product.imageUrl}
             alt={product.imageAlt ?? product.name}
             className="w-full h-full object-cover"
-            onError={() => setImgError(true)}
+            onError={() => setErroredUrl(product.imageUrl)}
           />
         ) : (
           <ImagePlaceholder />

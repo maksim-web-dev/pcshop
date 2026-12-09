@@ -101,11 +101,13 @@ describe('FilterSection — selection', () => {
     expect(onChange).toHaveBeenCalledWith('capacity', 'ddr5');
   });
 
-  it('all radios share the same group name (filterKey)', () => {
+  it('all radios within one FilterSection share the same group name', () => {
     renderSection({ filterKey: 'memory-type' });
-    screen.getAllByRole('radio').forEach((r) => {
-      expect(r).toHaveAttribute('name', 'memory-type');
-    });
+    const radios = screen.getAllByRole('radio');
+    const names = radios.map((r) => r.getAttribute('name'));
+    // All radios have the same name (useId-generated unique value)
+    expect(new Set(names).size).toBe(1);
+    expect(names[0]).toBeTruthy();
   });
 });
 
@@ -157,10 +159,12 @@ describe('FilterSection — collapsible', () => {
     expect(screen.getByRole('button')).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('toggle button has aria-controls pointing to panel', () => {
-    renderSection({ collapsible: true, filterKey: 'memory-type' });
-    const btn = screen.getByRole('button');
-    expect(btn).toHaveAttribute('aria-controls', 'filter-section-memory-type-panel');
+  it('toggle button aria-controls points to an existing panel element', () => {
+    const { container } = renderSection({ collapsible: true, filterKey: 'memory-type' });
+    const btn = screen.getByRole('button', { name: /memory type/i });
+    const panelId = btn.getAttribute('aria-controls');
+    expect(panelId).toBeTruthy();
+    expect(container.querySelector(`[id="${panelId}"]`)).toBeInTheDocument();
   });
 });
 
@@ -200,5 +204,63 @@ describe('FilterSection — disabled', () => {
     screen.getAllByRole('radio').forEach((r) => {
       expect(r).toBeDisabled();
     });
+  });
+});
+
+// ── useId independence ────────────────────────────────────────────────────────
+
+describe('FilterSection — useId independence', () => {
+  it('two instances with the same filterKey have different radio group names', () => {
+    const { container: c1 } = render(
+      <FilterSection
+        title="Memory"
+        filterKey="memory"
+        options={OPTIONS}
+        selected={null}
+        onChange={vi.fn()}
+      />,
+    );
+    const { container: c2 } = render(
+      <FilterSection
+        title="Memory"
+        filterKey="memory"
+        options={OPTIONS}
+        selected={null}
+        onChange={vi.fn()}
+      />,
+    );
+    const name1 = c1.querySelector('[type="radio"]')?.getAttribute('name');
+    const name2 = c2.querySelector('[type="radio"]')?.getAttribute('name');
+    expect(name1).toBeTruthy();
+    expect(name2).toBeTruthy();
+    expect(name1).not.toBe(name2);
+  });
+});
+
+// ── Clear selection ───────────────────────────────────────────────────────────
+
+describe('FilterSection — clear selection', () => {
+  it('shows Clear button when selected is non-null', () => {
+    renderSection({ selected: 'ddr4' });
+    expect(screen.getByRole('button', { name: /clear memory type filter/i })).toBeInTheDocument();
+  });
+
+  it('no Clear button when selected=null', () => {
+    renderSection({ selected: null });
+    expect(screen.queryByRole('button', { name: /clear/i })).not.toBeInTheDocument();
+  });
+
+  it('clicking Clear calls onChange with filterKey and null', () => {
+    const onChange = vi.fn();
+    renderSection({ selected: 'ddr4', onChange });
+    fireEvent.click(screen.getByRole('button', { name: /clear memory type filter/i }));
+    expect(onChange).toHaveBeenCalledWith('memory-type', null);
+  });
+
+  it('shows Clear button alongside collapsible toggle when selected', () => {
+    renderSection({ collapsible: true, selected: 'ddr5' });
+    // Should have both: toggle button and clear button
+    const buttons = screen.getAllByRole('button');
+    expect(buttons).toHaveLength(2);
   });
 });

@@ -189,6 +189,31 @@ describe('Drawer — portal rendering', () => {
   });
 });
 
+// ── Footer slot ───────────────────────────────────────────────────────────────
+
+describe('Drawer — footer slot', () => {
+  it('renders footer content when footer prop is provided', () => {
+    render(
+      <Drawer open={true} onClose={() => undefined} title="Test" footer={<button>Apply</button>}>
+        <p>Body</p>
+      </Drawer>,
+    );
+    expect(screen.getByRole('button', { name: 'Apply' })).toBeInTheDocument();
+  });
+
+  it('does not render footer area when footer prop is omitted', () => {
+    render(
+      <Drawer open={true} onClose={() => undefined} title="Test">
+        <p>Body</p>
+      </Drawer>,
+    );
+    // Only close drawer button is present (no footer button)
+    const buttons = screen.getAllByRole('button');
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0]).toHaveAttribute('aria-label', 'Close drawer');
+  });
+});
+
 // ── Cleanup ───────────────────────────────────────────────────────────────────
 
 describe('Drawer — cleanup', () => {

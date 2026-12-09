@@ -63,6 +63,11 @@ const config: Config = {
         'status-instock-fg':     'var(--color-status-instock-fg)',
         'status-instock-dot':    'var(--color-status-instock-dot)',
         'status-outofstock-fg':  'var(--color-status-outofstock-fg)',
+
+        /* Component-specific */
+        'not-found-indicator':   'var(--color-not-found-indicator)',
+        'hero-bg':               'var(--color-hero-bg)',
+        'hero-bg-end':           'var(--color-hero-bg-end)',
       },
 
       fontFamily: {

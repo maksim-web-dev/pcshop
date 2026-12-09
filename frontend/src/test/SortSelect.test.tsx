@@ -40,8 +40,12 @@ describe('SortSelect — structure', () => {
 // ── SORT_OPTIONS constant ─────────────────────────────────────────────────────
 
 describe('SortSelect — SORT_OPTIONS', () => {
-  it('SORT_OPTIONS contains 5 entries', () => {
-    expect(SORT_OPTIONS).toHaveLength(5);
+  it('SORT_OPTIONS contains 6 entries', () => {
+    expect(SORT_OPTIONS).toHaveLength(6);
+  });
+
+  it('SORT_OPTIONS first entry is createdAt_asc (API default)', () => {
+    expect(SORT_OPTIONS[0].value).toBe('createdAt_asc');
   });
 
   it('all SORT_OPTIONS values match sortBy_sortDir pattern', () => {

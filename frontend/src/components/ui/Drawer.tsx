@@ -16,6 +16,7 @@ import { Button } from './Button';
 import { CloseIcon } from './icons';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useScrollLock } from '../../hooks/useScrollLock';
+import { useInert } from '../../hooks/useInert';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -25,6 +26,8 @@ interface DrawerProps {
   side?: 'left' | 'right';
   title: string;
   children: React.ReactNode;
+  /** Optional sticky footer rendered below the scrollable body (e.g. Apply/Cancel buttons). */
+  footer?: React.ReactNode;
   size?: 'sm' | 'md' | 'full';
   id?: string;
   'data-theme'?: 'professional' | 'gaming' | 'premium';
@@ -38,6 +41,7 @@ export function Drawer({
   side = 'right',
   title,
   children,
+  footer,
   size = 'md',
   id,
   'data-theme': dataTheme,
@@ -47,6 +51,7 @@ export function Drawer({
 
   useFocusTrap(panelRef, open);
   useScrollLock(open);
+  useInert(open);
 
   // Escape key handler
   useEffect(() => {
@@ -125,6 +130,13 @@ export function Drawer({
         <div className="px-6 py-4 flex-1 overflow-y-auto text-body-base text-text-primary">
           {children}
         </div>
+
+        {/* Optional sticky footer (e.g. Apply/Cancel for FilterDrawer) */}
+        {footer && (
+          <div className="px-6 py-4 border-t border-border-default flex-shrink-0">
+            {footer}
+          </div>
+        )}
       </div>
     </div>
   );

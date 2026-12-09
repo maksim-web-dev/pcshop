@@ -1,0 +1,85 @@
+import { useState } from 'react';
+import { Button } from '../ui/Button';
+import { Skeleton } from '../ui/Skeleton';
+import { AvailabilityIndicator } from './AvailabilityIndicator';
+import { ProductPrice } from './ProductPrice';
+import { QuantitySelector } from './QuantitySelector';
+
+// ── Types ─────────────────────────────────────────────────────────────────────
+
+interface PurchaseProductData {
+  id: string;
+  name: string;
+  price: number;
+  stockStatus: 'in_stock' | 'out_of_stock' | 'discontinued';
+  stockCount?: number;
+}
+
+export interface PurchaseSectionProps {
+  product: PurchaseProductData;
+  onAddToCart: (productId: string, quantity: number) => void;
+  loading?: boolean;
+}
+
+// ── Component ─────────────────────────────────────────────────────────────────
+
+export function PurchaseSection({
+  product,
+  onAddToCart,
+  loading = false,
+}: PurchaseSectionProps) {
+  const [quantity, setQuantity] = useState(1);
+
+  const isAvailable = product.stockStatus === 'in_stock';
+
+  function handleAddToCart() {
+    if (!isAvailable) return;
+    onAddToCart(product.id, quantity);
+  }
+
+  const ctaLabel =
+    product.stockStatus === 'in_stock'
+      ? 'Add to Cart'
+      : product.stockStatus === 'out_of_stock'
+        ? 'Out of Stock'
+        : 'Discontinued';
+
+  if (loading) {
+    return (
+      <div aria-busy="true" aria-label="Loading purchase options" className="space-y-4">
+        <Skeleton variant="text" width="40%" height="2rem" />
+        <Skeleton variant="text" width="30%" height="1.5rem" />
+        <Skeleton variant="rectangular" width="120px" height="44px" />
+        <Skeleton variant="rectangular" width="100%" height="48px" />
+      </div>
+    );
+  }
+
+  return (
+    <section aria-label={`Purchase ${product.name}`} className="space-y-4">
+      <ProductPrice price={product.price} size="lg" />
+      <AvailabilityIndicator
+        status={product.stockStatus}
+        count={product.stockCount}
+      />
+      {isAvailable && (
+        <QuantitySelector
+          value={quantity}
+          min={1}
+          max={product.stockCount}
+          onChange={setQuantity}
+        />
+      )}
+      <Button
+        variant="primary"
+        size="lg"
+        onClick={isAvailable ? handleAddToCart : undefined}
+        aria-label={`Add ${product.name} to cart`}
+        disabled={!isAvailable}
+        className="w-full"
+      >
+        {ctaLabel}
+      </Button>
+    </section>
+  );
+}

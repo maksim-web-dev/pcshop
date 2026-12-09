@@ -188,6 +188,25 @@ describe('ProductCard — image fallback', () => {
     fireEvent.error(img);
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
+
+  it('resets error state when imageUrl prop changes', () => {
+    const { rerender } = renderCard();
+    // Trigger error on first imageUrl
+    fireEvent.error(screen.getByRole('img'));
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    // Change imageUrl — error should clear and new image renders
+    rerender(
+      <MemoryRouter>
+        <ProductCard product={{ ...product, imageUrl: 'https://example.com/new.jpg' }} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('img')).toBeInTheDocument();
+  });
+
+  it('accepts string price (backend Decimal)', () => {
+    renderCard({ product: { ...product, price: '1799.99' } });
+    expect(screen.getByText('$1,799.99')).toBeInTheDocument();
+  });
 });
 
 // ── isNew badge ───────────────────────────────────────────────────────────────
