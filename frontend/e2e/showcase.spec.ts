@@ -331,6 +331,70 @@ test.describe('Component Showcase — NavigationDrawer', () => {
   });
 });
 
+// ── Header (#12) ─────────────────────────────────────────────────────────────
+
+test.describe('Component Showcase — Header', () => {
+  test('Header impl entry visible in showcase index', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /\bHeader\b.*impl/i })).toBeVisible();
+  });
+
+  test('Header showcase page loads', async ({ page }) => {
+    await page.goto('/showcase/shell/header');
+    await expect(page.getByRole('heading', { name: 'Header' })).toBeVisible();
+  });
+
+  test('Header renders banner landmark', async ({ page }) => {
+    await page.goto('/showcase/shell/header');
+    // Showcase UI also renders a banner; fixture's Header adds a second one
+    await expect(page.getByRole('banner').last()).toBeVisible();
+  });
+
+  test('Header logo "PCShop" is visible', async ({ page }) => {
+    await page.goto('/showcase/shell/header');
+    // Multiple banners exist (showcase + nested Header) — check for PCShop link
+    await expect(page.getByRole('link', { name: /PCShop.*go to home page/i })).toBeVisible();
+  });
+
+  test('Header hamburger button present (mobile)', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/showcase/shell/header');
+    await expect(page.getByRole('button', { name: 'Open navigation menu' })).toBeVisible();
+  });
+});
+
+// ── Footer (#15) ─────────────────────────────────────────────────────────────
+
+test.describe('Component Showcase — Footer', () => {
+  test('Footer impl entry visible in showcase index', async ({ page }) => {
+    await page.goto('/showcase');
+    await expect(page.getByRole('link', { name: /\bFooter\b.*impl/i })).toBeVisible();
+  });
+
+  test('Footer showcase page loads', async ({ page }) => {
+    await page.goto('/showcase/shell/footer');
+    await expect(page.getByRole('heading', { name: 'Footer' })).toBeVisible();
+  });
+
+  test('Footer renders contentinfo landmark', async ({ page }) => {
+    await page.goto('/showcase/shell/footer');
+    await expect(page.getByRole('contentinfo').first()).toBeVisible();
+  });
+
+  test('Footer renders navigation with Home and Catalog links', async ({ page }) => {
+    await page.goto('/showcase/shell/footer');
+    const footerNav = page.getByRole('navigation', { name: 'Footer navigation' });
+    await expect(footerNav).toBeVisible();
+    await expect(footerNav.getByRole('link', { name: 'Home' })).toBeVisible();
+    await expect(footerNav.getByRole('link', { name: 'Catalog' })).toBeVisible();
+  });
+
+  test('Footer renders copyright notice', async ({ page }) => {
+    await page.goto('/showcase/shell/footer');
+    await expect(page.getByText(/PCShop\. All rights reserved/)).toBeVisible();
+  });
+});
+
 // ── Production exclusion verification ─────────────────────────────────────────
 
 test.describe('Production exclusion', () => {

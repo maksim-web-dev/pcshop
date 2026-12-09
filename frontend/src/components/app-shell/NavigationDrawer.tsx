@@ -32,6 +32,7 @@ interface NavigationDrawerProps {
   currentPath: string;
   currentTheme: ThemeName;
   onThemeChange: (theme: ThemeName) => void;
+  id?: string;
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -42,6 +43,7 @@ export function NavigationDrawer({
   items,
   currentPath,
   currentTheme,
+  id,
 }: NavigationDrawerProps) {
   // Auto-close when viewport expands to desktop (≥1024px)
   // Prevents Drawer's scroll lock + focus trap from remaining active on desktop
@@ -64,6 +66,7 @@ export function NavigationDrawer({
       side="left"
       title="Menu"
       size="md"
+      id={id}
       data-theme={currentTheme}
     >
       <div className="flex flex-col gap-6">

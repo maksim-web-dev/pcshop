@@ -1,5 +1,7 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { Header } from './components/app-shell/Header';
+import { Footer } from './components/app-shell/Footer';
 
 const HomePage = lazy(() =>
   import('./pages/HomePage').then((m) => ({ default: m.HomePage })),
@@ -58,21 +60,45 @@ function LoadingFallback() {
   );
 }
 
-function App() {
+// App shell (Header + Footer) is excluded from /dev/* and /showcase/* routes
+// to prevent ARIA landmark duplication when showcase fixtures render these components.
+function AppShell() {
+  const { pathname } = useLocation();
+  const showShell = !pathname.startsWith('/dev') && !pathname.startsWith('/showcase');
+
+  const mainClass = [
+    'min-h-screen',
+    showShell
+      ? 'pt-[var(--header-height-mobile)] lg:pt-[var(--header-height-desktop)]'
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <Suspense fallback={<LoadingFallback />}>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/catalog" element={<CatalogPage />} />
-        <Route path="/product/:id" element={<ProductPage />} />
-        {DevTokenPreview ? <Route path="/dev/tokens" element={<DevTokenPreview />} /> : null}
-        {DevApiInspector ? <Route path="/dev/api" element={<DevApiInspector />} /> : null}
-        {DevShowcaseIndex ? <Route path="/showcase" element={<DevShowcaseIndex />} /> : null}
-        {DevComponentDetail ? <Route path="/showcase/*" element={<DevComponentDetail />} /> : null}
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </Suspense>
+    <>
+      {showShell && <Header />}
+      <main id="main-content" className={mainClass}>
+        <Suspense fallback={<LoadingFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/catalog" element={<CatalogPage />} />
+            <Route path="/product/:id" element={<ProductPage />} />
+            {DevTokenPreview ? <Route path="/dev/tokens" element={<DevTokenPreview />} /> : null}
+            {DevApiInspector ? <Route path="/dev/api" element={<DevApiInspector />} /> : null}
+            {DevShowcaseIndex ? <Route path="/showcase" element={<DevShowcaseIndex />} /> : null}
+            {DevComponentDetail ? <Route path="/showcase/*" element={<DevComponentDetail />} /> : null}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </main>
+      {showShell && <Footer />}
+    </>
   );
+}
+
+function App() {
+  return <AppShell />;
 }
 
 export default App;

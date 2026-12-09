@@ -26,6 +26,7 @@ interface DrawerProps {
   title: string;
   children: React.ReactNode;
   size?: 'sm' | 'md' | 'full';
+  id?: string;
   'data-theme'?: 'professional' | 'gaming' | 'premium';
 }
 
@@ -38,6 +39,7 @@ export function Drawer({
   title,
   children,
   size = 'md',
+  id,
   'data-theme': dataTheme,
 }: DrawerProps) {
   const titleId = useId();
@@ -92,6 +94,7 @@ export function Drawer({
       {/* Panel — stop propagation so clicks inside don't close the drawer */}
       <div
         ref={panelRef}
+        id={id}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
