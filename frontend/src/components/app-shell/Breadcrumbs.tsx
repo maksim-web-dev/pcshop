@@ -5,8 +5,10 @@
  * Last item gets aria-current="page"; separators are aria-hidden.
  * Linked items use --color-text-link; current page uses --color-text-primary.
  *
- * app-shell/ component — no store, router, or API knowledge.
+ * app-shell/ component — uses React Router Link for SPA navigation.
  */
+
+import { Link } from 'react-router-dom';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -48,12 +50,12 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                   {item.label}
                 </span>
               ) : (
-                <a
-                  href={item.href}
+                <Link
+                  to={item.href ?? '#'}
                   className="text-text-link hover:underline truncate max-w-[10rem] sm:max-w-xs"
                 >
                   {item.label}
-                </a>
+                </Link>
               )}
             </li>
           );

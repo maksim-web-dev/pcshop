@@ -29,4 +29,16 @@ describe('formatPrice', () => {
   it('returns "—" for Infinity', () => {
     expect(formatPrice(Infinity)).toBe('—');
   });
+
+  it('returns "—" for empty string', () => {
+    expect(formatPrice('')).toBe('—');
+  });
+
+  it('returns "—" for whitespace-only string', () => {
+    expect(formatPrice('  ')).toBe('—');
+  });
+
+  it('returns "—" for string with trailing non-numeric chars (strict Number)', () => {
+    expect(formatPrice('1799abc')).toBe('—');
+  });
 });

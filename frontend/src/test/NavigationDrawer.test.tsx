@@ -41,12 +41,14 @@ const NAV_ITEMS = [
   { label: 'Catalog', href: '/catalog' },
 ];
 
+import type { ThemeName } from '../types/theme';
+
 const defaultProps = {
   open: true,
   onClose: vi.fn(),
   items: NAV_ITEMS,
   currentPath: '/',
-  currentTheme: 'professional' as const,
+  currentTheme: 'professional' as ThemeName,
   onThemeChange: vi.fn(),
 };
 
@@ -62,8 +64,7 @@ function renderDrawer(props: Partial<typeof defaultProps> = {}) {
 
 describe('NavigationDrawer — closed state', () => {
   it('renders nothing when open=false', () => {
-    const { container } = renderDrawer({ open: false });
-    // MemoryRouter wrapper is present but drawer content is null
+    renderDrawer({ open: false });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

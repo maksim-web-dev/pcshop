@@ -14,7 +14,10 @@ const priceFormatter = new Intl.NumberFormat('en-US', {
 });
 
 export function formatPrice(price: string | number): string {
-  const value = typeof price === 'string' ? parseFloat(price) : price;
+  const value =
+    typeof price === 'string'
+      ? price.trim() === '' ? NaN : Number(price)
+      : price;
   if (!Number.isFinite(value)) return '—';
   return priceFormatter.format(value);
 }
