@@ -101,7 +101,7 @@ function defaultMocks() {
     sel({ theme: 'professional', setTheme: vi.fn() }),
   );
   vi.mocked(useCartStore).mockImplementation((sel) =>
-    sel({ items: [], count: 0, lastAdded: null, addItem: vi.fn(), clearLastAdded: vi.fn() }),
+    sel({ items: [], count: 0, lastAdded: null, addItem: vi.fn(() => 1), clearLastAdded: vi.fn() }),
   );
   vi.mocked(useProduct).mockReturnValue({
     data: PRODUCT, isLoading: false, isError: false, error: null, refetch: vi.fn(),
@@ -346,7 +346,7 @@ describe('ProductPage — related products', () => {
 describe('ProductPage — cart', () => {
   it('calls addItem when "Add to Cart" is clicked for in-stock product', () => {
     defaultMocks();
-    const addItem = vi.fn();
+    const addItem = vi.fn(() => 1);
     vi.mocked(useCartStore).mockImplementation((sel) =>
       sel({ items: [], count: 0, lastAdded: null, addItem, clearLastAdded: vi.fn() }),
     );
@@ -379,7 +379,7 @@ describe('ProductPage — cart', () => {
 
   it('limits quantity by remaining cart capacity', () => {
     defaultMocks();
-    const addItem = vi.fn();
+    const addItem = vi.fn(() => 1);
     // Simulate 8 items already in cart for this product
     vi.mocked(useCartStore).mockImplementation((sel) =>
       sel({
@@ -396,17 +396,17 @@ describe('ProductPage — cart', () => {
     expect(addItem).toHaveBeenCalledWith(VALID_UUID, 'APEX Gaming Laptop 15"', '1799.00', 1, 2);
   });
 
-  it('shows out-of-stock when cart is at stock limit', () => {
+  it('shows cart-limit state when cart is at stock limit', () => {
     defaultMocks();
     // All 10 items already in cart
     vi.mocked(useCartStore).mockImplementation((sel) =>
       sel({
         items: [{ productId: VALID_UUID, name: 'APEX Gaming Laptop 15"', price: '1799.00', quantity: 10 }],
-        count: 10, lastAdded: null, addItem: vi.fn(), clearLastAdded: vi.fn(),
+        count: 10, lastAdded: null, addItem: vi.fn(() => 1), clearLastAdded: vi.fn(),
       }),
     );
     renderPage();
-    // remaining = 0 → purchaseStatus = 'out_of_stock' → button disabled
+    // remaining = 0 → purchaseStatus = 'cart_limit' → button disabled
     const purchaseSection = screen.getByRole('region', { name: /purchase/i });
     const btn = within(purchaseSection).getByRole('button', { name: /add .* to cart/i });
     expect(btn).toHaveAttribute('aria-disabled', 'true');

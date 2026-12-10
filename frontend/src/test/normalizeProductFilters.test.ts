@@ -75,7 +75,8 @@ describe('normalizeProductFilters — defaults', () => {
     expect(normalizeProductFilters({ limit: 999 }).limit).toBe(DEFAULT_LIMIT);
   });
 
-  it('valid limits 6, 10, 12, 50, 100 are preserved', () => {
+  it('valid limits 4, 6, 10, 12, 50, 100 are preserved', () => {
+    expect(normalizeProductFilters({ limit: 4 }).limit).toBe(4);
     expect(normalizeProductFilters({ limit: 6 }).limit).toBe(6);
     expect(normalizeProductFilters({ limit: 10 }).limit).toBe(10);
     expect(normalizeProductFilters({ limit: 12 }).limit).toBe(12);

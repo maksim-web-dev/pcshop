@@ -89,6 +89,28 @@ describe('cartStore — addItem', () => {
     useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 5, NaN);
     expect(useCartStore.getState().items[0].quantity).toBe(5);
   });
+
+  it('returns 0 and does not add item when maxStock is 0', () => {
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 1, 0);
+    expect(result).toBe(0);
+    expect(useCartStore.getState().items).toHaveLength(0);
+  });
+
+  it('returns number of items actually added', () => {
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 3);
+    expect(result).toBe(3);
+  });
+
+  it('returns capped added count when exceeding maxStock', () => {
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 10, 7);
+    expect(result).toBe(7);
+  });
+
+  it('returns 0 when cap already reached', () => {
+    useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 3, 3);
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 1, 3);
+    expect(result).toBe(0);
+  });
 });
 
 describe('cartStore — lastAdded', () => {

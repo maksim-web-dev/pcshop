@@ -9,8 +9,8 @@ export const DEFAULT_LIMIT = 20;
 export const DEFAULT_SORT_BY = 'createdAt' as const;
 export const DEFAULT_SORT_DIR = 'asc' as const;
 
-// {6, 10, 12, 20, 50, 100}: 6 = homepage featured count; 12 = catalog default; 10/20/50/100 = catalog options.
-const VALID_LIMITS = new Set([6, 10, 12, 20, 50, 100]);
+// {4, 6, 10, 12, 20, 50, 100}: 4 = related products; 6 = homepage featured count; 12 = catalog default; 10/20/50/100 = catalog options.
+const VALID_LIMITS = new Set([4, 6, 10, 12, 20, 50, 100]);
 const VALID_SORT_BY = new Set(['price', 'name', 'createdAt']);
 const VALID_SORT_DIR = new Set(['asc', 'desc']);
 
@@ -21,7 +21,7 @@ const VALID_SORT_DIR = new Set(['asc', 'desc']);
  *
  * Rules applied:
  * - page defaults to 1; non-positive/non-integer values replaced with default
- * - limit defaults to 20; values not in {6,10,20,50,100} replaced with default
+ * - limit defaults to 20; values not in {4,6,10,12,20,50,100} replaced with default
  * - empty string optional fields (productTypeId, categoryId, search) omitted
  * - productTypeId and categoryId must be valid UUIDs when present (backend Zod validation)
  * - sortBy defaults to 'createdAt' (backend default); invalid values replaced

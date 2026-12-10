@@ -1,6 +1,13 @@
+import { useEffect } from 'react';
 import { NotFoundContent } from '../components/domain/NotFoundContent';
 
 export function NotFoundPage() {
+  useEffect(() => {
+    const prev = document.title;
+    document.title = '404 — Page Not Found | PCShop';
+    return () => { document.title = prev; };
+  }, []);
+
   return (
     <main
       id="main-content"

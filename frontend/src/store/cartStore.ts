@@ -19,7 +19,7 @@ interface CartState {
     price: string | number,
     quantity?: number,
     maxStock?: number,
-  ) => void;
+  ) => number;
   clearLastAdded: () => void;
 }
 
@@ -30,32 +30,36 @@ export const useCartStore = create<CartState>((set) => ({
   count: 0,
   lastAdded: null,
 
-  addItem(productId, name, price, quantity = 1, maxStock) {
+  addItem(productId, name, price, quantity = 1, maxStock): number {
+    if (maxStock === 0) return 0;
+    let addedCount = 0;
     set((state) => {
       const safeQty = Number.isFinite(quantity) && quantity > 0 ? Math.floor(quantity) : 1;
       const safeCap = Number.isFinite(maxStock) && maxStock! > 0
         ? Math.min(Math.floor(maxStock!), 99)
         : 99;
-      const cap = safeCap;
       const existing = state.items.find((i) => i.productId === productId);
       let items: CartItem[];
 
       if (existing) {
-        const newQty = Math.min(existing.quantity + safeQty, cap);
+        const newQty = Math.min(existing.quantity + safeQty, safeCap);
         const added = newQty - existing.quantity;
         if (added <= 0) return state;
+        addedCount = added;
         items = state.items.map((i) =>
           i.productId === productId ? { ...i, quantity: newQty } : i,
         );
       } else {
-        const newQty = Math.min(safeQty, cap);
+        const newQty = Math.min(safeQty, safeCap);
         if (newQty <= 0) return state;
+        addedCount = newQty;
         items = [...state.items, { productId, name, price, quantity: newQty }];
       }
 
       const count = items.reduce((sum, i) => sum + i.quantity, 0);
       return { items, count, lastAdded: name };
     });
+    return addedCount;
   },
 
   clearLastAdded() {

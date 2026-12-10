@@ -152,12 +152,11 @@ export function ProductPage() {
 
   // ── Purchase status ────────────────────────────────────────────────────────
 
-  const purchaseStatus: 'in_stock' | 'out_of_stock' | 'discontinued' =
-    !product?.isActive
-      ? 'discontinued'
-      : product.stock === 0 || remaining === 0
-        ? 'out_of_stock'
-        : 'in_stock';
+  const purchaseStatus: 'in_stock' | 'out_of_stock' | 'discontinued' | 'cart_limit' =
+    !product?.isActive ? 'discontinued'
+    : product.stock === 0 ? 'out_of_stock'
+    : remaining === 0 ? 'cart_limit'
+    : 'in_stock';
 
   // ── Derived content ────────────────────────────────────────────────────────
 
@@ -234,8 +233,8 @@ export function ProductPage() {
       qty: number,
       maxStock?: number,
     ) => {
-      addItem(productId, name, price, qty, maxStock);
-      setAddedFeedback(true);
+      const added = addItem(productId, name, price, qty, maxStock);
+      if (added > 0) setAddedFeedback(true);
     },
     [addItem],
   );
@@ -317,6 +316,7 @@ export function ProductPage() {
                     stockCount: remaining,
                   }}
                   onAddToCart={handleAddToCart}
+                  ctaVariant={ctaVariant}
                 />
 
                 {/* Add-to-cart confirmation */}

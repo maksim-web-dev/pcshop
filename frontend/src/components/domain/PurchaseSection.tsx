@@ -11,7 +11,7 @@ interface PurchaseProductData {
   id: string;
   name: string;
   price: string | number;
-  stockStatus: 'in_stock' | 'out_of_stock' | 'discontinued';
+  stockStatus: 'in_stock' | 'out_of_stock' | 'discontinued' | 'cart_limit';
   stockCount?: number;
 }
 
@@ -25,6 +25,7 @@ export interface PurchaseSectionProps {
     maxStock?: number,
   ) => void;
   loading?: boolean;
+  ctaVariant?: 'primary' | 'secondary';
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -33,6 +34,7 @@ export function PurchaseSection({
   product,
   onAddToCart,
   loading = false,
+  ctaVariant = 'primary',
 }: PurchaseSectionProps) {
   const [quantity, setQuantity] = useState(1);
   // Reset quantity on product identity change (new product page).
@@ -51,6 +53,10 @@ export function PurchaseSection({
   }
 
   const isAvailable = product.stockStatus === 'in_stock';
+  // Map cart_limit to in_stock for AvailabilityIndicator (product is in stock,
+  // but the user has reached the cart capacity for it).
+  const availabilityStatus =
+    product.stockStatus === 'cart_limit' ? 'in_stock' : product.stockStatus;
 
   function handleAddToCart() {
     if (!isAvailable) return;
@@ -62,7 +68,9 @@ export function PurchaseSection({
       ? 'Add to Cart'
       : product.stockStatus === 'out_of_stock'
         ? 'Out of Stock'
-        : 'Discontinued';
+        : product.stockStatus === 'cart_limit'
+          ? 'Cart Limit Reached'
+          : 'Discontinued';
 
   if (loading) {
     return (
@@ -79,7 +87,7 @@ export function PurchaseSection({
     <section aria-label={`Purchase ${product.name}`} className="space-y-4">
       <ProductPrice price={product.price} size="lg" />
       <AvailabilityIndicator
-        status={product.stockStatus}
+        status={availabilityStatus}
         count={product.stockCount}
       />
       {isAvailable && (
@@ -91,7 +99,7 @@ export function PurchaseSection({
         />
       )}
       <Button
-        variant="primary"
+        variant={ctaVariant}
         size="lg"
         onClick={isAvailable ? handleAddToCart : undefined}
         aria-label={`Add ${product.name} to cart`}

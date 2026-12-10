@@ -116,6 +116,12 @@ export function CatalogPage() {
   const filtersLoading =
     categoryParamsLoading || paramValueQueries.some((q) => q.isLoading);
 
+  const paramValuesHasError = paramValueQueries.some((q) => q.isError);
+
+  const refetchParamValues = useCallback(() => {
+    paramValueQueries.forEach((q) => { void q.refetch(); });
+  }, [paramValueQueries]);
+
   // ── Derived data ───────────────────────────────────────────────────────────
 
   const productTypes = productTypesData ?? [];
@@ -137,16 +143,16 @@ export function CatalogPage() {
   // ── Out-of-range page correction ───────────────────────────────────────────
 
   useEffect(() => {
-    if (!meta || meta.totalPages === 0) return;
+    if (productsLoading || !meta || meta.totalPages === 0) return;
     if (state.page > meta.totalPages) {
       setSearchParams(
         serializeCatalogUrl({ ...state, page: meta.totalPages, limit: CATALOG_LIMIT }),
         { replace: true },
       );
     }
-  // Run only when page or totalPages change to avoid stale-closure loops
+  // Run only when loading state, page, or totalPages change to avoid stale-closure loops
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [meta?.totalPages, state.page]);
+  }, [productsLoading, meta?.totalPages, state.page]);
 
   // ── Navigation helpers ─────────────────────────────────────────────────────
 
@@ -315,13 +321,20 @@ export function CatalogPage() {
 
           {/* Desktop FilterPanel */}
           <div className="hidden lg:block flex-shrink-0">
-            <FilterPanel
-              filters={filterConfigs}
-              activeFilters={activeFilters}
-              onFilterChange={handleFilterChange}
-              onClearAll={handleClearAll}
-              loading={filtersLoading}
-            />
+            {paramValuesHasError && !filtersLoading ? (
+              <ErrorState
+                message="Unable to load filters"
+                retry={refetchParamValues}
+              />
+            ) : (
+              <FilterPanel
+                filters={filterConfigs}
+                activeFilters={activeFilters}
+                onFilterChange={handleFilterChange}
+                onClearAll={handleClearAll}
+                loading={filtersLoading}
+              />
+            )}
           </div>
 
           {/* Product section */}
@@ -352,6 +365,15 @@ export function CatalogPage() {
                   </span>
                 )}
               </button>
+              {paramValuesHasError && !filtersLoading && (
+                <button
+                  type="button"
+                  onClick={refetchParamValues}
+                  className="lg:hidden text-body-sm font-body text-text-link underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded"
+                >
+                  Reload filters
+                </button>
+              )}
 
               <div className="flex-1 flex items-center justify-between gap-4 flex-wrap min-w-0">
                 <ResultsCount

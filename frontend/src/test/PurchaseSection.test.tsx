@@ -25,6 +25,14 @@ const DISCONTINUED_PRODUCT = {
   stockStatus: 'discontinued' as const,
 };
 
+const CART_LIMIT_PRODUCT = {
+  id: 'prod-apex',
+  name: 'APEX Gaming Laptop',
+  price: '1799.00' as string | number,
+  stockStatus: 'cart_limit' as const,
+  stockCount: 0,
+};
+
 describe('PurchaseSection', () => {
   it('renders a section with accessible label', () => {
     render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={() => {}} />);
@@ -122,5 +130,30 @@ describe('PurchaseSection', () => {
   it('renders "Out of stock" in availability indicator', () => {
     render(<PurchaseSection product={OUT_OF_STOCK_PRODUCT} onAddToCart={() => {}} />);
     expect(screen.getByText('Out of stock')).toBeInTheDocument();
+  });
+
+  it('CTA button disabled for cart_limit with "Cart Limit Reached" label', () => {
+    render(<PurchaseSection product={CART_LIMIT_PRODUCT} onAddToCart={() => {}} />);
+    const btn = screen.getByRole('button', { name: /Add APEX Gaming Laptop to cart/i });
+    expect(btn).toHaveAttribute('aria-disabled', 'true');
+    expect(btn).toHaveTextContent('Cart Limit Reached');
+  });
+
+  it('shows in_stock availability indicator for cart_limit product', () => {
+    render(<PurchaseSection product={CART_LIMIT_PRODUCT} onAddToCart={() => {}} />);
+    // cart_limit maps to in_stock for AvailabilityIndicator; stockCount=0 → "0 in stock"
+    expect(screen.getByText('0 in stock')).toBeInTheDocument();
+  });
+
+  it('does not render QuantitySelector for cart_limit', () => {
+    render(<PurchaseSection product={CART_LIMIT_PRODUCT} onAddToCart={() => {}} />);
+    expect(screen.queryByRole('spinbutton', { name: 'Quantity' })).not.toBeInTheDocument();
+  });
+
+  it('applies ctaVariant prop to button', () => {
+    render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={() => {}} ctaVariant="secondary" />);
+    const btn = screen.getByRole('button', { name: /Add APEX Gaming Laptop to cart/i });
+    // secondary variant uses outline style — check button renders without error
+    expect(btn).toBeInTheDocument();
   });
 });

@@ -23,9 +23,8 @@ export function useProduct(id: string | undefined) {
 // Related products by category — only fires when categoryId is a valid UUID
 export function useRelatedProducts(categoryId: string | undefined) {
   return useQuery({
-    queryKey: queryKeys.products.list({ categoryId }),
-    queryFn: ({ signal }) => getProducts({ categoryId }, signal),
+    queryKey: queryKeys.products.list({ categoryId, limit: 4 }),
+    queryFn: ({ signal }) => getProducts({ categoryId, limit: 4 }, signal),
     enabled: isValidUuid(categoryId),
-    placeholderData: keepPreviousData,
   });
 }

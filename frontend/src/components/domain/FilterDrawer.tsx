@@ -70,8 +70,9 @@ export function FilterDrawer({
     setDraft((prev) => ({ ...prev, [key]: value }));
   }
 
-  // Drawer backdrop/Escape closes — not an explicit user action; draft preserved on reopen.
+  // Drawer backdrop/Escape closes — treat as explicit user action; draft discarded on reopen.
   function handleDrawerClose() {
+    explicitCloseRef.current = true;
     onClose();
   }
 
