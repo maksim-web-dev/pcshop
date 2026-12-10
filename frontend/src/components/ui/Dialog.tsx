@@ -14,6 +14,7 @@ import { Button } from './Button';
 import { CloseIcon } from './icons';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useScrollLock } from '../../hooks/useScrollLock';
+import { useInert } from '../../hooks/useInert';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -53,6 +54,7 @@ export function Dialog({
 
   useFocusTrap(panelRef, open);
   useScrollLock(open);
+  useInert(open);
 
   // Escape key handler
   useEffect(() => {

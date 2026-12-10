@@ -26,19 +26,18 @@ describe('Routing', () => {
     });
   });
 
-  it('route /catalog renders heading Catalog', async () => {
+  it('route /catalog renders CatalogPage', async () => {
     renderAt('/catalog');
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: 'Catalog' })).toBeInTheDocument();
     });
   });
 
-  it('route /product/:id renders heading Product and shows the ID', async () => {
+  it('route /product/:id with invalid UUID renders Product not found', async () => {
     renderAt('/product/some-uuid-123');
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: 'Product' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Product not found' })).toBeInTheDocument();
     });
-    expect(screen.getByText(/some-uuid-123/)).toBeInTheDocument();
   });
 
   it('unknown route shows 404 heading', async () => {

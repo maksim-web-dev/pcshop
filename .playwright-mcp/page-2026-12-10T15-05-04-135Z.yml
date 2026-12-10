@@ -1,0 +1,230 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - link "Skip to main content" [ref=e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=e5]:
+      - link "PCShop — go to home page" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=e9]:
+        - list [ref=e10]:
+          - listitem [ref=e11]:
+            - link "Home" [ref=e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e13]:
+            - link "Catalog" [ref=e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=e15]:
+        - search [ref=e17]:
+          - button "Search" [ref=e18] [cursor=pointer]
+          - searchbox "Search products" [ref=e22]
+        - button "Cart, 0 items" [ref=e25] [cursor=pointer]
+        - 'button "Theme: Professional" [ref=e31] [cursor=pointer]':
+          - text: Professional
+          - generic [aria-hidden] [ref=e32]: ▾
+  - main [ref=e45]:
+    - generic [ref=e46]:
+      - navigation "Breadcrumb" [ref=e48]:
+        - list [ref=e49]:
+          - listitem [ref=e50]:
+            - link "Home" [ref=e51] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e52]:
+            - generic [aria-hidden] [ref=e53]: /
+            - generic [ref=e54]: Catalog
+      - heading "Catalog" [level=1] [ref=e55]
+      - navigation "Product type filter" [ref=e56]:
+        - list [ref=e57]:
+          - listitem [ref=e58]:
+            - button "All Products" [pressed] [ref=e59] [cursor=pointer]
+          - listitem [ref=e60]:
+            - button "Keyboard" [ref=e61] [cursor=pointer]
+          - listitem [ref=e62]:
+            - button "Laptop" [ref=e63] [cursor=pointer]
+          - listitem [ref=e64]:
+            - button "Monitor" [ref=e65] [cursor=pointer]
+          - listitem [ref=e66]:
+            - button "Mouse" [ref=e67] [cursor=pointer]
+          - listitem [ref=e68]:
+            - button "PC" [ref=e69] [cursor=pointer]
+      - generic [ref=e70]:
+        - complementary "Product filters" [ref=e72]:
+          - paragraph [ref=e74]: No filters available
+        - generic [ref=e75]:
+          - generic [ref=e77]:
+            - paragraph [ref=e78]: Showing 12 of 22 products
+            - generic [ref=e79]:
+              - generic [ref=e80]: Sort by
+              - combobox "Sort products" [ref=e82]:
+                - option "Oldest first"
+                - option "Newest first"
+                - option "Name (A–Z)"
+                - option "Name (Z–A)"
+                - option "Price (Low–High)"
+                - option "Price (High–Low)" [selected]
+          - list [ref=e83]:
+            - listitem [ref=e84]:
+              - article "ASUS ROG Strix GT35" [ref=e85]:
+                - img "ASUS ROG Strix GT35" [ref=e87]
+                - generic [ref=e88]:
+                  - paragraph [ref=e89]: Gaming PC
+                  - heading [level=2] [ref=e90]:
+                    - link "ASUS ROG Strix GT35" [ref=e91] [cursor=pointer]:
+                      - /url: /product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a
+                  - generic [ref=e92]: 8 in stock
+                  - generic [ref=e95]: $3,499.99
+                - button "Add ASUS ROG Strix GT35 to cart" [ref=e97] [cursor=pointer]:
+                  - generic [ref=e98]: Add to cart
+            - listitem [ref=e99]:
+              - article "MSI Raider GE76" [ref=e100]:
+                - img "MSI Raider GE76" [ref=e102]
+                - generic [ref=e103]:
+                  - paragraph [ref=e104]: Gaming Laptop
+                  - heading [level=2] [ref=e105]:
+                    - link "MSI Raider GE76" [ref=e106] [cursor=pointer]:
+                      - /url: /product/fe6a6d2d-8f28-4967-aa72-002bff20dbb2
+                  - generic [ref=e107]: 6 in stock
+                  - generic [ref=e110]: $3,299.99
+                - button "Add MSI Raider GE76 to cart" [ref=e112] [cursor=pointer]:
+                  - generic [ref=e113]: Add to cart
+            - listitem [ref=e114]:
+              - article "ASUS ROG Zephyrus G14" [ref=e115]:
+                - img "ASUS ROG Zephyrus G14" [ref=e117]
+                - generic [ref=e118]:
+                  - paragraph [ref=e119]: Gaming Laptop
+                  - heading [level=2] [ref=e120]:
+                    - link "ASUS ROG Zephyrus G14" [ref=e121] [cursor=pointer]:
+                      - /url: /product/7fbd1e45-f63a-4f3f-bb4b-bcf3e9d45714
+                  - generic [ref=e122]: 10 in stock
+                  - generic [ref=e125]: $2,499.99
+                - button "Add ASUS ROG Zephyrus G14 to cart" [ref=e127] [cursor=pointer]:
+                  - generic [ref=e128]: Add to cart
+            - listitem [ref=e129]:
+              - article "Lenovo Legion Pro 7i" [ref=e130]:
+                - img "Lenovo Legion Pro 7i" [ref=e132]
+                - generic [ref=e133]:
+                  - paragraph [ref=e134]: Gaming Laptop
+                  - heading [level=2] [ref=e135]:
+                    - link "Lenovo Legion Pro 7i" [ref=e136] [cursor=pointer]:
+                      - /url: /product/bd1ff1b2-c6d1-4c67-a74c-bab168670a33
+                  - generic [ref=e137]: 14 in stock
+                  - generic [ref=e140]: $2,199.99
+                - button "Add Lenovo Legion Pro 7i to cart" [ref=e142] [cursor=pointer]:
+                  - generic [ref=e143]: Add to cart
+            - listitem [ref=e144]:
+              - article "MSI MPG Velox 100R" [ref=e145]:
+                - img "MSI MPG Velox 100R" [ref=e147]
+                - generic [ref=e148]:
+                  - paragraph [ref=e149]: Gaming PC
+                  - heading [level=2] [ref=e150]:
+                    - link "MSI MPG Velox 100R" [ref=e151] [cursor=pointer]:
+                      - /url: /product/6e5ecf54-9f2d-4df8-9cbd-76256af2582e
+                  - generic [ref=e152]: 12 in stock
+                  - generic [ref=e155]: $1,999.99
+                - button "Add MSI MPG Velox 100R to cart" [ref=e157] [cursor=pointer]:
+                  - generic [ref=e158]: Add to cart
+            - listitem [ref=e159]:
+              - article "Apple MacBook Air 15" [ref=e160]:
+                - img "Apple MacBook Air 15" [ref=e162]
+                - generic [ref=e163]:
+                  - paragraph [ref=e164]: Ultrabook
+                  - heading [level=2] [ref=e165]:
+                    - link "Apple MacBook Air 15" [ref=e166] [cursor=pointer]:
+                      - /url: /product/51c48ca0-3765-4266-a10e-4e969d763b68
+                  - generic [ref=e167]: 20 in stock
+                  - generic [ref=e170]: $1,699.99
+                - button "Add Apple MacBook Air 15 to cart" [ref=e172] [cursor=pointer]:
+                  - generic [ref=e173]: Add to cart
+            - listitem [ref=e174]:
+              - article "Dell XPS 13 Plus" [ref=e175]:
+                - img "Dell XPS 13 Plus" [ref=e177]
+                - generic [ref=e178]:
+                  - paragraph [ref=e179]: Ultrabook
+                  - heading [level=2] [ref=e180]:
+                    - link "Dell XPS 13 Plus" [ref=e181] [cursor=pointer]:
+                      - /url: /product/6777355d-8d18-4f75-9bfd-d69af58c8037
+                  - generic [ref=e182]: 15 in stock
+                  - generic [ref=e185]: $1,499.99
+                - button "Add Dell XPS 13 Plus to cart" [ref=e187] [cursor=pointer]:
+                  - generic [ref=e188]: Add to cart
+            - listitem [ref=e189]:
+              - article "Dell OptiPlex 7090" [ref=e190]:
+                - img "Dell OptiPlex 7090" [ref=e192]
+                - generic [ref=e193]:
+                  - paragraph [ref=e194]: Office PC
+                  - heading [level=2] [ref=e195]:
+                    - link "Dell OptiPlex 7090" [ref=e196] [cursor=pointer]:
+                      - /url: /product/bc8b99ac-0ef3-4eb7-a414-6f3d3ab17f89
+                  - generic [ref=e197]: 18 in stock
+                  - generic [ref=e200]: $1,299.99
+                - button "Add Dell OptiPlex 7090 to cart" [ref=e202] [cursor=pointer]:
+                  - generic [ref=e203]: Add to cart
+            - listitem [ref=e204]:
+              - article "ASUS ROG Swift PG27UQ" [ref=e205]:
+                - img "ASUS ROG Swift PG27UQ" [ref=e207]
+                - generic [ref=e208]:
+                  - paragraph [ref=e209]: Gaming Monitor
+                  - heading [level=2] [ref=e210]:
+                    - link "ASUS ROG Swift PG27UQ" [ref=e211] [cursor=pointer]:
+                      - /url: /product/318eaeda-a267-4d76-b25e-74a6c336354c
+                  - generic [ref=e212]: 9 in stock
+                  - generic [ref=e215]: $899.99
+                - button "Add ASUS ROG Swift PG27UQ to cart" [ref=e217] [cursor=pointer]:
+                  - generic [ref=e218]: Add to cart
+            - listitem [ref=e219]:
+              - article "HP EliteDesk 800 G9" [ref=e220]:
+                - img "HP EliteDesk 800 G9" [ref=e222]
+                - generic [ref=e223]:
+                  - paragraph [ref=e224]: Office PC
+                  - heading [level=2] [ref=e225]:
+                    - link "HP EliteDesk 800 G9" [ref=e226] [cursor=pointer]:
+                      - /url: /product/5ff4e3e2-a792-47f1-bf3d-54af1577b81f
+                  - generic [ref=e227]: 25 in stock
+                  - generic [ref=e230]: $899.99
+                - button "Add HP EliteDesk 800 G9 to cart" [ref=e232] [cursor=pointer]:
+                  - generic [ref=e233]: Add to cart
+            - listitem [ref=e234]:
+              - article "BenQ PD3220U" [ref=e235]:
+                - img "BenQ PD3220U" [ref=e237]
+                - generic [ref=e238]:
+                  - paragraph [ref=e239]: Professional Monitor
+                  - heading [level=2] [ref=e240]:
+                    - link "BenQ PD3220U" [ref=e241] [cursor=pointer]:
+                      - /url: /product/bbe989c1-650f-48d5-b5b9-a2a1693f2bb6
+                  - generic [ref=e242]: 7 in stock
+                  - generic [ref=e245]: $799.99
+                - button "Add BenQ PD3220U to cart" [ref=e247] [cursor=pointer]:
+                  - generic [ref=e248]: Add to cart
+            - listitem [ref=e249]:
+              - article "Dell UltraSharp U2723QE" [ref=e250]:
+                - img "Dell UltraSharp U2723QE" [ref=e252]
+                - generic [ref=e253]:
+                  - paragraph [ref=e254]: Professional Monitor
+                  - heading [level=2] [ref=e255]:
+                    - link "Dell UltraSharp U2723QE" [ref=e256] [cursor=pointer]:
+                      - /url: /product/cb4d2a35-1cbb-4f29-b13c-ae7c42b6eeaa
+                  - generic [ref=e257]: 11 in stock
+                  - generic [ref=e260]: $699.99
+                - button "Add Dell UltraSharp U2723QE to cart" [ref=e262] [cursor=pointer]:
+                  - generic [ref=e263]: Add to cart
+          - navigation "Pagination" [ref=e265]:
+            - list [ref=e266]:
+              - listitem [ref=e267]:
+                - button "Previous page" [disabled] [ref=e268]
+              - listitem [ref=e272]:
+                - button "Page 1" [ref=e273] [cursor=pointer]: "1"
+              - listitem [ref=e274]:
+                - button "Page 2" [ref=e275] [cursor=pointer]: "2"
+              - listitem [ref=e276]:
+                - button "Next page" [ref=e277] [cursor=pointer]
+  - contentinfo [ref=e36]:
+    - generic [ref=e37]:
+      - navigation "Footer navigation" [ref=e38]:
+        - list [ref=e39]:
+          - listitem [ref=e40]:
+            - link "Home" [ref=e41] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e42]:
+            - link "Catalog" [ref=e43] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=e44]: © 2026 PCShop. All rights reserved.

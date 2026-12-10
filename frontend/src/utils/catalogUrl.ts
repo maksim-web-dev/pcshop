@@ -7,7 +7,7 @@ export { DEFAULT_PAGE, DEFAULT_LIMIT };
 const VALID_SORT_BY = ['price', 'name', 'createdAt'] as const;
 const VALID_SORT_DIR = ['asc', 'desc'] as const;
 // Limit valid set must match normalizeProductFilters to avoid URL/API mismatch
-const VALID_LIMITS = new Set([10, 20, 50, 100]);
+const VALID_LIMITS = new Set([10, 12, 20, 50, 100]);
 
 export function parseCatalogUrl(searchParams: URLSearchParams): CatalogState {
   const productTypeId = searchParams.get('productTypeId') || undefined;

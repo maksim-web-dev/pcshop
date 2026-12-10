@@ -19,3 +19,13 @@ export function useProduct(id: string | undefined) {
     enabled: isValidUuid(id),
   });
 }
+
+// Related products by category — only fires when categoryId is a valid UUID
+export function useRelatedProducts(categoryId: string | undefined) {
+  return useQuery({
+    queryKey: queryKeys.products.list({ categoryId }),
+    queryFn: ({ signal }) => getProducts({ categoryId }, signal),
+    enabled: isValidUuid(categoryId),
+    placeholderData: keepPreviousData,
+  });
+}

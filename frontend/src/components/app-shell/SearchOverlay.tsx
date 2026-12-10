@@ -13,6 +13,7 @@ import ReactDOM from 'react-dom';
 import { SearchIcon, CloseIcon } from '../ui/icons';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useScrollLock } from '../../hooks/useScrollLock';
+import { useInert } from '../../hooks/useInert';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -38,6 +39,7 @@ export function SearchOverlay({
 
   useFocusTrap(panelRef, open);
   useScrollLock(open);
+  useInert(open);
 
   // Escape key handler
   useEffect(() => {

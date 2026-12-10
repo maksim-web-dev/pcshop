@@ -1,0 +1,91 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - link "Skip to main content" [ref=f1e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=f1e5]:
+      - link "PCShop — go to home page" [ref=f1e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=f1e9]:
+        - list [ref=f1e10]:
+          - listitem [ref=f1e11]:
+            - link "Home" [ref=f1e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f1e13]:
+            - link "Catalog" [ref=f1e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=f1e15]:
+        - search [ref=f1e17]:
+          - button "Search" [ref=f1e18] [cursor=pointer]
+          - searchbox "Search products" [ref=f1e22]
+        - button "Cart, 0 items" [ref=f1e25] [cursor=pointer]
+        - 'button "Theme: Professional" [ref=f1e31] [cursor=pointer]':
+          - text: Professional
+          - generic [aria-hidden] [ref=f1e32]: ▾
+  - main [ref=f1e35]:
+    - generic [ref=f1e36]:
+      - navigation "Breadcrumb" [ref=f1e38]:
+        - list [ref=f1e39]:
+          - listitem [ref=f1e40]:
+            - link "Home" [ref=f1e41] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f1e42]:
+            - generic [aria-hidden] [ref=f1e43]: /
+            - generic [ref=f1e44]: Catalog
+      - heading "Catalog" [level=1] [ref=f1e45]
+      - navigation "Product type filter" [ref=f1e46]:
+        - list [ref=f1e47]:
+          - listitem [ref=f1e48]:
+            - button "All Products" [ref=f1e49] [cursor=pointer]
+          - listitem [ref=f1e50]
+          - listitem [ref=f1e52]
+          - listitem [ref=f1e54]
+      - generic [ref=f1e56]:
+        - complementary "Product filters" [ref=f1e58]:
+          - paragraph [ref=f1e60]: No filters available
+        - generic [ref=f1e61]:
+          - generic [ref=f1e66]:
+            - generic [ref=f1e67]: Sort by
+            - combobox "Sort products" [ref=f1e69]:
+              - option "Oldest first"
+              - option "Newest first"
+              - option "Name (A–Z)"
+              - option "Name (Z–A)"
+              - option "Price (Low–High)"
+              - option "Price (High–Low)" [selected]
+          - list "Loading products" [ref=f1e70]:
+            - listitem [ref=f1e71]:
+              - article "Loading product" [ref=f1e72]
+            - listitem [ref=f1e82]:
+              - article "Loading product" [ref=f1e83]
+            - listitem [ref=f1e93]:
+              - article "Loading product" [ref=f1e94]
+            - listitem [ref=f1e104]:
+              - article "Loading product" [ref=f1e105]
+            - listitem [ref=f1e115]:
+              - article "Loading product" [ref=f1e116]
+            - listitem [ref=f1e126]:
+              - article "Loading product" [ref=f1e127]
+            - listitem [ref=f1e137]:
+              - article "Loading product" [ref=f1e138]
+            - listitem [ref=f1e148]:
+              - article "Loading product" [ref=f1e149]
+            - listitem [ref=f1e159]:
+              - article "Loading product" [ref=f1e160]
+            - listitem [ref=f1e170]:
+              - article "Loading product" [ref=f1e171]
+            - listitem [ref=f1e181]:
+              - article "Loading product" [ref=f1e182]
+            - listitem [ref=f1e192]:
+              - article "Loading product" [ref=f1e193]
+  - contentinfo [ref=f1e203]:
+    - generic [ref=f1e204]:
+      - navigation "Footer navigation" [ref=f1e205]:
+        - list [ref=f1e206]:
+          - listitem [ref=f1e207]:
+            - link "Home" [ref=f1e208] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f1e209]:
+            - link "Catalog" [ref=f1e210] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=f1e211]: © 2026 PCShop. All rights reserved.

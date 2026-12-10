@@ -1,0 +1,144 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - link "Skip to main content" [ref=f1e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=f1e5]:
+      - link "PCShop — go to home page" [ref=f1e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=f1e9]:
+        - list [ref=f1e10]:
+          - listitem [ref=f1e11]:
+            - link "Home" [ref=f1e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f1e13]:
+            - link "Catalog" [ref=f1e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=f1e15]:
+        - search [ref=f1e17]:
+          - button "Search" [ref=f1e18] [cursor=pointer]
+          - searchbox "Search products" [ref=f1e22]
+        - button "Cart, 0 items" [ref=f1e25] [cursor=pointer]
+        - 'button "Theme: Professional" [ref=f1e31] [cursor=pointer]':
+          - text: Professional
+          - generic [aria-hidden] [ref=f1e32]: ▾
+  - main [ref=f1e35]:
+    - generic [ref=f1e36]:
+      - navigation "Breadcrumb" [ref=f1e38]:
+        - list [ref=f1e39]:
+          - listitem [ref=f1e40]:
+            - link "Home" [ref=f1e41] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f1e42]:
+            - generic [aria-hidden] [ref=f1e43]: /
+            - generic [ref=f1e44]: Catalog
+      - heading "Catalog" [level=1] [ref=f1e45]
+      - navigation "Product type filter" [ref=f1e46]:
+        - list [ref=f1e47]:
+          - listitem [ref=f1e48]:
+            - button "All Products" [ref=f1e49] [cursor=pointer]
+          - listitem [ref=f1e212]:
+            - button "Keyboard" [ref=f1e213] [cursor=pointer]
+          - listitem [ref=f1e214]:
+            - button "Laptop" [pressed] [ref=f1e215] [cursor=pointer]
+          - listitem [ref=f1e216]:
+            - button "Monitor" [ref=f1e217] [cursor=pointer]
+          - listitem [ref=f1e218]:
+            - button "Mouse" [ref=f1e219] [cursor=pointer]
+          - listitem [ref=f1e220]:
+            - button "PC" [ref=f1e221] [cursor=pointer]
+      - navigation "Category filter" [ref=f1e222]:
+        - list [ref=f1e223]:
+          - listitem [ref=f1e224]:
+            - button "All" [pressed] [ref=f1e225] [cursor=pointer]
+          - listitem [ref=f1e226]:
+            - button "Gaming Laptop" [ref=f1e227] [cursor=pointer]
+          - listitem [ref=f1e228]:
+            - button "Ultrabook" [ref=f1e229] [cursor=pointer]
+      - generic [ref=f1e56]:
+        - complementary "Product filters" [ref=f1e58]:
+          - paragraph [ref=f1e60]: No filters available
+        - generic [ref=f1e61]:
+          - generic [ref=f1e63]:
+            - paragraph [ref=f1e230]: Showing 5 of 5 products
+            - generic [ref=f1e66]:
+              - generic [ref=f1e67]: Sort by
+              - combobox "Sort products" [ref=f1e69]:
+                - option "Oldest first"
+                - option "Newest first"
+                - option "Name (A–Z)"
+                - option "Name (Z–A)"
+                - option "Price (Low–High)"
+                - option "Price (High–Low)" [selected]
+          - list [ref=f1e231]:
+            - listitem [ref=f1e232]:
+              - article "MSI Raider GE76" [ref=f1e233]:
+                - img "MSI Raider GE76" [ref=f1e235]
+                - generic [ref=f1e236]:
+                  - paragraph [ref=f1e237]: Gaming Laptop
+                  - heading [level=2] [ref=f1e238]:
+                    - link "MSI Raider GE76" [ref=f1e239] [cursor=pointer]:
+                      - /url: /product/fe6a6d2d-8f28-4967-aa72-002bff20dbb2
+                  - generic [ref=f1e240]: 6 in stock
+                  - generic [ref=f1e243]: $3,299.99
+                - button "Add MSI Raider GE76 to cart" [ref=f1e245] [cursor=pointer]:
+                  - generic [ref=f1e246]: Add to cart
+            - listitem [ref=f1e247]:
+              - article "ASUS ROG Zephyrus G14" [ref=f1e248]:
+                - img "ASUS ROG Zephyrus G14" [ref=f1e250]
+                - generic [ref=f1e251]:
+                  - paragraph [ref=f1e252]: Gaming Laptop
+                  - heading [level=2] [ref=f1e253]:
+                    - link "ASUS ROG Zephyrus G14" [ref=f1e254] [cursor=pointer]:
+                      - /url: /product/7fbd1e45-f63a-4f3f-bb4b-bcf3e9d45714
+                  - generic [ref=f1e255]: 10 in stock
+                  - generic [ref=f1e258]: $2,499.99
+                - button "Add ASUS ROG Zephyrus G14 to cart" [ref=f1e260] [cursor=pointer]:
+                  - generic [ref=f1e261]: Add to cart
+            - listitem [ref=f1e262]:
+              - article "Lenovo Legion Pro 7i" [ref=f1e263]:
+                - img "Lenovo Legion Pro 7i" [ref=f1e265]
+                - generic [ref=f1e266]:
+                  - paragraph [ref=f1e267]: Gaming Laptop
+                  - heading [level=2] [ref=f1e268]:
+                    - link "Lenovo Legion Pro 7i" [ref=f1e269] [cursor=pointer]:
+                      - /url: /product/bd1ff1b2-c6d1-4c67-a74c-bab168670a33
+                  - generic [ref=f1e270]: 14 in stock
+                  - generic [ref=f1e273]: $2,199.99
+                - button "Add Lenovo Legion Pro 7i to cart" [ref=f1e275] [cursor=pointer]:
+                  - generic [ref=f1e276]: Add to cart
+            - listitem [ref=f1e277]:
+              - article "Apple MacBook Air 15" [ref=f1e278]:
+                - img "Apple MacBook Air 15" [ref=f1e280]
+                - generic [ref=f1e281]:
+                  - paragraph [ref=f1e282]: Ultrabook
+                  - heading [level=2] [ref=f1e283]:
+                    - link "Apple MacBook Air 15" [ref=f1e284] [cursor=pointer]:
+                      - /url: /product/51c48ca0-3765-4266-a10e-4e969d763b68
+                  - generic [ref=f1e285]: 20 in stock
+                  - generic [ref=f1e288]: $1,699.99
+                - button "Add Apple MacBook Air 15 to cart" [ref=f1e290] [cursor=pointer]:
+                  - generic [ref=f1e291]: Add to cart
+            - listitem [ref=f1e292]:
+              - article "Dell XPS 13 Plus" [ref=f1e293]:
+                - img "Dell XPS 13 Plus" [ref=f1e295]
+                - generic [ref=f1e296]:
+                  - paragraph [ref=f1e297]: Ultrabook
+                  - heading [level=2] [ref=f1e298]:
+                    - link "Dell XPS 13 Plus" [ref=f1e299] [cursor=pointer]:
+                      - /url: /product/6777355d-8d18-4f75-9bfd-d69af58c8037
+                  - generic [ref=f1e300]: 15 in stock
+                  - generic [ref=f1e303]: $1,499.99
+                - button "Add Dell XPS 13 Plus to cart" [ref=f1e305] [cursor=pointer]:
+                  - generic [ref=f1e306]: Add to cart
+  - contentinfo [ref=f1e203]:
+    - generic [ref=f1e204]:
+      - navigation "Footer navigation" [ref=f1e205]:
+        - list [ref=f1e206]:
+          - listitem [ref=f1e207]:
+            - link "Home" [ref=f1e208] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f1e209]:
+            - link "Catalog" [ref=f1e210] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=f1e211]: © 2026 PCShop. All rights reserved.

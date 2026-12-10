@@ -1,0 +1,150 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e3]:
+    - link "Skip to main content" [ref=f3e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=f3e5]:
+      - link "PCShop — go to home page" [ref=f3e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=f3e9]:
+        - list [ref=f3e10]:
+          - listitem [ref=f3e11]:
+            - link "Home" [ref=f3e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f3e13]:
+            - link "Catalog" [ref=f3e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=f3e15]:
+        - search [ref=f3e17]:
+          - button "Search" [ref=f3e18] [cursor=pointer]
+          - searchbox "Search products" [ref=f3e22]
+        - button "Cart, 0 items" [ref=f3e25] [cursor=pointer]
+        - 'button "Theme: Professional" [ref=f3e31] [cursor=pointer]':
+          - text: Professional
+          - generic [aria-hidden] [ref=f3e32]: ▾
+  - main [ref=f3e35]:
+    - generic [ref=f3e36]:
+      - navigation "Breadcrumb" [ref=f3e38]:
+        - list [ref=f3e39]:
+          - listitem [ref=f3e40]:
+            - link "Home" [ref=f3e41] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f3e42]:
+            - generic [aria-hidden] [ref=f3e43]: /
+            - link "Catalog" [ref=f3e215] [cursor=pointer]:
+              - /url: /catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2
+          - listitem [ref=f3e216]:
+            - generic [aria-hidden] [ref=f3e217]: /
+            - generic [ref=f3e218]: Gaming Laptop
+      - heading "Gaming Laptop" [level=1] [ref=f3e219]
+      - navigation "Product type filter" [ref=f3e46]:
+        - list [ref=f3e47]:
+          - listitem [ref=f3e48]:
+            - button "All Products" [ref=f3e49] [cursor=pointer]
+          - listitem [ref=f3e220]:
+            - button "Keyboard" [ref=f3e221] [cursor=pointer]
+          - listitem [ref=f3e222]:
+            - button "Laptop" [pressed] [ref=f3e223] [cursor=pointer]
+          - listitem [ref=f3e224]:
+            - button "Monitor" [ref=f3e225] [cursor=pointer]
+          - listitem [ref=f3e226]:
+            - button "Mouse" [ref=f3e227] [cursor=pointer]
+          - listitem [ref=f3e228]:
+            - button "PC" [ref=f3e229] [cursor=pointer]
+      - navigation "Category filter" [ref=f3e230]:
+        - list [ref=f3e231]:
+          - listitem [ref=f3e232]:
+            - button "All" [ref=f3e233] [cursor=pointer]
+          - listitem [ref=f3e234]:
+            - button "Gaming Laptop" [pressed] [ref=f3e235] [cursor=pointer]
+          - listitem [ref=f3e236]:
+            - button "Ultrabook" [ref=f3e237] [cursor=pointer]
+      - generic [ref=f3e56]:
+        - complementary "Product filters" [ref=f3e58]:
+          - generic [ref=f3e59]:
+            - generic [ref=f3e239]:
+              - button "CPU" [expanded] [ref=f3e241] [cursor=pointer]
+              - group "CPU" [ref=f3e247]:
+                - generic [ref=f3e249]:
+                  - generic [ref=f3e250] [cursor=pointer]:
+                    - radio "AMD Ryzen 9 7945HX" [ref=f3e252]
+                    - generic [ref=f3e254]: AMD Ryzen 9 7945HX
+                  - generic [ref=f3e255] [cursor=pointer]:
+                    - radio "Intel Core i9-13900HX" [ref=f3e257]
+                    - generic [ref=f3e259]: Intel Core i9-13900HX
+                  - generic [ref=f3e260] [cursor=pointer]:
+                    - radio "Intel Core i9-13980HX" [ref=f3e262]
+                    - generic [ref=f3e264]: Intel Core i9-13980HX
+            - generic [ref=f3e266]:
+              - button "RAM (GB)" [expanded] [ref=f3e268] [cursor=pointer]
+              - group "RAM (GB)" [ref=f3e274]:
+                - generic [ref=f3e276]:
+                  - generic [ref=f3e277] [cursor=pointer]:
+                    - radio "16" [ref=f3e279]
+                    - generic [ref=f3e281]: "16"
+                  - generic [ref=f3e282] [cursor=pointer]:
+                    - radio "32" [ref=f3e284]
+                    - generic [ref=f3e286]: "32"
+            - button "Screen Size (inch)" [ref=f3e290] [cursor=pointer]
+            - button "GPU" [ref=f3e298] [cursor=pointer]
+            - button "Refresh Rate (Hz)" [ref=f3e306] [cursor=pointer]
+        - generic [ref=f3e64]:
+          - generic [ref=f3e66]:
+            - paragraph [ref=f3e311]: Showing 3 of 3 products
+            - generic [ref=f3e69]:
+              - generic [ref=f3e70]: Sort by
+              - combobox "Sort products" [ref=f3e72]:
+                - option "Oldest first"
+                - option "Newest first"
+                - option "Name (A–Z)"
+                - option "Name (Z–A)"
+                - option "Price (Low–High)"
+                - option "Price (High–Low)" [selected]
+          - list [ref=f3e312]:
+            - listitem [ref=f3e313]:
+              - article "MSI Raider GE76" [ref=f3e314]:
+                - img "MSI Raider GE76" [ref=f3e316]
+                - generic [ref=f3e317]:
+                  - paragraph [ref=f3e318]: Gaming Laptop
+                  - heading [level=2] [ref=f3e319]:
+                    - link "MSI Raider GE76" [ref=f3e320] [cursor=pointer]:
+                      - /url: /product/fe6a6d2d-8f28-4967-aa72-002bff20dbb2
+                  - generic [ref=f3e321]: 6 in stock
+                  - generic [ref=f3e324]: $3,299.99
+                - button "Add MSI Raider GE76 to cart" [ref=f3e326] [cursor=pointer]:
+                  - generic [ref=f3e327]: Add to cart
+            - listitem [ref=f3e328]:
+              - article "ASUS ROG Zephyrus G14" [ref=f3e329]:
+                - img "ASUS ROG Zephyrus G14" [ref=f3e331]
+                - generic [ref=f3e332]:
+                  - paragraph [ref=f3e333]: Gaming Laptop
+                  - heading [level=2] [ref=f3e334]:
+                    - link "ASUS ROG Zephyrus G14" [ref=f3e335] [cursor=pointer]:
+                      - /url: /product/7fbd1e45-f63a-4f3f-bb4b-bcf3e9d45714
+                  - generic [ref=f3e336]: 10 in stock
+                  - generic [ref=f3e339]: $2,499.99
+                - button "Add ASUS ROG Zephyrus G14 to cart" [ref=f3e341] [cursor=pointer]:
+                  - generic [ref=f3e342]: Add to cart
+            - listitem [ref=f3e343]:
+              - article "Lenovo Legion Pro 7i" [ref=f3e344]:
+                - img "Lenovo Legion Pro 7i" [ref=f3e346]
+                - generic [ref=f3e347]:
+                  - paragraph [ref=f3e348]: Gaming Laptop
+                  - heading [level=2] [ref=f3e349]:
+                    - link "Lenovo Legion Pro 7i" [ref=f3e350] [cursor=pointer]:
+                      - /url: /product/bd1ff1b2-c6d1-4c67-a74c-bab168670a33
+                  - generic [ref=f3e351]: 14 in stock
+                  - generic [ref=f3e354]: $2,199.99
+                - button "Add Lenovo Legion Pro 7i to cart" [ref=f3e356] [cursor=pointer]:
+                  - generic [ref=f3e357]: Add to cart
+  - contentinfo [ref=f3e206]:
+    - generic [ref=f3e207]:
+      - navigation "Footer navigation" [ref=f3e208]:
+        - list [ref=f3e209]:
+          - listitem [ref=f3e210]:
+            - link "Home" [ref=f3e211] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f3e212]:
+            - link "Catalog" [ref=f3e213] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=f3e214]: © 2026 PCShop. All rights reserved.

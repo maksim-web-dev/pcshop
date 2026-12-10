@@ -12,10 +12,9 @@ test.describe('Routing', () => {
     await expect(page.getByRole('heading', { name: 'Catalog' })).toBeVisible();
   });
 
-  test('product page loads at /product/:id', async ({ page }) => {
+  test('product page with invalid UUID shows not found', async ({ page }) => {
     await page.goto('/product/some-test-id');
-    await expect(page.getByRole('heading', { name: 'Product' })).toBeVisible();
-    await expect(page.getByText('some-test-id')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Product not found' })).toBeVisible();
   });
 
   test('unknown route shows 404 page', async ({ page }) => {

@@ -10,8 +10,7 @@ import { ErrorState } from '../components/domain/ErrorState';
 import { EmptyState } from '../components/domain/EmptyState';
 import type { HeroBannerProps } from '../components/domain/HeroBanner';
 import type { ThemeName } from '../types/theme';
-import type { ProductCardData } from '../components/domain/ProductCard';
-import type { Product, ProductType } from '../types/api';
+import { mapProductToCard } from '../utils/mapProductToCard';
 
 // ── Theme-specific content ────────────────────────────────────────────────────
 
@@ -65,28 +64,6 @@ const CARD_CTA_VARIANT: Record<ThemeName, 'primary' | 'secondary'> = {
   premium: 'secondary',
 };
 
-// ── Data mapping ──────────────────────────────────────────────────────────────
-
-function mapProductToCardData(product: Product, productTypes: ProductType[]): ProductCardData {
-  const typeName = productTypes.find((pt) => pt.id === product.productTypeId)?.name ?? '';
-  const stockStatus = !product.isActive
-    ? 'discontinued'
-    : product.stock > 0
-      ? 'in_stock'
-      : 'out_of_stock';
-  return {
-    id: product.id,
-    name: product.name,
-    slug: product.slug,
-    price: product.price,
-    imageUrl: product.imageUrls[0],
-    imageAlt: product.name,
-    categoryName: typeName,
-    stockStatus,
-    stockCount: product.stock,
-  };
-}
-
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export function HomePage() {
@@ -128,7 +105,7 @@ export function HomePage() {
 
   const cardProducts = useMemo(() => {
     const ptypes = productTypesData ?? [];
-    return (productsData?.data ?? []).map((p) => mapProductToCardData(p, ptypes));
+    return (productsData?.data ?? []).map((p) => mapProductToCard(p, { productTypes: ptypes }));
   }, [productTypesData, productsData]);
 
   const handleAddToCart = useCallback(

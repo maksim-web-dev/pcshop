@@ -9,9 +9,8 @@ export const DEFAULT_LIMIT = 20;
 export const DEFAULT_SORT_BY = 'createdAt' as const;
 export const DEFAULT_SORT_DIR = 'asc' as const;
 
-// {6, 10, 20, 50, 100}: 6 is the homepage featured count; 10/20/50/100 are catalog page sizes.
-// parseCatalogUrl enforces {10,20,50,100} for the catalog; homepage passes 6 directly.
-const VALID_LIMITS = new Set([6, 10, 20, 50, 100]);
+// {6, 10, 12, 20, 50, 100}: 6 = homepage featured count; 12 = catalog default; 10/20/50/100 = catalog options.
+const VALID_LIMITS = new Set([6, 10, 12, 20, 50, 100]);
 const VALID_SORT_BY = new Set(['price', 'name', 'createdAt']);
 const VALID_SORT_DIR = new Set(['asc', 'desc']);
 
