@@ -1,21 +1,33 @@
 import { useEffect } from 'react';
 
+// Per-selector counters ensure inert survives overlapping modals.
+const inertCounts = new Map<string, number>();
+
 /**
- * Applies the HTML `inert` attribute to a background element while a modal
- * (drawer, dialog) is open, preventing keyboard/screen reader access to content
- * behind the modal.
- *
- * The portal target (document.body child) is NOT affected because portal content
- * lives outside of selector. This ensures the modal content remains interactive.
+ * Applies the HTML `inert` attribute to a background element while a modal is
+ * open. Reference-counted so overlapping modals don't remove inert prematurely.
  */
 export function useInert(active: boolean, selector = '#root') {
   useEffect(() => {
     if (!active) return;
+
     const el = document.querySelector(selector);
     if (!el) return;
-    el.setAttribute('inert', '');
+
+    const count = (inertCounts.get(selector) ?? 0) + 1;
+    inertCounts.set(selector, count);
+    if (count === 1) {
+      el.setAttribute('inert', '');
+    }
+
     return () => {
-      el.removeAttribute('inert');
+      const next = Math.max(0, (inertCounts.get(selector) ?? 0) - 1);
+      if (next === 0) {
+        el.removeAttribute('inert');
+        inertCounts.delete(selector);
+      } else {
+        inertCounts.set(selector, next);
+      }
     };
   }, [active, selector]);
 }

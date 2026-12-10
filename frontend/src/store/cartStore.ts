@@ -1,19 +1,60 @@
-/**
- * cartStore — minimal cart state stub.
- *
- * Cart page and full cart implementation are out of scope (Phase 1).
- * This store exposes the cart item count needed by CartBadge and Header.
- * Future phases will add addItem / removeItem / clearCart actions.
- */
-
 import { create } from 'zustand';
 
-interface CartState {
-  count: number;
-  addItem: (productId: string) => void;
+// ── Types ─────────────────────────────────────────────────────────────────────
+
+export interface CartItem {
+  productId: string;
+  name: string;
+  price: string | number;
+  quantity: number;
 }
 
+interface CartState {
+  items: CartItem[];
+  count: number;
+  lastAdded: string | null;
+  addItem: (
+    productId: string,
+    name: string,
+    price: string | number,
+    quantity?: number,
+    maxStock?: number,
+  ) => void;
+  clearLastAdded: () => void;
+}
+
+// ── Store ─────────────────────────────────────────────────────────────────────
+
 export const useCartStore = create<CartState>((set) => ({
+  items: [],
   count: 0,
-  addItem: (_productId: string) => set((s) => ({ count: s.count + 1 })),
+  lastAdded: null,
+
+  addItem(productId, name, price, quantity = 1, maxStock) {
+    set((state) => {
+      const cap = Math.min(maxStock ?? 99, 99);
+      const existing = state.items.find((i) => i.productId === productId);
+      let items: CartItem[];
+
+      if (existing) {
+        const newQty = Math.min(existing.quantity + quantity, cap);
+        const added = newQty - existing.quantity;
+        if (added <= 0) return state;
+        items = state.items.map((i) =>
+          i.productId === productId ? { ...i, quantity: newQty } : i,
+        );
+      } else {
+        const newQty = Math.min(quantity, cap);
+        if (newQty <= 0) return state;
+        items = [...state.items, { productId, name, price, quantity: newQty }];
+      }
+
+      const count = items.reduce((sum, i) => sum + i.quantity, 0);
+      return { items, count, lastAdded: name };
+    });
+  },
+
+  clearLastAdded() {
+    set({ lastAdded: null });
+  },
 }));

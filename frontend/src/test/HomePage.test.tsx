@@ -85,12 +85,14 @@ function setupDefaultMocks(theme: ThemeName = 'professional') {
     selector({ theme, setTheme: vi.fn() }),
   );
   vi.mocked(useCartStore).mockImplementation((selector) =>
-    selector({ count: 0, addItem: vi.fn() }),
+    selector({ items: [], count: 0, lastAdded: null, addItem: vi.fn(), clearLastAdded: vi.fn() }),
   );
   vi.mocked(useProductTypes).mockReturnValue({
     data: SAMPLE_PRODUCT_TYPES,
     isLoading: false,
-  } as ReturnType<typeof useProductTypes>);
+    isError: false,
+    refetch: vi.fn(),
+  } as unknown as ReturnType<typeof useProductTypes>);
   vi.mocked(useProducts).mockReturnValue({
     data: SAMPLE_PRODUCTS_DATA,
     isLoading: false,
@@ -264,5 +266,48 @@ describe('HomePage', () => {
     expect(
       screen.queryByRole('link', { name: /browse all products/i }),
     ).not.toBeInTheDocument();
+  });
+
+  it('gaming hero CTA links to catalog with laptop productTypeId', () => {
+    setupDefaultMocks('gaming');
+    renderPage();
+    const cta = screen.getByRole('link', { name: 'SHOP LAPTOPS' });
+    expect(cta).toHaveAttribute('href', '/catalog?productTypeId=pt-1');
+  });
+
+  it('premium hero CTA links to catalog with laptop productTypeId', () => {
+    setupDefaultMocks('premium');
+    renderPage();
+    const cta = screen.getByRole('link', { name: 'Shop Laptops' });
+    expect(cta).toHaveAttribute('href', '/catalog?productTypeId=pt-1');
+  });
+
+  it('professional hero CTA links to /catalog without productTypeId', () => {
+    renderPage();
+    const cta = screen.getByRole('link', { name: 'Shop Now' });
+    expect(cta).toHaveAttribute('href', '/catalog');
+  });
+
+  it('shows EmptyState when total is 0 and not loading', () => {
+    vi.mocked(useProducts).mockReturnValue({
+      data: { data: [], meta: { total: 0, page: 1, limit: 6, totalPages: 0 } },
+      isLoading: false,
+      isError: false,
+      refetch: mockRefetch,
+    } as unknown as ReturnType<typeof useProducts>);
+    renderPage();
+    expect(screen.getByText(/no products found/i)).toBeInTheDocument();
+  });
+
+  it('shows ErrorState when typesError is true', () => {
+    vi.mocked(useProductTypes).mockReturnValue({
+      data: undefined,
+      isLoading: false,
+      isError: true,
+      refetch: vi.fn(),
+    } as unknown as ReturnType<typeof useProductTypes>);
+    renderPage();
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByText('Unable to load categories')).toBeInTheDocument();
   });
 });

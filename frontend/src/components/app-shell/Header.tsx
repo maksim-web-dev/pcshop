@@ -15,7 +15,7 @@
  * app-shell/ component — reads themeStore and cartStore; uses router hooks.
  */
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useThemeStore } from '../../store/themeStore';
 import { useCartStore } from '../../store/cartStore';
@@ -43,6 +43,8 @@ export function Header() {
   const theme = useThemeStore((s) => s.theme);
   const setTheme = useThemeStore((s) => s.setTheme);
   const cartCount = useCartStore((s) => s.count);
+  const lastAdded = useCartStore((s) => s.lastAdded);
+  const clearLastAdded = useCartStore((s) => s.clearLastAdded);
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
@@ -51,6 +53,13 @@ export function Header() {
   const [searchQuery, setSearchQuery] = useState('');
 
   const isGaming = theme === 'gaming';
+
+  // Clear the lastAdded announcement after screen readers have had time to read it.
+  useEffect(() => {
+    if (!lastAdded) return;
+    const timer = setTimeout(clearLastAdded, 3000);
+    return () => clearTimeout(timer);
+  }, [lastAdded, clearLastAdded]);
 
   function handleSearchSubmit(query: string) {
     const trimmed = query.trim();
@@ -176,6 +185,11 @@ export function Header() {
         initialQuery={searchQuery}
         data-theme={theme}
       />
+
+      {/* Screen-reader cart confirmation — always in DOM so live region is registered */}
+      <span className="sr-only" aria-live="polite" aria-atomic="true">
+        {lastAdded ? `${lastAdded} added to cart` : ''}
+      </span>
     </header>
   );
 }

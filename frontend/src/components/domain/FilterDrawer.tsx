@@ -32,7 +32,6 @@ interface FilterDrawerProps {
   filters: FilterConfig[];
   activeFilters: ActiveFilters;
   onFilterChange: (filters: ActiveFilters) => void;
-  onClearAll: () => void;
   loading?: boolean;
 }
 
@@ -46,14 +45,23 @@ export function FilterDrawer({
   onFilterChange,
   loading = false,
 }: FilterDrawerProps) {
+  // Note: "Clear all" clears only the staged draft; the user must click Apply to
+  // propagate the cleared state to the parent. No external onClearAll prop is needed.
   const [draft, setDraft] = useState<ActiveFilters>(() => ({ ...activeFilters }));
   const prevOpenRef = useRef(false);
+  // Tracks whether the most recent close was an explicit user action (Apply or
+  // Cancel). Responsive/external dismissals (e.g. viewport resize) set this to
+  // false so the draft is preserved when the drawer reopens.
+  const explicitCloseRef = useRef(false);
 
-  // Initialize draft from applied filters when drawer transitions closed → open.
-  // This preserves any unsaved draft when the drawer closes and reopens.
   useEffect(() => {
     if (open && !prevOpenRef.current) {
-      setDraft({ ...activeFilters });
+      if (explicitCloseRef.current) {
+        // Explicit close: reset draft to the currently applied filters
+        setDraft({ ...activeFilters });
+      }
+      // Responsive/external close: draft is preserved as-is
+      explicitCloseRef.current = false;
     }
     prevOpenRef.current = open;
   }, [open, activeFilters]);
@@ -62,12 +70,19 @@ export function FilterDrawer({
     setDraft((prev) => ({ ...prev, [key]: value }));
   }
 
+  // Drawer backdrop/Escape closes — not an explicit user action; draft preserved on reopen.
+  function handleDrawerClose() {
+    onClose();
+  }
+
   function handleApply() {
+    explicitCloseRef.current = true;
     onFilterChange(draft);
     onClose();
   }
 
   function handleCancel() {
+    explicitCloseRef.current = true;
     onClose();
   }
 
@@ -94,7 +109,7 @@ export function FilterDrawer({
   return (
     <Drawer
       open={open}
-      onClose={handleCancel}
+      onClose={handleDrawerClose}
       side="left"
       title="Filters"
       size="sm"

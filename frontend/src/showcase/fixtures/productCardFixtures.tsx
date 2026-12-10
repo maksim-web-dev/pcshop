@@ -36,7 +36,6 @@ const newProduct: ProductCardData = {
   categoryName: 'Memory',
   stockStatus: 'in_stock',
   stockCount: 15,
-  isNew: true,
 };
 
 export const productCardScenarios: ScenarioDef[] = [

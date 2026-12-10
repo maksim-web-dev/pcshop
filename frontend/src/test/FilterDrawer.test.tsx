@@ -30,7 +30,6 @@ function renderDrawer(overrides: {
   filters?: FilterConfig[];
   activeFilters?: ActiveFilters;
   onFilterChange?: (f: ActiveFilters) => void;
-  onClearAll?: () => void;
   loading?: boolean;
 } = {}) {
   return render(
@@ -40,7 +39,6 @@ function renderDrawer(overrides: {
       filters={overrides.filters ?? FILTERS}
       activeFilters={overrides.activeFilters ?? {}}
       onFilterChange={overrides.onFilterChange ?? vi.fn()}
-      onClearAll={overrides.onClearAll ?? vi.fn()}
       loading={overrides.loading}
     />,
   );

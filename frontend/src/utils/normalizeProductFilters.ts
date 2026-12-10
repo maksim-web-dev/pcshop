@@ -9,9 +9,9 @@ export const DEFAULT_LIMIT = 20;
 export const DEFAULT_SORT_BY = 'createdAt' as const;
 export const DEFAULT_SORT_DIR = 'asc' as const;
 
-// {10, 20, 50, 100} is a UI policy — the backend accepts any integer 1–100.
-// parseCatalogUrl enforces the same set so URL and API request stay in sync.
-const VALID_LIMITS = new Set([10, 20, 50, 100]);
+// {6, 10, 20, 50, 100}: 6 is the homepage featured count; 10/20/50/100 are catalog page sizes.
+// parseCatalogUrl enforces {10,20,50,100} for the catalog; homepage passes 6 directly.
+const VALID_LIMITS = new Set([6, 10, 20, 50, 100]);
 const VALID_SORT_BY = new Set(['price', 'name', 'createdAt']);
 const VALID_SORT_DIR = new Set(['asc', 'desc']);
 
@@ -22,7 +22,7 @@ const VALID_SORT_DIR = new Set(['asc', 'desc']);
  *
  * Rules applied:
  * - page defaults to 1; non-positive/non-integer values replaced with default
- * - limit defaults to 20; values not in {10,20,50,100} (UI policy) replaced with default
+ * - limit defaults to 20; values not in {6,10,20,50,100} replaced with default
  * - empty string optional fields (productTypeId, categoryId, search) omitted
  * - productTypeId and categoryId must be valid UUIDs when present (backend Zod validation)
  * - sortBy defaults to 'createdAt' (backend default); invalid values replaced

@@ -1,22 +1,23 @@
-/**
- * useScrollLock — prevents body scroll while a modal overlay is open.
- *
- * When isLocked becomes true: sets document.body.style.overflow = 'hidden'
- * When isLocked becomes false: restores document.body.style.overflow = ''
- * Cleanup on unmount: always restores overflow to avoid stuck lock
- */
-
 import { useEffect } from 'react';
+
+// Module-level counter ensures scroll lock survives overlapping modals.
+// Lock is applied when count goes 0→1; released when count goes 1→0.
+let lockCount = 0;
 
 export function useScrollLock(isLocked: boolean): void {
   useEffect(() => {
     if (!isLocked) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    if (lockCount === 0) {
+      document.body.style.overflow = 'hidden';
+    }
+    lockCount++;
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      lockCount = Math.max(0, lockCount - 1);
+      if (lockCount === 0) {
+        document.body.style.overflow = '';
+      }
     };
   }, [isLocked]);
 }

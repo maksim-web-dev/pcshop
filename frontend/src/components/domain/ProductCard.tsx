@@ -15,7 +15,6 @@
 
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { Skeleton } from '../ui/Skeleton';
 import { AvailabilityIndicator } from './AvailabilityIndicator';
@@ -33,7 +32,6 @@ export interface ProductCardData {
   categoryName: string;
   stockStatus: 'in_stock' | 'out_of_stock' | 'discontinued';
   stockCount?: number;
-  isNew?: boolean;
 }
 
 type ProductCardProps =
@@ -140,13 +138,6 @@ export function ProductCard(props: ProductCardProps) {
           <ImagePlaceholder />
         )}
       </div>
-
-      {/* New badge */}
-      {product.isNew && (
-        <div className="absolute top-2 left-2 z-raised">
-          <Badge label="New" variant="success" size="sm" />
-        </div>
-      )}
 
       {/* Content */}
       <div className={`${pad} flex flex-col gap-2`}>

@@ -13,6 +13,10 @@ export interface RelatedProductsProps {
 
 const MAX_RELATED = 3;
 
+// Filtering responsibility: the caller (ProductPage) must exclude the current
+// product from the array before passing it here. This component only takes the
+// top MAX_RELATED items from whatever it receives.
+
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export function RelatedProducts({

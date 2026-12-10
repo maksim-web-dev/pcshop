@@ -60,7 +60,6 @@ function FilterDrawerDemo({
         filters={SAMPLE_FILTERS}
         activeFilters={appliedFilters}
         onFilterChange={(f) => setAppliedFilters(f)}
-        onClearAll={() => setAppliedFilters({})}
         loading={loading}
       />
     </div>

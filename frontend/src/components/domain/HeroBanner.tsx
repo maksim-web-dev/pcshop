@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Link } from 'react-router-dom';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -26,15 +27,16 @@ export function HeroBanner({
   backgroundImageUrl,
   backgroundImageAlt,
 }: HeroBannerProps) {
+  const headingId = useId();
   return (
     <section
-      aria-labelledby="hero-heading"
+      aria-labelledby={headingId}
       className="w-full bg-gradient-to-br from-hero-bg to-hero-bg-end"
     >
       <div className="max-w-page mx-auto px-4 md:px-gutter flex flex-col md:flex-row items-center gap-8 md:gap-12 py-12 md:py-0 min-h-[var(--hero-min-height-mobile)] md:min-h-[var(--hero-min-height-desktop)]">
         <div className="flex-1 w-full text-center md:text-left">
           <h1
-            id="hero-heading"
+            id={headingId}
             className="font-display font-heading text-heading-xl text-text-heading mb-4"
           >
             {headline}

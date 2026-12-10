@@ -10,14 +10,20 @@ import { QuantitySelector } from './QuantitySelector';
 interface PurchaseProductData {
   id: string;
   name: string;
-  price: number;
+  price: string | number;
   stockStatus: 'in_stock' | 'out_of_stock' | 'discontinued';
   stockCount?: number;
 }
 
 export interface PurchaseSectionProps {
   product: PurchaseProductData;
-  onAddToCart: (productId: string, quantity: number) => void;
+  onAddToCart: (
+    productId: string,
+    name: string,
+    price: string | number,
+    quantity: number,
+    maxStock?: number,
+  ) => void;
   loading?: boolean;
 }
 
@@ -29,12 +35,26 @@ export function PurchaseSection({
   loading = false,
 }: PurchaseSectionProps) {
   const [quantity, setQuantity] = useState(1);
+  // Reset quantity on product identity change (new product page).
+  const [prevId, setPrevId] = useState(product.id);
+  if (prevId !== product.id) {
+    setPrevId(product.id);
+    setQuantity(1);
+  }
+  // Clamp quantity in state when stock decreases below current selection.
+  const [prevStock, setPrevStock] = useState(product.stockCount);
+  if (prevStock !== product.stockCount) {
+    setPrevStock(product.stockCount);
+    if (product.stockCount !== undefined && quantity > product.stockCount) {
+      setQuantity(product.stockCount);
+    }
+  }
 
   const isAvailable = product.stockStatus === 'in_stock';
 
   function handleAddToCart() {
     if (!isAvailable) return;
-    onAddToCart(product.id, quantity);
+    onAddToCart(product.id, product.name, product.price, quantity, product.stockCount);
   }
 
   const ctaLabel =

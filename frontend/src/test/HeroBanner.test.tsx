@@ -22,16 +22,13 @@ describe('HeroBanner', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Build Your PC' })).toBeInTheDocument();
   });
 
-  it('h1 has id="hero-heading" for aria-labelledby', () => {
+  it('h1 has an id used by aria-labelledby on the section', () => {
     renderHero({ headline: 'Build Your PC', ctaLabel: 'Shop Now', ctaHref: '/catalog' });
     const h1 = screen.getByRole('heading', { level: 1 });
-    expect(h1).toHaveAttribute('id', 'hero-heading');
-  });
-
-  it('section has aria-labelledby pointing to hero-heading', () => {
-    renderHero({ headline: 'Build Your PC', ctaLabel: 'Shop Now', ctaHref: '/catalog' });
+    const headingId = h1.getAttribute('id');
+    expect(headingId).toBeTruthy();
     const section = document.querySelector('section');
-    expect(section).toHaveAttribute('aria-labelledby', 'hero-heading');
+    expect(section).toHaveAttribute('aria-labelledby', headingId!);
   });
 
   it('renders subheadline when provided', () => {

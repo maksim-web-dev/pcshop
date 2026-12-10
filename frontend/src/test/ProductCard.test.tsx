@@ -209,20 +209,6 @@ describe('ProductCard — image fallback', () => {
   });
 });
 
-// ── isNew badge ───────────────────────────────────────────────────────────────
-
-describe('ProductCard — isNew badge', () => {
-  it('shows "New" badge when isNew is true', () => {
-    renderCard({ product: { ...product, isNew: true } });
-    expect(screen.getByText('New')).toBeInTheDocument();
-  });
-
-  it('does not show badge when isNew is false', () => {
-    renderCard({ product: { ...product, isNew: false } });
-    expect(screen.queryByText('New')).not.toBeInTheDocument();
-  });
-});
-
 // ── ctaVariant ────────────────────────────────────────────────────────────────
 
 describe('ProductCard — ctaVariant', () => {

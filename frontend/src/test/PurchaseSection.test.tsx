@@ -6,7 +6,7 @@ import { PurchaseSection } from '../components/domain/PurchaseSection';
 const IN_STOCK_PRODUCT = {
   id: 'prod-apex',
   name: 'APEX Gaming Laptop',
-  price: 1799,
+  price: '1799.00' as string | number,
   stockStatus: 'in_stock' as const,
   stockCount: 5,
 };
@@ -14,7 +14,7 @@ const IN_STOCK_PRODUCT = {
 const OUT_OF_STOCK_PRODUCT = {
   id: 'prod-nova',
   name: 'NOVA Ultrabook',
-  price: 1199,
+  price: '1199.00' as string | number,
   stockStatus: 'out_of_stock' as const,
 };
 
@@ -31,7 +31,7 @@ describe('PurchaseSection', () => {
     expect(screen.getByRole('region', { name: /Purchase APEX Gaming Laptop/i })).toBeInTheDocument();
   });
 
-  it('renders ProductPrice with the product price', () => {
+  it('renders ProductPrice with the product price (Decimal string)', () => {
     render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={() => {}} />);
     expect(screen.getByText('$1,799.00')).toBeInTheDocument();
   });
@@ -77,12 +77,12 @@ describe('PurchaseSection', () => {
     expect(btn).toHaveTextContent('Discontinued');
   });
 
-  it('calls onAddToCart with product id and default quantity 1', async () => {
+  it('calls onAddToCart with productId, name, price, quantity and maxStock', async () => {
     const onAddToCart = vi.fn();
     render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={onAddToCart} />);
     const btn = screen.getByRole('button', { name: /Add APEX Gaming Laptop to cart/i });
     await userEvent.click(btn);
-    expect(onAddToCart).toHaveBeenCalledWith('prod-apex', 1);
+    expect(onAddToCart).toHaveBeenCalledWith('prod-apex', 'APEX Gaming Laptop', '1799.00', 1, 5);
   });
 
   it('does not call onAddToCart for out_of_stock', async () => {
@@ -102,6 +102,11 @@ describe('PurchaseSection', () => {
     render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={() => {}} loading />);
     expect(screen.queryByText('$1,799.00')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Add.*to cart/i })).not.toBeInTheDocument();
+  });
+
+  it('accepts numeric price (legacy)', () => {
+    render(<PurchaseSection product={{ ...IN_STOCK_PRODUCT, price: 1799 }} onAddToCart={() => {}} />);
+    expect(screen.getByText('$1,799.00')).toBeInTheDocument();
   });
 
   it('renders stock count in availability indicator', () => {

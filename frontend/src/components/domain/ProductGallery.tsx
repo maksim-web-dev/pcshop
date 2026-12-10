@@ -67,11 +67,13 @@ function ProductGallerySkeleton() {
 export function ProductGallery({ images, productName, loading = false }: ProductGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [errorIndices, setErrorIndices] = useState<Set<number>>(new Set());
-  // Track previous images reference to detect product identity changes
-  const [prevImages, setPrevImages] = useState(images);
+  // Compare by URL content so re-created arrays with identical images don't
+  // reset selection; reset only when the actual product changes (different URLs).
+  const imagesKey = images.map((img) => img.url).join('\0');
+  const [prevKey, setPrevKey] = useState(imagesKey);
 
-  if (prevImages !== images) {
-    setPrevImages(images);
+  if (prevKey !== imagesKey) {
+    setPrevKey(imagesKey);
     setSelectedIndex(0);
     setErrorIndices(new Set());
   }

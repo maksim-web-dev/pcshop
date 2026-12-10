@@ -76,4 +76,12 @@ describe('FeaturedProducts', () => {
     const heading = document.getElementById(headingId!);
     expect(heading).toHaveTextContent('Featured Products');
   });
+
+  it('passes columns prop through to the product grid', () => {
+    renderSection({ products: SAMPLE_PRODUCTS, columns: { mobile: 2, tablet: 2, desktop: 3 } });
+    const list = screen.getByRole('list');
+    expect(list.className).toContain('grid-cols-2');
+    expect(list.className).toContain('md:grid-cols-2');
+    expect(list.className).toContain('lg:grid-cols-3');
+  });
 });

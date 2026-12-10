@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { Skeleton } from '../ui/Skeleton';
 
@@ -38,12 +39,13 @@ export function CategoryGrid({
   loading = false,
   title = 'Shop by Category',
 }: CategoryGridProps) {
-  const gridClass = 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-grid-gap';
+  const headingId = useId();
+  const gridClass = 'grid grid-cols-2 lg:grid-cols-4 gap-grid-gap';
 
   return (
-    <section aria-labelledby="category-heading">
+    <section aria-labelledby={headingId}>
       <h2
-        id="category-heading"
+        id={headingId}
         className="font-display font-heading text-heading-lg text-text-heading mb-6"
       >
         {title}

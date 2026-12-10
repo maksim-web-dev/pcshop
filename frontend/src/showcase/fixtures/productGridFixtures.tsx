@@ -25,7 +25,6 @@ const sampleProducts: ProductCardData[] = [
     categoryName: 'Processors',
     stockStatus: 'in_stock',
     stockCount: 12,
-    isNew: true,
   },
   {
     id: 'prod-3',

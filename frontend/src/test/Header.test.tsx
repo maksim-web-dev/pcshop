@@ -9,7 +9,7 @@ import { useCartStore } from '../store/cartStore';
 
 beforeEach(() => {
   useThemeStore.setState({ theme: 'professional' });
-  useCartStore.setState({ count: 0 });
+  useCartStore.setState({ items: [], count: 0, lastAdded: null });
   window.matchMedia = vi.fn().mockReturnValue({
     matches: false,
     addEventListener: vi.fn(),
