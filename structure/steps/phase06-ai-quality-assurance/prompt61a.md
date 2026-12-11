@@ -179,7 +179,7 @@ Include:
 
 Use the nine approved Stitch design references for HomePage, CatalogPage and ProductPage.
 
-For NotFoundPage, use `structure/design/pages/not-found.md`.
+For NotFoundPage, use `../../design/pages/not-found.md`.
 
 Use responsive-design.md for tablet and mobile behavior.
 
@@ -209,7 +209,7 @@ Report exact results and environment blockers.
 
 Create:
 
-`structure/steps/phase06-ai-quality-assurance/result61a.md`
+`result61a.md`
 
 Include:
 
