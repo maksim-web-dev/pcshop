@@ -73,6 +73,7 @@ export function CatalogPage() {
   const drawerOpen = drawerIntentOpen && !isDesktop;
 
   useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
     const mql = window.matchMedia('(min-width: 1024px)');
     const handleChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
     mql.addEventListener('change', handleChange);
