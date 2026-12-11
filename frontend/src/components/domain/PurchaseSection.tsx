@@ -12,7 +12,8 @@ interface PurchaseProductData {
   name: string;
   price: string | number;
   stockStatus: 'in_stock' | 'out_of_stock' | 'discontinued' | 'cart_limit';
-  stockCount?: number;
+  stockCount?: number;   // remaining purchase capacity — bounds QuantitySelector.max
+  totalStock?: number;   // backend total stock — passed as maxStock to cartStore.addItem
 }
 
 export interface PurchaseSectionProps {
@@ -60,7 +61,7 @@ export function PurchaseSection({
 
   function handleAddToCart() {
     if (!isAvailable) return;
-    onAddToCart(product.id, product.name, product.price, quantity, product.stockCount);
+    onAddToCart(product.id, product.name, product.price, quantity, product.totalStock);
   }
 
   const ctaLabel =

@@ -6,10 +6,14 @@ export { DEFAULT_PAGE, DEFAULT_LIMIT };
 
 const VALID_SORT_BY = ['price', 'name', 'createdAt'] as const;
 const VALID_SORT_DIR = ['asc', 'desc'] as const;
-// Limit valid set must match normalizeProductFilters to avoid URL/API mismatch
+// Catalog URL accepts 10/12/20/50/100 as user-selectable limits.
+// 4 and 6 are intentionally excluded — they are for internal queries (related, homepage) only.
 const VALID_LIMITS = new Set([10, 12, 20, 50, 100]);
 
-export function parseCatalogUrl(searchParams: URLSearchParams): CatalogState {
+export function parseCatalogUrl(
+  searchParams: URLSearchParams,
+  defaultLimit: number = DEFAULT_LIMIT,
+): CatalogState {
   const productTypeId = searchParams.get('productTypeId') || undefined;
   const categoryId = searchParams.get('categoryId') || undefined;
   const search = searchParams.get('search') || undefined;
@@ -28,7 +32,7 @@ export function parseCatalogUrl(searchParams: URLSearchParams): CatalogState {
   const page = Number.isInteger(pageRaw) && pageRaw >= 1 ? pageRaw : DEFAULT_PAGE;
 
   const limitRaw = Number(searchParams.get('limit'));
-  const limit = VALID_LIMITS.has(limitRaw) ? limitRaw : DEFAULT_LIMIT;
+  const limit = VALID_LIMITS.has(limitRaw) ? limitRaw : defaultLimit;
 
   const params: Record<string, string> = {};
   for (const [key, value] of searchParams.entries()) {
@@ -41,7 +45,10 @@ export function parseCatalogUrl(searchParams: URLSearchParams): CatalogState {
   return { productTypeId, categoryId, search, params, sortBy, sortDir, page, limit };
 }
 
-export function serializeCatalogUrl(state: CatalogState): URLSearchParams {
+export function serializeCatalogUrl(
+  state: CatalogState,
+  defaultLimit: number = DEFAULT_LIMIT,
+): URLSearchParams {
   const sp = new URLSearchParams();
   if (state.productTypeId) sp.set('productTypeId', state.productTypeId);
   if (state.categoryId) sp.set('categoryId', state.categoryId);
@@ -49,7 +56,7 @@ export function serializeCatalogUrl(state: CatalogState): URLSearchParams {
   if (state.sortBy) sp.set('sortBy', state.sortBy);
   if (state.sortDir) sp.set('sortDir', state.sortDir);
   if (state.page !== DEFAULT_PAGE) sp.set('page', String(state.page));
-  if (state.limit !== DEFAULT_LIMIT) sp.set('limit', String(state.limit));
+  if (state.limit !== defaultLimit) sp.set('limit', String(state.limit));
   for (const [key, value] of Object.entries(state.params)) {
     if (key && value) sp.set(`params.${key}`, value);
   }

@@ -377,10 +377,10 @@ describe('ProductPage — cart', () => {
     expect(btn).toHaveAttribute('aria-disabled', 'true');
   });
 
-  it('limits quantity by remaining cart capacity', () => {
+  it('calls addItem with totalStock (not remaining capacity) when cart has items', () => {
     defaultMocks();
     const addItem = vi.fn(() => 1);
-    // Simulate 8 items already in cart for this product
+    // Simulate 8 items already in cart for this product (remaining = 10 - 8 = 2)
     vi.mocked(useCartStore).mockImplementation((sel) =>
       sel({
         items: [{ productId: VALID_UUID, name: 'APEX Gaming Laptop 15"', price: '1799.00', quantity: 8 }],
@@ -388,12 +388,12 @@ describe('ProductPage — cart', () => {
       }),
     );
     renderPage();
-    // remaining = min(10, 99) - 8 = 2 → still in_stock, max = 2
+    // remaining=2 → still in_stock; cartStore receives totalStock=10, not remaining=2
     const purchaseSection = screen.getByRole('region', { name: /purchase/i });
     const addBtn = within(purchaseSection).getByRole('button', { name: /add .* to cart/i });
     expect(addBtn).not.toBeDisabled();
     fireEvent.click(addBtn);
-    expect(addItem).toHaveBeenCalledWith(VALID_UUID, 'APEX Gaming Laptop 15"', '1799.00', 1, 2);
+    expect(addItem).toHaveBeenCalledWith(VALID_UUID, 'APEX Gaming Laptop 15"', '1799.00', 1, 10);
   });
 
   it('shows cart-limit state when cart is at stock limit', () => {

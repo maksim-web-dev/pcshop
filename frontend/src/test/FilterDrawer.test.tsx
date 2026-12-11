@@ -172,6 +172,87 @@ describe('FilterDrawer — clear all draft', () => {
   });
 });
 
+// ── Draft lifecycle regressions ───────────────────────────────────────────────
+
+describe('FilterDrawer — draft lifecycle', () => {
+  it('reinitializes draft from applied filters on first open (desktop filter changed before drawer opened)', () => {
+    // Scenario: user changes filters via desktop panel, then opens the mobile drawer.
+    // The drawer was never opened before, so hasOpenedOnce=false.
+    // The draft must reflect the current applied filters, not the initial empty state.
+    const { rerender } = render(
+      <FilterDrawer
+        open={false}
+        onClose={vi.fn()}
+        filters={FILTERS}
+        activeFilters={{}}
+        onFilterChange={vi.fn()}
+      />,
+    );
+    // Desktop filter changed: activeFilters updated (drawer still closed)
+    rerender(
+      <FilterDrawer
+        open={false}
+        onClose={vi.fn()}
+        filters={FILTERS}
+        activeFilters={{ memory: 'ddr4' }}
+        onFilterChange={vi.fn()}
+      />,
+    );
+    // Now user opens the drawer
+    rerender(
+      <FilterDrawer
+        open={true}
+        onClose={vi.fn()}
+        filters={FILTERS}
+        activeFilters={{ memory: 'ddr4' }}
+        onFilterChange={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole('radio', { name: 'DDR4 (12)' })).toBeChecked();
+  });
+
+  it('preserves draft after external (resize/responsive) close — no Cancel/Apply called', () => {
+    // Scenario: drawer opens, user changes draft, viewport resizes causing close (no handler),
+    // then drawer reopens. Draft must be preserved.
+    const onClose = vi.fn();
+    const { rerender } = render(
+      <FilterDrawer
+        open={true}
+        onClose={onClose}
+        filters={FILTERS}
+        activeFilters={{}}
+        onFilterChange={vi.fn()}
+      />,
+    );
+    // User changes draft (DDR5)
+    fireEvent.click(screen.getByRole('radio', { name: 'DDR5 (8)' }));
+    expect(screen.getByRole('radio', { name: 'DDR5 (8)' })).toBeChecked();
+
+    // External close: open→false without calling any handler
+    rerender(
+      <FilterDrawer
+        open={false}
+        onClose={onClose}
+        filters={FILTERS}
+        activeFilters={{}}
+        onFilterChange={vi.fn()}
+      />,
+    );
+    // Reopen
+    rerender(
+      <FilterDrawer
+        open={true}
+        onClose={onClose}
+        filters={FILTERS}
+        activeFilters={{}}
+        onFilterChange={vi.fn()}
+      />,
+    );
+    // Draft must still be DDR5 (resize did not discard it)
+    expect(screen.getByRole('radio', { name: 'DDR5 (8)' })).toBeChecked();
+  });
+});
+
 // ── Loading state ─────────────────────────────────────────────────────────────
 
 describe('FilterDrawer — loading', () => {

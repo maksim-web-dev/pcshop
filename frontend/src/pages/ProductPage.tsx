@@ -314,6 +314,7 @@ export function ProductPage() {
                     price: product.price,
                     stockStatus: purchaseStatus,
                     stockCount: remaining,
+                    totalStock: product.stock,
                   }}
                   onAddToCart={handleAddToCart}
                   ctaVariant={ctaVariant}

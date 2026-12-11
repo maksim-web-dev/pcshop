@@ -9,6 +9,7 @@ const IN_STOCK_PRODUCT = {
   price: '1799.00' as string | number,
   stockStatus: 'in_stock' as const,
   stockCount: 5,
+  totalStock: 5,
 };
 
 const OUT_OF_STOCK_PRODUCT = {
@@ -85,12 +86,19 @@ describe('PurchaseSection', () => {
     expect(btn).toHaveTextContent('Discontinued');
   });
 
-  it('calls onAddToCart with productId, name, price, quantity and maxStock', async () => {
+  it('calls onAddToCart with totalStock, not remaining capacity', async () => {
     const onAddToCart = vi.fn();
-    render(<PurchaseSection product={IN_STOCK_PRODUCT} onAddToCart={onAddToCart} />);
+    // stockCount=3 is remaining capacity, totalStock=10 is backend stock;
+    // onAddToCart must receive totalStock so cartStore enforces the absolute cap correctly
+    render(
+      <PurchaseSection
+        product={{ ...IN_STOCK_PRODUCT, stockCount: 3, totalStock: 10 }}
+        onAddToCart={onAddToCart}
+      />,
+    );
     const btn = screen.getByRole('button', { name: /Add APEX Gaming Laptop to cart/i });
     await userEvent.click(btn);
-    expect(onAddToCart).toHaveBeenCalledWith('prod-apex', 'APEX Gaming Laptop', '1799.00', 1, 5);
+    expect(onAddToCart).toHaveBeenCalledWith('prod-apex', 'APEX Gaming Laptop', '1799.00', 1, 10);
   });
 
   it('does not call onAddToCart for out_of_stock', async () => {

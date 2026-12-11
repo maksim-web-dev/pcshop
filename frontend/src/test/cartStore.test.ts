@@ -65,19 +65,28 @@ describe('cartStore — addItem', () => {
     expect(useCartStore.getState().items[0].price).toBe('1199.00');
   });
 
-  it('fractional quantity is floored to integer', () => {
-    useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 2.9);
-    expect(useCartStore.getState().items[0].quantity).toBe(2);
+  it('fractional quantity: returns 0 without mutation', () => {
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 2.9);
+    expect(result).toBe(0);
+    expect(useCartStore.getState().items).toHaveLength(0);
   });
 
-  it('NaN quantity defaults to 1', () => {
-    useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, NaN);
-    expect(useCartStore.getState().items[0].quantity).toBe(1);
+  it('NaN quantity: returns 0 without mutation', () => {
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, NaN);
+    expect(result).toBe(0);
+    expect(useCartStore.getState().items).toHaveLength(0);
   });
 
-  it('Infinity quantity defaults to 1', () => {
-    useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, Infinity);
-    expect(useCartStore.getState().items[0].quantity).toBe(1);
+  it('Infinity quantity: returns 0 without mutation', () => {
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, Infinity);
+    expect(result).toBe(0);
+    expect(useCartStore.getState().items).toHaveLength(0);
+  });
+
+  it('negative quantity: returns 0 without mutation', () => {
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, -1);
+    expect(result).toBe(0);
+    expect(useCartStore.getState().items).toHaveLength(0);
   });
 
   it('fractional maxStock is floored', () => {
@@ -85,9 +94,36 @@ describe('cartStore — addItem', () => {
     expect(useCartStore.getState().items[0].quantity).toBe(3);
   });
 
-  it('NaN maxStock defaults to 99 cap', () => {
-    useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 5, NaN);
-    expect(useCartStore.getState().items[0].quantity).toBe(5);
+  it('NaN maxStock: returns 0 without mutation', () => {
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 5, NaN);
+    expect(result).toBe(0);
+    expect(useCartStore.getState().items).toHaveLength(0);
+  });
+
+  it('Infinity maxStock: returns 0 without mutation', () => {
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 5, Infinity);
+    expect(result).toBe(0);
+    expect(useCartStore.getState().items).toHaveLength(0);
+  });
+
+  it('negative maxStock: returns 0 without mutation', () => {
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 5, -1);
+    expect(result).toBe(0);
+    expect(useCartStore.getState().items).toHaveLength(0);
+  });
+
+  it('Stock=10, existing qty=6, add=4: returns 4, final qty=10', () => {
+    useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 6, 10);
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 4, 10);
+    expect(result).toBe(4);
+    expect(useCartStore.getState().items[0].quantity).toBe(10);
+  });
+
+  it('Stock=200, existing qty=98, add=5: returns 1 (99-item cap)', () => {
+    useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 98, 200);
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 5, 200);
+    expect(result).toBe(1);
+    expect(useCartStore.getState().items[0].quantity).toBe(99);
   });
 
   it('returns 0 and does not add item when maxStock is 0', () => {

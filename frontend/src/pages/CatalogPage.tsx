@@ -60,7 +60,7 @@ export function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  const state = useMemo(() => parseCatalogUrl(searchParams), [searchParams]);
+  const state = useMemo(() => parseCatalogUrl(searchParams, CATALOG_LIMIT), [searchParams]);
 
   // CatalogPage-level sort defaults
   const effectiveSortBy = state.sortBy ?? CATALOG_DEFAULT_SORT_BY;
@@ -80,6 +80,7 @@ export function CatalogPage() {
   const {
     data: productsData,
     isLoading: productsLoading,
+    isPlaceholderData,
     isError: productsError,
     refetch: refetchProducts,
   } = useProducts({
@@ -90,7 +91,7 @@ export function CatalogPage() {
     sortBy: effectiveSortBy,
     sortDir: effectiveSortDir,
     page: state.page,
-    limit: CATALOG_LIMIT,
+    limit: state.limit,
   });
 
   // Dynamic parameter values — one query per category parameter
@@ -143,22 +144,22 @@ export function CatalogPage() {
   // ── Out-of-range page correction ───────────────────────────────────────────
 
   useEffect(() => {
-    if (productsLoading || !meta || meta.totalPages === 0) return;
+    if (productsLoading || isPlaceholderData || !meta || meta.totalPages === 0) return;
     if (state.page > meta.totalPages) {
       setSearchParams(
-        serializeCatalogUrl({ ...state, page: meta.totalPages, limit: CATALOG_LIMIT }),
+        serializeCatalogUrl({ ...state, page: meta.totalPages }, CATALOG_LIMIT),
         { replace: true },
       );
     }
-  // Run only when loading state, page, or totalPages change to avoid stale-closure loops
+  // Run only when loading/placeholder state, page, or totalPages change to avoid stale-closure loops
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [productsLoading, meta?.totalPages, state.page]);
+  }, [productsLoading, isPlaceholderData, meta?.totalPages, state.page]);
 
   // ── Navigation helpers ─────────────────────────────────────────────────────
 
   const navigate = useCallback(
     (newState: CatalogState) => {
-      setSearchParams(serializeCatalogUrl({ ...newState, limit: CATALOG_LIMIT }));
+      setSearchParams(serializeCatalogUrl({ ...newState, limit: CATALOG_LIMIT }, CATALOG_LIMIT));
     },
     [setSearchParams],
   );
@@ -412,9 +413,9 @@ export function CatalogPage() {
               <ProductGrid
                 products={cardProducts}
                 loading={productsLoading}
-                skeletonCount={CATALOG_LIMIT}
+                skeletonCount={state.limit}
                 onAddToCart={handleAddToCart}
-                columns={{ mobile: 1, tablet: 2, desktop: 3 }}
+                columns={{ mobile: theme === 'premium' ? 1 : 2, tablet: 2, desktop: 3 }}
                 ctaVariant={ctaVariant}
               />
             )}

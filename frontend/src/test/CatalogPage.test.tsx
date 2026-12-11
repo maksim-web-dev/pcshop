@@ -334,3 +334,56 @@ describe('CatalogPage — Premium theme CTA variant', () => {
     expect(addBtn).toBeInTheDocument();
   });
 });
+
+describe('CatalogPage — mobile columns per theme', () => {
+  it('uses 1 mobile column for premium theme', () => {
+    defaultMocks();
+    vi.mocked(useThemeStore).mockImplementation((sel) =>
+      sel({ theme: 'premium', setTheme: vi.fn() }),
+    );
+    renderCatalog();
+    // ProductGrid renders a ul with grid-cols-1 for mobile
+    expect(document.querySelector('ul.grid-cols-1')).toBeInTheDocument();
+    expect(document.querySelector('ul.grid-cols-2')).not.toBeInTheDocument();
+  });
+
+  it('uses 2 mobile columns for gaming theme', () => {
+    defaultMocks();
+    vi.mocked(useThemeStore).mockImplementation((sel) =>
+      sel({ theme: 'gaming', setTheme: vi.fn() }),
+    );
+    renderCatalog();
+    expect(document.querySelector('ul.grid-cols-2')).toBeInTheDocument();
+  });
+
+  it('uses 2 mobile columns for professional theme', () => {
+    defaultMocks();
+    vi.mocked(useThemeStore).mockImplementation((sel) =>
+      sel({ theme: 'professional', setTheme: vi.fn() }),
+    );
+    renderCatalog();
+    expect(document.querySelector('ul.grid-cols-2')).toBeInTheDocument();
+  });
+});
+
+describe('CatalogPage — pagination correction with isPlaceholderData', () => {
+  it('does not correct page based on placeholder data (previous 1-page result, new query has multiple)', () => {
+    defaultMocks();
+    // Simulate: previous query returned totalPages=1 (shown as placeholder while new query loads)
+    vi.mocked(useProducts).mockReturnValue({
+      data: { data: [], meta: { total: 0, page: 1, limit: 12, totalPages: 1 } },
+      isLoading: false,
+      isError: false,
+      isPlaceholderData: true,
+      refetch: vi.fn(),
+    } as unknown as ReturnType<typeof useProducts>);
+
+    // URL has page=2 (legitimate for the new query which has multiple pages)
+    renderCatalog('/catalog?page=2');
+
+    // With isPlaceholderData guard: no spurious correction; last useProducts call keeps page=2
+    const calls = vi.mocked(useProducts).mock.calls;
+    const lastCall = calls[calls.length - 1][0];
+    expect(lastCall.page).toBe(2);
+  });
+});

@@ -49,19 +49,22 @@ export function FilterDrawer({
   // propagate the cleared state to the parent. No external onClearAll prop is needed.
   const [draft, setDraft] = useState<ActiveFilters>(() => ({ ...activeFilters }));
   const prevOpenRef = useRef(false);
-  // Tracks whether the most recent close was an explicit user action (Apply or
-  // Cancel). Responsive/external dismissals (e.g. viewport resize) set this to
-  // false so the draft is preserved when the drawer reopens.
-  const explicitCloseRef = useRef(false);
+  // hasOpenedOnceRef: false until the drawer first opens. On first open the draft
+  // must always be synced from activeFilters, even if activeFilters changed while closed.
+  const hasOpenedOnceRef = useRef(false);
+  // 'explicit': last close was initiated by the user (Cancel/Apply/backdrop/Escape).
+  // null: never opened, or last close was external/responsive (resize).
+  // Stored as a ref to avoid triggering an extra render cycle on reset.
+  const lastDismissalRef = useRef<'explicit' | null>(null);
 
   useEffect(() => {
     if (open && !prevOpenRef.current) {
-      if (explicitCloseRef.current) {
-        // Explicit close: reset draft to the currently applied filters
+      // Reinit on first open, or whenever the user explicitly dismissed the drawer.
+      if (!hasOpenedOnceRef.current || lastDismissalRef.current === 'explicit') {
         setDraft({ ...activeFilters });
       }
-      // Responsive/external close: draft is preserved as-is
-      explicitCloseRef.current = false;
+      hasOpenedOnceRef.current = true;
+      lastDismissalRef.current = null;
     }
     prevOpenRef.current = open;
   }, [open, activeFilters]);
@@ -70,20 +73,20 @@ export function FilterDrawer({
     setDraft((prev) => ({ ...prev, [key]: value }));
   }
 
-  // Drawer backdrop/Escape closes — treat as explicit user action; draft discarded on reopen.
+  // Drawer backdrop/Escape closes — explicit user dismissal; draft discarded on reopen.
   function handleDrawerClose() {
-    explicitCloseRef.current = true;
+    lastDismissalRef.current = 'explicit';
     onClose();
   }
 
   function handleApply() {
-    explicitCloseRef.current = true;
+    lastDismissalRef.current = 'explicit';
     onFilterChange(draft);
     onClose();
   }
 
   function handleCancel() {
-    explicitCloseRef.current = true;
+    lastDismissalRef.current = 'explicit';
     onClose();
   }
 
