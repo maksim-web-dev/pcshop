@@ -228,7 +228,7 @@ Detailed frontend phases (expansion of Phase 3). Backend and observability compl
 **Steps 60–65:**
 - Step 60: QA Foundation & E2E Hardening — DONE 2026-12-11
 - Step 60a: E2E Reliability — DONE 2026-12-11
-- Step 61: Visual Regression Infrastructure
+- Step 61: Visual Regression Infrastructure — DONE 2026-12-11
 - Step 62: AI-Assisted Visual Review
 - Step 63: Accessibility Audit (requires @axe-core/playwright approval)
 - Step 64: Performance Testing (requires Lighthouse + Chromium approval)

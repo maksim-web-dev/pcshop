@@ -106,6 +106,8 @@ test.describe('ProductPage', () => {
 
     await page.goto(`/product/${STOCK3_PRODUCT_ID}`);
     await expect(page.getByRole('heading', { name: 'Test Widget Pro', level: 1 })).toBeVisible();
+    // Wait for mocked API calls to complete before asserting absence
+    await page.waitForLoadState('networkidle');
 
     // Related products section must NOT be visible when < MIN_RELATED (2) products exist
     await expect(
@@ -230,9 +232,13 @@ test.describe('ProductPage', () => {
 
     const purchaseSection = page.getByRole('region', { name: /purchase/i });
     const addBtn = purchaseSection.getByRole('button', { name: /add .* to cart/i });
+    // QuantitySelector input (aria-label="Quantity", aria-valuemax reflects remaining capacity)
+    const qtyInput = purchaseSection.getByRole('spinbutton', { name: 'Quantity' });
 
-    // Initial state: button enabled
+    // Initial state: button enabled, QuantitySelector visible with max=3
     await expect(addBtn).not.toHaveAttribute('aria-disabled', 'true');
+    await expect(qtyInput).toBeVisible();
+    await expect(qtyInput).toHaveAttribute('aria-valuemax', '3');
 
     // --- First addition ---
     await addBtn.click();
@@ -240,11 +246,15 @@ test.describe('ProductPage', () => {
     await page.locator('[aria-label="Cart, 1 item"]').waitFor();
     // totalStock unchanged — still shows "3 in stock"
     await expect(page.getByText('3 in stock')).toBeVisible();
+    // Remaining capacity decreased: max=2
+    await expect(qtyInput).toHaveAttribute('aria-valuemax', '2');
 
     // --- Second addition ---
     await addBtn.click();
     await expect(page.getByRole('status')).toHaveText('Added to cart');
     await page.locator('[aria-label="Cart, 2 items"]').waitFor();
+    // Remaining capacity decreased: max=1
+    await expect(qtyInput).toHaveAttribute('aria-valuemax', '1');
 
     // --- Third addition ---
     await addBtn.click();
@@ -255,6 +265,8 @@ test.describe('ProductPage', () => {
     await expect(addBtn).toHaveAttribute('aria-disabled', 'true');
     // Button text changes to cart limit message
     await expect(addBtn).toContainText(/cart limit reached/i);
+    // QuantitySelector hidden at cart_limit (isAvailable=false → conditional rendering)
+    await expect(qtyInput).not.toBeVisible();
 
     // --- Attempt fourth addition (must be rejected) ---
     // Button is aria-disabled — clicking it must not change cart count
@@ -264,6 +276,30 @@ test.describe('ProductPage', () => {
 
     // Product availability shown via totalStock — still "3 in stock" (not out_of_stock)
     await expect(page.getByText('3 in stock')).toBeVisible();
+  });
+
+  test('add to cart then switch theme preserves exact cart count and product URL', async ({ page }) => {
+    // Desktop viewport required for Header ThemeSwitcher
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/product/${VALID_PRODUCT_ID}`);
+    await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
+
+    const purchaseSection = page.getByRole('region', { name: /purchase/i });
+    await purchaseSection.getByRole('button', { name: /add .* to cart/i }).click();
+    await expect(page.getByRole('status')).toHaveText('Added to cart');
+    await page.locator('[aria-label="Cart, 1 item"]').waitFor();
+
+    // Switch theme via actual ThemeSwitcher (SPA — no reload)
+    await switchTheme(page, 'gaming');
+
+    // Theme applied
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'gaming');
+    // No navigation occurred
+    await expect(page).toHaveURL(new RegExp(VALID_PRODUCT_ID));
+    // Cart count unchanged after theme switch
+    await expect(page.locator('[aria-label="Cart, 1 item"]')).toBeVisible();
+    // Product heading still visible
+    await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
   });
 
   // ── Cart state persistence across navigation ──────────────────────────────────

@@ -169,21 +169,22 @@ test.describe('CatalogPage', () => {
     await expect(radios.first()).toBeVisible();
 
     const urlBefore = page.url();
-    await radios.first().click();
+    // Capture which radio value is being staged (to verify after resize)
+    const radioValue = await radios.first().getAttribute('value');
 
-    // Staging must NOT update the URL
-    expect(page.url()).toBe(urlBefore);
-
-    // No product API request with filter param fired during staging
+    // Wrap the FIRST actual staging click in countRequestsDuring
     const requestsDuringStage = await countRequestsDuring(
       page,
       /\/api\/products.*params\./,
       async () => {
-        // Verifying no-op: second click on already-staged radio
         await radios.first().click();
       },
     );
+    // Staging must NOT fire a filtered API request
     expect(requestsDuringStage).toBe(0);
+
+    // Staging must NOT update the URL
+    expect(page.url()).toBe(urlBefore);
 
     // Step 3 — Resize to desktop
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -206,6 +207,9 @@ test.describe('CatalogPage', () => {
 
     // Draft selection preserved (first radio still checked after resize round-trip)
     await expect(radios.first()).toBeChecked();
+    // Verify it is the same radio value that was staged before resize
+    const radioValueAfter = await radios.first().getAttribute('value');
+    expect(radioValueAfter).toBe(radioValue);
 
     // URL still has no params.* (draft not committed)
     await expect(page).not.toHaveURL(/params\./);
@@ -318,6 +322,84 @@ test.describe('CatalogPage', () => {
 
     // limit=50 must still be in the URL after apply
     await expect(page).toHaveURL(/limit=50/);
+  });
+  test('filter drawer Cancel discards a modified draft', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
+
+    const catNav = page.getByRole('navigation', { name: 'Category filter' });
+    await expect(catNav).toBeVisible();
+    const catButtons = catNav.getByRole('button');
+    expect(await catButtons.count()).toBeGreaterThan(1);
+    await catButtons.nth(1).click();
+    await expect(page).toHaveURL(/categoryId=/);
+
+    await page.getByRole('button', { name: /filters/i }).click();
+    const dialog = page.getByRole('dialog', { name: /filters/i });
+    await expect(dialog).toBeVisible();
+
+    const radios = dialog.getByRole('radio');
+    await expect(radios.first()).toBeVisible();
+
+    // Capture which radio is about to be staged
+    const radioValue = await radios.first().getAttribute('value');
+
+    // Stage a draft change
+    await radios.first().click();
+    await expect(page).not.toHaveURL(/params\./);
+
+    // Cancel must discard the draft
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    await expect(dialog).not.toBeVisible();
+    await expect(page).not.toHaveURL(/params\./);
+
+    // Reopen: draft must be cleared (the specific staged radio is not checked)
+    await page.getByRole('button', { name: /filters/i }).click();
+    await expect(dialog).toBeVisible();
+    const radiosAfter = dialog.getByRole('radio');
+    await expect(radiosAfter.first()).toBeVisible();
+    const radioValueAfter = await radiosAfter.first().getAttribute('value');
+    expect(radioValueAfter).toBe(radioValue);
+    await expect(radiosAfter.first()).not.toBeChecked();
+  });
+
+  test('filter drawer Escape key discards a modified draft', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
+
+    const catNav = page.getByRole('navigation', { name: 'Category filter' });
+    await expect(catNav).toBeVisible();
+    const catButtons = catNav.getByRole('button');
+    expect(await catButtons.count()).toBeGreaterThan(1);
+    await catButtons.nth(1).click();
+    await expect(page).toHaveURL(/categoryId=/);
+
+    await page.getByRole('button', { name: /filters/i }).click();
+    const dialog = page.getByRole('dialog', { name: /filters/i });
+    await expect(dialog).toBeVisible();
+
+    const radios = dialog.getByRole('radio');
+    await expect(radios.first()).toBeVisible();
+
+    // Capture which radio is about to be staged
+    const radioValue = await radios.first().getAttribute('value');
+
+    // Stage a draft change
+    await radios.first().click();
+
+    // Escape must discard the draft
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toBeVisible();
+    await expect(page).not.toHaveURL(/params\./);
+
+    // Reopen: draft must be cleared (the specific staged radio is not checked)
+    await page.getByRole('button', { name: /filters/i }).click();
+    await expect(dialog).toBeVisible();
+    const radiosAfter = dialog.getByRole('radio');
+    await expect(radiosAfter.first()).toBeVisible();
+    const radioValueAfter = await radiosAfter.first().getAttribute('value');
+    expect(radioValueAfter).toBe(radioValue);
+    await expect(radiosAfter.first()).not.toBeChecked();
   });
 });
 

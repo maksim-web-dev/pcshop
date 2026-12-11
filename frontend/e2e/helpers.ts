@@ -53,8 +53,8 @@ export async function getCartCount(page: Page): Promise<number> {
 
 /**
  * Returns the number of requests matching the URL pattern that fired
- * during `action()`. Waits one requestAnimationFrame after action for
- * any synchronously-enqueued requests to dispatch.
+ * during `action()`. Waits two requestAnimationFrames plus a microtask
+ * after action for any synchronously-enqueued or frame-delayed requests.
  */
 export async function countRequestsDuring(
   page: Page,
@@ -67,7 +67,12 @@ export async function countRequestsDuring(
   };
   page.on('request', handler);
   await action();
-  await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => r())));
+  // Two rAFs + microtask flush — catches TanStack Query re-fetches scheduled across multiple rendering frames.
+  await page.evaluate(() =>
+    new Promise<void>((r) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => Promise.resolve().then(r)))
+    )
+  );
   page.off('request', handler);
   return count;
 }
