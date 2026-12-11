@@ -84,11 +84,16 @@ export function useFocusTrap(
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      // Restore focus on deactivation OR on unmount while active
+      // Restore focus on deactivation OR on unmount while active.
+      // Deferred via setTimeout so sibling effect cleanups (e.g. useInert removing
+      // the `inert` attribute from #root) run first — otherwise focus() on an inert
+      // element is a no-op.
       const saved = savedFocusRef.current;
+      savedFocusRef.current = null;
       if (saved && 'focus' in saved) {
-        (saved as HTMLElement).focus();
-        savedFocusRef.current = null;
+        setTimeout(() => {
+          (saved as HTMLElement).focus();
+        }, 0);
       }
     };
   }, [isActive, containerRef]);

@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import {
   initTheme,
   switchTheme,
+  waitForProducts,
   countRequestsDuring,
   STOCK3_PRODUCT_ID,
   FIXTURE_CATEGORY_ID,
@@ -11,6 +12,7 @@ import {
 
 const VALID_PRODUCT_ID = '9982194b-34bc-4e0b-b3eb-e6bcba928e3a';
 const PRODUCT_NAME = 'ASUS ROG Strix GT35';
+const LAPTOP_TYPE_ID = '44560349-d83e-4240-8019-e0ab4cacfbc2';
 
 test.describe('ProductPage', () => {
   test('valid product ID loads product page', async ({ page }) => {
@@ -366,6 +368,94 @@ test.describe('ProductPage', () => {
     expect(cartLabelOnProduct).not.toBeNull();
     expect(cartLabelOnProduct).toBe(cartLabelAfterAdd);
   });
+
+  // ── Cross-theme: product navigation ──────────────────────────────────────────
+
+  for (const theme of ['professional', 'premium', 'gaming'] as const) {
+    test(`product page loads from catalog link in ${theme} theme`, async ({ page }) => {
+      await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
+      await initTheme(page, theme);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await waitForProducts(page);
+
+      // Click the first product card link
+      const productCard = page.locator('li').filter({
+        has: page.getByRole('button', { name: /add .* to cart/i }),
+      }).first();
+      await productCard.getByRole('link').first().click();
+
+      // Must navigate to a product page
+      await expect(page).toHaveURL(/\/product\//);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      // Product h1 must be visible
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 15_000 });
+    });
+  }
+
+  // ── Cross-theme: cart limit verification ─────────────────────────────────────
+
+  for (const theme of ['professional', 'premium', 'gaming'] as const) {
+    test(`cart limit reached: third add disables button in ${theme} theme`, async ({ page }) => {
+      // Mock stock=3 fixture
+      await page.route(`**/api/products/${STOCK3_PRODUCT_ID}`, (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(stock3ProductFixture),
+        }),
+      );
+      await page.route(`**/api/products?**`, (route) => {
+        const url = route.request().url();
+        if (url.includes(`categoryId=${FIXTURE_CATEGORY_ID}`)) {
+          return route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({ data: [], meta: { total: 0, page: 1, limit: 4, totalPages: 0 } }),
+          });
+        }
+        return route.continue();
+      });
+
+      await page.goto(`/product/${STOCK3_PRODUCT_ID}`);
+      await initTheme(page, theme);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await expect(page.getByRole('heading', { name: 'Test Widget Pro', level: 1 })).toBeVisible();
+
+      const purchaseSection = page.getByRole('region', { name: /purchase/i });
+      const addBtn = purchaseSection.getByRole('button', { name: /add .* to cart/i });
+
+      // Add 3 times to reach cart_limit
+      for (let i = 1; i <= 3; i++) {
+        await addBtn.click();
+        await page.locator(`[aria-label="Cart, ${i} item${i > 1 ? 's' : ''}"]`).waitFor();
+      }
+
+      // Button must be aria-disabled at cart_limit
+      await expect(addBtn).toHaveAttribute('aria-disabled', 'true');
+      await expect(addBtn).toContainText(/cart limit reached/i);
+    });
+  }
+
+  // ── Cross-theme: theme switch preserves state ─────────────────────────────────
+
+  for (const targetTheme of ['professional', 'premium'] as const) {
+    test(`add to cart then switch to ${targetTheme} theme preserves cart count`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(`/product/${VALID_PRODUCT_ID}`);
+      await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
+
+      const purchaseSection = page.getByRole('region', { name: /purchase/i });
+      await purchaseSection.getByRole('button', { name: /add .* to cart/i }).click();
+      await expect(page.getByRole('status')).toHaveText('Added to cart');
+      await page.locator('[aria-label="Cart, 1 item"]').waitFor();
+
+      await switchTheme(page, targetTheme);
+
+      await expect(page.locator('html')).toHaveAttribute('data-theme', targetTheme);
+      await expect(page).toHaveURL(new RegExp(VALID_PRODUCT_ID));
+      await expect(page.locator('[aria-label="Cart, 1 item"]')).toBeVisible();
+    });
+  }
 
   test('total backend stock is shown, not remaining purchase capacity', async ({ page }) => {
     await page.goto(`/product/${VALID_PRODUCT_ID}`);

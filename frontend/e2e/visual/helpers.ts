@@ -16,6 +16,13 @@ const DISABLE_MOTION_CSS = `
   }
 `;
 
+// Theme-specific font families loaded from Google CDN (TD-10).
+const THEME_FONTS: Record<ThemeName, string[]> = {
+  professional: ['Inter', 'Playfair Display'],
+  premium: ['DM Sans', 'Playfair Display'],
+  gaming: ['Inter', 'Rajdhani'],
+};
+
 /**
  * Set theme, navigate, inject animation-disabling styles, wait for fonts,
  * assert data-theme, scroll to top.
@@ -42,8 +49,38 @@ export async function prepareForScreenshot(
   await page.addStyleTag({ content: DISABLE_MOTION_CSS });
   // Wait for all web fonts to finish loading
   await page.evaluate(() => document.fonts.ready);
+
+  // Verify theme-specific fonts loaded from CDN.
+  // Reports missing fonts to stderr but does NOT fail the test — CDN may be
+  // unavailable in isolated environments. Fallback rendering is documented in TD-10.
+  const expectedFonts = THEME_FONTS[theme];
+  const fontResults = await page.evaluate(async (fonts: string[]) => {
+    await document.fonts.ready;
+    return Promise.all(
+      fonts.map(async (f) => {
+        const faces = await document.fonts.load(`16px "${f}"`);
+        return { font: f, loaded: faces.length > 0 };
+      }),
+    );
+  }, expectedFonts);
+  const unloaded = fontResults.filter((r) => !r.loaded);
+  if (unloaded.length > 0) {
+    console.warn(
+      `[visual] ${theme}: fonts not loaded from CDN (TD-10): ${unloaded.map((r) => r.font).join(', ')}. Screenshots may show fallback rendering.`,
+    );
+  }
+
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+}
+
+function escapeXml(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 }
 
 /**
@@ -58,7 +95,8 @@ export async function mockPlaceholderImages(page: Page): Promise<void> {
     const rawText = textMatch
       ? decodeURIComponent(textMatch[1]).replace(/\+/g, ' ')
       : 'Product Image';
-    const text = rawText.length > 32 ? rawText.slice(0, 32) + '…' : rawText;
+    const truncated = rawText.length > 32 ? rawText.slice(0, 32) + '…' : rawText;
+    const text = escapeXml(truncated);
 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
   <rect width="600" height="400" fill="#e5e7eb"/>

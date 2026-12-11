@@ -15,7 +15,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "test:visual:capture": "playwright test --config playwright.visual.config.ts --update-snapshots",
+    "test:visual:capture": "playwright test --config playwright.visual.capture.config.ts --update-snapshots",
+    "test:visual:reproducibility": "node e2e/visual/repro.mjs",
     "test:visual:compare": "playwright test --config playwright.visual.config.ts",
     "test:visual:report": "playwright show-report visual-report",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.e2e.json --noEmit"

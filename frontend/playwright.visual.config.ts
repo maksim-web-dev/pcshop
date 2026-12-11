@@ -1,37 +1,38 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * Visual regression configuration — separate from the functional Firefox E2E suite.
+ * Visual regression COMPARISON configuration — compares against approved baselines.
  *
- * Commands:
- *   Capture candidates:  npx playwright test --config playwright.visual.config.ts --update-snapshots
- *   Compare vs baseline: npx playwright test --config playwright.visual.config.ts
- *   View report:         npx playwright show-report visual-report
+ * Reads snapshots from e2e/visual/__baselines__/.
+ * NEVER updates baselines. Fails explicitly if baselines are missing.
+ *
+ * Usage:
+ *   npm run test:visual:compare    — compare current app against approved baselines
+ *   npm run test:visual:report     — view last comparison report
+ *
+ * Baseline workflow:
+ *   1. Run npm run test:visual:capture to generate candidates.
+ *   2. Run npm run test:visual:reproducibility to verify stability.
+ *   3. Human reviews candidates in e2e/visual/__candidates__/.
+ *   4. Human approves: copy candidates to __baselines__/ and commit.
+ *   5. npm run test:visual:compare now passes.
  *
  * Reference environment:
- *   Browser:        Firefox (Playwright-managed, same version as functional suite)
+ *   Browser:        Firefox (Playwright-managed)
  *   Playwright:     1.65.2
  *   Device scale:   1 (DPR 1)
  *   Locale:         en-US
  *   Timezone:       UTC
- *   Fonts:          Google Fonts CDN (Inter, DM Sans, Playfair Display, Rajdhani) — see known limitations
- *   Images:         placehold.co intercepted with deterministic SVG (via mockPlaceholderImages helper)
  *
  * Known limitations:
- *   - Google Fonts loaded from CDN (TD-10). Screenshots may differ if CDN font rendering changes.
- *     Mitigated by document.fonts.ready wait; not fully mitigated against CDN unavailability.
- *   - placehold.co images are intercepted with local SVG placeholders — not production asset appearance.
- *
- * Candidate/baseline separation:
- *   Snapshots are created by --update-snapshots and stored in e2e/visual/__screenshots__/.
- *   These are CANDIDATES until human-approved and committed to git.
- *   After AI review (Step 62) and human approval, commit e2e/visual/__screenshots__/ as official baselines.
- *   Subsequent comparison runs (without --update-snapshots) compare against committed baselines.
+ *   - TD-10: Google Fonts from CDN — screenshots may differ if CDN rendering changes.
+ *   - placehold.co images are intercepted with deterministic SVG placeholders.
  */
 export default defineConfig({
   testDir: './e2e/visual',
-  snapshotDir: './e2e/visual/__screenshots__',
+  snapshotDir: './e2e/visual/__baselines__',
   snapshotPathTemplate: '{snapshotDir}/{arg}{ext}',
+  updateSnapshots: 'none',
   fullyParallel: false,
   workers: 1,
   retries: 0,

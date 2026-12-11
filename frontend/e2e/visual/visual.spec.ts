@@ -47,9 +47,19 @@ const PAGES: PageConfig[] = [
   },
   {
     slug: 'not-found',
-    url: '/product/not-a-valid-uuid',
+    // /non-existent-page hits the catch-all Route → NotFoundPage (not ProductPage's ProductNotFound)
+    url: '/non-existent-page',
     waitForContent: async (page) => {
-      await page.getByRole('heading', { name: 'Product not found' }).waitFor({ timeout: 15_000 });
+      // Wait for NotFoundPage h1
+      await page.getByRole('heading', { name: 'Page Not Found', level: 1 }).waitFor({ timeout: 15_000 });
+      // 404 decorative indicator (aria-hidden <p>)
+      await expect(page.locator('p[aria-hidden="true"]')).toContainText('404');
+      // CTA links
+      await expect(page.getByRole('link', { name: 'Browse all products' })).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Go to Home', exact: true })).toBeVisible();
+      // Document title set by NotFoundPage useEffect
+      const title = await page.title();
+      expect(title).toBe('404 — Page Not Found | PCShop');
     },
   },
 ];
@@ -74,9 +84,6 @@ for (const theme of THEMES) {
 
         // Ensure scroll position is at the top
         await page.evaluate(() => window.scrollTo(0, 0));
-
-        // Assert correct theme is active
-        await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
         // Full-page screenshot candidate.
         // Explicit hyphen-delimited name avoids reliance on Playwright's internal slash→hyphen

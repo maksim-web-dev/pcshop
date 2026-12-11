@@ -114,12 +114,17 @@ test.describe('CatalogPage', () => {
     // Staging must NOT update the URL
     expect(page.url()).toBe(urlBefore);
 
+    // Apply and verify a catalog API request fires with the filter parameter
+    const apiRequestPromise = page.waitForRequest(/\/api\/products\?.*params\./, { timeout: 15_000 });
     await page.getByRole('button', { name: /Apply/i }).click();
+    const applyRequest = await apiRequestPromise;
     await expect(dialog).not.toBeVisible();
     // URL must have changed after Apply
     expect(page.url()).not.toBe(urlBefore);
     // The specific filter param must appear in the URL
     await expect(page).toHaveURL(/params\./);
+    // API request included the filter parameter
+    expect(applyRequest.url()).toMatch(/params\./);
     // Product grid must remain visible
     await expect(page.getByRole('list').first()).toBeVisible();
   });
@@ -186,9 +191,16 @@ test.describe('CatalogPage', () => {
     // Staging must NOT update the URL
     expect(page.url()).toBe(urlBefore);
 
-    // Step 3 — Resize to desktop
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await expect(dialog).not.toBeVisible({ timeout: 2000 });
+    // Step 3 — Resize to desktop (must not trigger catalog API requests)
+    const requestsDuringResize = await countRequestsDuring(
+      page,
+      /\/api\/products/,
+      async () => {
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await expect(dialog).not.toBeVisible({ timeout: 2000 });
+      },
+    );
+    expect(requestsDuringResize).toBe(0);
 
     // Scroll lock released after drawer closes
     const bodyOverflow = await page.evaluate(() => document.body.style.overflow);
@@ -213,6 +225,152 @@ test.describe('CatalogPage', () => {
 
     // URL still has no params.* (draft not committed)
     await expect(page).not.toHaveURL(/params\./);
+  });
+
+  test('desktop FilterPanel shows applied filter state at 1440px', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
+    await expect(page.getByRole('heading', { name: 'Catalog' })).toBeVisible();
+    await waitForProducts(page);
+
+    // Select a category to load filter parameters
+    const catNav = page.getByRole('navigation', { name: 'Category filter' });
+    await expect(catNav).toBeVisible();
+    const catButtons = catNav.getByRole('button');
+    expect(await catButtons.count()).toBeGreaterThan(1);
+    await catButtons.nth(1).click();
+    await expect(page).toHaveURL(/categoryId=/);
+    await waitForProducts(page);
+
+    // Desktop FilterPanel (aside) is always visible — not hidden behind a drawer
+    const filterPanel = page.getByRole('complementary', { name: /product filters/i });
+    await expect(filterPanel).toBeVisible();
+    const radios = filterPanel.getByRole('radio');
+    await expect(radios.first()).toBeVisible({ timeout: 10_000 });
+
+    // Capture radio value before click
+    const radioValue = await radios.first().getAttribute('value');
+
+    // FilterPanel is immediate mode — clicking radio applies instantly (no Apply button)
+    await radios.first().click();
+    await expect(page).toHaveURL(/params\./);
+
+    // Applied radio must remain checked
+    await expect(radios.first()).toBeChecked();
+
+    // Reload the page with the same URL to verify applied state is loaded from URL
+    await page.reload();
+    await expect(filterPanel).toBeVisible();
+    await expect(radios.first()).toBeVisible({ timeout: 10_000 });
+    const radioValueAfter = await radios.first().getAttribute('value');
+    expect(radioValueAfter).toBe(radioValue);
+    await expect(radios.first()).toBeChecked();
+  });
+
+  test('filter drawer backdrop dismissal discards a modified draft', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
+
+    const catNav = page.getByRole('navigation', { name: 'Category filter' });
+    await expect(catNav).toBeVisible();
+    const catButtons = catNav.getByRole('button');
+    expect(await catButtons.count()).toBeGreaterThan(1);
+    await catButtons.nth(1).click();
+    await expect(page).toHaveURL(/categoryId=/);
+
+    await page.getByRole('button', { name: /filters/i }).click();
+    const dialog = page.getByRole('dialog', { name: /filters/i });
+    await expect(dialog).toBeVisible();
+
+    const radios = dialog.getByRole('radio');
+    await expect(radios.first()).toBeVisible();
+
+    // Capture radio value before staging
+    const radioValue = await radios.first().getAttribute('value');
+
+    // Stage a draft change
+    await radios.first().click();
+    expect(page.url()).not.toMatch(/params\./);
+
+    // Click the backdrop programmatically — the drawer panel is w-full at 390px
+    // viewport so there is no uncovered backdrop area to click by coordinates.
+    // Directly dispatching a click on the outer wrapper (parent of [role="dialog"])
+    // triggers the React onClick={onClose} handler on that element.
+    await page.evaluate(() => {
+      const dlg = document.querySelector('[role="dialog"]');
+      if (dlg?.parentElement) {
+        dlg.parentElement.click();
+      }
+    });
+    await expect(dialog).not.toBeVisible();
+    await expect(page).not.toHaveURL(/params\./);
+
+    // Reopen: draft must be cleared
+    await page.getByRole('button', { name: /filters/i }).click();
+    await expect(dialog).toBeVisible();
+    const radiosAfter = dialog.getByRole('radio');
+    await expect(radiosAfter.first()).toBeVisible();
+    const radioValueAfter = await radiosAfter.first().getAttribute('value');
+    expect(radioValueAfter).toBe(radioValue);
+    await expect(radiosAfter.first()).not.toBeChecked();
+  });
+
+  test('pagination controls appear with mocked multi-page dataset', async ({ page }) => {
+    // Mock catalog products API to return a 2-page response (total=24, limit=12)
+    await page.route('**/api/products?*', (route) => {
+      const url = route.request().url();
+      if (url.includes(`productTypeId=${LAPTOP_TYPE_ID}`)) {
+        const pageNum = url.includes('page=2') ? 2 : 1;
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            data: Array.from({ length: 12 }, (_, i) => ({
+              id: `00000000-0000-4000-b000-${String((pageNum - 1) * 12 + i + 1).padStart(12, '0')}`,
+              name: `Fixture Laptop ${(pageNum - 1) * 12 + i + 1}`,
+              slug: `fixture-laptop-${(pageNum - 1) * 12 + i + 1}`,
+              description: null,
+              price: '999.99',
+              stock: 5,
+              imageUrls: ['https://placehold.co/600x400?text=Laptop'],
+              productTypeId: LAPTOP_TYPE_ID,
+              categoryId: '00000000-0000-4000-a000-000000000099',
+              isActive: true,
+              createdAt: '2026-01-01T00:00:00.000Z',
+              updatedAt: '2026-01-01T00:00:00.000Z',
+            })),
+            meta: { total: 24, page: pageNum, limit: 12, totalPages: 2 },
+          }),
+        });
+      }
+      return route.continue();
+    });
+
+    await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
+    await expect(page.getByRole('heading', { name: 'Catalog' })).toBeVisible();
+    await waitForProducts(page);
+
+    // Pagination nav must be visible (totalPages=2)
+    const pagination = page.getByRole('navigation', { name: 'Pagination' });
+    await expect(pagination).toBeVisible();
+
+    // "Next page" button must be enabled (not at last page)
+    const nextBtn = pagination.getByRole('button', { name: /next page/i });
+    await expect(nextBtn).not.toHaveAttribute('aria-disabled', 'true');
+
+    // Navigate to page 2
+    await nextBtn.click();
+    await expect(page).toHaveURL(/page=2/);
+    await waitForProducts(page);
+
+    // "Previous page" enabled on page 2
+    const prevBtn = pagination.getByRole('button', { name: /previous page/i });
+    await expect(prevBtn).not.toHaveAttribute('aria-disabled', 'true');
+
+    // Navigate back to page 1
+    await prevBtn.click();
+    await expect(page).not.toHaveURL(/page=2/);
+    await waitForProducts(page);
   });
 
   test('product cards link to product pages', async ({ page }) => {
@@ -352,6 +510,8 @@ test.describe('CatalogPage', () => {
     await page.getByRole('button', { name: 'Cancel' }).click();
     await expect(dialog).not.toBeVisible();
     await expect(page).not.toHaveURL(/params\./);
+    // Focus must return to the trigger button after Cancel
+    await expect(page.getByRole('button', { name: /filters/i })).toBeFocused();
 
     // Reopen: draft must be cleared (the specific staged radio is not checked)
     await page.getByRole('button', { name: /filters/i }).click();
@@ -391,6 +551,8 @@ test.describe('CatalogPage', () => {
     await page.keyboard.press('Escape');
     await expect(dialog).not.toBeVisible();
     await expect(page).not.toHaveURL(/params\./);
+    // Focus must return to the trigger button after Escape
+    await expect(page.getByRole('button', { name: /filters/i })).toBeFocused();
 
     // Reopen: draft must be cleared (the specific staged radio is not checked)
     await page.getByRole('button', { name: /filters/i }).click();
@@ -442,6 +604,75 @@ test.describe('Cross-theme critical flows', () => {
 
       // Cart count must be 1 after adding
       await page.locator('[aria-label="Cart, 1 item"]').waitFor();
+    });
+
+    test(`CatalogPage: FilterDrawer Apply works in ${theme} theme`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
+      await initTheme(page, theme);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await expect(page.getByRole('heading', { name: 'Catalog' })).toBeVisible();
+      await waitForProducts(page);
+
+      // Select a category to load filter parameters
+      const catNav = page.getByRole('navigation', { name: 'Category filter' });
+      await expect(catNav).toBeVisible();
+      const catButtons = catNav.getByRole('button');
+      expect(await catButtons.count()).toBeGreaterThan(1);
+      await catButtons.nth(1).click();
+      await expect(page).toHaveURL(/categoryId=/);
+
+      // Open FilterDrawer
+      await page.getByRole('button', { name: /filters/i }).click();
+      const dialog = page.getByRole('dialog', { name: /filters/i });
+      await expect(dialog).toBeVisible();
+      const radios = dialog.getByRole('radio');
+      await expect(radios.first()).toBeVisible();
+
+      const urlBefore = page.url();
+      await radios.first().click();
+      expect(page.url()).toBe(urlBefore);
+
+      // Apply
+      await page.getByRole('button', { name: /Apply/i }).click();
+      await expect(dialog).not.toBeVisible();
+      await expect(page).toHaveURL(/params\./);
+    });
+
+    test(`CatalogPage: responsive filter draft preserved on resize in ${theme} theme`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
+      await initTheme(page, theme);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await waitForProducts(page);
+
+      const catNav = page.getByRole('navigation', { name: 'Category filter' });
+      await expect(catNav).toBeVisible();
+      const catButtons = catNav.getByRole('button');
+      expect(await catButtons.count()).toBeGreaterThan(1);
+      await catButtons.nth(1).click();
+      await expect(page).toHaveURL(/categoryId=/);
+
+      await page.getByRole('button', { name: /filters/i }).click();
+      const dialog = page.getByRole('dialog', { name: /filters/i });
+      await expect(dialog).toBeVisible();
+      const radios = dialog.getByRole('radio');
+      await expect(radios.first()).toBeVisible();
+
+      const radioValue = await radios.first().getAttribute('value');
+      await radios.first().click();
+
+      // Resize to desktop — drawer closes
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await expect(dialog).not.toBeVisible({ timeout: 2000 });
+      await expect(page).not.toHaveURL(/params\./);
+
+      // Resize back to mobile — drawer reopens with draft preserved
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(dialog).toBeVisible({ timeout: 2000 });
+      await expect(radios.first()).toBeChecked();
+      const radioValueAfter = await radios.first().getAttribute('value');
+      expect(radioValueAfter).toBe(radioValue);
     });
   }
 });

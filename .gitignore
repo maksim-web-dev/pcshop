@@ -25,6 +25,8 @@ coverage/
 playwright-report/
 test-results/
 blob-report/
+frontend/e2e/visual/__repro__/
+frontend/visual-report/
 
 # Prisma generated client
 # (uncomment if you don't want to commit it)
