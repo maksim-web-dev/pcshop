@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { CatalogPage } from '../pages/CatalogPage';
 import type { PaginatedProducts } from '../types/api';
@@ -385,5 +385,106 @@ describe('CatalogPage — pagination correction with isPlaceholderData', () => {
     const calls = vi.mocked(useProducts).mock.calls;
     const lastCall = calls[calls.length - 1][0];
     expect(lastCall.page).toBe(2);
+  });
+});
+
+describe('CatalogPage — URL limit preservation on navigation', () => {
+  it('preserves limit=50 when changing sort', () => {
+    defaultMocks();
+    renderCatalog('/catalog?limit=50');
+    const sortSelect = screen.getByRole('combobox', { name: 'Sort products' });
+    fireEvent.change(sortSelect, { target: { value: 'name_asc' } });
+    const calls = vi.mocked(useProducts).mock.calls;
+    const lastCall = calls[calls.length - 1][0];
+    expect(lastCall.limit).toBe(50);
+  });
+
+  it('preserves limit=50 when changing page', () => {
+    defaultMocks();
+    vi.mocked(useProducts).mockReturnValue({
+      data: { data: PRODUCTS_DATA.data, meta: { total: 150, page: 1, limit: 50, totalPages: 3 } },
+      isLoading: false, isError: false, refetch: vi.fn(), isPlaceholderData: false,
+    } as unknown as ReturnType<typeof useProducts>);
+    renderCatalog('/catalog?limit=50');
+    fireEvent.click(screen.getByRole('button', { name: 'Page 2' }));
+    const calls = vi.mocked(useProducts).mock.calls;
+    const lastCall = calls[calls.length - 1][0];
+    expect(lastCall.limit).toBe(50);
+  });
+});
+
+describe('CatalogPage — responsive drawer transitions', () => {
+  let mediaListeners: ((e: MediaQueryListEvent) => void)[] = [];
+
+  beforeEach(() => {
+    mediaListeners = [];
+    defaultMocks();
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: (query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addEventListener: (_: string, fn: (e: MediaQueryListEvent) => void) => {
+          mediaListeners.push(fn);
+        },
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }),
+    });
+  });
+
+  afterEach(() => {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: (query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }),
+    });
+  });
+
+  it('closes drawer when viewport transitions to desktop', () => {
+    renderCatalog('/catalog');
+    fireEvent.click(screen.getByRole('button', { name: /Filters/i }));
+    expect(screen.getByRole('dialog', { name: 'Filters' })).toBeInTheDocument();
+
+    act(() => {
+      mediaListeners.forEach((fn) => fn({ matches: true } as MediaQueryListEvent));
+    });
+
+    expect(screen.queryByRole('dialog', { name: 'Filters' })).not.toBeInTheDocument();
+  });
+
+  it('reopens drawer when transitioning back to mobile if it was open before desktop', () => {
+    renderCatalog('/catalog');
+    fireEvent.click(screen.getByRole('button', { name: /Filters/i }));
+
+    act(() => {
+      mediaListeners.forEach((fn) => fn({ matches: true } as MediaQueryListEvent));
+    });
+    expect(screen.queryByRole('dialog', { name: 'Filters' })).not.toBeInTheDocument();
+
+    act(() => {
+      mediaListeners.forEach((fn) => fn({ matches: false } as MediaQueryListEvent));
+    });
+    expect(screen.getByRole('dialog', { name: 'Filters' })).toBeInTheDocument();
+  });
+
+  it('does not reopen drawer when transitioning to mobile if drawer was not open', () => {
+    renderCatalog('/catalog');
+
+    act(() => {
+      mediaListeners.forEach((fn) => fn({ matches: true } as MediaQueryListEvent));
+    });
+    act(() => {
+      mediaListeners.forEach((fn) => fn({ matches: false } as MediaQueryListEvent));
+    });
+
+    expect(screen.queryByRole('dialog', { name: 'Filters' })).not.toBeInTheDocument();
   });
 });

@@ -80,10 +80,63 @@ test.describe('CatalogPage', () => {
   test('filter drawer Apply propagates filters to URL', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
+
+    // Select a category to load filter parameters
+    const catNav = page.getByRole('navigation', { name: 'Category filter' });
+    await expect(catNav).toBeVisible();
+    const catButtons = catNav.getByRole('button');
+    const catCount = await catButtons.count();
+    if (catCount > 1) {
+      await catButtons.nth(1).click();
+      await expect(page).toHaveURL(/categoryId=/);
+    }
+
     await page.getByRole('button', { name: /filters/i }).click();
-    await expect(page.getByRole('dialog', { name: /filters/i })).toBeVisible();
-    await page.getByRole('button', { name: 'Apply' }).click();
-    await expect(page.getByRole('dialog', { name: /filters/i })).not.toBeVisible();
+    const dialog = page.getByRole('dialog', { name: /filters/i });
+    await expect(dialog).toBeVisible();
+
+    const radios = dialog.getByRole('radio');
+    const radioCount = await radios.count();
+
+    if (radioCount > 0) {
+      const urlBefore = page.url();
+      await radios.first().click();
+      // Staging must NOT update the URL
+      expect(page.url()).toBe(urlBefore);
+
+      await page.getByRole('button', { name: /Apply/i }).click();
+      await expect(dialog).not.toBeVisible();
+      // URL must have changed after Apply
+      expect(page.url()).not.toBe(urlBefore);
+      // Product grid must remain visible
+      await expect(page.getByRole('list').first()).toBeVisible();
+    } else {
+      // No filter parameters available — verify apply still closes the drawer
+      await page.getByRole('button', { name: /Apply/i }).click();
+      await expect(dialog).not.toBeVisible();
+    }
+  });
+
+  test('filter drawer closes on desktop resize and reopens on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
+
+    const filtersBtn = page.getByRole('button', { name: /filters/i });
+    await expect(filtersBtn).toBeVisible();
+    await filtersBtn.click();
+    const dialog = page.getByRole('dialog', { name: /filters/i });
+    await expect(dialog).toBeVisible();
+
+    // Resize to desktop — drawer closes automatically without applying filters
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(dialog).not.toBeVisible({ timeout: 2000 });
+    // URL must not have changed (no filter was applied)
+    await expect(page).toHaveURL(new RegExp(`productTypeId=${LAPTOP_TYPE_ID}`));
+    await expect(page).not.toHaveURL(/params\./);
+
+    // Resize back to mobile — drawer reopens because intent was open
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(dialog).toBeVisible({ timeout: 2000 });
   });
 
   test('product cards link to product pages', async ({ page }) => {

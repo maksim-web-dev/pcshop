@@ -32,6 +32,7 @@ const CART_LIMIT_PRODUCT = {
   price: '1799.00' as string | number,
   stockStatus: 'cart_limit' as const,
   stockCount: 0,
+  totalStock: 10,
 };
 
 describe('PurchaseSection', () => {
@@ -125,10 +126,10 @@ describe('PurchaseSection', () => {
     expect(screen.getByText('$1,799.00')).toBeInTheDocument();
   });
 
-  it('renders stock count in availability indicator', () => {
+  it('renders totalStock count in availability indicator', () => {
     render(
       <PurchaseSection
-        product={{ ...IN_STOCK_PRODUCT, stockCount: 3 }}
+        product={{ ...IN_STOCK_PRODUCT, stockCount: 3, totalStock: 3 }}
         onAddToCart={() => {}}
       />,
     );
@@ -147,15 +148,36 @@ describe('PurchaseSection', () => {
     expect(btn).toHaveTextContent('Cart Limit Reached');
   });
 
-  it('shows in_stock availability indicator for cart_limit product', () => {
+  it('shows in_stock availability indicator for cart_limit product using totalStock', () => {
     render(<PurchaseSection product={CART_LIMIT_PRODUCT} onAddToCart={() => {}} />);
-    // cart_limit maps to in_stock for AvailabilityIndicator; stockCount=0 → "0 in stock"
-    expect(screen.getByText('0 in stock')).toBeInTheDocument();
+    // cart_limit maps to in_stock; AvailabilityIndicator receives totalStock=10 (not stockCount=0)
+    expect(screen.getByText('10 in stock')).toBeInTheDocument();
   });
 
   it('does not render QuantitySelector for cart_limit', () => {
     render(<PurchaseSection product={CART_LIMIT_PRODUCT} onAddToCart={() => {}} />);
     expect(screen.queryByRole('spinbutton', { name: 'Quantity' })).not.toBeInTheDocument();
+  });
+
+  it('AvailabilityIndicator count reflects totalStock, not remaining stockCount', () => {
+    render(
+      <PurchaseSection
+        product={{ ...IN_STOCK_PRODUCT, stockCount: 2, totalStock: 8 }}
+        onAddToCart={() => {}}
+      />,
+    );
+    expect(screen.getByText('8 in stock')).toBeInTheDocument();
+  });
+
+  it('cart_limit does not show 0 in stock when backend stock is positive', () => {
+    render(
+      <PurchaseSection
+        product={{ ...CART_LIMIT_PRODUCT, totalStock: 5 }}
+        onAddToCart={() => {}}
+      />,
+    );
+    expect(screen.queryByText('0 in stock')).not.toBeInTheDocument();
+    expect(screen.getByText('5 in stock')).toBeInTheDocument();
   });
 
   it('applies ctaVariant prop to button', () => {

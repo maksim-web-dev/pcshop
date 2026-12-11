@@ -4,24 +4,26 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 5 — Page Development. **Step 59 COMPLETE 2026-12-10. All 4 pages done. Awaiting project-owner review.**
+**Current phase:** Phase 5 — Page Development. **Step 59b COMPLETE 2026-12-11. All 4 pages done. Awaiting project-owner review.**
 
-### Current state (Step 59)
+### Current state (Step 59b)
 
 - **All 4 pages implemented:** HomePage, CatalogPage, ProductPage, NotFoundPage
 - **43/43 components implemented** (Phase 4 complete 2026-12-09)
-- **Test suite:** 1007/1007 unit (59 files) + 310/310 E2E — tsc exit 0 — lint 0 errors (77 warnings) — prod build exit 0
+- **Test suite:** 1025/1025 unit (59 files) + 311/311 E2E — tsc exit 0 — lint 0 errors (77 warnings) — prod build exit 0
 - **Python validators:** token_resolver exit 0 (0 issues) — validate_contrast exit 0 (0 mandatory failures) — test_validation 33/33
 
 ### Key implementation details
 
-**CartStore** (`store/cartStore.ts`): `CartItem[]`, `addItem` returns `number` (added quantity), 99-item cap, `maxStock=0` guard (returns 0 immediately), `lastAdded` for aria-live Header feedback.
+**CartStore** (`store/cartStore.ts`): `CartItem[]`, `addItem` returns `number` (added quantity), 99-item cap. Validation: quantity must be a positive integer (`Number.isInteger(q) && q > 0`); maxStock, when provided, must also be a positive integer (`Number.isInteger(maxStock) && maxStock > 0`). `lastAdded` for aria-live Header feedback.
 
-**PurchaseSection** (`components/domain/PurchaseSection.tsx`): `stockStatus: 'in_stock' | 'out_of_stock' | 'discontinued' | 'cart_limit'`; `ctaVariant?: 'primary' | 'secondary'`; `cart_limit` → AvailabilityIndicator shows `in_stock` (product available, user at capacity).
+**PurchaseSection** (`components/domain/PurchaseSection.tsx`): `PurchaseProductData` has `stockCount` (remaining purchase capacity, bounds `QuantitySelector.max`) AND `totalStock` (backend stock, passed to `cartStore.addItem` as `maxStock` AND shown in `AvailabilityIndicator`). `stockStatus: 'in_stock' | 'out_of_stock' | 'discontinued' | 'cart_limit'`; `ctaVariant?: 'primary' | 'secondary'`; `cart_limit` → AvailabilityIndicator receives `in_stock` with `totalStock` count (product is available; user is at cart capacity).
 
-**ProductPage** (`pages/ProductPage.tsx`): 4-state machine (loading/error/not-found/content); UUID guard; `remaining = Math.max(0, Math.min(stock,99) - inCartQty)`; `purchaseStatus` distinguishes `cart_limit` from `out_of_stock`; feedback only when `addItem` returns >0; `useRelatedProducts` with limit=4, no `keepPreviousData`; themed headings.
+**ProductPage** (`pages/ProductPage.tsx`): 4-state machine (loading/error/not-found/content); UUID guard; `remaining = Math.max(0, Math.min(stock,99) - inCartQty)`; passes `stockCount: remaining` AND `totalStock: product.stock` to PurchaseSection; `purchaseStatus` distinguishes `cart_limit` from `out_of_stock`; feedback only when `addItem` returns >0; `useRelatedProducts` with limit=4, no `keepPreviousData`; themed headings.
 
-**CatalogPage** (`pages/CatalogPage.tsx`): URL params as single source of truth; desktop FilterPanel + mobile FilterDrawer (Escape/backdrop discards draft); pagination correction guarded by `!productsLoading`; filter query error handling with retry.
+**CatalogPage** (`pages/CatalogPage.tsx`): URL params as single source of truth; `parseCatalogUrl(searchParams, CATALOG_LIMIT=12)` for consistent default; user-specified limits (e.g. `?limit=50`) preserved on sort/page/filter navigation (`navigate` no longer forces `limit: CATALOG_LIMIT`). Responsive drawer: `isDesktop` from `matchMedia('(min-width: 1024px)')`; `drawerOpen = drawerIntentOpen && !isDesktop` (derived) — drawer closes automatically on desktop transition (preserves FilterDrawer draft), reopens on mobile (intent preserved); pagination correction guarded by `!productsLoading && !isPlaceholderData`.
+
+**FilterDrawer** (`components/domain/FilterDrawer.tsx`): `lastDismissalRef: useRef<'explicit'|null>` + `hasOpenedOnceRef`. First open AND explicit dismissal (Cancel/Apply/backdrop/Escape) → reinit draft from `activeFilters`. External/resize close → preserve draft.
 
 **NotFoundPage** (`pages/NotFoundPage.tsx`): `useEffect` sets document title to `"404 — Page Not Found | PCShop"`.
 

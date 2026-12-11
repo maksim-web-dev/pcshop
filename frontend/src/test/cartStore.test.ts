@@ -89,9 +89,10 @@ describe('cartStore — addItem', () => {
     expect(useCartStore.getState().items).toHaveLength(0);
   });
 
-  it('fractional maxStock is floored', () => {
-    useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 10, 3.9);
-    expect(useCartStore.getState().items[0].quantity).toBe(3);
+  it('fractional maxStock: returns 0 without mutation', () => {
+    const result = useCartStore.getState().addItem('p1', 'RTX 4080', 1199.99, 10, 3.9);
+    expect(result).toBe(0);
+    expect(useCartStore.getState().items).toHaveLength(0);
   });
 
   it('NaN maxStock: returns 0 without mutation', () => {

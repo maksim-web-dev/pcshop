@@ -89,7 +89,7 @@ export function PurchaseSection({
       <ProductPrice price={product.price} size="lg" />
       <AvailabilityIndicator
         status={availabilityStatus}
-        count={product.stockCount}
+        count={product.totalStock}
       />
       {isAvailable && (
         <QuantitySelector

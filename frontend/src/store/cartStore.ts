@@ -33,14 +33,12 @@ export const useCartStore = create<CartState>((set) => ({
   addItem(productId, name, price, quantity = 1, maxStock): number {
     // Reject invalid quantity: must be a positive integer
     if (!Number.isInteger(quantity) || quantity <= 0) return 0;
-    // Reject invalid stock: when provided, must be positive and finite
-    if (maxStock !== undefined && (!Number.isFinite(maxStock) || maxStock <= 0)) return 0;
+    // Reject invalid stock: when provided, must be a positive integer
+    if (maxStock !== undefined && (!Number.isInteger(maxStock) || maxStock <= 0)) return 0;
 
     let addedCount = 0;
     set((state) => {
-      const safeCap = maxStock !== undefined
-        ? Math.min(Math.floor(maxStock), 99)
-        : 99;
+      const safeCap = maxStock !== undefined ? Math.min(maxStock, 99) : 99;
       const existing = state.items.find((i) => i.productId === productId);
       let items: CartItem[];
 

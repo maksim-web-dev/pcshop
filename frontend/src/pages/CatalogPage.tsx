@@ -58,7 +58,26 @@ export function CatalogPage() {
   const theme = useThemeStore((s) => s.theme);
   const addItem = useCartStore((s) => s.addItem);
   const [searchParams, setSearchParams] = useSearchParams();
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // Responsive drawer: matchMedia (not window.innerWidth) per responsive-design.md.
+  // drawerIntentOpen holds the user's intent; drawerOpen derives the actual open state.
+  // On mobile→desktop the drawer closes automatically (derived false). On desktop→mobile
+  // it reopens if the user had opened it (drawerIntentOpen still true). No setState in
+  // effects required, so no cascading-render lint error.
+  const [isDesktop, setIsDesktop] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(min-width: 1024px)').matches,
+  );
+  const [drawerIntentOpen, setDrawerIntentOpen] = useState(false);
+  const drawerOpen = drawerIntentOpen && !isDesktop;
+
+  useEffect(() => {
+    const mql = window.matchMedia('(min-width: 1024px)');
+    const handleChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mql.addEventListener('change', handleChange);
+    return () => mql.removeEventListener('change', handleChange);
+  }, []);
 
   const state = useMemo(() => parseCatalogUrl(searchParams, CATALOG_LIMIT), [searchParams]);
 
@@ -159,7 +178,7 @@ export function CatalogPage() {
 
   const navigate = useCallback(
     (newState: CatalogState) => {
-      setSearchParams(serializeCatalogUrl({ ...newState, limit: CATALOG_LIMIT }, CATALOG_LIMIT));
+      setSearchParams(serializeCatalogUrl(newState, CATALOG_LIMIT));
     },
     [setSearchParams],
   );
@@ -204,7 +223,7 @@ export function CatalogPage() {
 
   const handlePageChange = useCallback(
     (page: number) => {
-      navigate({ ...state, page, limit: CATALOG_LIMIT });
+      navigate({ ...state, page });
     },
     [state, navigate],
   );
@@ -347,7 +366,7 @@ export function CatalogPage() {
               <button
                 type="button"
                 aria-expanded={drawerOpen}
-                onClick={() => setDrawerOpen(true)}
+                onClick={() => setDrawerIntentOpen(true)}
                 className={[
                   'lg:hidden inline-flex items-center gap-2 px-4 min-h-[44px]',
                   'rounded-button text-body-sm font-body font-medium',
@@ -437,7 +456,7 @@ export function CatalogPage() {
       {/* Mobile/tablet FilterDrawer */}
       <FilterDrawer
         open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
+        onClose={() => setDrawerIntentOpen(false)}
         filters={filterConfigs}
         activeFilters={activeFilters}
         onFilterChange={handleFilterChange}
