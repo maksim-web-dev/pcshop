@@ -1,13 +1,16 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import {
+  initTheme,
+  switchTheme,
+  countRequestsDuring,
+  STOCK3_PRODUCT_ID,
+  FIXTURE_CATEGORY_ID,
+  stock3ProductFixture,
+  relatedProductsFixture,
+} from './helpers.js';
 
 const VALID_PRODUCT_ID = '9982194b-34bc-4e0b-b3eb-e6bcba928e3a';
 const PRODUCT_NAME = 'ASUS ROG Strix GT35';
-
-/** Set theme via raw localStorage string and reload. */
-async function setTheme(page: Page, theme: string): Promise<void> {
-  await page.evaluate((t) => localStorage.setItem('pcshop-theme', t), theme);
-  await page.reload();
-}
 
 test.describe('ProductPage', () => {
   test('valid product ID loads product page', async ({ page }) => {
@@ -69,49 +72,6 @@ test.describe('ProductPage', () => {
     await expect(page.getByText('CPU')).toBeVisible();
   });
 
-  test('related products section appears (same category products exist)', async ({ page }) => {
-    await page.goto(`/product/${VALID_PRODUCT_ID}`);
-    await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
-
-    // Gaming theme heading is "YOU MAY ALSO LIKE"; professional/premium is "Related products"
-    const relatedHeading = page.getByRole('heading', { name: /related products|you may also like/i });
-    const isRelatedVisible = await relatedHeading.isVisible().catch(() => false);
-
-    if (isRelatedVisible) {
-      // If the section is visible, it must contain at least one product card link
-      const relatedSection = page.getByRole('region', { name: /related products|you may also like/i });
-      const cardLinks = relatedSection.getByRole('link');
-      await expect(cardLinks.first()).toBeVisible();
-    }
-    // If section is hidden (< MIN_RELATED=2 products in same category), test passes vacuously
-  });
-
-  test('theme switching preserves product page state', async ({ page }) => {
-    await page.goto(`/product/${VALID_PRODUCT_ID}`);
-    await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
-    // Set gaming theme using raw string (themeStore uses raw string, not JSON envelope)
-    await setTheme(page, 'gaming');
-    // Product page must still be loaded at the same URL
-    await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
-    await expect(page).toHaveURL(new RegExp(VALID_PRODUCT_ID));
-    // Confirm theme was applied
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'gaming');
-  });
-
-  test('gaming theme shows uppercase headings', async ({ page }) => {
-    // Navigate first so localStorage is scoped to the correct origin
-    await page.goto(`/product/${VALID_PRODUCT_ID}`);
-    await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
-    // Set gaming theme using raw string (themeStore uses raw string, not JSON envelope)
-    await setTheme(page, 'gaming');
-    await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
-    // Assert data-theme is applied before checking heading content
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'gaming');
-    // Guard: specs section is conditionally rendered; verify it is present before asserting uppercase heading
-    await expect(page.getByText('CPU')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'SPECIFICATIONS' })).toBeVisible();
-  });
-
   test('product page on mobile shows single-column layout', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/product/${VALID_PRODUCT_ID}`);
@@ -119,6 +79,194 @@ test.describe('ProductPage', () => {
     // Product name visible on mobile
     await expect(page.getByRole('heading', { name: PRODUCT_NAME, level: 1 })).toBeVisible();
   });
+
+  // ── Related products — fixture-based deterministic tests ─────────────────────
+
+  test('related products section is hidden when fewer than MIN_RELATED products exist', async ({ page }) => {
+    // Mock the specific product detail route
+    await page.route(`**/api/products/${STOCK3_PRODUCT_ID}`, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(stock3ProductFixture),
+      }),
+    );
+    // Mock the related products query (categoryId=FIXTURE_CATEGORY_ID) → empty result
+    await page.route(`**/api/products?**`, (route) => {
+      const url = route.request().url();
+      if (url.includes(`categoryId=${FIXTURE_CATEGORY_ID}`)) {
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({ data: [], meta: { total: 0, page: 1, limit: 4, totalPages: 0 } }),
+        });
+      }
+      return route.continue();
+    });
+
+    await page.goto(`/product/${STOCK3_PRODUCT_ID}`);
+    await expect(page.getByRole('heading', { name: 'Test Widget Pro', level: 1 })).toBeVisible();
+
+    // Related products section must NOT be visible when < MIN_RELATED (2) products exist
+    await expect(
+      page.getByRole('heading', { name: /related products|you may also like/i }),
+    ).not.toBeVisible();
+  });
+
+  test('related products section appears when >= MIN_RELATED products exist', async ({ page }) => {
+    // Mock the product detail route
+    await page.route(`**/api/products/${STOCK3_PRODUCT_ID}`, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(stock3ProductFixture),
+      }),
+    );
+    // Mock the related products query → 2 products (both differ from current product ID)
+    await page.route(`**/api/products?**`, (route) => {
+      const url = route.request().url();
+      if (url.includes(`categoryId=${FIXTURE_CATEGORY_ID}`)) {
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify(relatedProductsFixture),
+        });
+      }
+      return route.continue();
+    });
+
+    await page.goto(`/product/${STOCK3_PRODUCT_ID}`);
+    await expect(page.getByRole('heading', { name: 'Test Widget Pro', level: 1 })).toBeVisible();
+
+    // Related products section heading must be visible
+    await expect(
+      page.getByRole('heading', { name: /related products|you may also like/i }),
+    ).toBeVisible();
+
+    // At least 2 product card links must be present in the related section
+    const relatedSection = page.getByRole('region', { name: /related products|you may also like/i });
+    const cardLinks = relatedSection.getByRole('link');
+    expect(await cardLinks.count()).toBeGreaterThanOrEqual(2);
+  });
+
+  // ── Theme switching — SPA interaction tests ───────────────────────────────────
+
+  test('theme switching updates data-theme and preserves product URL', async ({ page }) => {
+    // Desktop viewport required for Header ThemeSwitcher
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/product/${VALID_PRODUCT_ID}`);
+    await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
+
+    await switchTheme(page, 'gaming');
+
+    // Theme applied
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'gaming');
+    // URL still contains the product ID (no navigation occurred)
+    await expect(page).toHaveURL(new RegExp(VALID_PRODUCT_ID));
+    // Product heading still visible — page did not navigate away
+    await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
+  });
+
+  test('gaming theme shows uppercase SPECIFICATIONS heading', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/product/${VALID_PRODUCT_ID}`);
+    await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
+
+    // Guard: specs section must be present before asserting uppercase heading
+    await expect(page.getByText('CPU')).toBeVisible();
+
+    await switchTheme(page, 'gaming');
+
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'gaming');
+    // Gaming theme renders "SPECIFICATIONS" in uppercase (exact match)
+    await expect(page.getByRole('heading', { name: 'SPECIFICATIONS', exact: true })).toBeVisible();
+  });
+
+  test('theme switch does not trigger a product API refetch', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/product/${VALID_PRODUCT_ID}`);
+    // Wait for initial product load to complete
+    await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
+
+    // Count product API requests that fire during theme switch
+    const pattern = new RegExp(`/api/products.*${VALID_PRODUCT_ID}`);
+    const requestCount = await countRequestsDuring(page, pattern, async () => {
+      await switchTheme(page, 'gaming');
+    });
+
+    // Theme switch must NOT trigger a new product fetch
+    expect(requestCount).toBe(0);
+  });
+
+  // ── Cart limit — stock=3 fixture test ────────────────────────────────────────
+
+  test('cart limit: stock=3 — third addition triggers cart_limit status', async ({ page }) => {
+    // Mock product detail
+    await page.route(`**/api/products/${STOCK3_PRODUCT_ID}`, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(stock3ProductFixture),
+      }),
+    );
+    // Mock related products (empty — avoids MIN_RELATED rendering)
+    await page.route(`**/api/products?**`, (route) => {
+      const url = route.request().url();
+      if (url.includes(`categoryId=${FIXTURE_CATEGORY_ID}`)) {
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({ data: [], meta: { total: 0, page: 1, limit: 4, totalPages: 0 } }),
+        });
+      }
+      return route.continue();
+    });
+
+    await page.goto(`/product/${STOCK3_PRODUCT_ID}`);
+    await expect(page.getByRole('heading', { name: 'Test Widget Pro', level: 1 })).toBeVisible();
+
+    // AvailabilityIndicator shows totalStock (3), not remaining purchase capacity
+    await expect(page.getByText('3 in stock')).toBeVisible();
+
+    const purchaseSection = page.getByRole('region', { name: /purchase/i });
+    const addBtn = purchaseSection.getByRole('button', { name: /add .* to cart/i });
+
+    // Initial state: button enabled
+    await expect(addBtn).not.toHaveAttribute('aria-disabled', 'true');
+
+    // --- First addition ---
+    await addBtn.click();
+    await expect(page.getByRole('status')).toHaveText('Added to cart');
+    await page.locator('[aria-label="Cart, 1 item"]').waitFor();
+    // totalStock unchanged — still shows "3 in stock"
+    await expect(page.getByText('3 in stock')).toBeVisible();
+
+    // --- Second addition ---
+    await addBtn.click();
+    await expect(page.getByRole('status')).toHaveText('Added to cart');
+    await page.locator('[aria-label="Cart, 2 items"]').waitFor();
+
+    // --- Third addition ---
+    await addBtn.click();
+    await expect(page.getByRole('status')).toHaveText('Added to cart');
+    await page.locator('[aria-label="Cart, 3 items"]').waitFor();
+
+    // After 3 items added = stock exhausted: button must have aria-disabled="true"
+    await expect(addBtn).toHaveAttribute('aria-disabled', 'true');
+    // Button text changes to cart limit message
+    await expect(addBtn).toContainText(/cart limit reached/i);
+
+    // --- Attempt fourth addition (must be rejected) ---
+    // Button is aria-disabled — clicking it must not change cart count
+    await addBtn.click({ force: true });
+    // Cart count must remain at 3
+    await expect(page.locator('[aria-label="Cart, 3 items"]')).toBeVisible();
+
+    // Product availability shown via totalStock — still "3 in stock" (not out_of_stock)
+    await expect(page.getByText('3 in stock')).toBeVisible();
+  });
+
+  // ── Cart state persistence across navigation ──────────────────────────────────
 
   test('adding product to cart then revisiting preserves cart state', async ({ page }) => {
     await page.goto(`/product/${VALID_PRODUCT_ID}`);
@@ -143,20 +291,6 @@ test.describe('ProductPage', () => {
     // Cart state persists via Zustand — verify cart count is still > 0
     await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
     await expect(page.getByRole('button', { name: /cart,\s*[1-9]/i })).toBeVisible();
-  });
-
-  test('total backend stock is shown, not remaining purchase capacity', async ({ page }) => {
-    await page.goto(`/product/${VALID_PRODUCT_ID}`);
-    await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
-    // AvailabilityIndicator renders "X in stock" where X = totalStock from backend
-    // The number must be positive (backend has stock for this in-stock product)
-    const stockText = page.getByText(/\d+ in stock/);
-    await expect(stockText).toBeVisible();
-    const text = await stockText.textContent();
-    const match = text?.match(/(\d+) in stock/);
-    expect(match).not.toBeNull();
-    const stockCount = parseInt(match![1], 10);
-    expect(stockCount).toBeGreaterThan(0);
   });
 
   test('cart state survives SPA navigation to catalog and back', async ({ page }) => {
@@ -197,16 +331,16 @@ test.describe('ProductPage', () => {
     expect(cartLabelOnProduct).toBe(cartLabelAfterAdd);
   });
 
-  test('gaming theme headings are uppercase with data-theme asserted', async ({ page }) => {
+  test('total backend stock is shown, not remaining purchase capacity', async ({ page }) => {
     await page.goto(`/product/${VALID_PRODUCT_ID}`);
     await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
-    // Set gaming theme using raw string (themeStore uses raw string, not JSON envelope)
-    await setTheme(page, 'gaming');
-    // Assert data-theme BEFORE checking heading text
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'gaming');
-    await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
-    // Guard: specs section is conditionally rendered; verify it is present before asserting uppercase heading
-    await expect(page.getByText('CPU')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'SPECIFICATIONS' })).toBeVisible();
+    // AvailabilityIndicator renders "X in stock" where X = totalStock from backend
+    const stockText = page.getByText(/\d+ in stock/);
+    await expect(stockText).toBeVisible();
+    const text = await stockText.textContent();
+    const match = text?.match(/(\d+) in stock/);
+    expect(match).not.toBeNull();
+    const stockCount = parseInt(match![1], 10);
+    expect(stockCount).toBeGreaterThan(0);
   });
 });

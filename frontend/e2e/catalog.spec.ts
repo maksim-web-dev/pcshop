@@ -1,13 +1,13 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import {
+  initTheme,
+  switchTheme,
+  waitForProducts,
+  countRequestsDuring,
+} from './helpers.js';
 
 const LAPTOP_TYPE_ID = '44560349-d83e-4240-8019-e0ab4cacfbc2';
 const VALID_PRODUCT_ID = '9982194b-34bc-4e0b-b3eb-e6bcba928e3a';
-
-/** Set theme via raw localStorage string and reload. */
-async function setTheme(page: Page, theme: string): Promise<void> {
-  await page.evaluate((t) => localStorage.setItem('pcshop-theme', t), theme);
-  await page.reload();
-}
 
 test.describe('CatalogPage', () => {
   test.beforeEach(async ({ page }) => {
@@ -95,7 +95,6 @@ test.describe('CatalogPage', () => {
     const catCount = await catButtons.count();
 
     // There must be at least 2 category buttons (All + at least one specific category)
-    // If only "All" is present the seed data is insufficient — treat as test infrastructure gap
     expect(catCount).toBeGreaterThan(1);
 
     await catButtons.nth(1).click();
@@ -106,12 +105,9 @@ test.describe('CatalogPage', () => {
     await expect(dialog).toBeVisible();
 
     const radios = dialog.getByRole('radio');
-    const radioCount = await radios.count();
-
-    // Filter parameters must exist for a category with known filter parameters.
-    // If radioCount === 0 after selecting a category, the filter drawer is not loading
-    // parameters — this is a failure, not a vacuous pass.
-    expect(radioCount).toBeGreaterThan(0);
+    // Wait for radios to appear — this will time out and fail (not silently skip)
+    // if the filter drawer is not loading parameters
+    await expect(radios.first()).toBeVisible();
 
     const urlBefore = page.url();
     await radios.first().click();
@@ -122,6 +118,8 @@ test.describe('CatalogPage', () => {
     await expect(dialog).not.toBeVisible();
     // URL must have changed after Apply
     expect(page.url()).not.toBe(urlBefore);
+    // The specific filter param must appear in the URL
+    await expect(page).toHaveURL(/params\./);
     // Product grid must remain visible
     await expect(page.getByRole('list').first()).toBeVisible();
   });
@@ -148,10 +146,74 @@ test.describe('CatalogPage', () => {
     await expect(dialog).toBeVisible({ timeout: 2000 });
   });
 
+  test('FilterDrawer draft preserved across resize, URL only updated on Apply', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
+    await waitForProducts(page);
+
+    // Step 1 — Select a category to load filter parameters
+    const catNav = page.getByRole('navigation', { name: 'Category filter' });
+    await expect(catNav).toBeVisible();
+    const catButtons = catNav.getByRole('button');
+    expect(await catButtons.count()).toBeGreaterThan(1);
+    await catButtons.nth(1).click();
+    await expect(page).toHaveURL(/categoryId=/);
+    await waitForProducts(page);
+
+    // Step 2 — Open FilterDrawer and select a filter
+    await page.getByRole('button', { name: /filters/i }).click();
+    const dialog = page.getByRole('dialog', { name: /filters/i });
+    await expect(dialog).toBeVisible();
+    const radios = dialog.getByRole('radio');
+    // Deterministic wait — will fail if filter params never load
+    await expect(radios.first()).toBeVisible();
+
+    const urlBefore = page.url();
+    await radios.first().click();
+
+    // Staging must NOT update the URL
+    expect(page.url()).toBe(urlBefore);
+
+    // No product API request with filter param fired during staging
+    const requestsDuringStage = await countRequestsDuring(
+      page,
+      /\/api\/products.*params\./,
+      async () => {
+        // Verifying no-op: second click on already-staged radio
+        await radios.first().click();
+      },
+    );
+    expect(requestsDuringStage).toBe(0);
+
+    // Step 3 — Resize to desktop
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(dialog).not.toBeVisible({ timeout: 2000 });
+
+    // Scroll lock released after drawer closes
+    const bodyOverflow = await page.evaluate(() => document.body.style.overflow);
+    expect(bodyOverflow).not.toBe('hidden');
+
+    // Inert released after drawer closes
+    const rootInert = await page.evaluate(() => document.querySelector('#root')?.hasAttribute('inert'));
+    expect(rootInert).toBe(false);
+
+    // No filter applied to URL (drawer was externally closed, not Apply-pressed)
+    await expect(page).not.toHaveURL(/params\./);
+
+    // Step 4 — Resize back to mobile: drawer re-opens (intent preserved)
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(dialog).toBeVisible({ timeout: 2000 });
+
+    // Draft selection preserved (first radio still checked after resize round-trip)
+    await expect(radios.first()).toBeChecked();
+
+    // URL still has no params.* (draft not committed)
+    await expect(page).not.toHaveURL(/params\./);
+  });
+
   test('product cards link to product pages', async ({ page }) => {
     // Wait for product cards to load (they have Add to Cart buttons)
-    const addBtns = page.getByRole('button', { name: /add .* to cart/i });
-    await addBtns.first().waitFor();
+    await waitForProducts(page);
     // Product cards are inside <li> elements that also contain an Add to Cart button
     const productCard = page.locator('li').filter({
       has: page.getByRole('button', { name: /add .* to cart/i }),
@@ -162,20 +224,45 @@ test.describe('CatalogPage', () => {
   });
 
   test('theme switching does not reset catalog URL state', async ({ page }) => {
-    await page.getByRole('button', { name: 'Laptop' }).click();
+    // Desktop viewport required for Header ThemeSwitcher
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
+    await expect(page.getByRole('heading', { name: 'Catalog' })).toBeVisible();
+    await waitForProducts(page);
+
+    await switchTheme(page, 'gaming');
+
+    // Theme applied
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'gaming');
+    // URL still contains the productTypeId (no navigation occurred)
     await expect(page).toHaveURL(new RegExp(`productTypeId=${LAPTOP_TYPE_ID}`));
-    const themeSwitcher = page.getByRole('listbox', { name: /theme/i });
-    if (await themeSwitcher.isVisible()) {
-      await themeSwitcher.click();
-      const gamingOption = page.getByRole('option', { name: /gaming/i });
-      if (await gamingOption.isVisible()) await gamingOption.click();
-    }
-    await expect(page).toHaveURL(new RegExp(`productTypeId=${LAPTOP_TYPE_ID}`));
+    // Products still rendered (no blank state from spurious refetch)
+    await waitForProducts(page);
+  });
+
+  test('theme switching does not trigger unnecessary catalog API requests', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
+    await expect(page.getByRole('heading', { name: 'Catalog' })).toBeVisible();
+    await waitForProducts(page);
+
+    // Count product list requests during theme switch
+    // Pattern matches /api/products list endpoint (not /api/products/:id)
+    const requestCount = await countRequestsDuring(
+      page,
+      /\/api\/products\?/,
+      async () => {
+        await switchTheme(page, 'premium');
+      },
+    );
+
+    // Theme switch must NOT trigger additional product API requests
+    expect(requestCount).toBe(0);
   });
 
   test('add to cart from catalog does not navigate away', async ({ page }) => {
+    await waitForProducts(page);
     const addBtns = page.getByRole('button', { name: /add .* to cart/i });
-    await addBtns.first().waitFor();
     await addBtns.first().click();
     // Cart add is a client-side action — page stays on catalog
     await expect(page.getByRole('heading', { name: 'Catalog' })).toBeVisible();
@@ -183,7 +270,6 @@ test.describe('CatalogPage', () => {
 
   test('default limit is omitted from URL', async ({ page }) => {
     // After catalog loads with default settings, URL must NOT contain limit=
-    // (limit=12 is the default and is omitted per CatalogPage spec)
     await expect(page.getByRole('list').first()).toBeVisible();
     await expect(page).not.toHaveURL(/limit=/);
   });
@@ -191,9 +277,7 @@ test.describe('CatalogPage', () => {
   test('URL limit=50 survives sort change', async ({ page }) => {
     await page.goto('/catalog?limit=50');
     await expect(page.getByRole('heading', { name: 'Catalog' })).toBeVisible();
-    // Wait for products to load
     await expect(page.getByRole('list').first()).toBeVisible();
-    // Change sort
     const sortSelect = page.getByRole('combobox', { name: 'Sort products' });
     await sortSelect.selectOption('name_asc');
     await expect(page).toHaveURL(/sortBy=name/);
@@ -205,51 +289,77 @@ test.describe('CatalogPage', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}&limit=50`);
     await expect(page.getByRole('heading', { name: 'Catalog' })).toBeVisible();
-    await expect(page.getByRole('list').first()).toBeVisible();
+    await waitForProducts(page);
+
+    // Select the first non-"All" category to load filter parameters
+    const catNav = page.getByRole('navigation', { name: 'Category filter' });
+    await expect(catNav).toBeVisible();
+    const catButtons = catNav.getByRole('button');
+    expect(await catButtons.count()).toBeGreaterThan(1);
+    await catButtons.nth(1).click();
+    await expect(page).toHaveURL(/categoryId=/);
 
     // Open filter drawer
     await page.getByRole('button', { name: /filters/i }).click();
     const dialog = page.getByRole('dialog', { name: /filters/i });
     await expect(dialog).toBeVisible();
 
-    // Select a radio to exercise a mutating Apply (not a no-op Apply)
     const radios = dialog.getByRole('radio');
-    const radioCount = await radios.count();
+    // Deterministic wait — will fail if filter params never load
+    await expect(radios.first()).toBeVisible();
+
     const urlBefore = page.url();
-    if (radioCount > 0) {
-      await radios.first().click();
-      // Staging must NOT change URL
-      expect(page.url()).toBe(urlBefore);
-    }
+    await radios.first().click();
+    // Staging must NOT change URL
+    expect(page.url()).toBe(urlBefore);
 
     await page.getByRole('button', { name: /Apply/i }).click();
     await expect(dialog).not.toBeVisible();
 
-    // limit=50 must still be in the URL after apply (even when params were changed)
+    // limit=50 must still be in the URL after apply
     await expect(page).toHaveURL(/limit=50/);
   });
 });
 
 test.describe('Cross-theme critical flows', () => {
   for (const theme of ['professional', 'premium', 'gaming'] as const) {
-    test(`CatalogPage loads and shows products in ${theme} theme`, async ({ page }) => {
+    test(`CatalogPage: filtering works in ${theme} theme`, async ({ page }) => {
       await page.goto('/catalog');
-      // Set theme using raw string before reloading
-      await setTheme(page, theme);
+      await initTheme(page, theme);
+      // initTheme reloads the page — navigate to catalog with Laptop type
+      await page.goto(`/catalog?productTypeId=${LAPTOP_TYPE_ID}`);
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await expect(page.getByRole('heading', { name: 'Catalog' })).toBeVisible();
-      // Product list must be visible
-      await expect(page.getByRole('list').first()).toBeVisible();
+      await waitForProducts(page);
+
+      // Confirm filter tab reflects the productTypeId in URL
+      await expect(
+        page.getByRole('button', { name: 'Laptop', exact: true }),
+      ).toHaveAttribute('aria-pressed', 'true');
+
+      // Change sort — URL must update with theme unchanged
+      const sortSelect = page.getByRole('combobox', { name: 'Sort products' });
+      await sortSelect.selectOption('name_asc');
+      await expect(page).toHaveURL(/sortBy=name/);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     });
 
-    test(`ProductPage loads product heading in ${theme} theme`, async ({ page }) => {
+    test(`ProductPage: add to cart works in ${theme} theme`, async ({ page }) => {
+      // Navigate to product page, then set theme via localStorage + reload
       await page.goto(`/product/${VALID_PRODUCT_ID}`);
-      await expect(page.getByRole('heading', { name: 'ASUS ROG Strix GT35', level: 1 })).toBeVisible();
-      // Set theme using raw string before reloading
-      await setTheme(page, theme);
+      await initTheme(page, theme);
+      // initTheme reloads the same URL (product page)
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-      // Product heading must still be present after theme reload
-      await expect(page.getByRole('heading', { name: 'ASUS ROG Strix GT35', level: 1 })).toBeVisible();
+      await expect(
+        page.getByRole('heading', { name: 'ASUS ROG Strix GT35', level: 1 }),
+      ).toBeVisible();
+
+      const purchaseSection = page.getByRole('region', { name: /purchase/i });
+      await purchaseSection.getByRole('button', { name: /add .* to cart/i }).click();
+      await expect(page.getByRole('status')).toHaveText('Added to cart');
+
+      // Cart count must be 1 after adding
+      await page.locator('[aria-label="Cart, 1 item"]').waitFor();
     });
   }
 });
