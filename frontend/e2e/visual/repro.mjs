@@ -65,7 +65,7 @@ console.log(`\n${'='.repeat(60)}`);
 console.log('Comparing run1 vs run2 (zero-tolerance)...');
 console.log('='.repeat(60));
 try {
-  execSync(`python3 "${COMPARE_SCRIPT}" "${RUN1}" "${RUN2}"`, {
+  execSync(`python3 "${COMPARE_SCRIPT}" "${RUN1}" "${RUN2}" --expected 36`, {
     stdio: 'inherit',
     cwd: ROOT,
   });

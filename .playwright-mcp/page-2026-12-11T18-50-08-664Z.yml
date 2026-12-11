@@ -1,0 +1,36 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - link "Skip to main content" [ref=e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=e5]:
+      - link "PCShop — go to home page" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=e9]:
+        - list [ref=e10]:
+          - listitem [ref=e11]:
+            - link "Home" [ref=e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e13]:
+            - link "Catalog" [ref=e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=e15]:
+        - search [ref=e17]:
+          - button "Search" [ref=e18] [cursor=pointer]
+          - searchbox "Search products" [ref=e22]
+        - button "Cart, 0 items" [ref=e25] [cursor=pointer]
+        - 'button "Theme: Professional" [ref=e31] [cursor=pointer]':
+          - text: Professional
+          - generic [aria-hidden] [ref=e32]: ▾
+  - generic [ref=e34]: Loading…
+  - contentinfo [ref=e36]:
+    - generic [ref=e37]:
+      - navigation "Footer navigation" [ref=e38]:
+        - list [ref=e39]:
+          - listitem [ref=e40]:
+            - link "Home" [ref=e41] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e42]:
+            - link "Catalog" [ref=e43] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=e44]: © 2026 PCShop. All rights reserved.

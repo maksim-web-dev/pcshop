@@ -2,7 +2,12 @@
 """Compare two screenshot run directories pixel-by-pixel.
 
 Usage:
-    python3 compare_runs.py <run1_dir> <run2_dir>
+    python3 compare_runs.py <run1_dir> <run2_dir> [--expected N]
+
+Options:
+    --expected N    Assert exactly N PNG files in run1 (and N in run2 after
+                    missing/extra checks). Exits with code 2 on mismatch.
+                    Default: no count assertion (any non-zero count accepted).
 
 Reports per screenshot:
   - Dimensions
@@ -10,24 +15,54 @@ Reports per screenshot:
   - Percentage of differing pixels
   - IDENTICAL or DIFFERS status
 
-Exits with code 1 if any image differs (zero tolerance).
+Exit codes:
+  0 — all images identical, no missing/extra files
+  1 — ≥1 image differs, missing, extra, or count mismatch
+  2 — usage error (wrong arguments, non-existent directory, empty matrix)
+
+Reference environment:
+  Python:   3.12.3
+  Pillow:   10.2.0
+  Node.js:  v24.15.0 (repro.mjs driver)
 """
 import sys
 import os
+import argparse
 from PIL import Image
 
 
-def compare_dirs(dir1: str, dir2: str) -> bool:
-    """Returns True if all images are identical."""
+def compare_dirs(dir1: str, dir2: str, expected: int | None = None) -> bool:
+    """Returns True if all images are identical, counts match, no missing/extra."""
     files1 = sorted(f for f in os.listdir(dir1) if f.endswith('.png'))
     files2 = sorted(f for f in os.listdir(dir2) if f.endswith('.png'))
+
+    if len(files1) == 0:
+        print(f"ERROR: no PNG files found in {dir1}", file=sys.stderr)
+        return False
+    if len(files2) == 0:
+        print(f"ERROR: no PNG files found in {dir2}", file=sys.stderr)
+        return False
+
+    if expected is not None:
+        if len(files1) != expected:
+            print(
+                f"ERROR: expected {expected} PNG files in run1, found {len(files1)}",
+                file=sys.stderr,
+            )
+            return False
+        if len(files2) != expected:
+            print(
+                f"ERROR: expected {expected} PNG files in run2, found {len(files2)}",
+                file=sys.stderr,
+            )
+            return False
 
     missing = set(files1) - set(files2)
     extra = set(files2) - set(files1)
     if missing:
-        print(f"ERROR: missing in run2: {', '.join(sorted(missing))}")
+        print(f"ERROR: missing in run2: {', '.join(sorted(missing))}", file=sys.stderr)
     if extra:
-        print(f"WARNING: extra in run2 (not in run1): {', '.join(sorted(extra))}")
+        print(f"ERROR: extra in run2 (not in run1): {', '.join(sorted(extra))}", file=sys.stderr)
 
     all_identical = True
     total = 0
@@ -69,15 +104,23 @@ def compare_dirs(dir1: str, dir2: str) -> bool:
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
-        print(f"Usage: {sys.argv[0]} <run1_dir> <run2_dir>", file=sys.stderr)
-        sys.exit(2)
+    parser = argparse.ArgumentParser(
+        description='Compare two screenshot run directories pixel-by-pixel.'
+    )
+    parser.add_argument('run1', help='First run directory')
+    parser.add_argument('run2', help='Second run directory')
+    parser.add_argument(
+        '--expected',
+        type=int,
+        metavar='N',
+        help='Assert exactly N PNG files in each directory',
+    )
+    args = parser.parse_args()
 
-    run1, run2 = sys.argv[1], sys.argv[2]
-    for d in (run1, run2):
+    for d in (args.run1, args.run2):
         if not os.path.isdir(d):
             print(f"ERROR: not a directory: {d}", file=sys.stderr)
             sys.exit(2)
 
-    ok = compare_dirs(run1, run2)
+    ok = compare_dirs(args.run1, args.run2, expected=args.expected)
     sys.exit(0 if ok else 1)

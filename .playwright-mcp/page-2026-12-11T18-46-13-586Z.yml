@@ -1,0 +1,85 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - link "Skip to main content" [ref=f1e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=f1e5]:
+      - generic [ref=f1e6]:
+        - button "Open navigation menu" [ref=f1e7] [cursor=pointer]
+        - link "PCShop — go to home page" [ref=f1e11] [cursor=pointer]:
+          - /url: /
+          - generic [aria-hidden] [ref=f1e12]: ⚡
+          - text: PCShop
+      - generic [ref=f1e13]:
+        - button "Open search" [ref=f1e14] [cursor=pointer]
+        - button "Cart, 0 items" [ref=f1e19] [cursor=pointer]
+  - main [ref=f1e25]:
+    - generic [ref=f1e26]:
+      - navigation "Breadcrumb" [ref=f1e28]:
+        - list [ref=f1e29]:
+          - listitem [ref=f1e30]:
+            - link "Home" [ref=f1e31] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f1e32]:
+            - generic [aria-hidden] [ref=f1e33]: /
+            - link "PC" [ref=f1e34] [cursor=pointer]:
+              - /url: /catalog?productTypeId=78ce8e94-ca4e-4586-a57b-788d5ed704d0
+          - listitem [ref=f1e35]:
+            - generic [aria-hidden] [ref=f1e36]: /
+            - generic [ref=f1e37]: ASUS ROG Strix GT35
+      - generic [ref=f1e38]:
+        - img "ASUS ROG Strix GT35" [ref=f1e41]
+        - generic [ref=f1e42]:
+          - heading "ASUS ROG Strix GT35" [level=1] [ref=f1e44]
+          - region "Purchase ASUS ROG Strix GT35" [ref=f1e45]:
+            - text: $3,499.99
+            - generic [ref=f1e46]: 8 in stock
+            - generic [ref=f1e49]:
+              - button "Decrease quantity" [disabled] [ref=f1e50]:
+                - generic [aria-hidden] [ref=f1e51]: −
+              - spinbutton "Quantity" [ref=f1e52]: "1"
+              - button "Increase quantity" [ref=f1e53] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f1e54]: +
+            - button "Add ASUS ROG Strix GT35 to cart" [ref=f1e55] [cursor=pointer]:
+              - generic [ref=f1e56]: Add to Cart
+      - region "ABOUT THIS PRODUCT" [ref=f1e57]:
+        - heading "ABOUT THIS PRODUCT" [level=2] [ref=f1e58]
+        - paragraph [ref=f1e61]: High-end gaming tower with RTX 4090 and liquid cooling.
+      - region "SPECIFICATIONS" [ref=f1e62]:
+        - heading "SPECIFICATIONS" [level=2] [ref=f1e63]
+        - table [ref=f1e64]:
+          - rowgroup [ref=f1e65]:
+            - row [ref=f1e66]:
+              - rowheader "CPU" [ref=f1e67]
+              - cell "Intel Core i9" [ref=f1e68]
+            - row [ref=f1e69]:
+              - rowheader "RAM" [ref=f1e70]
+              - cell "32 GB" [ref=f1e71]
+            - row [ref=f1e72]:
+              - rowheader "Storage" [ref=f1e73]
+              - cell "2000 GB" [ref=f1e74]
+            - row [ref=f1e75]:
+              - rowheader "GPU" [ref=f1e76]
+              - cell "NVIDIA RTX 4090" [ref=f1e77]
+            - row [ref=f1e78]:
+              - rowheader "Form Factor" [ref=f1e79]
+              - cell "ATX" [ref=f1e80]
+      - region "YOU MAY ALSO LIKE" [ref=f1e82]:
+        - heading "YOU MAY ALSO LIKE" [level=2] [ref=f1e83]
+        - list "Loading products" [ref=f1e84]:
+          - listitem [ref=f1e85]:
+            - article "Loading product" [ref=f1e86]
+          - listitem [ref=f1e96]:
+            - article "Loading product" [ref=f1e97]
+          - listitem [ref=f1e107]:
+            - article "Loading product" [ref=f1e108]
+  - contentinfo [ref=f1e118]:
+    - generic [ref=f1e119]:
+      - navigation "Footer navigation" [ref=f1e120]:
+        - list [ref=f1e121]:
+          - listitem [ref=f1e122]:
+            - link "Home" [ref=f1e123] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f1e124]:
+            - link "Catalog" [ref=f1e125] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=f1e126]: © 2026 PCShop. All rights reserved.

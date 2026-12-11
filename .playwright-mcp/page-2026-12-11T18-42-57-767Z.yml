@@ -1,0 +1,118 @@
+- generic [ref=f33e2]:
+  - banner [ref=f33e3]:
+    - link "Skip to main content" [ref=f33e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=f33e5]:
+      - link "PCShop — go to home page" [ref=f33e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=f33e9]:
+        - list [ref=f33e10]:
+          - listitem [ref=f33e11]:
+            - link "Home" [ref=f33e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f33e13]:
+            - link "Catalog" [ref=f33e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=f33e15]:
+        - search [ref=f33e17]:
+          - button "Search" [ref=f33e18] [cursor=pointer]
+          - searchbox "Search products" [ref=f33e22]
+        - button "Cart, 0 items" [ref=f33e25] [cursor=pointer]
+        - 'button "Theme: Professional" [ref=f33e31] [cursor=pointer]':
+          - text: Professional
+          - generic [aria-hidden] [ref=f33e32]: ▾
+  - main [ref=f33e171]:
+    - generic [ref=f33e172]:
+      - navigation "Breadcrumb" [ref=f33e174]:
+        - list [ref=f33e175]:
+          - listitem [ref=f33e176]:
+            - link "Home" [ref=f33e177] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f33e178]:
+            - generic [aria-hidden] [ref=f33e179]: /
+            - link "Laptop" [ref=f33e180] [cursor=pointer]:
+              - /url: /catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2
+          - listitem [ref=f33e181]:
+            - generic [aria-hidden] [ref=f33e182]: /
+            - link "Gaming Laptop" [ref=f33e183] [cursor=pointer]:
+              - /url: /catalog?categoryId=9d9d61ff-53a2-4e26-a0f9-9ff48b4a70c4
+          - listitem [ref=f33e184]:
+            - generic [aria-hidden] [ref=f33e185]: /
+            - generic [ref=f33e186]: MSI Raider GE76
+      - generic [ref=f33e187]:
+        - img "MSI Raider GE76" [ref=f33e190]
+        - generic [ref=f33e191]:
+          - paragraph [ref=f33e192]: Laptop · Gaming Laptop
+          - heading "MSI Raider GE76" [level=1] [ref=f33e193]
+          - region "Purchase MSI Raider GE76" [ref=f33e194]:
+            - text: $3,299.99
+            - generic [ref=f33e195]: 6 in stock
+            - generic [ref=f33e198]:
+              - button "Decrease quantity" [disabled] [ref=f33e199]:
+                - generic [aria-hidden] [ref=f33e200]: −
+              - spinbutton "Quantity" [ref=f33e201]: "1"
+              - button "Increase quantity" [ref=f33e202] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f33e203]: +
+            - button "Add MSI Raider GE76 to cart" [ref=f33e204] [cursor=pointer]:
+              - generic [ref=f33e205]: Add to Cart
+      - region "About this product" [ref=f33e206]:
+        - heading "About this product" [level=2] [ref=f33e207]
+        - paragraph [ref=f33e210]: 17.3" powerhouse with 240Hz display for competitive gaming.
+      - region "Technical specifications" [ref=f33e211]:
+        - heading "Technical specifications" [level=2] [ref=f33e212]
+        - table [ref=f33e213]:
+          - rowgroup [ref=f33e214]:
+            - row [ref=f33e215]:
+              - rowheader "CPU" [ref=f33e216]
+              - cell "Intel Core i9-13980HX" [ref=f33e217]
+            - row [ref=f33e218]:
+              - rowheader "RAM" [ref=f33e219]
+              - cell "32 GB" [ref=f33e220]
+            - row [ref=f33e221]:
+              - rowheader "Screen Size" [ref=f33e222]
+              - cell "17.3 inch" [ref=f33e223]
+            - row [ref=f33e224]:
+              - rowheader "GPU" [ref=f33e225]
+              - cell "NVIDIA RTX 4080" [ref=f33e226]
+            - row [ref=f33e227]:
+              - rowheader "Refresh Rate" [ref=f33e228]
+              - cell "240 Hz" [ref=f33e229]
+      - region "Related products" [ref=f33e231]:
+        - heading "Related products" [level=2] [ref=f33e232]
+        - list [ref=f33e233]:
+          - listitem [ref=f33e234]:
+            - article "ASUS ROG Zephyrus G14" [ref=f33e235]:
+              - img "ASUS ROG Zephyrus G14" [ref=f33e237]
+              - generic [ref=f33e238]:
+                - paragraph [ref=f33e239]: Gaming Laptop
+                - heading [level=2] [ref=f33e240]:
+                  - link "ASUS ROG Zephyrus G14" [ref=f33e241] [cursor=pointer]:
+                    - /url: /product/7fbd1e45-f63a-4f3f-bb4b-bcf3e9d45714
+                - generic [ref=f33e242]: 10 in stock
+                - generic [ref=f33e245]: $2,499.99
+              - button "Add ASUS ROG Zephyrus G14 to cart" [ref=f33e247] [cursor=pointer]:
+                - generic [ref=f33e248]: Add to cart
+          - listitem [ref=f33e249]:
+            - article "Lenovo Legion Pro 7i" [ref=f33e250]:
+              - img "Lenovo Legion Pro 7i" [ref=f33e252]
+              - generic [ref=f33e253]:
+                - paragraph [ref=f33e254]: Gaming Laptop
+                - heading [level=2] [ref=f33e255]:
+                  - link "Lenovo Legion Pro 7i" [ref=f33e256] [cursor=pointer]:
+                    - /url: /product/bd1ff1b2-c6d1-4c67-a74c-bab168670a33
+                - generic [ref=f33e257]: 14 in stock
+                - generic [ref=f33e260]: $2,199.99
+              - button "Add Lenovo Legion Pro 7i to cart" [ref=f33e262] [cursor=pointer]:
+                - generic [ref=f33e263]: Add to cart
+  - contentinfo [ref=f33e36]:
+    - generic [ref=f33e37]:
+      - navigation "Footer navigation" [ref=f33e38]:
+        - list [ref=f33e39]:
+          - listitem [ref=f33e40]:
+            - link "Home" [ref=f33e41] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f33e42]:
+            - link "Catalog" [ref=f33e43] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=f33e44]: © 2026 PCShop. All rights reserved.

@@ -1,0 +1,5 @@
+# Python dependencies for visual regression tooling
+# Reference environment: Python 3.12.3
+
+# Pixel-by-pixel screenshot comparison (compare_runs.py, test_compare_runs.py)
+Pillow==10.2.0

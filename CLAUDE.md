@@ -4,9 +4,9 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 6 — AI Quality Assurance. **Phase 5 APPROVED 2026-12-11. Step 61a COMPLETE 2026-12-11.**
+**Current phase:** Phase 6 — AI Quality Assurance. **Phase 5 APPROVED 2026-12-11. Step 62 COMPLETE 2026-12-11. Awaiting project-owner decisions before Step 63.**
 
-### Current state (Step 61a baseline)
+### Current state (Step 62 baseline)
 
 - **All 4 pages implemented:** HomePage, CatalogPage, ProductPage, NotFoundPage (Phase 5 done 2026-12-11)
 - **43/43 components implemented** (Phase 4 complete 2026-12-09)
@@ -14,6 +14,7 @@ PCShop is a computer hardware store (pet project). One React application with th
 - **Visual regression:** 36 screenshot candidates in `__candidates__/` (not-found URL corrected to `/non-existent-page`); reproducibility 36/36 IDENTICAL; `test:visual:compare` → 36 failed (expected — awaiting human approval before baseline commit); manifest at `e2e/visual/visual-review-manifest.json`
 - **useFocusTrap:** `setTimeout(0)` deferral added — fixes race with `useInert` (`#root inert` during cleanup)
 - **Python validators:** token_resolver exit 0 (0 issues) — validate_contrast exit 0 (0 mandatory failures) — test_validation 33/33
+- **Step 62 visual review:** 7 confirmed deviations (1 CRITICAL D-05 premium CTA · 4 MAJOR D-01/D-02/D-06/D-07 · 1 MINOR D-04 · 1 IMPL_VERIFY IV-01). Correction plan at `structure/steps/phase06-ai-quality-assurance/artifacts/step62/proposed-correction-plan.md`. 6 project-owner decisions required before Step 63.
 
 ### Key implementation details
 

@@ -1,338 +1,592 @@
 {
   "generated": "2026-12-11",
   "environment": {
-    "browser": "Firefox (Playwright-managed)",
+    "browser": "Firefox 159.0 (playwright firefox v1572)",
     "playwright": "1.65.2",
+    "node": "v24.15.0",
+    "python": "3.12.3",
+    "pillow": "10.2.0",
     "device_scale": 1,
     "locale": "en-US",
     "timezone": "UTC"
   },
-  "reproducibility": "36/36 identical (run1 vs run2, 0 diff pixels)",
+  "dataset": {
+    "reference": "backend/prisma/seed.ts",
+    "product_type_id": "44560349-d83e-4240-8019-e0ab4cacfbc2",
+    "product_id": "f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+    "product_name": "ASUS ROG Strix GT35",
+    "notes": "Deterministic seed data with fixed UUIDs. placehold.co images intercepted with SVG placeholders."
+  },
+  "font_status": {
+    "professional": {
+      "Inter": "CDN (TD-10)",
+      "Playfair Display": "CDN (TD-10)"
+    },
+    "premium": {
+      "DM Sans": "CDN (TD-10)",
+      "Playfair Display": "CDN (TD-10)"
+    },
+    "gaming": {
+      "Inter": "CDN (TD-10)",
+      "Rajdhani": "CDN (TD-10)"
+    },
+    "note": "TD-10: Google Fonts loaded from CDN. Font availability unverified in isolated environments. Fallback system fonts used if CDN unreachable. Screenshots may show fallback rendering."
+  },
+  "reproducibility": {
+    "result": "36/36 IDENTICAL",
+    "diff_pixels": 0,
+    "runs_compared": 2,
+    "method": "compare_runs.py PIL pixel-by-pixel comparison",
+    "confirmed": "2026-12-11"
+  },
+  "approved_guidance_note": "For home/catalog/product pages, approved_guidance points to per-theme stitch guidance (structure/design/stitch/{page}/{theme}/approved-design-guidance.md). For not-found page, no stitch reference was produced; the page specification (structure/design/pages/not-found.md) is the highest-authority artifact and is used directly.",
+  "known_limitations": [
+    "TD-10: Google Fonts from CDN \u2014 screenshots may differ if CDN rendering changes",
+    "Hero image assets absent \u2014 placehold.co SVG placeholders used instead",
+    "Supplementary interactive states (FilterDrawer open, hover states) not in core 36 matrix",
+    "No baseline commits yet \u2014 awaiting project-owner human approval"
+  ],
   "total": 36,
   "entries": [
     {
       "file": "gaming-catalog-1440.png",
       "theme": "gaming",
       "page": "catalog",
-      "viewport": 1440,
+      "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x1371",
       "size_kb": 136.8,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/catalog/gaming/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "gaming-catalog-390.png",
       "theme": "gaming",
       "page": "catalog",
-      "viewport": 390,
+      "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x1770",
       "size_kb": 118.9,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/catalog/gaming/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "gaming-catalog-768.png",
       "theme": "gaming",
       "page": "catalog",
-      "viewport": 768,
+      "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1898",
       "size_kb": 143.4,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/catalog/gaming/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "gaming-home-1440.png",
       "theme": "gaming",
       "page": "home",
-      "viewport": 1440,
+      "route": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x2536",
       "size_kb": 234.9,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/homepage/gaming/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "gaming-home-390.png",
       "theme": "gaming",
       "page": "home",
-      "viewport": 390,
+      "route": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x2587",
       "size_kb": 173.0,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/homepage/gaming/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "gaming-home-768.png",
       "theme": "gaming",
       "page": "home",
-      "viewport": 768,
+      "route": "/",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x3253",
       "size_kb": 216.0,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/homepage/gaming/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "gaming-not-found-1440.png",
       "theme": "gaming",
       "page": "not-found",
-      "viewport": 1440,
+      "route": "/non-existent-page",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x988",
       "size_kb": 50.2,
-      "status": "candidate"
+      "approved_guidance": "structure/design/pages/not-found.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "gaming-not-found-390.png",
       "theme": "gaming",
       "page": "not-found",
-      "viewport": 390,
+      "route": "/non-existent-page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x974",
       "size_kb": 39.8,
-      "status": "candidate"
+      "approved_guidance": "structure/design/pages/not-found.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "gaming-not-found-768.png",
       "theme": "gaming",
       "page": "not-found",
-      "viewport": 768,
+      "route": "/non-existent-page",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1112",
       "size_kb": 43.1,
-      "status": "candidate"
+      "approved_guidance": "structure/design/pages/not-found.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "gaming-product-1440.png",
       "theme": "gaming",
       "page": "product",
-      "viewport": 1440,
+      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x1264",
       "size_kb": 97.8,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/product/gaming/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "gaming-product-390.png",
       "theme": "gaming",
       "page": "product",
-      "viewport": 390,
+      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x1453",
       "size_kb": 72.1,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/product/gaming/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "gaming-product-768.png",
       "theme": "gaming",
       "page": "product",
-      "viewport": 768,
+      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1616",
       "size_kb": 89.2,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/product/gaming/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "premium-catalog-1440.png",
       "theme": "premium",
       "page": "catalog",
-      "viewport": 1440,
+      "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x1377",
       "size_kb": 105.0,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/catalog/premium/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "premium-catalog-390.png",
       "theme": "premium",
       "page": "catalog",
-      "viewport": 390,
+      "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x3144",
       "size_kb": 99.3,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/catalog/premium/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "premium-catalog-768.png",
       "theme": "premium",
       "page": "catalog",
-      "viewport": 768,
+      "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1855",
       "size_kb": 98.3,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/catalog/premium/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "premium-home-1440.png",
       "theme": "premium",
       "page": "home",
-      "viewport": 1440,
+      "route": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x2451",
       "size_kb": 153.6,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/homepage/premium/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "premium-home-390.png",
       "theme": "premium",
       "page": "home",
-      "viewport": 390,
+      "route": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x4445",
       "size_kb": 141.7,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/homepage/premium/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "premium-home-768.png",
       "theme": "premium",
       "page": "home",
-      "viewport": 768,
+      "route": "/",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x3124",
       "size_kb": 147.0,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/homepage/premium/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "premium-not-found-1440.png",
       "theme": "premium",
       "page": "not-found",
-      "viewport": 1440,
+      "route": "/non-existent-page",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x990",
       "size_kb": 41.7,
-      "status": "candidate"
+      "approved_guidance": "structure/design/pages/not-found.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "premium-not-found-390.png",
       "theme": "premium",
       "page": "not-found",
-      "viewport": 390,
+      "route": "/non-existent-page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x978",
       "size_kb": 27.2,
-      "status": "candidate"
+      "approved_guidance": "structure/design/pages/not-found.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "premium-not-found-768.png",
       "theme": "premium",
       "page": "not-found",
-      "viewport": 768,
+      "route": "/non-existent-page",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1114",
       "size_kb": 31.1,
-      "status": "candidate"
+      "approved_guidance": "structure/design/pages/not-found.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "premium-product-1440.png",
       "theme": "premium",
       "page": "product",
-      "viewport": 1440,
+      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x1250",
       "size_kb": 76.6,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/product/premium/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "premium-product-390.png",
       "theme": "premium",
       "page": "product",
-      "viewport": 390,
+      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x1383",
       "size_kb": 58.1,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/product/premium/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "premium-product-768.png",
       "theme": "premium",
       "page": "product",
-      "viewport": 768,
+      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1563",
       "size_kb": 68.8,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/product/premium/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "professional-catalog-1440.png",
       "theme": "professional",
       "page": "catalog",
-      "viewport": 1440,
+      "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x1377",
       "size_kb": 120.2,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/catalog/professional/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "professional-catalog-390.png",
       "theme": "professional",
       "page": "catalog",
-      "viewport": 390,
+      "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x1799",
       "size_kb": 102.6,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/catalog/professional/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "professional-catalog-768.png",
       "theme": "professional",
       "page": "catalog",
-      "viewport": 768,
+      "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1937",
       "size_kb": 108.5,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/catalog/professional/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "professional-home-1440.png",
       "theme": "professional",
       "page": "home",
-      "viewport": 1440,
+      "route": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x2402",
       "size_kb": 173.5,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/homepage/professional/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "professional-home-390.png",
       "theme": "professional",
       "page": "home",
-      "viewport": 390,
+      "route": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x2656",
       "size_kb": 141.5,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/homepage/professional/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "professional-home-768.png",
       "theme": "professional",
       "page": "home",
-      "viewport": 768,
+      "route": "/",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x3164",
       "size_kb": 157.4,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/homepage/professional/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "professional-not-found-1440.png",
       "theme": "professional",
       "page": "not-found",
-      "viewport": 1440,
+      "route": "/non-existent-page",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x988",
       "size_kb": 45.8,
-      "status": "candidate"
+      "approved_guidance": "structure/design/pages/not-found.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "professional-not-found-390.png",
       "theme": "professional",
       "page": "not-found",
-      "viewport": 390,
+      "route": "/non-existent-page",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x974",
       "size_kb": 29.3,
-      "status": "candidate"
+      "approved_guidance": "structure/design/pages/not-found.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "professional-not-found-768.png",
       "theme": "professional",
       "page": "not-found",
-      "viewport": 768,
+      "route": "/non-existent-page",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1112",
       "size_kb": 34.6,
-      "status": "candidate"
+      "approved_guidance": "structure/design/pages/not-found.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "professional-product-1440.png",
       "theme": "professional",
       "page": "product",
-      "viewport": 1440,
+      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x1275",
       "size_kb": 87.4,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/product/professional/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "professional-product-390.png",
       "theme": "professional",
       "page": "product",
-      "viewport": 390,
+      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x1408",
       "size_kb": 66.1,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/product/professional/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     },
     {
       "file": "professional-product-768.png",
       "theme": "professional",
       "page": "product",
-      "viewport": 768,
+      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1643",
       "size_kb": 75.2,
-      "status": "candidate"
+      "approved_guidance": "structure/design/stitch/product/professional/approved-design-guidance.md",
+      "status": "candidate",
+      "reproducibility": "IDENTICAL"
     }
   ]
 }

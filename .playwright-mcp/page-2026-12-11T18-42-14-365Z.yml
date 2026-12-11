@@ -1,0 +1,95 @@
+- generic [ref=f27e2]:
+  - banner [ref=f27e3]:
+    - link "Skip to main content" [ref=f27e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=f27e5]:
+      - link "PCShop — go to home page" [ref=f27e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=f27e9]:
+        - list [ref=f27e10]:
+          - listitem [ref=f27e11]:
+            - link "Home" [ref=f27e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f27e13]:
+            - link "Catalog" [ref=f27e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=f27e15]:
+        - search [ref=f27e17]:
+          - button "Search" [ref=f27e18] [cursor=pointer]
+          - searchbox "Search products" [ref=f27e22]
+        - button "Cart, 0 items" [ref=f27e25] [cursor=pointer]
+        - 'button "Theme: Professional" [ref=f27e31] [cursor=pointer]':
+          - text: Professional
+          - generic [aria-hidden] [ref=f27e32]: ▾
+  - main [ref=f27e35]:
+    - generic [ref=f27e36]:
+      - navigation "Breadcrumb" [ref=f27e38]:
+        - list [ref=f27e39]:
+          - listitem [ref=f27e40]:
+            - link "Home" [ref=f27e41] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f27e42]:
+            - generic [aria-hidden] [ref=f27e43]: /
+            - link "Laptop" [ref=f27e44] [cursor=pointer]:
+              - /url: /catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2
+          - listitem [ref=f27e45]:
+            - generic [aria-hidden] [ref=f27e46]: /
+            - generic [ref=f27e47]: MSI Raider GE76
+      - generic [ref=f27e48]:
+        - img "MSI Raider GE76" [ref=f27e51]
+        - generic [ref=f27e52]:
+          - heading "MSI Raider GE76" [level=1] [ref=f27e54]
+          - region "Purchase MSI Raider GE76" [ref=f27e55]:
+            - text: $3,299.99
+            - generic [ref=f27e56]: 6 in stock
+            - generic [ref=f27e59]:
+              - button "Decrease quantity" [disabled] [ref=f27e60]:
+                - generic [aria-hidden] [ref=f27e61]: −
+              - spinbutton "Quantity" [ref=f27e62]: "1"
+              - button "Increase quantity" [ref=f27e63] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f27e64]: +
+            - button "Add MSI Raider GE76 to cart" [ref=f27e65] [cursor=pointer]:
+              - generic [ref=f27e66]: Add to Cart
+      - region "About this product" [ref=f27e67]:
+        - heading "About this product" [level=2] [ref=f27e68]
+        - paragraph [ref=f27e71]: 17.3" powerhouse with 240Hz display for competitive gaming.
+      - region "Technical specifications" [ref=f27e72]:
+        - heading "Technical specifications" [level=2] [ref=f27e73]
+        - table [ref=f27e74]:
+          - rowgroup [ref=f27e75]:
+            - row [ref=f27e76]:
+              - rowheader "CPU" [ref=f27e77]
+              - cell "Intel Core i9-13980HX" [ref=f27e78]
+            - row [ref=f27e79]:
+              - rowheader "RAM" [ref=f27e80]
+              - cell "32 GB" [ref=f27e81]
+            - row [ref=f27e82]:
+              - rowheader "Screen Size" [ref=f27e83]
+              - cell "17.3 inch" [ref=f27e84]
+            - row [ref=f27e85]:
+              - rowheader "GPU" [ref=f27e86]
+              - cell "NVIDIA RTX 4080" [ref=f27e87]
+            - row [ref=f27e88]:
+              - rowheader "Refresh Rate" [ref=f27e89]
+              - cell "240 Hz" [ref=f27e90]
+      - region "Related products" [ref=f27e92]:
+        - heading "Related products" [level=2] [ref=f27e93]
+        - list "Loading products" [ref=f27e94]:
+          - listitem [ref=f27e95]:
+            - article "Loading product" [ref=f27e96]
+          - listitem [ref=f27e106]:
+            - article "Loading product" [ref=f27e107]
+          - listitem [ref=f27e117]:
+            - article "Loading product" [ref=f27e118]
+  - contentinfo [ref=f27e128]:
+    - generic [ref=f27e129]:
+      - navigation "Footer navigation" [ref=f27e130]:
+        - list [ref=f27e131]:
+          - listitem [ref=f27e132]:
+            - link "Home" [ref=f27e133] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f27e134]:
+            - link "Catalog" [ref=f27e135] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=f27e136]: © 2026 PCShop. All rights reserved.

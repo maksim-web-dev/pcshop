@@ -1,0 +1,60 @@
+- generic [ref=f5e2]:
+  - banner [ref=f5e3]:
+    - link "Skip to main content" [ref=f5e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=f5e5]:
+      - link "PCShop — go to home page" [ref=f5e7] [cursor=pointer]:
+        - /url: /
+        - generic [aria-hidden] [ref=f5e8]: ⚡
+        - text: PCShop
+      - navigation "Main navigation" [ref=f5e10]:
+        - list [ref=f5e11]:
+          - listitem [ref=f5e12]:
+            - link "Home" [ref=f5e13] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f5e14]:
+            - link "Catalog" [ref=f5e15] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=f5e16]:
+        - button "Open search" [ref=f5e17] [cursor=pointer]
+        - button "Cart, 0 items" [ref=f5e22] [cursor=pointer]
+        - 'button "Theme: Gaming" [ref=f5e28] [cursor=pointer]':
+          - text: Gaming
+          - generic [aria-hidden] [ref=f5e29]: ▾
+  - main [ref=f5e32]:
+    - region "DOMINATE YOUR BUILD" [ref=f5e33]:
+      - generic [ref=f5e35]:
+        - heading "DOMINATE YOUR BUILD" [level=1] [ref=f5e36]
+        - paragraph [ref=f5e37]: Next-gen gaming laptops. No compromises.
+        - link "SHOP LAPTOPS" [ref=f5e39] [cursor=pointer]:
+          - /url: /catalog
+    - generic [ref=f5e40]:
+      - region "SHOP BY CATEGORY" [ref=f5e41]:
+        - heading "SHOP BY CATEGORY" [level=2] [ref=f5e42]
+        - generic "Loading categories" [ref=f5e43]
+      - region "FEATURED HARDWARE" [ref=f5e64]:
+        - heading "FEATURED HARDWARE" [level=2] [ref=f5e65]
+        - list "Loading products" [ref=f5e66]:
+          - listitem [ref=f5e67]:
+            - article "Loading product" [ref=f5e68]
+          - listitem [ref=f5e78]:
+            - article "Loading product" [ref=f5e79]
+          - listitem [ref=f5e89]:
+            - article "Loading product" [ref=f5e90]
+          - listitem [ref=f5e100]:
+            - article "Loading product" [ref=f5e101]
+          - listitem [ref=f5e111]:
+            - article "Loading product" [ref=f5e112]
+          - listitem [ref=f5e122]:
+            - article "Loading product" [ref=f5e123]
+  - contentinfo [ref=f5e133]:
+    - generic [ref=f5e134]:
+      - navigation "Footer navigation" [ref=f5e135]:
+        - list [ref=f5e136]:
+          - listitem [ref=f5e137]:
+            - link "Home" [ref=f5e138] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f5e139]:
+            - link "Catalog" [ref=f5e140] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=f5e141]: © 2026 PCShop. All rights reserved.

@@ -1,0 +1,132 @@
+- generic [ref=f4e1]:
+  - generic [ref=f4e2]:
+    - banner [ref=f4e3]:
+      - link "Skip to main content" [ref=f4e4] [cursor=pointer]:
+        - /url: "#main-content"
+      - generic [ref=f4e5]:
+        - generic [ref=f4e6]:
+          - button "Open navigation menu" [expanded] [ref=f4e7] [cursor=pointer]
+          - link "PCShop — go to home page" [ref=f4e11] [cursor=pointer]:
+            - /url: /
+            - text: PCShop
+        - generic [ref=f4e12]:
+          - button "Open search" [ref=f4e13] [cursor=pointer]
+          - button "Cart, 0 items" [ref=f4e18] [cursor=pointer]
+    - main [ref=f4e34]:
+      - generic [ref=f4e35]:
+        - navigation "Breadcrumb" [ref=f4e37]:
+          - list [ref=f4e38]:
+            - listitem [ref=f4e39]:
+              - link "Home" [ref=f4e40] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f4e41]:
+              - generic [aria-hidden] [ref=f4e42]: /
+              - link "Catalog" [ref=f4e43] [cursor=pointer]:
+                - /url: /catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2
+            - listitem [ref=f4e44]:
+              - generic [aria-hidden] [ref=f4e45]: /
+              - generic [ref=f4e46]: Gaming Laptop
+        - heading "Gaming Laptop" [level=1] [ref=f4e47]
+        - navigation "Product type filter" [ref=f4e48]:
+          - list [ref=f4e49]:
+            - listitem [ref=f4e50]:
+              - button "All Products" [ref=f4e51] [cursor=pointer]
+            - listitem [ref=f4e52]:
+              - button "Keyboard" [ref=f4e53] [cursor=pointer]
+            - listitem [ref=f4e54]:
+              - button "Laptop" [pressed] [ref=f4e55] [cursor=pointer]
+            - listitem [ref=f4e56]:
+              - button "Monitor" [ref=f4e57] [cursor=pointer]
+            - listitem [ref=f4e58]:
+              - button "Mouse" [ref=f4e59] [cursor=pointer]
+            - listitem [ref=f4e60]:
+              - button "PC" [ref=f4e61] [cursor=pointer]
+        - navigation "Category filter" [ref=f4e62]:
+          - list [ref=f4e63]:
+            - listitem [ref=f4e64]:
+              - button "All" [ref=f4e65] [cursor=pointer]
+            - listitem [ref=f4e66]:
+              - button "Gaming Laptop" [pressed] [ref=f4e67] [cursor=pointer]
+            - listitem [ref=f4e68]:
+              - button "Ultrabook" [ref=f4e69] [cursor=pointer]
+        - generic [ref=f4e71]:
+          - generic [ref=f4e72]:
+            - button "Filters" [ref=f4e73] [cursor=pointer]
+            - generic [ref=f4e74]:
+              - paragraph [ref=f4e75]: Showing 3 of 3 products
+              - generic [ref=f4e76]:
+                - generic [ref=f4e77]: Sort by
+                - combobox "Sort products" [ref=f4e79]:
+                  - option "Oldest first"
+                  - option "Newest first"
+                  - option "Name (A–Z)"
+                  - option "Name (Z–A)"
+                  - option "Price (Low–High)"
+                  - option "Price (High–Low)" [selected]
+          - list [ref=f4e80]:
+            - listitem [ref=f4e81]:
+              - article "MSI Raider GE76" [ref=f4e82]:
+                - img "MSI Raider GE76" [ref=f4e84]
+                - generic [ref=f4e85]:
+                  - paragraph [ref=f4e86]: Gaming Laptop
+                  - heading [level=2] [ref=f4e87]:
+                    - link "MSI Raider GE76" [ref=f4e88] [cursor=pointer]:
+                      - /url: /product/fe6a6d2d-8f28-4967-aa72-002bff20dbb2
+                  - generic [ref=f4e89]: 6 in stock
+                  - generic [ref=f4e92]: $3,299.99
+                - button "Add MSI Raider GE76 to cart" [ref=f4e94] [cursor=pointer]:
+                  - generic [ref=f4e95]: Add to cart
+            - listitem [ref=f4e96]:
+              - article "ASUS ROG Zephyrus G14" [ref=f4e97]:
+                - img "ASUS ROG Zephyrus G14" [ref=f4e99]
+                - generic [ref=f4e100]:
+                  - paragraph [ref=f4e101]: Gaming Laptop
+                  - heading [level=2] [ref=f4e102]:
+                    - link "ASUS ROG Zephyrus G14" [ref=f4e103] [cursor=pointer]:
+                      - /url: /product/7fbd1e45-f63a-4f3f-bb4b-bcf3e9d45714
+                  - generic [ref=f4e104]: 10 in stock
+                  - generic [ref=f4e107]: $2,499.99
+                - button "Add ASUS ROG Zephyrus G14 to cart" [ref=f4e109] [cursor=pointer]:
+                  - generic [ref=f4e110]: Add to cart
+            - listitem [ref=f4e111]:
+              - article "Lenovo Legion Pro 7i" [ref=f4e112]:
+                - img "Lenovo Legion Pro 7i" [ref=f4e114]
+                - generic [ref=f4e115]:
+                  - paragraph [ref=f4e116]: Gaming Laptop
+                  - heading [level=2] [ref=f4e117]:
+                    - link "Lenovo Legion Pro 7i" [ref=f4e118] [cursor=pointer]:
+                      - /url: /product/bd1ff1b2-c6d1-4c67-a74c-bab168670a33
+                  - generic [ref=f4e119]: 14 in stock
+                  - generic [ref=f4e122]: $2,199.99
+                - button "Add Lenovo Legion Pro 7i to cart" [ref=f4e124] [cursor=pointer]:
+                  - generic [ref=f4e125]: Add to cart
+    - contentinfo [ref=f4e25]:
+      - generic [ref=f4e26]:
+        - navigation "Footer navigation" [ref=f4e27]:
+          - list [ref=f4e28]:
+            - listitem [ref=f4e29]:
+              - link "Home" [ref=f4e30] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f4e31]:
+              - link "Catalog" [ref=f4e32] [cursor=pointer]:
+                - /url: /catalog
+        - paragraph [ref=f4e33]: © 2026 PCShop. All rights reserved.
+  - dialog "Menu" [ref=f4e128]:
+    - generic [ref=f4e129]:
+      - heading "Menu" [level=2] [ref=f4e130]
+      - button "Close drawer" [active] [ref=f4e131] [cursor=pointer]
+    - generic [ref=f4e136]:
+      - navigation "Main navigation" [ref=f4e137]:
+        - list [ref=f4e138]:
+          - listitem [ref=f4e139]:
+            - link "Home" [ref=f4e140] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f4e141]:
+            - link "Catalog" [ref=f4e142] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=f4e143]:
+        - paragraph [ref=f4e144]: Theme
+        - listbox "Select theme" [ref=f4e145]:
+          - option "Professional" [ref=f4e146] [cursor=pointer]
+          - option "Premium" [selected] [ref=f4e147] [cursor=pointer]
+          - option "Gaming" [ref=f4e148] [cursor=pointer]
