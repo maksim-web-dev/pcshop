@@ -30,7 +30,7 @@ export function NotFoundContent({
           <Link
             to="/catalog"
             autoFocus
-            className="btn-primary inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-6 text-body-lg font-body font-bold bg-action-primary text-action-fg rounded-button hover:bg-action-hover active:bg-action-active transition-colors duration-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2 text-transform-display"
+            className="btn-primary inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-6 text-body-lg font-cta font-cta-weight bg-action-primary text-action-fg rounded-button hover:bg-action-hover active:bg-action-active transition-colors duration-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2 text-transform-display"
           >
             Browse all products
           </Link>

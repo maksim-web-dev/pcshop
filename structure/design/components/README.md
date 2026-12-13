@@ -3,7 +3,7 @@
 **Version:** 1.0 (2026-12-02)
 **Status:** Specification — pending final pre-implementation approval
 
-This catalog defines all 43 components in the PCShop design system. Each component is specified with its props contract, states, tokens, accessibility requirements, and acceptance criteria. This catalog is the authoritative reference for AI-assisted implementation in Phase 2.
+This catalog defines all 44 components in the PCShop design system. (SpecBadge added Step 63 — see product-and-catalog.md §SpecBadge.) Each component is specified with its props contract, states, tokens, accessibility requirements, and acceptance criteria. This catalog is the authoritative reference for AI-assisted implementation in Phase 2.
 
 ---
 
@@ -54,7 +54,7 @@ This catalog defines all 43 components in the PCShop design system. Each compone
 | 19 | CartBadge | Cart icon button with item count badge |
 | 20 | Breadcrumbs | Page location trail — CatalogPage and ProductPage |
 
-### Product & Catalog (16)
+### Product & Catalog (17)
 
 | # | Component | Responsibility |
 |---|-----------|----------------|
@@ -74,18 +74,19 @@ This catalog defines all 43 components in the PCShop design system. Each compone
 | 34 | SpecificationTable | Product spec key-value table |
 | 35 | ProductDescription | Rich text product description |
 | 36 | RelatedProducts | Related product section reusing ProductCard + ProductGrid |
+| 37 | SpecBadge | Specification badges (GPU/RAM/CPU) on ProductPage — added Step 63 |
 
 ### Page Sections (7)
 
 | # | Component | Responsibility |
 |---|-----------|----------------|
-| 37 | HeroBanner | Homepage hero — headline, subtext, CTA, background |
-| 38 | CategoryGrid | Homepage category tiles grid |
-| 39 | FeaturedProducts | Homepage featured product row — ProductGrid variant |
-| 40 | PurchaseSection | ProductPage sticky purchase area — price, availability, quantity, CTA |
-| 41 | EmptyState | No results found — CatalogPage empty search/filter result |
-| 42 | ErrorState | Generic error display — API failure, network error |
-| 43 | NotFoundContent | 404 page content area |
+| 38 | HeroBanner | Homepage hero — headline, subtext, CTA, background |
+| 39 | CategoryGrid | Homepage category tiles grid |
+| 40 | FeaturedProducts | Homepage featured product row — ProductGrid variant |
+| 41 | PurchaseSection | ProductPage sticky purchase area — price, availability, quantity, CTA |
+| 42 | EmptyState | No results found — CatalogPage empty search/filter result |
+| 43 | ErrorState | Generic error display — API failure, network error |
+| 44 | NotFoundContent | 404 page content area |
 
 ---
 

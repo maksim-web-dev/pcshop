@@ -47,7 +47,7 @@ export function HeroBanner({
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 items-center md:items-start justify-center md:justify-start">
             <Link
               to={ctaHref}
-              className="btn-primary inline-flex items-center justify-center min-h-[48px] px-8 text-body-lg font-body font-bold bg-action-primary text-action-fg rounded-button hover:bg-action-hover active:bg-action-active transition-colors duration-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2"
+              className="btn-primary inline-flex items-center justify-center min-h-[48px] px-8 text-body-lg font-cta font-cta-weight text-transform-display bg-action-primary text-action-fg rounded-button hover:bg-action-hover active:bg-action-active transition-colors duration-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2"
             >
               {ctaLabel}
             </Link>

@@ -1,0 +1,61 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e3]:
+    - link "Skip to main content" [ref=f2e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=f2e5]:
+      - link "PCShop — go to home page" [ref=f2e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=f2e9]:
+        - list [ref=f2e10]:
+          - listitem [ref=f2e11]:
+            - link "Home" [ref=f2e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f2e13]:
+            - link "Catalog" [ref=f2e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=f2e15]:
+        - search [ref=f2e17]:
+          - button "Search" [ref=f2e18] [cursor=pointer]
+          - searchbox "Search products" [ref=f2e22]
+        - button "Cart, 0 items" [ref=f2e25] [cursor=pointer]
+        - 'button "Theme: Premium" [ref=f2e31] [cursor=pointer]':
+          - text: Premium
+          - generic [aria-hidden] [ref=f2e32]: ▾
+  - main [ref=f2e35]:
+    - region "Crafted for Performance" [ref=f2e36]:
+      - generic [ref=f2e38]:
+        - heading "Crafted for Performance" [level=1] [ref=f2e39]
+        - paragraph [ref=f2e40]: Powerful hardware, carefully selected for performance-focused buyers.
+        - link "Shop Laptops" [ref=f2e42] [cursor=pointer]:
+          - /url: /catalog
+    - generic [ref=f2e43]:
+      - region "Explore by Category" [ref=f2e44]:
+        - heading "Explore by Category" [level=2] [ref=f2e45]
+        - generic "Loading categories" [ref=f2e46]
+      - region "Featured Products" [ref=f2e67]:
+        - heading "Featured Products" [level=2] [ref=f2e68]
+        - list "Loading products" [ref=f2e69]:
+          - listitem [ref=f2e70]:
+            - article "Loading product" [ref=f2e71]
+          - listitem [ref=f2e81]:
+            - article "Loading product" [ref=f2e82]
+          - listitem [ref=f2e92]:
+            - article "Loading product" [ref=f2e93]
+          - listitem [ref=f2e103]:
+            - article "Loading product" [ref=f2e104]
+          - listitem [ref=f2e114]:
+            - article "Loading product" [ref=f2e115]
+          - listitem [ref=f2e125]:
+            - article "Loading product" [ref=f2e126]
+  - contentinfo [ref=f2e136]:
+    - generic [ref=f2e137]:
+      - navigation "Footer navigation" [ref=f2e138]:
+        - list [ref=f2e139]:
+          - listitem [ref=f2e140]:
+            - link "Home" [ref=f2e141] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f2e142]:
+            - link "Catalog" [ref=f2e143] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=f2e144]: © 2026 PCShop. All rights reserved.

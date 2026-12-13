@@ -1,0 +1,61 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - link "Skip to main content" [ref=e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=e5]:
+      - link "PCShop — go to home page" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=e9]:
+        - list [ref=e10]:
+          - listitem [ref=e11]:
+            - link "Home" [ref=e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e13]:
+            - link "Catalog" [ref=e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=e15]:
+        - search [ref=e17]:
+          - button "Search" [ref=e18] [cursor=pointer]
+          - searchbox "Search products" [ref=e22]
+        - button "Cart, 0 items" [ref=e25] [cursor=pointer]
+        - 'button "Theme: Premium" [ref=e31] [cursor=pointer]':
+          - text: Premium
+          - generic [aria-hidden] [ref=e32]: ▾
+  - main [ref=e35]:
+    - region "Crafted for Performance" [ref=e36]:
+      - generic [ref=e38]:
+        - heading "Crafted for Performance" [level=1] [ref=e39]
+        - paragraph [ref=e40]: Powerful hardware, carefully selected for performance-focused buyers.
+        - link "Shop Laptops" [ref=e42] [cursor=pointer]:
+          - /url: /catalog
+    - generic [ref=e43]:
+      - region "Explore by Category" [ref=e44]:
+        - heading "Explore by Category" [level=2] [ref=e45]
+        - generic "Loading categories" [ref=e46]
+      - region "Featured Products" [ref=e67]:
+        - heading "Featured Products" [level=2] [ref=e68]
+        - list "Loading products" [ref=e69]:
+          - listitem [ref=e70]:
+            - article "Loading product" [ref=e71]
+          - listitem [ref=e81]:
+            - article "Loading product" [ref=e82]
+          - listitem [ref=e92]:
+            - article "Loading product" [ref=e93]
+          - listitem [ref=e103]:
+            - article "Loading product" [ref=e104]
+          - listitem [ref=e114]:
+            - article "Loading product" [ref=e115]
+          - listitem [ref=e125]:
+            - article "Loading product" [ref=e126]
+  - contentinfo [ref=e136]:
+    - generic [ref=e137]:
+      - navigation "Footer navigation" [ref=e138]:
+        - list [ref=e139]:
+          - listitem [ref=e140]:
+            - link "Home" [ref=e141] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e142]:
+            - link "Catalog" [ref=e143] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=e144]: © 2026 PCShop. All rights reserved.

@@ -1,0 +1,25 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - link "Skip to main content" [ref=f1e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=f1e5]:
+      - generic [ref=f1e6]:
+        - button "Open navigation menu" [ref=f1e7] [cursor=pointer]
+        - link "PCShop — go to home page" [ref=f1e11] [cursor=pointer]:
+          - /url: /
+          - text: PCShop
+      - generic [ref=f1e12]:
+        - button "Open search" [ref=f1e13] [cursor=pointer]
+        - button "Cart, 0 items" [ref=f1e18] [cursor=pointer]
+  - generic [ref=f1e23]: Loading…
+  - contentinfo [ref=f1e25]:
+    - generic [ref=f1e26]:
+      - navigation "Footer navigation" [ref=f1e27]:
+        - list [ref=f1e28]:
+          - listitem [ref=f1e29]:
+            - link "Home" [ref=f1e30] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f1e31]:
+            - link "Catalog" [ref=f1e32] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=f1e33]: © 2026 PCShop. All rights reserved.
