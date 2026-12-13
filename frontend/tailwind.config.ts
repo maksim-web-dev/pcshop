@@ -68,11 +68,15 @@ const config: Config = {
         'not-found-indicator':   'var(--color-not-found-indicator)',
         'hero-bg':               'var(--color-hero-bg)',
         'hero-bg-end':           'var(--color-hero-bg-end)',
+        /* SpecBadge */
+        'spec-badge-bg':   'var(--color-spec-badge-bg)',
+        'spec-badge-text': 'var(--color-spec-badge-text)',
       },
 
       fontFamily: {
-        display: ['var(--font-display)'],
-        body:    ['var(--font-body)'],
+        display:  ['var(--font-display)'],
+        body:     ['var(--font-body)'],
+        'page-h1': ['var(--font-page-h1)'],
       },
 
       fontSize: {
@@ -108,6 +112,7 @@ const config: Config = {
         button: 'var(--radius-button)',
         badge:  'var(--radius-badge)',
         input:  'var(--radius-input)',
+        'spec-badge': 'var(--radius-spec-badge)',
       },
 
       boxShadow: {

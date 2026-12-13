@@ -52,16 +52,16 @@ export function AvailabilityIndicator({
       {status === 'in_stock' && (
         <span
           aria-hidden="true"
-          className={`inline-block rounded-full flex-shrink-0 bg-status-instock-dot ${DOT_SIZE_CLASSES[size]}`}
+          className={`availability-dot inline-block rounded-full flex-shrink-0 bg-status-instock-dot ${DOT_SIZE_CLASSES[size]}`}
         />
       )}
       <span
         className={
           status === 'in_stock'
-            ? 'text-status-instock-fg'
+            ? 'text-status-instock-fg text-transform-display'
             : status === 'out_of_stock'
-              ? 'text-status-outofstock-fg'
-              : 'text-text-muted'
+              ? 'text-status-outofstock-fg text-transform-display'
+              : 'text-text-muted text-transform-display'
         }
       >
         {label}

@@ -4,17 +4,18 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 6 — AI Quality Assurance. **Phase 5 APPROVED 2026-12-11. Step 62 COMPLETE 2026-12-11. Awaiting project-owner decisions before Step 63.**
+**Current phase:** Phase 6 — AI Quality Assurance. **Phase 5 APPROVED 2026-12-11. Step 63 COMPLETE 2026-12-12. Awaiting project-owner review before Step 64.**
 
-### Current state (Step 62 baseline)
+### Current state (Step 63 baseline)
 
 - **All 4 pages implemented:** HomePage, CatalogPage, ProductPage, NotFoundPage (Phase 5 done 2026-12-11)
 - **43/43 components implemented** (Phase 4 complete 2026-12-09)
-- **Test suite:** 1025/1025 unit (59 files) + 347/347 E2E — tsc exit 0 — lint 0 errors (77 warnings) — prod build exit 0
-- **Visual regression:** 36 screenshot candidates in `__candidates__/` (not-found URL corrected to `/non-existent-page`); reproducibility 36/36 IDENTICAL; `test:visual:compare` → 36 failed (expected — awaiting human approval before baseline commit); manifest at `e2e/visual/visual-review-manifest.json`
-- **useFocusTrap:** `setTimeout(0)` deferral added — fixes race with `useInert` (`#root inert` during cleanup)
+- **Test suite:** 1037/1037 unit (60 files) + 347/347 E2E — tsc exit 0 — lint 0 errors (77 warnings) — prod build exit 0
+- **Visual regression:** 36 screenshot candidates in `__candidates__/` recaptured 2026-12-12; reproducibility 36/36 IDENTICAL; manifest at `e2e/visual/visual-review-manifest.json`
 - **Python validators:** token_resolver exit 0 (0 issues) — validate_contrast exit 0 (0 mandatory failures) — test_validation 33/33
-- **Step 62 visual review:** 7 confirmed deviations (1 CRITICAL D-05 premium CTA · 4 MAJOR D-01/D-02/D-06/D-07 · 1 MINOR D-04 · 1 IMPL_VERIFY IV-01). Correction plan at `structure/steps/phase06-ai-quality-assurance/artifacts/step62/proposed-correction-plan.md`. 6 project-owner decisions required before Step 63.
+- **Step 63 visual corrections:** D-01/D-02/D-03/D-04/D-05/D-06/D-07/IV-01 all RESOLVED. 3 new deviations surfaced: N-01 (gaming CTA sentence case — MAJOR), N-02 (gaming CTA Inter font — MAJOR), N-03 (spec badges absent on catalog/homepage ProductCard — MAJOR). Deviation register at `structure/steps/phase06-ai-quality-assurance/artifacts/step63/deviation-register.md`. 3 project-owner decisions required before Step 64.
+- **New component:** `SpecBadge` (`components/domain/SpecBadge.tsx`) — renders GPU/RAM/CPU parameter badges on ProductPage per theme
+- **useFocusTrap:** `setTimeout(0)` deferral added — fixes race with `useInert` (`#root inert` during cleanup)
 
 ### Key implementation details
 
@@ -32,11 +33,17 @@ PCShop is a computer hardware store (pet project). One React application with th
 
 **normalizeProductFilters** (`utils/normalizeProductFilters.ts`): `VALID_LIMITS = {4, 6, 10, 12, 20, 50, 100}` (4=related, 6=homepage, 12=catalog).
 
+**SpecBadge** (`components/domain/SpecBadge.tsx`): Reads `product.parameters[]`, filters by `key.toLowerCase()` matching GPU/RAM/CPU (professional) or GPU/RAM (premium, gaming). Token-driven per theme via `--color-spec-badge-bg/text` and `--radius-spec-badge`. Returns null when no matching parameters. Currently used only on ProductPage; catalog ProductCard does not yet include it (N-03).
+
+**AvailabilityIndicator** (`components/domain/AvailabilityIndicator.tsx`): Premium: dot hidden via `[data-theme="premium"] .availability-dot { display: none }` CSS; both instock/outofstock text colors → `var(--color-text-secondary)` (#5C5C5C). Gaming: outofstock color → `var(--primitive-cyan-400)` (#22D3EE); text has `text-transform-display` class (shows uppercase in gaming).
+
 ### Known limitations
 
 - Hero image assets absent (no backend media storage)
-- Premium availability dot: green dot shown even for `cart_limit` / `out_of_stock` (shared AvailabilityIndicator component; `cart_limit` maps to `in_stock` for the dot — by design)
 - Facet counts not provided by backend
+- N-01/N-02: Gaming CTA button ("Add to Cart") renders Inter sentence-case; spec requires Rajdhani uppercase — `Button` component lacks `font-display text-transform-display`. Awaiting Step 64 fix.
+- N-03: Spec badges absent on `ProductCard` (catalog/homepage cards) — SpecBadge only on ProductPage. Awaiting Step 64 fix.
+- N-05: Gaming ProductPage h2 section headings use Inter not Rajdhani (pre-existing). Awaiting Step 64 fix.
 - TD-10: Fonts on CDN (self-hosting deferred)
 - TD-13: react-router high vuln (ReDoS + open redirect, prod) + vitest/vite/tinypool (dev-only); major upgrade approval required
 - TD-15: `--color-action-secondary-active` token missing; IconButton ghost active uses surface token fallback

@@ -81,3 +81,42 @@
 [data-theme="professional"] { --color-not-found-indicator: #E5E7EB; }
 [data-theme="premium"]      { --color-not-found-indicator: #E5E0DB; }
 [data-theme="gaming"]       { --color-not-found-indicator: #8B5CF6; }
+
+/* ── text-transform-display utility ─────────────────── */
+.text-transform-display {
+  text-transform: var(--text-transform-display, none);
+}
+
+/* ── AvailabilityIndicator: hide dot in Premium ───── */
+[data-theme="premium"] .availability-dot {
+  display: none;
+}
+
+/* ── SpecBadge component tokens ─────────────────────── */
+:root,
+[data-theme="professional"] {
+  --color-spec-badge-bg:   var(--color-bg-secondary);    /* #F3F4F6 */
+  --color-spec-badge-text: var(--color-text-secondary);  /* #374151 */
+  --radius-spec-badge:     var(--primitive-radius-base); /* 4px */
+}
+[data-theme="premium"] {
+  --color-spec-badge-bg:   var(--color-bg-secondary);    /* #F4F3F0 */
+  --color-spec-badge-text: var(--color-text-primary);    /* #1A1A1A */
+  --radius-spec-badge:     var(--primitive-radius-sm);   /* 2px */
+}
+[data-theme="gaming"] {
+  --color-spec-badge-bg:   var(--color-bg-card);         /* #16161E */
+  --color-spec-badge-text: var(--color-text-link);       /* #22D3EE */
+  --radius-spec-badge:     3px;
+}
+
+/* ── Product page h1 (product name) font per theme ─── */
+/* Premium uses Playfair Display; Professional and Gaming use Inter (body) */
+:root,
+[data-theme="professional"],
+[data-theme="gaming"] {
+  --font-page-h1: var(--font-body);
+}
+[data-theme="premium"] {
+  --font-page-h1: var(--font-display); /* Playfair Display */
+}

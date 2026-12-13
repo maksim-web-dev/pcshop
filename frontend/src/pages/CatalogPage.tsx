@@ -267,7 +267,7 @@ export function CatalogPage() {
           <Breadcrumbs items={breadcrumbs} />
         </div>
 
-        <h1 className="text-heading-lg font-heading text-text-heading mb-6">
+        <h1 className="text-heading-lg font-display font-heading text-text-heading mb-6 text-transform-display">
           {state.categoryId && categoryDetail ? categoryDetail.name : 'Catalog'}
         </h1>
 

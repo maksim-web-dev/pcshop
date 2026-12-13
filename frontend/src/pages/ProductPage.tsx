@@ -12,6 +12,7 @@ import { PurchaseSection } from '../components/domain/PurchaseSection';
 import { ProductDescription } from '../components/domain/ProductDescription';
 import { SpecificationTable } from '../components/domain/SpecificationTable';
 import { RelatedProducts } from '../components/domain/RelatedProducts';
+import { SpecBadge } from '../components/domain/SpecBadge';
 import { ErrorState } from '../components/domain/ErrorState';
 import { Skeleton } from '../components/ui/Skeleton';
 import { isValidUuid } from '../utils/isValidUuid';
@@ -51,7 +52,7 @@ function ProductPageSkeleton() {
       <div className="mb-4">
         <Skeleton variant="text" width="60%" />
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
         <div className="space-y-3">
           <div style={{ aspectRatio: 'var(--gallery-image-aspect)' }}>
             <Skeleton variant="rectangular" width="100%" height="100%" />
@@ -250,7 +251,7 @@ export function ProductPage() {
 
   // ── Theme-specific strings ─────────────────────────────────────────────────
 
-  const ctaVariant = theme === 'premium' ? 'secondary' : 'primary';
+  const ctaVariant = 'primary';
   const descriptionHeading = DESCRIPTION_HEADINGS[theme] ?? DESCRIPTION_HEADINGS.professional;
   const specsHeading = SPECS_HEADINGS[theme] ?? SPECS_HEADINGS.professional;
   const relatedHeading = RELATED_HEADINGS[theme] ?? RELATED_HEADINGS.professional;
@@ -285,7 +286,7 @@ export function ProductPage() {
             </div>
 
             {/* Two-column product layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start mb-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start mb-10">
               {/* Gallery */}
               <ProductGallery images={galleryImages} productName={product.name} />
 
@@ -302,9 +303,12 @@ export function ProductPage() {
                 )}
 
                 {/* Product name */}
-                <h1 className="text-heading-lg font-heading text-text-heading leading-tight">
+                <h1 className="text-heading-lg font-page-h1 font-heading text-text-heading leading-tight">
                   {product.name}
                 </h1>
+
+                {/* Spec badges */}
+                <SpecBadge parameters={product.parameters} theme={theme} />
 
                 {/* Purchase controls */}
                 <PurchaseSection

@@ -61,7 +61,7 @@
   --color-status-info-bg:        rgba(147, 197, 253, 0.10);
   --color-status-instock-fg:     var(--primitive-cyan-400);         /* #22D3EE — 9.96:1 on card bg ✓ */
   --color-status-instock-dot:    var(--primitive-cyan-400);         /* aria-hidden */
-  --color-status-outofstock-fg:  #F87171;                           /* 7.0:1 on dark bg ✓ */
+  --color-status-outofstock-fg:  var(--primitive-cyan-400);           /* #22D3EE — Gaming: cyan for all availability */
 
   /* ── Typography ──────────────────────────────────── */
   --font-display:                var(--primitive-font-rajdhani);    /* Rajdhani — UPPERCASE headings */
@@ -83,6 +83,7 @@
   --tracking-body:               var(--primitive-tracking-normal);  /* 0 */
   --weight-heading:              var(--primitive-weight-bold);      /* 700 */
   --weight-body:                 var(--primitive-weight-regular);   /* 400 */
+  --text-transform-display:        uppercase;                          /* Gaming: ALL CAPS headings and CTAs */
 
   /* ── Layout ──────────────────────────────────────── */
   /* NOTE: C-02 — design-system.md specifies 1360px; token spec file specifies 1280px.

@@ -437,3 +437,20 @@ describe('ProductPage — route with invalid UUID', () => {
     expect(screen.getByRole('heading', { name: 'Product not found' })).toBeInTheDocument();
   });
 });
+
+describe('ProductPage — spec badges', () => {
+  it('renders spec badges for available parameters', () => {
+    defaultMocks(); // professional theme
+    renderPage();
+    // professional theme shows cpu and ram (no gpu in fixture)
+    expect(screen.getByText('CPU: Intel Core i9')).toBeInTheDocument();
+    expect(screen.getByText('RAM: 32 GB')).toBeInTheDocument();
+  });
+
+  it('does not render spec badge for non-spec parameters', () => {
+    defaultMocks();
+    renderPage();
+    // "Refresh Rate" appears in SpecificationTable but NOT as a formatted badge ("Refresh Rate: 144 Hz")
+    expect(screen.queryByText('Refresh Rate: 144 Hz')).not.toBeInTheDocument();
+  });
+});

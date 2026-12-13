@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "environment": {
     "browser": "Firefox 159.0 (playwright firefox v1572)",
     "playwright": "1.65.2",
@@ -37,7 +37,7 @@
     "diff_pixels": 0,
     "runs_compared": 2,
     "method": "compare_runs.py PIL pixel-by-pixel comparison",
-    "confirmed": "2026-12-11"
+    "confirmed": "2026-12-12"
   },
   "approved_guidance_note": "For home/catalog/product pages, approved_guidance points to per-theme stitch guidance (structure/design/stitch/{page}/{theme}/approved-design-guidance.md). For not-found page, no stitch reference was produced; the page specification (structure/design/pages/not-found.md) is the highest-authority artifact and is used directly.",
   "known_limitations": [
@@ -193,7 +193,7 @@
         "height": 900
       },
       "dimensions": "1440x1264",
-      "size_kb": 97.8,
+      "size_kb": 101.2,
       "approved_guidance": "structure/design/stitch/product/gaming/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"
@@ -207,8 +207,8 @@
         "width": 390,
         "height": 844
       },
-      "dimensions": "390x1453",
-      "size_kb": 72.1,
+      "dimensions": "390x1491",
+      "size_kb": 76.4,
       "approved_guidance": "structure/design/stitch/product/gaming/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"
@@ -222,8 +222,8 @@
         "width": 768,
         "height": 1024
       },
-      "dimensions": "768x1616",
-      "size_kb": 89.2,
+      "dimensions": "768x1112",
+      "size_kb": 79.1,
       "approved_guidance": "structure/design/stitch/product/gaming/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"
@@ -373,7 +373,7 @@
         "height": 900
       },
       "dimensions": "1440x1250",
-      "size_kb": 76.6,
+      "size_kb": 79.4,
       "approved_guidance": "structure/design/stitch/product/premium/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"
@@ -387,8 +387,8 @@
         "width": 390,
         "height": 844
       },
-      "dimensions": "390x1383",
-      "size_kb": 58.1,
+      "dimensions": "390x1422",
+      "size_kb": 60.7,
       "approved_guidance": "structure/design/stitch/product/premium/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"
@@ -402,8 +402,8 @@
         "width": 768,
         "height": 1024
       },
-      "dimensions": "768x1563",
-      "size_kb": 68.8,
+      "dimensions": "768x1114",
+      "size_kb": 65.3,
       "approved_guidance": "structure/design/stitch/product/premium/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"
@@ -553,7 +553,7 @@
         "height": 900
       },
       "dimensions": "1440x1275",
-      "size_kb": 87.4,
+      "size_kb": 93.3,
       "approved_guidance": "structure/design/stitch/product/professional/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"
@@ -567,8 +567,8 @@
         "width": 390,
         "height": 844
       },
-      "dimensions": "390x1408",
-      "size_kb": 66.1,
+      "dimensions": "390x1476",
+      "size_kb": 71.9,
       "approved_guidance": "structure/design/stitch/product/professional/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"
@@ -582,8 +582,8 @@
         "width": 768,
         "height": 1024
       },
-      "dimensions": "768x1643",
-      "size_kb": 75.2,
+      "dimensions": "768x1112",
+      "size_kb": 74.9,
       "approved_guidance": "structure/design/stitch/product/professional/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"

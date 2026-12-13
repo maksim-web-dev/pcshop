@@ -82,6 +82,7 @@
   --tracking-body:               var(--primitive-tracking-normal);  /* 0 */
   --weight-heading:              var(--primitive-weight-bold);      /* 700 */
   --weight-body:                 var(--primitive-weight-regular);   /* 400 */
+  --text-transform-display:        none;                               /* Professional: mixed case */
 
   /* ── Layout ──────────────────────────────────────── */
   /* NOTE: C-01 — design-system.md specifies 1320px; token spec file specifies 1280px.
