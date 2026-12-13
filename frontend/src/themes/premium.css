@@ -57,9 +57,9 @@
   --color-status-error-bg:       var(--primitive-red-50);           /* #FEF2F2 */
   --color-status-info-fg:        var(--primitive-blue-700);         /* #1D4ED8 — 7.9:1 on white ✓ */
   --color-status-info-bg:        var(--primitive-blue-50);          /* #EFF6FF */
-  --color-status-instock-fg:     var(--color-text-secondary);        /* #5C5C5C — Premium: text-only availability */
+  --color-status-instock-fg:     #2D7A4F;                           /* 5.0:1 on white — semantic token (see AvailabilityIndicator component token for display) */
   --color-status-instock-dot:    #2D7A4F;                           /* aria-hidden */
-  --color-status-outofstock-fg:  var(--color-text-secondary);        /* #5C5C5C — Premium: text-only availability */
+  --color-status-outofstock-fg:  #B91C1C;                           /* 5.1:1 on white — semantic token (see AvailabilityIndicator component token for display) */
 
   /* ── Typography ──────────────────────────────────── */
   --font-display:                var(--primitive-font-playfair);    /* Playfair Display */

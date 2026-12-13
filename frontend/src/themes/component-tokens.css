@@ -87,9 +87,52 @@
   text-transform: var(--text-transform-display, none);
 }
 
-/* ── AvailabilityIndicator: hide dot in Premium ───── */
-[data-theme="premium"] .availability-dot {
-  display: none;
+/* ── AvailabilityIndicator component tokens ─────────── */
+:root,
+[data-theme="professional"] {
+  --color-availability-instock-text:   var(--color-status-instock-fg);    /* #059669 */
+  --color-availability-outofstock-text: var(--color-status-outofstock-fg); /* #DC2626 */
+  --availability-dot-display:          inline-block;
+}
+[data-theme="premium"] {
+  --color-availability-instock-text:   var(--color-text-secondary);       /* #5C5C5C — Premium: neutral text-only */
+  --color-availability-outofstock-text: var(--color-text-secondary);      /* #5C5C5C — Premium: neutral text-only */
+  --availability-dot-display:          none;
+}
+[data-theme="gaming"] {
+  --color-availability-instock-text:   var(--color-status-instock-fg);    /* #22D3EE — Gaming: cyan */
+  --color-availability-outofstock-text: var(--primitive-cyan-400);        /* #22D3EE — Gaming: cyan for all statuses */
+  --availability-dot-display:          inline-block;
+}
+
+/* ── AvailabilityIndicator dot display (token-driven) ─ */
+.availability-dot {
+  display: var(--availability-dot-display, inline-block);
+}
+
+/* ── Button CTA typography tokens ───────────────────── */
+:root,
+[data-theme="professional"] {
+  --cta-font-family: var(--font-body);                   /* Inter 400 — preserve approved professional typography */
+  --cta-font-weight: 400;
+}
+[data-theme="premium"] {
+  --cta-font-family: var(--font-body);                   /* DM Sans 600 */
+  --cta-font-weight: 600;
+}
+[data-theme="gaming"] {
+  --cta-font-family: var(--font-display);                /* Rajdhani 700 uppercase */
+  --cta-font-weight: 700;
+}
+
+/* ── Section h2 headings font per theme ──────────────── */
+:root,
+[data-theme="professional"],
+[data-theme="premium"] {
+  --font-section-h2: var(--font-body);                   /* Inter / DM Sans — body font for section headings */
+}
+[data-theme="gaming"] {
+  --font-section-h2: var(--font-display);                /* Rajdhani — gaming section headings */
 }
 
 /* ── SpecBadge component tokens ─────────────────────── */

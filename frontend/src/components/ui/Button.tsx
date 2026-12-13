@@ -84,7 +84,7 @@ export function Button({
 
   const baseClasses = [
     'inline-flex items-center justify-center gap-2',
-    'font-body font-body-weight',
+    variant === 'primary' ? 'font-cta font-cta-weight text-transform-display' : 'font-body font-body-weight',
     'transition-colors duration-fast ease-base',
     SIZE_CLASSES[size],
     variant === 'primary' ? 'btn-primary' : '',

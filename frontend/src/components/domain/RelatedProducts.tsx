@@ -32,7 +32,7 @@ export function RelatedProducts({
 
   return (
     <section aria-label={title}>
-      <h2 className="text-heading-md font-heading text-text-heading mb-4">
+      <h2 className="text-heading-md font-section-h2 font-heading text-text-heading mb-4 text-transform-display">
         {title}
       </h2>
       <ProductGrid

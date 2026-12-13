@@ -4,17 +4,17 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 6 — AI Quality Assurance. **Phase 5 APPROVED 2026-12-11. Step 63 COMPLETE 2026-12-12. Awaiting project-owner review before Step 64.**
+**Current phase:** Phase 6 — AI Quality Assurance. **Phase 5 APPROVED 2026-12-11. Step 64 COMPLETE 2026-12-13. Awaiting project-owner review.**
 
-### Current state (Step 63 baseline)
+### Current state (Step 64 baseline)
 
 - **All 4 pages implemented:** HomePage, CatalogPage, ProductPage, NotFoundPage (Phase 5 done 2026-12-11)
 - **43/43 components implemented** (Phase 4 complete 2026-12-09)
-- **Test suite:** 1037/1037 unit (60 files) + 347/347 E2E — tsc exit 0 — lint 0 errors (77 warnings) — prod build exit 0
-- **Visual regression:** 36 screenshot candidates in `__candidates__/` recaptured 2026-12-12; reproducibility 36/36 IDENTICAL; manifest at `e2e/visual/visual-review-manifest.json`
-- **Python validators:** token_resolver exit 0 (0 issues) — validate_contrast exit 0 (0 mandatory failures) — test_validation 33/33
-- **Step 63 visual corrections:** D-01/D-02/D-03/D-04/D-05/D-06/D-07/IV-01 all RESOLVED. 3 new deviations surfaced: N-01 (gaming CTA sentence case — MAJOR), N-02 (gaming CTA Inter font — MAJOR), N-03 (spec badges absent on catalog/homepage ProductCard — MAJOR). Deviation register at `structure/steps/phase06-ai-quality-assurance/artifacts/step63/deviation-register.md`. 3 project-owner decisions required before Step 64.
-- **New component:** `SpecBadge` (`components/domain/SpecBadge.tsx`) — renders GPU/RAM/CPU parameter badges on ProductPage per theme
+- **Test suite:** 1039/1039 unit (60 files) + 347/347 E2E — tsc exit 0 — lint 0 errors (77 warnings) — prod build exit 0
+- **Visual regression:** 36 screenshot candidates in `__candidates__/` (9 product page candidates recaptured 2026-12-13); reproducibility 36/36 IDENTICAL; manifest at `e2e/visual/visual-review-manifest.json`
+- **Python validators:** token_resolver exit 0 (0 issues) — validate_contrast exit 0 (0 mandatory failures) — validate_css_tokens PASS (0 fatal, 3 VALUE_MISMATCH resolved) — test_validation 33/33 — test_negative 9/9
+- **Step 64 corrections:** N-01/N-02 RESOLVED (gaming CTA: Rajdhani 700 uppercase via `--cta-font-family`/`--cta-font-weight` component tokens; premium: DM Sans 600; professional: Inter 400). N-05 RESOLVED (gaming section h2: Rajdhani via `--font-section-h2` token; applied to ProductPage + RelatedProducts). TOKEN-01/02/03 RESOLVED (semantic tokens restored to spec hex; AvailabilityIndicator display moved to component token layer; ancestor selector removed). N-03 BLOCKED (spec badges absent on ProductCard — API list endpoint excludes `parameters[]`; owner decision required). Deviation register at `structure/steps/phase06-ai-quality-assurance/artifacts/step64/deviation-register.md`.
+- **New component:** `SpecBadge` (`components/domain/SpecBadge.tsx`) — renders GPU/RAM/CPU parameter badges on ProductPage per theme (Step 63)
 - **useFocusTrap:** `setTimeout(0)` deferral added — fixes race with `useInert` (`#root inert` during cleanup)
 
 ### Key implementation details

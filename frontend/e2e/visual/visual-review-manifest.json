@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-13",
   "environment": {
     "browser": "Firefox 159.0 (playwright firefox v1572)",
     "playwright": "1.65.2",
@@ -13,7 +13,7 @@
   "dataset": {
     "reference": "backend/prisma/seed.ts",
     "product_type_id": "44560349-d83e-4240-8019-e0ab4cacfbc2",
-    "product_id": "f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+    "product_id": "9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
     "product_name": "ASUS ROG Strix GT35",
     "notes": "Deterministic seed data with fixed UUIDs. placehold.co images intercepted with SVG placeholders."
   },
@@ -37,7 +37,7 @@
     "diff_pixels": 0,
     "runs_compared": 2,
     "method": "compare_runs.py PIL pixel-by-pixel comparison",
-    "confirmed": "2026-12-12"
+    "confirmed": "2026-12-13"
   },
   "approved_guidance_note": "For home/catalog/product pages, approved_guidance points to per-theme stitch guidance (structure/design/stitch/{page}/{theme}/approved-design-guidance.md). For not-found page, no stitch reference was produced; the page specification (structure/design/pages/not-found.md) is the highest-authority artifact and is used directly.",
   "known_limitations": [
@@ -187,13 +187,13 @@
       "file": "gaming-product-1440.png",
       "theme": "gaming",
       "page": "product",
-      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
       "viewport": {
         "width": 1440,
         "height": 900
       },
       "dimensions": "1440x1264",
-      "size_kb": 101.2,
+      "size_kb": 101.3,
       "approved_guidance": "structure/design/stitch/product/gaming/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"
@@ -202,7 +202,7 @@
       "file": "gaming-product-390.png",
       "theme": "gaming",
       "page": "product",
-      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
       "viewport": {
         "width": 390,
         "height": 844
@@ -217,13 +217,13 @@
       "file": "gaming-product-768.png",
       "theme": "gaming",
       "page": "product",
-      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
       "viewport": {
         "width": 768,
         "height": 1024
       },
       "dimensions": "768x1112",
-      "size_kb": 79.1,
+      "size_kb": 78.9,
       "approved_guidance": "structure/design/stitch/product/gaming/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"
@@ -367,7 +367,7 @@
       "file": "premium-product-1440.png",
       "theme": "premium",
       "page": "product",
-      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -382,7 +382,7 @@
       "file": "premium-product-390.png",
       "theme": "premium",
       "page": "product",
-      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
       "viewport": {
         "width": 390,
         "height": 844
@@ -397,7 +397,7 @@
       "file": "premium-product-768.png",
       "theme": "premium",
       "page": "product",
-      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
       "viewport": {
         "width": 768,
         "height": 1024
@@ -547,13 +547,13 @@
       "file": "professional-product-1440.png",
       "theme": "professional",
       "page": "product",
-      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
       "viewport": {
         "width": 1440,
         "height": 900
       },
       "dimensions": "1440x1275",
-      "size_kb": 93.3,
+      "size_kb": 93.1,
       "approved_guidance": "structure/design/stitch/product/professional/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"
@@ -562,13 +562,13 @@
       "file": "professional-product-390.png",
       "theme": "professional",
       "page": "product",
-      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "dimensions": "390x1476",
-      "size_kb": 71.9,
+      "size_kb": 71.7,
       "approved_guidance": "structure/design/stitch/product/professional/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"
@@ -577,13 +577,13 @@
       "file": "professional-product-768.png",
       "theme": "professional",
       "page": "product",
-      "route": "/product/f9ba4a39-7e39-4a24-9a05-82fbe0a3a6a3",
+      "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
       "viewport": {
         "width": 768,
         "height": 1024
       },
       "dimensions": "768x1112",
-      "size_kb": 74.9,
+      "size_kb": 74.8,
       "approved_guidance": "structure/design/stitch/product/professional/approved-design-guidance.md",
       "status": "candidate",
       "reproducibility": "IDENTICAL"

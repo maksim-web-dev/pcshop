@@ -344,7 +344,7 @@ export function ProductPage() {
               >
                 <h2
                   id="product-description-heading"
-                  className="text-heading-md font-heading text-text-heading mb-4"
+                  className="text-heading-md font-section-h2 font-heading text-text-heading mb-4 text-transform-display"
                 >
                   {descriptionHeading}
                 </h2>
@@ -362,7 +362,7 @@ export function ProductPage() {
               >
                 <h2
                   id="product-specs-heading"
-                  className="text-heading-md font-heading text-text-heading mb-4"
+                  className="text-heading-md font-section-h2 font-heading text-text-heading mb-4 text-transform-display"
                 >
                   {specsHeading}
                 </h2>

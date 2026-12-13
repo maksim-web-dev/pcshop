@@ -61,7 +61,7 @@
   --color-status-info-bg:        rgba(147, 197, 253, 0.10);
   --color-status-instock-fg:     var(--primitive-cyan-400);         /* #22D3EE — 9.96:1 on card bg ✓ */
   --color-status-instock-dot:    var(--primitive-cyan-400);         /* aria-hidden */
-  --color-status-outofstock-fg:  var(--primitive-cyan-400);           /* #22D3EE — Gaming: cyan for all availability */
+  --color-status-outofstock-fg:  #F87171;                           /* 7.0:1 on dark bg ✓ — semantic token (see AvailabilityIndicator component token for display) */
 
   /* ── Typography ──────────────────────────────────── */
   --font-display:                var(--primitive-font-rajdhani);    /* Rajdhani — UPPERCASE headings */

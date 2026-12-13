@@ -71,12 +71,17 @@ const config: Config = {
         /* SpecBadge */
         'spec-badge-bg':   'var(--color-spec-badge-bg)',
         'spec-badge-text': 'var(--color-spec-badge-text)',
+        /* AvailabilityIndicator */
+        'availability-instock-text':    'var(--color-availability-instock-text)',
+        'availability-outofstock-text': 'var(--color-availability-outofstock-text)',
       },
 
       fontFamily: {
-        display:  ['var(--font-display)'],
-        body:     ['var(--font-body)'],
-        'page-h1': ['var(--font-page-h1)'],
+        display:      ['var(--font-display)'],
+        body:         ['var(--font-body)'],
+        'page-h1':    ['var(--font-page-h1)'],
+        'cta':        ['var(--cta-font-family)'],
+        'section-h2': ['var(--font-section-h2)'],
       },
 
       fontSize: {
@@ -94,6 +99,7 @@ const config: Config = {
       fontWeight: {
         heading:       'var(--weight-heading)',
         'body-weight': 'var(--weight-body)',
+        'cta-weight':  'var(--cta-font-weight)',
       },
 
       spacing: {

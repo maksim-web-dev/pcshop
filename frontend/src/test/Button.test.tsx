@@ -59,6 +59,18 @@ describe('Button — variants', () => {
     render(<Button variant="primary" loading>Loading</Button>);
     expect(screen.getByRole('button').className).toContain('btn-primary');
   });
+
+  it('primary variant uses CTA font classes', () => {
+    render(<Button variant="primary">CTA</Button>);
+    expect(screen.getByRole('button').className).toContain('font-cta');
+    expect(screen.getByRole('button').className).toContain('font-cta-weight');
+  });
+
+  it('secondary variant uses body font classes', () => {
+    render(<Button variant="secondary">Secondary</Button>);
+    expect(screen.getByRole('button').className).toContain('font-body');
+    expect(screen.getByRole('button').className).toContain('font-body-weight');
+  });
 });
 
 describe('Button — sizes', () => {

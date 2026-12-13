@@ -20,10 +20,10 @@ describe('AvailabilityIndicator — in_stock', () => {
     expect(dot).toHaveClass('bg-status-instock-dot');
   });
 
-  it('applies text-status-instock-fg to label', () => {
+  it('applies text-availability-instock-text to label', () => {
     render(<AvailabilityIndicator status="in_stock" />);
     const label = screen.getByText('In stock');
-    expect(label).toHaveClass('text-status-instock-fg');
+    expect(label).toHaveClass('text-availability-instock-text');
   });
 });
 
@@ -38,9 +38,9 @@ describe('AvailabilityIndicator — out_of_stock', () => {
     expect(container.querySelector('[aria-hidden="true"]')).not.toBeInTheDocument();
   });
 
-  it('applies text-status-outofstock-fg to label', () => {
+  it('applies text-availability-outofstock-text to label', () => {
     render(<AvailabilityIndicator status="out_of_stock" />);
-    expect(screen.getByText('Out of stock')).toHaveClass('text-status-outofstock-fg');
+    expect(screen.getByText('Out of stock')).toHaveClass('text-availability-outofstock-text');
   });
 });
 
