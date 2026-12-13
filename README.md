@@ -13,3 +13,5 @@ Each stage was produced iteratively, with context scoping and custom skills to m
 Steps:
 1) project.md with project description, stack, entities, API contract
 2) Ask Claude to create plan.md, plan_backend.md and plan_frontend.md
+---------------------
+Specification → AI Implementation → Automated Testing → AI Visual Review → Human Approval → Correction → Regression Testing.
