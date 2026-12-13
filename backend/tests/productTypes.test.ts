@@ -11,7 +11,7 @@ describe('GET /api/product-types', () => {
   it('each item has id, name, slug, createdAt', async () => {
     const res = await app.inject({ method: 'GET', url: '/api/product-types' })
     const items = res.json()
-    if (items.length === 0) return
+    expect(items.length).toBeGreaterThan(0)
     expect(items[0]).toMatchObject({
       id: expect.any(String),
       name: expect.any(String),

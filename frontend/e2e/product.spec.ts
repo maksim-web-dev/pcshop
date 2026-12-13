@@ -71,7 +71,8 @@ test.describe('ProductPage', () => {
   test('specifications section is shown', async ({ page }) => {
     await page.goto(`/product/${VALID_PRODUCT_ID}`);
     await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
-    await expect(page.getByText('CPU')).toBeVisible();
+    // Use rowheader role to target the specs table row — avoids ambiguity with SpecBadge text
+    await expect(page.getByRole('rowheader', { name: 'CPU' })).toBeVisible();
   });
 
   test('product page on mobile shows single-column layout', async ({ page }) => {
@@ -177,7 +178,7 @@ test.describe('ProductPage', () => {
     await expect(page.getByRole('heading', { name: PRODUCT_NAME })).toBeVisible();
 
     // Guard: specs section must be present before asserting uppercase heading
-    await expect(page.getByText('CPU')).toBeVisible();
+    await expect(page.getByRole('rowheader', { name: 'CPU' })).toBeVisible();
 
     await switchTheme(page, 'gaming');
 

@@ -4,17 +4,19 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 6 — AI Quality Assurance. **Phase 5 APPROVED 2026-12-11. Step 67 COMPLETE 2026-12-13. Awaiting project-owner review.**
+**Current phase:** Phase 6 — AI Quality Assurance. **Phase 5 APPROVED 2026-12-11. Step 68 COMPLETE 2026-12-13. Awaiting project-owner review.**
 
-### Current state (Step 67 baseline)
+### Current state (Step 68 baseline)
 
 - **All 4 pages implemented:** HomePage, CatalogPage, ProductPage, NotFoundPage (Phase 5 done 2026-12-11)
 - **44/44 components implemented** (Phase 4 complete 2026-12-09; SpecBadge added Step 63)
 - **Test suite:** 1045/1045 unit (60 files) + 347/347 E2E — tsc exit 0 — lint 0 errors (77 warnings) — prod build exit 0
+- **Backend test suite:** 27/27 (all 3 files simultaneously; TD-17 resolved)
 - **Visual regression:** 36 screenshot candidates in `__candidates__/` (all recaptured 2026-12-13); reproducibility 36/36 IDENTICAL; manifest at `e2e/visual/visual-review-manifest.json`
 - **Python validators:** token_resolver exit 0 (0 issues) — validate_contrast exit 0 (0 mandatory failures) — validate_css_tokens PASS — test_validation 33/33 — test_negative 9/9
+- **Step 68 changes:** TD-17 RESOLVED (prom-client `register.clear()` in setup.ts; query event logging added to PrismaClient). Backend test silent returns replaced with deterministic assertions. N+1 guard: 6 SQL queries for all limits (1/12/50). E2E regression fixed: `getByText('CPU')` → `getByRole('rowheader')`. Security audit: frontend 2 prod vulns (react-router, TD-13); backend 55 prod vulns (fastify ≤5.12.4 + others, owner approval required). IMPL_VERIFY: 4/7 PASS in browser; 3/7 deferred (TD-16).
 - **Step 67 changes:** `ProductCard` no longer uses `useThemeStore`. CPU badge visibility moved to CSS token `--spec-badge-cpu-display` (professional: `inline-flex`, premium/gaming: `none`). `SpecBadge` refactored: no `theme` prop; renders GPU/RAM/CPU always; `.spec-badge-cpu` CSS wrapper hides CPU in premium/gaming. `HeroBanner` `onError` guard added. `public/images/hero/` and `categories/` dirs created (empty). Asset requirements manifest created. TD-16 remains open (assets missing).
-- **Step 66 changes:** N-03 RESOLVED — `GET /api/products` now returns `parameters[]` (batched IN-clause JOIN, no N+1). `ProductCard` renders `SpecBadge` with theme-aware filtering. `server.ts` guarded (`NODE_ENV !== 'test'`); `FST_ERR_VALIDATION` added to error handler. TD-17 added (backend multi-file prom-client conflict; products.test.ts passes in isolation 13/13).
+- **Step 66 changes:** N-03 RESOLVED — `GET /api/products` now returns `parameters[]` (batched IN-clause JOIN, no N+1). `ProductCard` renders `SpecBadge` with theme-aware filtering. `server.ts` guarded (`NODE_ENV !== 'test'`); `FST_ERR_VALIDATION` added to error handler.
 - **Step 65 corrections:** HeroBanner + NotFoundContent primary CTA Links now use `font-cta font-cta-weight text-transform-display` (gaming=Rajdhani 700 uppercase, premium=DM Sans 600, professional=Inter 400). Accessibility verified: skip links, landmarks, FilterDrawer focus trap + inert, focus restoration, reduced-motion, 44px primary targets. 4 of 7 IMPL_VERIFY contrast items resolved via browser (card shadows, CTA gradient, focus ring); 3 hero overlay items deferred (TD-16). No overflow at 390/768/1440px.
 - **Step 64 corrections:** N-01/N-02 RESOLVED (gaming CTA: Rajdhani 700 uppercase). N-05 RESOLVED (gaming h2: Rajdhani). TOKEN-01/02/03 RESOLVED.
 - **New component:** `SpecBadge` (`components/domain/SpecBadge.tsx`) — renders GPU/RAM/CPU parameter badges per theme (Step 63: ProductPage; Step 66: ProductCard)
@@ -48,7 +50,6 @@ PCShop is a computer hardware store (pet project). One React application with th
 - TD-13: react-router high vuln (ReDoS + open redirect, prod) + vitest/vite/tinypool (dev-only); major upgrade approval required
 - TD-15: `--color-action-secondary-active` token missing; IconButton ghost active uses surface token fallback
 - TD-16: Hero image assets and category banner images absent — no backend media storage; placehold.co SVGs used in dev/visual regression
-- TD-17: Backend multi-file test conflict (prom-client registry) — products.test.ts passes in isolation 13/13
 - Backend Dockerfile: `RUN apk add --no-cache openssl` required for Prisma v5 on node:20-alpine (uncommitted)
 
 Detailed step history: `structure/progress.md` and `structure/steps/phase05-page-development/`.
@@ -57,7 +58,7 @@ Detailed step history: `structure/progress.md` and `structure/steps/phase05-page
 - TD-10: Fonts on CDN (self-hosting deferred)
 - TD-13: Dependency vulnerabilities: react-router high (ReDoS + open redirect, prod) + vitest/vite/tinypool (dev-only); major upgrade approval required
 - TD-15: `--color-action-secondary-active` token missing; IconButton ghost active uses surface token (`--color-bg-secondary`) as fallback
-- Backend Dockerfile: `RUN apk add --no-cache openssl` required for Prisma v5 on node:20-alpine (uncommitted — apply before next Docker build)
+- TD-14: Backend Dockerfile: `RUN apk add --no-cache openssl` required for Prisma v5 on node:20-alpine (uncommitted — apply before next Docker build)
 
 **Stack:**
 - Backend: Node.js, Fastify 4, TypeScript, Prisma 5, PostgreSQL 16
@@ -76,7 +77,7 @@ backend/          Fastify API — implemented and tested
   prisma/         schema.prisma, seed.ts, migrations
 frontend/         React app — initialized (Vite+React+TS+Tailwind)
   src/            App.tsx, main.tsx, components/, hooks/, pages/, services/, store/, types/, utils/, showcase/
-  e2e/            Playwright E2E tests (71 passing)
+  e2e/            Playwright E2E tests (347 passing)
   dist/           Production build output (excluded from git)
 shared/           Common TypeScript types (frontend ↔ backend)
 docker/           Docker build context files

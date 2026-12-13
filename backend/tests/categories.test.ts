@@ -11,7 +11,7 @@ describe('GET /api/categories', () => {
   it('filters by productTypeId', async () => {
     const ptRes = await app.inject({ method: 'GET', url: '/api/product-types' })
     const productTypes = ptRes.json()
-    if (productTypes.length === 0) return
+    expect(productTypes.length).toBeGreaterThan(0)
 
     const ptId = productTypes[0].id
     const res = await app.inject({ method: 'GET', url: `/api/categories?productTypeId=${ptId}` })
@@ -31,7 +31,7 @@ describe('GET /api/categories/:id', () => {
   it('returns category with parameters', async () => {
     const listRes = await app.inject({ method: 'GET', url: '/api/categories' })
     const cats = listRes.json()
-    if (cats.length === 0) return
+    expect(cats.length).toBeGreaterThan(0)
 
     const res = await app.inject({ method: 'GET', url: `/api/categories/${cats[0].id}` })
     expect(res.statusCode).toBe(200)
@@ -56,11 +56,11 @@ describe('GET /api/categories/:id/parameters/:key/values', () => {
   it('returns array of string values', async () => {
     const listRes = await app.inject({ method: 'GET', url: '/api/categories' })
     const cats = listRes.json()
-    if (cats.length === 0) return
+    expect(cats.length).toBeGreaterThan(0)
 
     const catRes = await app.inject({ method: 'GET', url: `/api/categories/${cats[0].id}` })
     const cat = catRes.json()
-    if (!cat.parameters?.length) return
+    expect(cat.parameters?.length).toBeGreaterThan(0)
 
     const key = cat.parameters[0].key
     const res = await app.inject({ method: 'GET', url: `/api/categories/${cats[0].id}/parameters/${key}/values` })
@@ -71,7 +71,7 @@ describe('GET /api/categories/:id/parameters/:key/values', () => {
   it('returns 404 for unknown parameter key', async () => {
     const listRes = await app.inject({ method: 'GET', url: '/api/categories' })
     const cats = listRes.json()
-    if (cats.length === 0) return
+    expect(cats.length).toBeGreaterThan(0)
 
     const res = await app.inject({ method: 'GET', url: `/api/categories/${cats[0].id}/parameters/nonexistent_key/values` })
     expect(res.statusCode).toBe(404)

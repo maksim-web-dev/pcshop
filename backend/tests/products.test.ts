@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest'
-import { app } from './helpers/setup'
+import { describe, it, expect, beforeAll } from 'vitest'
+import { app, resetQueryCount, getQueryCount } from './helpers/setup'
 
 describe('GET /api/products', () => {
   it('returns 200 with paginated shape', async () => {
@@ -24,7 +24,7 @@ describe('GET /api/products', () => {
   it('filters by productTypeId', async () => {
     const ptRes = await app.inject({ method: 'GET', url: '/api/product-types' })
     const pts = ptRes.json()
-    if (pts.length === 0) return
+    expect(pts.length).toBeGreaterThan(0)
 
     const res = await app.inject({ method: 'GET', url: `/api/products?productTypeId=${pts[0].id}` })
     expect(res.statusCode).toBe(200)
@@ -66,7 +66,7 @@ describe('GET /api/products', () => {
     const withParams = body.data.find(
       (p: { parameters: { key: string }[] }) => p.parameters.length > 0,
     )
-    if (!withParams) return
+    expect(withParams).toBeDefined()
     withParams.parameters.forEach((param: { key: unknown; name: unknown; unit: unknown; value: unknown }) => {
       expect(typeof param.key).toBe('string')
       expect(typeof param.name).toBe('string')
@@ -90,12 +90,22 @@ describe('GET /api/products', () => {
   it('filtering by productTypeId still returns parameters', async () => {
     const ptRes = await app.inject({ method: 'GET', url: '/api/product-types' })
     const pts = ptRes.json()
-    if (pts.length === 0) return
+    expect(pts.length).toBeGreaterThan(0)
     const res = await app.inject({ method: 'GET', url: `/api/products?productTypeId=${pts[0].id}` })
     expect(res.statusCode).toBe(200)
     const body = res.json()
     body.data.forEach((p: { productTypeId: string; parameters: unknown }) => {
       expect(p.productTypeId).toBe(pts[0].id)
+      expect(Array.isArray(p.parameters)).toBe(true)
+    })
+  })
+
+  it('product with empty parameters array is valid (parameters field always present)', async () => {
+    const res = await app.inject({ method: 'GET', url: '/api/products?limit=50' })
+    expect(res.statusCode).toBe(200)
+    const body = res.json()
+    // Every product must have parameters as an array — even if empty
+    body.data.forEach((p: { id: string; parameters: unknown }) => {
       expect(Array.isArray(p.parameters)).toBe(true)
     })
   })
@@ -105,7 +115,7 @@ describe('GET /api/products/:id', () => {
   it('returns product with parameters', async () => {
     const listRes = await app.inject({ method: 'GET', url: '/api/products' })
     const products = listRes.json().data
-    if (products.length === 0) return
+    expect(products.length).toBeGreaterThan(0)
 
     const res = await app.inject({ method: 'GET', url: `/api/products/${products[0].id}` })
     expect(res.statusCode).toBe(200)
@@ -131,5 +141,38 @@ describe('GET /api/products/:id', () => {
   it('returns 400 for invalid UUID', async () => {
     const res = await app.inject({ method: 'GET', url: '/api/products/not-a-uuid' })
     expect(res.statusCode).toBe(400)
+  })
+})
+
+describe('N+1 guard — SQL query counts', () => {
+  let queryCountLimit1 = 0
+  let queryCountLimit12 = 0
+  let queryCountLimit50 = 0
+
+  beforeAll(async () => {
+    resetQueryCount()
+    await app.inject({ method: 'GET', url: '/api/products?limit=1' })
+    queryCountLimit1 = getQueryCount()
+
+    resetQueryCount()
+    await app.inject({ method: 'GET', url: '/api/products?limit=12' })
+    queryCountLimit12 = getQueryCount()
+
+    resetQueryCount()
+    await app.inject({ method: 'GET', url: '/api/products?limit=50' })
+    queryCountLimit50 = getQueryCount()
+  })
+
+  it('limit=1 uses exactly 6 SQL queries (BEGIN + COUNT + SELECT + params IN-clause + COMMIT + status)', () => {
+    // Measured: 6 queries: transaction BEGIN/COMMIT + COUNT + SELECT products + SELECT parameters batched
+    expect(queryCountLimit1).toBe(6)
+  })
+
+  it('limit=12 uses the same SQL query count as limit=1 (no N+1)', () => {
+    expect(queryCountLimit12).toBe(queryCountLimit1)
+  })
+
+  it('limit=50 uses the same SQL query count as limit=1 (no N+1)', () => {
+    expect(queryCountLimit50).toBe(queryCountLimit1)
   })
 })
