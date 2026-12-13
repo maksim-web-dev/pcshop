@@ -26,5 +26,6 @@ export function mapProductToCard(
     categoryName,
     stockStatus,
     stockCount: product.stock,
+    parameters: product.parameters,
   };
 }

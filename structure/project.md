@@ -247,7 +247,7 @@ CONTRACT:
        ?page=1                         # пагінація (default: 1)
        ?limit=20                       # розмір сторінки (default: 20, max: 100)
        → {
-           data:  Product[],
+           data:  Product & { parameters: { key, name, unit, value }[] }[],
            meta: { total, page, limit, totalPages }
          }
 

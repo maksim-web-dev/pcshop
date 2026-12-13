@@ -48,6 +48,57 @@ describe('GET /api/products', () => {
     const res = await app.inject({ method: 'GET', url: '/api/products?productTypeId=bad-uuid' })
     expect(res.statusCode).toBe(400)
   })
+
+  it('each product in list includes a parameters array', async () => {
+    const res = await app.inject({ method: 'GET', url: '/api/products?limit=5' })
+    expect(res.statusCode).toBe(200)
+    const body = res.json()
+    expect(body.data.length).toBeGreaterThan(0)
+    body.data.forEach((p: { parameters: unknown }) => {
+      expect(Array.isArray(p.parameters)).toBe(true)
+    })
+  })
+
+  it('parameters in list have key, name, unit and value fields', async () => {
+    const res = await app.inject({ method: 'GET', url: '/api/products?limit=20' })
+    expect(res.statusCode).toBe(200)
+    const body = res.json()
+    const withParams = body.data.find(
+      (p: { parameters: { key: string }[] }) => p.parameters.length > 0,
+    )
+    if (!withParams) return
+    withParams.parameters.forEach((param: { key: unknown; name: unknown; unit: unknown; value: unknown }) => {
+      expect(typeof param.key).toBe('string')
+      expect(typeof param.name).toBe('string')
+      expect(param.unit === null || typeof param.unit === 'string').toBe(true)
+      expect(typeof param.value).toBe('string')
+    })
+  })
+
+  it('pagination metadata is correct when parameters are included', async () => {
+    const res = await app.inject({ method: 'GET', url: '/api/products?page=1&limit=3' })
+    expect(res.statusCode).toBe(200)
+    const body = res.json()
+    expect(body.meta.page).toBe(1)
+    expect(body.meta.limit).toBe(3)
+    expect(body.data.length).toBeLessThanOrEqual(3)
+    body.data.forEach((p: { parameters: unknown[] }) => {
+      expect(Array.isArray(p.parameters)).toBe(true)
+    })
+  })
+
+  it('filtering by productTypeId still returns parameters', async () => {
+    const ptRes = await app.inject({ method: 'GET', url: '/api/product-types' })
+    const pts = ptRes.json()
+    if (pts.length === 0) return
+    const res = await app.inject({ method: 'GET', url: `/api/products?productTypeId=${pts[0].id}` })
+    expect(res.statusCode).toBe(200)
+    const body = res.json()
+    body.data.forEach((p: { productTypeId: string; parameters: unknown }) => {
+      expect(p.productTypeId).toBe(pts[0].id)
+      expect(Array.isArray(p.parameters)).toBe(true)
+    })
+  })
 })
 
 describe('GET /api/products/:id', () => {

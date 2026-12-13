@@ -43,6 +43,7 @@ export interface Product {
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
+  parameters: ProductParameter[];
 }
 
 export interface ProductParameter {

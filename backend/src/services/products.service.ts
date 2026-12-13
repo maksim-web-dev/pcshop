@@ -13,7 +13,15 @@ export class ProductsService {
     this.logger.info({ filters }, 'Fetching products')
     const { data, total } = await this.repo.findMany(filters)
     return {
-      data,
+      data: data.map((product) => ({
+        ...product,
+        parameters: product.parameters.map((pp) => ({
+          key: pp.categoryParameter.key,
+          name: pp.categoryParameter.name,
+          unit: pp.categoryParameter.unit,
+          value: pp.value,
+        })),
+      })),
       meta: getPaginationMeta({ page: filters.page, limit: filters.limit, total }),
     }
   }

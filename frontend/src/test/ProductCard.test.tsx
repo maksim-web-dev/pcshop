@@ -3,6 +3,12 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ProductCard, type ProductCardData } from '../components/domain/ProductCard';
 
+vi.mock('../store/themeStore', () => ({
+  useThemeStore: vi.fn((selector: (s: { theme: 'professional'; setTheme: () => void }) => unknown) =>
+    selector({ theme: 'professional', setTheme: vi.fn() }),
+  ),
+}));
+
 const product: ProductCardData = {
   id: 'prod-1',
   name: 'GeForce RTX 4080',
@@ -222,5 +228,66 @@ describe('ProductCard — ctaVariant', () => {
     renderCard({ ctaVariant: 'secondary' });
     const btn = screen.getByRole('button', { name: /Add.*to cart/ });
     expect(btn.className).not.toMatch(/btn-primary/);
+  });
+});
+
+// ── SpecBadge integration ─────────────────────────────────────────────────────
+
+describe('ProductCard — SpecBadge', () => {
+  it('renders no spec badges when parameters is absent', () => {
+    renderCard();
+    // professional theme shows GPU/RAM/CPU — none when no parameters
+    expect(screen.queryByText(/GPU:|RAM:|CPU:/)).not.toBeInTheDocument();
+  });
+
+  it('renders no spec badges when parameters is empty', () => {
+    renderCard({ product: { ...product, parameters: [] } });
+    expect(screen.queryByText(/GPU:|RAM:|CPU:/)).not.toBeInTheDocument();
+  });
+
+  it('renders GPU badge for professional theme when gpu parameter present', () => {
+    renderCard({
+      product: {
+        ...product,
+        parameters: [{ key: 'gpu', name: 'GPU', unit: null, value: 'RTX 4080' }],
+      },
+    });
+    expect(screen.getByText('GPU: RTX 4080')).toBeInTheDocument();
+  });
+
+  it('renders RAM badge with unit for professional theme', () => {
+    renderCard({
+      product: {
+        ...product,
+        parameters: [{ key: 'ram', name: 'RAM', unit: 'GB', value: '32' }],
+      },
+    });
+    expect(screen.getByText('RAM: 32 GB')).toBeInTheDocument();
+  });
+
+  it('renders GPU, RAM, CPU badges for professional theme', () => {
+    renderCard({
+      product: {
+        ...product,
+        parameters: [
+          { key: 'gpu', name: 'GPU', unit: null, value: 'RTX 4090' },
+          { key: 'ram', name: 'RAM', unit: 'GB', value: '64' },
+          { key: 'cpu', name: 'CPU', unit: null, value: 'i9-13900K' },
+        ],
+      },
+    });
+    expect(screen.getByText('GPU: RTX 4090')).toBeInTheDocument();
+    expect(screen.getByText('RAM: 64 GB')).toBeInTheDocument();
+    expect(screen.getByText('CPU: i9-13900K')).toBeInTheDocument();
+  });
+
+  it('ignores non-matching parameter keys', () => {
+    renderCard({
+      product: {
+        ...product,
+        parameters: [{ key: 'refresh', name: 'Refresh Rate', unit: 'Hz', value: '144' }],
+      },
+    });
+    expect(screen.queryByText(/Refresh Rate/)).not.toBeInTheDocument();
   });
 });

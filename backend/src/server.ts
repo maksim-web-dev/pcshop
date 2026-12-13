@@ -33,7 +33,7 @@ export async function buildServer() {
     if (error instanceof AppError) {
       return reply.status(error.statusCode).send({ error: error.message })
     }
-    if (error.validation) {
+    if (error.validation || error.code === 'FST_ERR_VALIDATION') {
       return reply.status(400).send({ error: 'Validation error', details: error.validation })
     }
     app.log.error({ err: error, reqId: request.id }, 'Unexpected error')
@@ -63,4 +63,6 @@ async function start() {
   }
 }
 
-start()
+if (env.NODE_ENV !== 'test') {
+  start()
+}

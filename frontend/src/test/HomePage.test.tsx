@@ -45,6 +45,7 @@ const SAMPLE_PRODUCTS_DATA: PaginatedProducts = {
       isActive: true,
       createdAt: '2026-01-01T00:00:00Z',
       updatedAt: '2026-01-01T00:00:00Z',
+      parameters: [],
     },
     {
       id: 'prod-2',
@@ -59,6 +60,7 @@ const SAMPLE_PRODUCTS_DATA: PaginatedProducts = {
       isActive: true,
       createdAt: '2026-01-01T00:00:00Z',
       updatedAt: '2026-01-01T00:00:00Z',
+      parameters: [],
     },
     {
       id: 'prod-3',
@@ -73,6 +75,7 @@ const SAMPLE_PRODUCTS_DATA: PaginatedProducts = {
       isActive: false,
       createdAt: '2026-01-01T00:00:00Z',
       updatedAt: '2026-01-01T00:00:00Z',
+      parameters: [],
     },
   ],
   meta: { total: 3, page: 1, limit: 6, totalPages: 1 },

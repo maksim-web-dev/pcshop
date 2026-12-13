@@ -174,6 +174,7 @@ describe('useProducts', () => {
           isActive: true,
           createdAt: '2024-01-01',
           updatedAt: '2024-01-01',
+          parameters: [],
         },
       ],
       meta: { total: 1, page: 1, limit: 20, totalPages: 1 },

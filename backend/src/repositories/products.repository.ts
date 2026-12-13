@@ -38,7 +38,19 @@ export class ProductsRepository {
 
     const [total, data] = await this.prisma.$transaction([
       this.prisma.product.count({ where }),
-      this.prisma.product.findMany({ where, orderBy, skip, take }),
+      this.prisma.product.findMany({
+        where,
+        orderBy,
+        skip,
+        take,
+        include: {
+          parameters: {
+            include: {
+              categoryParameter: { select: { key: true, name: true, unit: true } },
+            },
+          },
+        },
+      }),
     ])
 
     return { total, data }
