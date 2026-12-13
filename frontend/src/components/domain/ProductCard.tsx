@@ -20,7 +20,6 @@ import { Skeleton } from '../ui/Skeleton';
 import { AvailabilityIndicator } from './AvailabilityIndicator';
 import { ProductPrice } from './ProductPrice';
 import { SpecBadge } from './SpecBadge';
-import { useThemeStore } from '../../store/themeStore';
 import type { ProductParameter } from '../../types/api';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -106,7 +105,6 @@ function ImagePlaceholder() {
 export function ProductCard(props: ProductCardProps) {
   const compact = props.variant === 'compact';
   const pad = compact ? 'p-3' : 'p-4';
-  const theme = useThemeStore((s) => s.theme);
 
   // Track which URL errored so the error clears automatically when imageUrl changes
   const [erroredUrl, setErroredUrl] = useState<string | undefined>(undefined);
@@ -158,7 +156,7 @@ export function ProductCard(props: ProductCardProps) {
         </h2>
 
         {product.parameters && product.parameters.length > 0 && (
-          <SpecBadge parameters={product.parameters} theme={theme} />
+          <SpecBadge parameters={product.parameters} />
         )}
 
         <AvailabilityIndicator

@@ -1,40 +1,30 @@
 import type { ProductParameter } from '../../types/api';
-import type { ThemeName } from '../../types/theme';
-
-// ── Types ─────────────────────────────────────────────────────────────────────
-
-interface SpecBadgeProps {
-  parameters: ProductParameter[];
-  theme: ThemeName;
-}
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
-// Professional shows GPU + RAM + CPU; Premium and Gaming show GPU + RAM only.
-const SPEC_KEYS: Record<ThemeName, string[]> = {
-  professional: ['gpu', 'ram', 'cpu'],
-  premium:      ['gpu', 'ram'],
-  gaming:       ['gpu', 'ram'],
-};
+// CPU visibility is theme-controlled via --spec-badge-cpu-display CSS token.
+// Professional: visible (inline-flex). Premium/Gaming: hidden (none).
+const BADGE_KEYS = ['gpu', 'ram', 'cpu'];
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export function SpecBadge({ parameters, theme }: SpecBadgeProps) {
-  const targetKeys = SPEC_KEYS[theme];
-  const badges = parameters.filter((p) => targetKeys.includes(p.key.toLowerCase()));
+export function SpecBadge({ parameters }: { parameters: ProductParameter[] }) {
+  const badges = parameters.filter((p) => BADGE_KEYS.includes(p.key.toLowerCase()));
 
   if (badges.length === 0) return null;
 
   return (
     <div className="flex flex-wrap gap-2">
-      {badges.map((p) => (
-        <span
-          key={p.key}
-          className="inline-flex items-center font-body text-caption font-medium px-2 py-0.5 bg-spec-badge-bg text-spec-badge-text rounded-spec-badge"
-        >
-          {p.unit ? `${p.name}: ${p.value} ${p.unit}` : `${p.name}: ${p.value}`}
-        </span>
-      ))}
+      {badges.map((p) => {
+        const isCpu = p.key.toLowerCase() === 'cpu';
+        return (
+          <span key={p.key} className={isCpu ? 'spec-badge-cpu' : undefined}>
+            <span className="inline-flex items-center font-body text-caption font-medium px-2 py-0.5 bg-spec-badge-bg text-spec-badge-text rounded-spec-badge">
+              {p.unit ? `${p.name}: ${p.value} ${p.unit}` : `${p.name}: ${p.value}`}
+            </span>
+          </span>
+        );
+      })}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -28,6 +28,7 @@ export function HeroBanner({
   backgroundImageAlt,
 }: HeroBannerProps) {
   const headingId = useId();
+  const [erroredUrl, setErroredUrl] = useState<string | undefined>(undefined);
   return (
     <section
       aria-labelledby={headingId}
@@ -61,12 +62,13 @@ export function HeroBanner({
             )}
           </div>
         </div>
-        {backgroundImageUrl && (
+        {backgroundImageUrl && erroredUrl !== backgroundImageUrl && (
           <div className="flex-1 w-full">
             <img
               src={backgroundImageUrl}
               alt={backgroundImageAlt ?? ''}
               className="w-full h-auto object-cover"
+              onError={() => setErroredUrl(backgroundImageUrl)}
             />
           </div>
         )}

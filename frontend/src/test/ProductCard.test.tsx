@@ -3,12 +3,6 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ProductCard, type ProductCardData } from '../components/domain/ProductCard';
 
-vi.mock('../store/themeStore', () => ({
-  useThemeStore: vi.fn((selector: (s: { theme: 'professional'; setTheme: () => void }) => unknown) =>
-    selector({ theme: 'professional', setTheme: vi.fn() }),
-  ),
-}));
-
 const product: ProductCardData = {
   id: 'prod-1',
   name: 'GeForce RTX 4080',

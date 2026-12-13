@@ -308,7 +308,7 @@ export function ProductPage() {
                 </h1>
 
                 {/* Spec badges */}
-                <SpecBadge parameters={product.parameters} theme={theme} />
+                <SpecBadge parameters={product.parameters} />
 
                 {/* Purchase controls */}
                 <PurchaseSection

@@ -141,16 +141,23 @@
   --color-spec-badge-bg:   var(--color-bg-secondary);    /* #F3F4F6 */
   --color-spec-badge-text: var(--color-text-secondary);  /* #374151 */
   --radius-spec-badge:     var(--primitive-radius-base); /* 4px */
+  --spec-badge-cpu-display: inline-flex;                 /* CPU badge visible in professional */
 }
 [data-theme="premium"] {
   --color-spec-badge-bg:   var(--color-bg-secondary);    /* #F4F3F0 */
   --color-spec-badge-text: var(--color-text-primary);    /* #1A1A1A */
   --radius-spec-badge:     var(--primitive-radius-sm);   /* 2px */
+  --spec-badge-cpu-display: none;                        /* CPU badge hidden in premium */
 }
 [data-theme="gaming"] {
   --color-spec-badge-bg:   var(--color-bg-card);         /* #16161E */
   --color-spec-badge-text: var(--color-text-link);       /* #22D3EE */
   --radius-spec-badge:     3px;
+  --spec-badge-cpu-display: none;                        /* CPU badge hidden in gaming */
+}
+
+.spec-badge-cpu {
+  display: var(--spec-badge-cpu-display, inline-flex);
 }
 
 /* ── Product page h1 (product name) font per theme ─── */

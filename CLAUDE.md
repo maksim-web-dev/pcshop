@@ -4,15 +4,16 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 6 — AI Quality Assurance. **Phase 5 APPROVED 2026-12-11. Step 66 COMPLETE 2026-12-13. Awaiting project-owner review.**
+**Current phase:** Phase 6 — AI Quality Assurance. **Phase 5 APPROVED 2026-12-11. Step 67 COMPLETE 2026-12-13. Awaiting project-owner review.**
 
-### Current state (Step 66 baseline)
+### Current state (Step 67 baseline)
 
 - **All 4 pages implemented:** HomePage, CatalogPage, ProductPage, NotFoundPage (Phase 5 done 2026-12-11)
 - **44/44 components implemented** (Phase 4 complete 2026-12-09; SpecBadge added Step 63)
 - **Test suite:** 1045/1045 unit (60 files) + 347/347 E2E — tsc exit 0 — lint 0 errors (77 warnings) — prod build exit 0
-- **Visual regression:** 36 screenshot candidates in `__candidates__/` (all recaptured 2026-12-13 after dev server restart); reproducibility 36/36 IDENTICAL; manifest at `e2e/visual/visual-review-manifest.json`
+- **Visual regression:** 36 screenshot candidates in `__candidates__/` (all recaptured 2026-12-13); reproducibility 36/36 IDENTICAL; manifest at `e2e/visual/visual-review-manifest.json`
 - **Python validators:** token_resolver exit 0 (0 issues) — validate_contrast exit 0 (0 mandatory failures) — validate_css_tokens PASS — test_validation 33/33 — test_negative 9/9
+- **Step 67 changes:** `ProductCard` no longer uses `useThemeStore`. CPU badge visibility moved to CSS token `--spec-badge-cpu-display` (professional: `inline-flex`, premium/gaming: `none`). `SpecBadge` refactored: no `theme` prop; renders GPU/RAM/CPU always; `.spec-badge-cpu` CSS wrapper hides CPU in premium/gaming. `HeroBanner` `onError` guard added. `public/images/hero/` and `categories/` dirs created (empty). Asset requirements manifest created. TD-16 remains open (assets missing).
 - **Step 66 changes:** N-03 RESOLVED — `GET /api/products` now returns `parameters[]` (batched IN-clause JOIN, no N+1). `ProductCard` renders `SpecBadge` with theme-aware filtering. `server.ts` guarded (`NODE_ENV !== 'test'`); `FST_ERR_VALIDATION` added to error handler. TD-17 added (backend multi-file prom-client conflict; products.test.ts passes in isolation 13/13).
 - **Step 65 corrections:** HeroBanner + NotFoundContent primary CTA Links now use `font-cta font-cta-weight text-transform-display` (gaming=Rajdhani 700 uppercase, premium=DM Sans 600, professional=Inter 400). Accessibility verified: skip links, landmarks, FilterDrawer focus trap + inert, focus restoration, reduced-motion, 44px primary targets. 4 of 7 IMPL_VERIFY contrast items resolved via browser (card shadows, CTA gradient, focus ring); 3 hero overlay items deferred (TD-16). No overflow at 390/768/1440px.
 - **Step 64 corrections:** N-01/N-02 RESOLVED (gaming CTA: Rajdhani 700 uppercase). N-05 RESOLVED (gaming h2: Rajdhani). TOKEN-01/02/03 RESOLVED.
@@ -35,7 +36,7 @@ PCShop is a computer hardware store (pet project). One React application with th
 
 **normalizeProductFilters** (`utils/normalizeProductFilters.ts`): `VALID_LIMITS = {4, 6, 10, 12, 20, 50, 100}` (4=related, 6=homepage, 12=catalog).
 
-**SpecBadge** (`components/domain/SpecBadge.tsx`): Reads `product.parameters[]`, filters by `key.toLowerCase()` matching GPU/RAM/CPU (professional) or GPU/RAM (premium, gaming). Token-driven per theme via `--color-spec-badge-bg/text` and `--radius-spec-badge`. Returns null when no matching parameters. Used on ProductPage (Step 63) and ProductCard (Step 66 — N-03 resolved).
+**SpecBadge** (`components/domain/SpecBadge.tsx`): No `theme` prop. Renders GPU/RAM/CPU badges for any matching parameters. CPU badge wrapped in `span.spec-badge-cpu` — CSS token `--spec-badge-cpu-display` controls visibility (professional: `inline-flex`, premium/gaming: `none`). Returns null when no matching parameters (gpu/ram/cpu). Used on ProductPage (Step 63) and ProductCard (Step 66); `ProductCard` no longer uses `useThemeStore` (Step 67).
 
 **AvailabilityIndicator** (`components/domain/AvailabilityIndicator.tsx`): Token-driven display — `.availability-dot { display: var(--availability-dot-display, inline-block) }`. Premium: `--availability-dot-display: none` (dot hidden); both instock/outofstock text → `--color-availability-*-text` → `var(--color-text-secondary)` (#5C5C5C). Gaming: `--color-availability-outofstock-text` → `var(--primitive-cyan-400)` (#22D3EE); text has `text-transform-display` class (uppercase in gaming). Semantic tokens (`--color-status-*-fg`) hold spec-mandated hex values; component tokens reference them for display.
 
