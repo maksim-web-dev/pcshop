@@ -14,6 +14,8 @@ export interface HeroBannerProps {
   };
   backgroundImageUrl?: string;
   backgroundImageAlt?: string;
+  backgroundImageWidth?: number;
+  backgroundImageHeight?: number;
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -26,6 +28,8 @@ export function HeroBanner({
   secondaryCta,
   backgroundImageUrl,
   backgroundImageAlt,
+  backgroundImageWidth,
+  backgroundImageHeight,
 }: HeroBannerProps) {
   const headingId = useId();
   const [erroredUrl, setErroredUrl] = useState<string | undefined>(undefined);
@@ -67,6 +71,8 @@ export function HeroBanner({
             <img
               src={backgroundImageUrl}
               alt={backgroundImageAlt ?? ''}
+              width={backgroundImageWidth}
+              height={backgroundImageHeight}
               className="w-full h-auto object-cover"
               onError={() => setErroredUrl(backgroundImageUrl)}
             />

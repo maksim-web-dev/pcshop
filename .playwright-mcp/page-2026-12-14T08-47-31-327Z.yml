@@ -1,0 +1,63 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e3]:
+    - link "Skip to main content" [ref=f3e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=f3e5]:
+      - link "PCShop — go to home page" [ref=f3e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=f3e9]:
+        - list [ref=f3e10]:
+          - listitem [ref=f3e11]:
+            - link "Home" [ref=f3e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f3e13]:
+            - link "Catalog" [ref=f3e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=f3e15]:
+        - search [ref=f3e17]:
+          - button "Search" [ref=f3e18] [cursor=pointer]
+          - searchbox "Search products" [ref=f3e22]
+        - button "Cart, 0 items" [ref=f3e25] [cursor=pointer]
+        - 'button "Theme: Premium" [ref=f3e31] [cursor=pointer]':
+          - text: Premium
+          - generic [aria-hidden] [ref=f3e32]: ▾
+  - main [ref=f3e35]:
+    - region "Crafted for Performance" [ref=f3e36]:
+      - generic [ref=f3e37]:
+        - generic [ref=f3e38]:
+          - heading "Crafted for Performance" [level=1] [ref=f3e39]
+          - paragraph [ref=f3e40]: Powerful hardware, carefully selected for performance-focused buyers.
+          - link "Shop Laptops" [ref=f3e42] [cursor=pointer]:
+            - /url: /catalog
+        - img "Premium laptop on clean workspace" [ref=f3e44]
+    - generic [ref=f3e45]:
+      - region "Explore by Category" [ref=f3e46]:
+        - heading "Explore by Category" [level=2] [ref=f3e47]
+        - generic "Loading categories" [ref=f3e48]
+      - region "Featured Products" [ref=f3e69]:
+        - heading "Featured Products" [level=2] [ref=f3e70]
+        - list "Loading products" [ref=f3e71]:
+          - listitem [ref=f3e72]:
+            - article "Loading product" [ref=f3e73]
+          - listitem [ref=f3e83]:
+            - article "Loading product" [ref=f3e84]
+          - listitem [ref=f3e94]:
+            - article "Loading product" [ref=f3e95]
+          - listitem [ref=f3e105]:
+            - article "Loading product" [ref=f3e106]
+          - listitem [ref=f3e116]:
+            - article "Loading product" [ref=f3e117]
+          - listitem [ref=f3e127]:
+            - article "Loading product" [ref=f3e128]
+  - contentinfo [ref=f3e138]:
+    - generic [ref=f3e139]:
+      - navigation "Footer navigation" [ref=f3e140]:
+        - list [ref=f3e141]:
+          - listitem [ref=f3e142]:
+            - link "Home" [ref=f3e143] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f3e144]:
+            - link "Catalog" [ref=f3e145] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=f3e146]: © 2026 PCShop. All rights reserved.

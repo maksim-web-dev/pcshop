@@ -1,0 +1,161 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - link "Skip to main content" [ref=e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=e5]:
+      - link "PCShop — go to home page" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=e9]:
+        - list [ref=e10]:
+          - listitem [ref=e11]:
+            - link "Home" [ref=e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e13]:
+            - link "Catalog" [ref=e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=e15]:
+        - search [ref=e17]:
+          - button "Search" [ref=e18] [cursor=pointer]
+          - searchbox "Search products" [ref=e22]
+        - button "Cart, 0 items" [ref=e25] [cursor=pointer]
+        - 'button "Theme: Professional" [ref=e31] [cursor=pointer]':
+          - text: Professional
+          - generic [aria-hidden] [ref=e32]: ▾
+  - main [ref=e35]:
+    - region "Build Your Perfect PC" [ref=e36]:
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - heading "Build Your Perfect PC" [level=1] [ref=e39]
+          - paragraph [ref=e40]: Laptops, components, and peripherals — hardware you can trust, clearly specified.
+          - generic [ref=e41]:
+            - link "Shop Now" [ref=e42] [cursor=pointer]:
+              - /url: /catalog
+            - link "Browse All Products" [ref=e43] [cursor=pointer]:
+              - /url: /catalog
+        - img "High-performance laptop and desktop setup" [ref=e45]
+    - generic [ref=e46]:
+      - region "Shop by Category" [ref=e47]:
+        - heading "Shop by Category" [level=2] [ref=e48]
+        - list [ref=e148]:
+          - listitem [ref=e149]:
+            - link [ref=e150] [cursor=pointer]:
+              - /url: /catalog?productTypeId=ea8a2cb2-8557-4ef4-b7ac-17413d83e263
+              - img "Keyboard products" [ref=e151]
+              - generic [ref=e152]:
+                - paragraph [ref=e153]: Keyboard
+                - paragraph [ref=e154]: Browse →
+          - listitem [ref=e155]:
+            - link [ref=e156] [cursor=pointer]:
+              - /url: /catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2
+              - img "Laptop products" [ref=e157]
+              - generic [ref=e158]:
+                - paragraph [ref=e159]: Laptop
+                - paragraph [ref=e160]: Browse →
+          - listitem [ref=e161]:
+            - link [ref=e162] [cursor=pointer]:
+              - /url: /catalog?productTypeId=e51738fd-9b2d-4f17-8395-79e1c0540d9c
+              - img "Monitor products" [ref=e163]
+              - generic [ref=e164]:
+                - paragraph [ref=e165]: Monitor
+                - paragraph [ref=e166]: Browse →
+          - listitem [ref=e167]:
+            - link [ref=e168] [cursor=pointer]:
+              - /url: /catalog?productTypeId=d08382a7-95a9-40d3-94bd-7433851526bd
+              - img "Mouse products" [ref=e169]
+              - generic [ref=e170]:
+                - paragraph [ref=e171]: Mouse
+                - paragraph [ref=e172]: Browse →
+          - listitem [ref=e173]:
+            - link [ref=e174] [cursor=pointer]:
+              - /url: /catalog?productTypeId=78ce8e94-ca4e-4586-a57b-788d5ed704d0
+              - img "PC products" [ref=e175]
+              - generic [ref=e176]:
+                - paragraph [ref=e177]: PC
+                - paragraph [ref=e178]: Browse →
+      - region "Featured Products" [ref=e70]:
+        - heading "Featured Products" [level=2] [ref=e71]
+        - list [ref=e179]:
+          - listitem [ref=e180]:
+            - article "Microsoft Arc Mouse" [ref=e181]:
+              - img "Microsoft Arc Mouse" [ref=e183]
+              - generic [ref=e184]:
+                - paragraph [ref=e185]: Mouse
+                - heading [level=2] [ref=e186]:
+                  - link "Microsoft Arc Mouse" [ref=e187] [cursor=pointer]:
+                    - /url: /product/21a2821f-c742-4c7d-a7ed-7cc02649e48d
+                - generic [ref=e188]: 22 in stock
+                - generic [ref=e191]: $79.99
+              - button "Add Microsoft Arc Mouse to cart" [ref=e193] [cursor=pointer]:
+                - generic [ref=e194]: Add to cart
+          - listitem [ref=e195]:
+            - article "Logitech MX Master 3S" [ref=e196]:
+              - img "Logitech MX Master 3S" [ref=e198]
+              - generic [ref=e199]:
+                - paragraph [ref=e200]: Mouse
+                - heading [level=2] [ref=e201]:
+                  - link "Logitech MX Master 3S" [ref=e202] [cursor=pointer]:
+                    - /url: /product/d7cfca79-e7dc-4de6-9cef-1f2baa16a4c0
+                - generic [ref=e203]: 30 in stock
+                - generic [ref=e206]: $99.99
+              - button "Add Logitech MX Master 3S to cart" [ref=e208] [cursor=pointer]:
+                - generic [ref=e209]: Add to cart
+          - listitem [ref=e210]:
+            - article "Zowie EC2-C" [ref=e211]:
+              - img "Zowie EC2-C" [ref=e213]
+              - generic [ref=e214]:
+                - paragraph [ref=e215]: Mouse
+                - heading [level=2] [ref=e216]:
+                  - link "Zowie EC2-C" [ref=e217] [cursor=pointer]:
+                    - /url: /product/f19070b7-f97b-48ab-8538-84206595f759
+                - generic [ref=e218]: 40 in stock
+                - generic [ref=e221]: $79.99
+              - button "Add Zowie EC2-C to cart" [ref=e223] [cursor=pointer]:
+                - generic [ref=e224]: Add to cart
+          - listitem [ref=e225]:
+            - article "Razer DeathAdder V3 Pro" [ref=e226]:
+              - img "Razer DeathAdder V3 Pro" [ref=e228]
+              - generic [ref=e229]:
+                - paragraph [ref=e230]: Mouse
+                - heading [level=2] [ref=e231]:
+                  - link "Razer DeathAdder V3 Pro" [ref=e232] [cursor=pointer]:
+                    - /url: /product/c20090a3-d522-494b-ae74-440a8f06153b
+                - generic [ref=e233]: 16 in stock
+                - generic [ref=e236]: $149.99
+              - button "Add Razer DeathAdder V3 Pro to cart" [ref=e238] [cursor=pointer]:
+                - generic [ref=e239]: Add to cart
+          - listitem [ref=e240]:
+            - article "Logitech G Pro X Superlight 2" [ref=e241]:
+              - img "Logitech G Pro X Superlight 2" [ref=e243]
+              - generic [ref=e244]:
+                - paragraph [ref=e245]: Mouse
+                - heading [level=2] [ref=e246]:
+                  - link "Logitech G Pro X Superlight 2" [ref=e247] [cursor=pointer]:
+                    - /url: /product/603e3dd6-3f42-4e91-aa56-be69a04638d9
+                - generic [ref=e248]: 20 in stock
+                - generic [ref=e251]: $159.99
+              - button "Add Logitech G Pro X Superlight 2 to cart" [ref=e253] [cursor=pointer]:
+                - generic [ref=e254]: Add to cart
+          - listitem [ref=e255]:
+            - article "Keychron K3 Pro" [ref=e256]:
+              - img "Keychron K3 Pro" [ref=e258]
+              - generic [ref=e259]:
+                - paragraph [ref=e260]: Keyboard
+                - heading [level=2] [ref=e261]:
+                  - link "Keychron K3 Pro" [ref=e262] [cursor=pointer]:
+                    - /url: /product/e83e9ab8-8781-40bc-be8b-8c73bbc9a12e
+                - generic [ref=e263]: 27 in stock
+                - generic [ref=e266]: $89.99
+              - button "Add Keychron K3 Pro to cart" [ref=e268] [cursor=pointer]:
+                - generic [ref=e269]: Add to cart
+  - contentinfo [ref=e139]:
+    - generic [ref=e140]:
+      - navigation "Footer navigation" [ref=e141]:
+        - list [ref=e142]:
+          - listitem [ref=e143]:
+            - link "Home" [ref=e144] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e145]:
+            - link "Catalog" [ref=e146] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=e147]: © 2026 PCShop. All rights reserved.

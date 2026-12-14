@@ -14,6 +14,15 @@ import { mapProductToCard } from '../utils/mapProductToCard';
 
 // ── Theme-specific content ────────────────────────────────────────────────────
 
+// AI-generated assets — provenance recorded in structure/steps/phase06-ai-quality-assurance/artifacts/step67/asset-requirements.md
+const CATEGORY_IMAGES: Record<string, string> = {
+  keyboard: '/images/categories/keyboards.webp',
+  laptop: '/images/categories/laptops.webp',
+  monitor: '/images/categories/monitors.webp',
+  mouse: '/images/categories/mice.webp',
+  pc: '/images/categories/pcs.webp',
+};
+
 const HERO_CONFIGS: Record<ThemeName, HeroBannerProps> = {
   professional: {
     headline: 'Build Your Perfect PC',
@@ -22,18 +31,30 @@ const HERO_CONFIGS: Record<ThemeName, HeroBannerProps> = {
     ctaLabel: 'Shop Now',
     ctaHref: '/catalog',
     secondaryCta: { label: 'Browse All Products', href: '/catalog' },
+    backgroundImageUrl: '/images/hero/professional.webp',
+    backgroundImageAlt: 'High-performance laptop and desktop setup',
+    backgroundImageWidth: 1200,
+    backgroundImageHeight: 720,
   },
   gaming: {
     headline: 'DOMINATE YOUR BUILD',
     subheadline: 'Next-gen gaming laptops. No compromises.',
     ctaLabel: 'SHOP LAPTOPS',
     ctaHref: '/catalog',
+    backgroundImageUrl: '/images/hero/gaming.webp',
+    backgroundImageAlt: 'Gaming laptop with RGB lighting',
+    backgroundImageWidth: 1200,
+    backgroundImageHeight: 870,
   },
   premium: {
     headline: 'Crafted for Performance',
     subheadline: 'Powerful hardware, carefully selected for performance-focused buyers.',
     ctaLabel: 'Shop Laptops',
     ctaHref: '/catalog',
+    backgroundImageUrl: '/images/hero/premium.webp',
+    backgroundImageAlt: 'Premium laptop on clean workspace',
+    backgroundImageWidth: 1200,
+    backgroundImageHeight: 780,
   },
 };
 
@@ -84,7 +105,14 @@ export function HomePage() {
   } = useProducts({ limit: 6, sortBy: 'createdAt', sortDir: 'desc' });
 
   const categories = useMemo(
-    () => (productTypesData ?? []).map((pt) => ({ id: pt.id, name: pt.name, slug: pt.slug })),
+    () =>
+      (productTypesData ?? []).map((pt) => ({
+        id: pt.id,
+        name: pt.name,
+        slug: pt.slug,
+        imageUrl: CATEGORY_IMAGES[pt.slug],
+        imageAlt: `${pt.name} products`,
+      })),
     [productTypesData],
   );
 

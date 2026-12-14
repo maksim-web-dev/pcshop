@@ -1,8 +1,8 @@
 # PCShop — Image Asset Requirements Manifest
 
-**Step:** 67  
-**Date:** 2026-12-13  
-**Status:** AWAITING OWNER — assets not yet available; TD-16 remains open  
+**Step:** 67 / 67b  
+**Date:** 2026-12-14  
+**Status:** RESOLVED — all 8 WebP assets integrated; TD-16 closed  
 **Target path:** `frontend/public/images/`
 
 ---
@@ -85,6 +85,17 @@ Where `CATEGORY_IMAGES` is a constant mapping slug → `/images/categories/<name
 
 ---
 
-## Blocker Status
+## Resolution Status (Step 67b — 2026-12-14)
 
-TD-16 remains **OPEN**. Neither hero nor category images are available. Visual appearance is unchanged from the pre-Step-67 baseline — text-only hero, letter-fallback category tiles. This manifest serves as the owner handoff for asset procurement.
+TD-16 is **RESOLVED**. All 8 WebP assets were delivered and integrated:
+
+- `frontend/public/images/hero/professional.webp` — 1200×720
+- `frontend/public/images/hero/gaming.webp` — 1200×870
+- `frontend/public/images/hero/premium.webp` — 1200×780
+- `frontend/public/images/categories/keyboards.webp` — 800×450
+- `frontend/public/images/categories/laptops.webp` — 800×450
+- `frontend/public/images/categories/mice.webp` — 800×450
+- `frontend/public/images/categories/monitors.webp` — 800×450
+- `frontend/public/images/categories/pcs.webp` — 800×450
+
+Hero images load correctly in all 3 themes (naturalWidth=1200 confirmed). Category images use `loading="lazy"`, `width/height` for CLS prevention, and `onError` → letter fallback. 9 updated visual candidates captured.

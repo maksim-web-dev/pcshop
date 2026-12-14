@@ -87,6 +87,21 @@ describe('HeroBanner', () => {
     expect(img).toHaveAttribute('src', 'https://example.com/hero.jpg');
   });
 
+  it('img has width and height attributes when provided', () => {
+    renderHero({
+      headline: 'Build Your PC',
+      ctaLabel: 'Shop Now',
+      ctaHref: '/catalog',
+      backgroundImageUrl: 'https://example.com/hero.jpg',
+      backgroundImageAlt: 'Gaming laptop',
+      backgroundImageWidth: 1200,
+      backgroundImageHeight: 720,
+    });
+    const img = document.querySelector('img');
+    expect(img).toHaveAttribute('width', '1200');
+    expect(img).toHaveAttribute('height', '720');
+  });
+
   it('does not render image when backgroundImageUrl omitted', () => {
     renderHero({ headline: 'Build Your PC', ctaLabel: 'Shop Now', ctaHref: '/catalog' });
     expect(document.querySelector('img')).not.toBeInTheDocument();

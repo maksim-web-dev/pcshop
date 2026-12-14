@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Skeleton } from '../ui/Skeleton';
 
@@ -32,6 +32,53 @@ function CategoryTileSkeleton() {
   );
 }
 
+// ── Tile ──────────────────────────────────────────────────────────────────────
+
+interface CategoryTileProps {
+  category: CategoryItem;
+}
+
+function CategoryTile({ category }: CategoryTileProps) {
+  const [imgError, setImgError] = useState(false);
+  const showImage = !!category.imageUrl && !imgError;
+
+  return (
+    <Link
+      to={`/catalog?productTypeId=${category.id}`}
+      className="group block bg-bg-card rounded-card shadow-card hover:shadow-card-hover overflow-hidden transition-shadow duration-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2"
+    >
+      {showImage ? (
+        <img
+          src={category.imageUrl}
+          alt={category.imageAlt ?? `${category.name} products`}
+          width={800}
+          height={450}
+          loading="lazy"
+          className="w-full aspect-video object-cover"
+          onError={() => setImgError(true)}
+        />
+      ) : (
+        <div
+          className="w-full aspect-video bg-bg-secondary flex items-center justify-center"
+          aria-hidden="true"
+        >
+          <span className="font-display font-heading text-heading-xl text-text-secondary opacity-30">
+            {category.name.charAt(0).toUpperCase()}
+          </span>
+        </div>
+      )}
+      <div className="p-4">
+        <p className="font-display font-heading text-heading-sm text-text-heading mb-1">
+          {category.name}
+        </p>
+        <p className="text-body-sm font-body text-text-secondary group-hover:text-text-link transition-colors duration-fast">
+          Browse →
+        </p>
+      </div>
+    </Link>
+  );
+}
+
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export function CategoryGrid({
@@ -60,35 +107,7 @@ export function CategoryGrid({
         <ul className={gridClass}>
           {categories.map((category) => (
             <li key={category.id}>
-              <Link
-                to={`/catalog?productTypeId=${category.id}`}
-                className="group block bg-bg-card rounded-card shadow-card hover:shadow-card-hover overflow-hidden transition-shadow duration-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-2"
-              >
-                {category.imageUrl ? (
-                  <img
-                    src={category.imageUrl}
-                    alt={category.imageAlt ?? `${category.name} products`}
-                    className="w-full aspect-video object-cover"
-                  />
-                ) : (
-                  <div
-                    className="w-full aspect-video bg-bg-secondary flex items-center justify-center"
-                    aria-hidden="true"
-                  >
-                    <span className="font-display font-heading text-heading-xl text-text-secondary opacity-30">
-                      {category.name.charAt(0).toUpperCase()}
-                    </span>
-                  </div>
-                )}
-                <div className="p-4">
-                  <p className="font-display font-heading text-heading-sm text-text-heading mb-1">
-                    {category.name}
-                  </p>
-                  <p className="text-body-sm font-body text-text-secondary group-hover:text-text-link transition-colors duration-fast">
-                    Browse →
-                  </p>
-                </div>
-              </Link>
+              <CategoryTile category={category} />
             </li>
           ))}
         </ul>

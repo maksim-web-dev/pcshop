@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { CategoryGrid } from '../components/domain/CategoryGrid';
 
@@ -79,6 +79,31 @@ describe('CategoryGrid', () => {
   it('renders placeholder when no imageUrl', () => {
     renderGrid({ categories: [{ id: 'cat-1', name: 'Laptops', slug: 'laptops' }] });
     expect(document.querySelector('img')).not.toBeInTheDocument();
+  });
+
+  it('img has loading lazy, width and height attributes', () => {
+    renderGrid({
+      categories: [
+        { id: 'cat-1', name: 'Laptops', slug: 'laptops', imageUrl: '/img/laptops.webp' },
+      ],
+    });
+    const img = document.querySelector('img');
+    expect(img).toHaveAttribute('loading', 'lazy');
+    expect(img).toHaveAttribute('width', '800');
+    expect(img).toHaveAttribute('height', '450');
+  });
+
+  it('shows letter fallback when image errors', () => {
+    renderGrid({
+      categories: [
+        { id: 'cat-1', name: 'Laptops', slug: 'laptops', imageUrl: '/img/laptops.webp' },
+      ],
+    });
+    const img = document.querySelector('img');
+    expect(img).toBeInTheDocument();
+    fireEvent.error(img!);
+    expect(document.querySelector('img')).not.toBeInTheDocument();
+    expect(screen.getByText('L')).toBeInTheDocument();
   });
 
   it('loading state renders aria-busy container', () => {
