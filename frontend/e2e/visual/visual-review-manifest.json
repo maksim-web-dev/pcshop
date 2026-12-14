@@ -50,7 +50,7 @@
     "comparison_result": "36/36 passed (51.2s)"
   },
   "known_limitations": [
-    "TD-10: Google Fonts from CDN — screenshots may differ if CDN rendering changes",
+    "TD-10: Google Fonts from CDN \u2014 screenshots may differ if CDN rendering changes",
     "Supplementary interactive states (FilterDrawer open, hover states) not in core 36 matrix"
   ],
   "total": 36,
@@ -60,11 +60,14 @@
       "theme": "gaming",
       "page": "catalog",
       "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x1469",
       "size_kb": 153.1,
       "approved_guidance": "structure/design/stitch/catalog/gaming/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -72,11 +75,14 @@
       "theme": "gaming",
       "page": "catalog",
       "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
-      "viewport": { "width": 390, "height": 844 },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x1944",
       "size_kb": 131.8,
       "approved_guidance": "structure/design/stitch/catalog/gaming/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -84,11 +90,14 @@
       "theme": "gaming",
       "page": "catalog",
       "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
-      "viewport": { "width": 768, "height": 1024 },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1995",
       "size_kb": 152.6,
       "approved_guidance": "structure/design/stitch/catalog/gaming/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -96,11 +105,14 @@
       "theme": "gaming",
       "page": "home",
       "route": "/",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x2536",
       "size_kb": 953.6,
       "approved_guidance": "structure/design/stitch/homepage/gaming/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -108,11 +120,14 @@
       "theme": "gaming",
       "page": "home",
       "route": "/",
-      "viewport": { "width": 390, "height": 844 },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x2879",
       "size_kb": 481.7,
       "approved_guidance": "structure/design/stitch/homepage/gaming/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -120,11 +135,14 @@
       "theme": "gaming",
       "page": "home",
       "route": "/",
-      "viewport": { "width": 768, "height": 1024 },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x3253",
       "size_kb": 791.3,
       "approved_guidance": "structure/design/stitch/homepage/gaming/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -132,11 +150,14 @@
       "theme": "gaming",
       "page": "not-found",
       "route": "/non-existent-page",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x988",
       "size_kb": 47.5,
       "approved_guidance": "structure/design/pages/not-found.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -144,11 +165,14 @@
       "theme": "gaming",
       "page": "not-found",
       "route": "/non-existent-page",
-      "viewport": { "width": 390, "height": 844 },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x974",
       "size_kb": 36.8,
       "approved_guidance": "structure/design/pages/not-found.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -156,11 +180,14 @@
       "theme": "gaming",
       "page": "not-found",
       "route": "/non-existent-page",
-      "viewport": { "width": 768, "height": 1024 },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1112",
       "size_kb": 39.9,
       "approved_guidance": "structure/design/pages/not-found.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -168,11 +195,14 @@
       "theme": "gaming",
       "page": "product",
       "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x1264",
       "size_kb": 99.6,
       "approved_guidance": "structure/design/stitch/product/gaming/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -180,11 +210,14 @@
       "theme": "gaming",
       "page": "product",
       "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
-      "viewport": { "width": 390, "height": 844 },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x1494",
       "size_kb": 75.2,
       "approved_guidance": "structure/design/stitch/product/gaming/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -192,11 +225,14 @@
       "theme": "gaming",
       "page": "product",
       "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
-      "viewport": { "width": 768, "height": 1024 },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1112",
       "size_kb": 77.1,
       "approved_guidance": "structure/design/stitch/product/gaming/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -204,11 +240,14 @@
       "theme": "premium",
       "page": "catalog",
       "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x1480",
       "size_kb": 120.5,
       "approved_guidance": "structure/design/stitch/catalog/premium/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -216,11 +255,14 @@
       "theme": "premium",
       "page": "catalog",
       "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
-      "viewport": { "width": 390, "height": 844 },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x3315",
       "size_kb": 112.2,
       "approved_guidance": "structure/design/stitch/catalog/premium/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -228,11 +270,14 @@
       "theme": "premium",
       "page": "catalog",
       "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
-      "viewport": { "width": 768, "height": 1024 },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1957",
       "size_kb": 108.2,
       "approved_guidance": "structure/design/stitch/catalog/premium/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -240,11 +285,14 @@
       "theme": "premium",
       "page": "home",
       "route": "/",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x2451",
       "size_kb": 712.6,
       "approved_guidance": "structure/design/stitch/homepage/premium/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -252,11 +300,14 @@
       "theme": "premium",
       "page": "home",
       "route": "/",
-      "viewport": { "width": 390, "height": 844 },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x4710",
       "size_kb": 401.5,
       "approved_guidance": "structure/design/stitch/homepage/premium/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -264,11 +315,14 @@
       "theme": "premium",
       "page": "home",
       "route": "/",
-      "viewport": { "width": 768, "height": 1024 },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x3124",
       "size_kb": 602.9,
       "approved_guidance": "structure/design/stitch/homepage/premium/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -276,11 +330,14 @@
       "theme": "premium",
       "page": "not-found",
       "route": "/non-existent-page",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x990",
       "size_kb": 42.3,
       "approved_guidance": "structure/design/pages/not-found.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -288,11 +345,14 @@
       "theme": "premium",
       "page": "not-found",
       "route": "/non-existent-page",
-      "viewport": { "width": 390, "height": 844 },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x978",
       "size_kb": 27.6,
       "approved_guidance": "structure/design/pages/not-found.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -300,11 +360,14 @@
       "theme": "premium",
       "page": "not-found",
       "route": "/non-existent-page",
-      "viewport": { "width": 768, "height": 1024 },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1114",
       "size_kb": 31.7,
       "approved_guidance": "structure/design/pages/not-found.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -312,11 +375,14 @@
       "theme": "premium",
       "page": "product",
       "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x1250",
       "size_kb": 81.0,
       "approved_guidance": "structure/design/stitch/product/premium/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -324,11 +390,14 @@
       "theme": "premium",
       "page": "product",
       "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
-      "viewport": { "width": 390, "height": 844 },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x1425",
       "size_kb": 62.2,
       "approved_guidance": "structure/design/stitch/product/premium/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -336,11 +405,14 @@
       "theme": "premium",
       "page": "product",
       "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
-      "viewport": { "width": 768, "height": 1024 },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1114",
       "size_kb": 66.9,
       "approved_guidance": "structure/design/stitch/product/premium/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -348,11 +420,14 @@
       "theme": "professional",
       "page": "catalog",
       "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x1505",
       "size_kb": 150.8,
       "approved_guidance": "structure/design/stitch/catalog/professional/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -360,11 +435,14 @@
       "theme": "professional",
       "page": "catalog",
       "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
-      "viewport": { "width": 390, "height": 844 },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x2116",
       "size_kb": 132.5,
       "approved_guidance": "structure/design/stitch/catalog/professional/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -372,11 +450,14 @@
       "theme": "professional",
       "page": "catalog",
       "route": "/catalog?productTypeId=44560349-d83e-4240-8019-e0ab4cacfbc2",
-      "viewport": { "width": 768, "height": 1024 },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x2100",
       "size_kb": 136.8,
       "approved_guidance": "structure/design/stitch/catalog/professional/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -384,11 +465,14 @@
       "theme": "professional",
       "page": "home",
       "route": "/",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x2402",
       "size_kb": 914.7,
       "approved_guidance": "structure/design/stitch/homepage/professional/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -396,11 +480,14 @@
       "theme": "professional",
       "page": "home",
       "route": "/",
-      "viewport": { "width": 390, "height": 844 },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x2902",
       "size_kb": 440.2,
       "approved_guidance": "structure/design/stitch/homepage/professional/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -408,11 +495,14 @@
       "theme": "professional",
       "page": "home",
       "route": "/",
-      "viewport": { "width": 768, "height": 1024 },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x3164",
       "size_kb": 767.6,
       "approved_guidance": "structure/design/stitch/homepage/professional/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -420,11 +510,14 @@
       "theme": "professional",
       "page": "not-found",
       "route": "/non-existent-page",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x988",
       "size_kb": 45.8,
       "approved_guidance": "structure/design/pages/not-found.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -432,11 +525,14 @@
       "theme": "professional",
       "page": "not-found",
       "route": "/non-existent-page",
-      "viewport": { "width": 390, "height": 844 },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x974",
       "size_kb": 29.3,
       "approved_guidance": "structure/design/pages/not-found.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -444,11 +540,14 @@
       "theme": "professional",
       "page": "not-found",
       "route": "/non-existent-page",
-      "viewport": { "width": 768, "height": 1024 },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1112",
       "size_kb": 34.6,
       "approved_guidance": "structure/design/pages/not-found.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -456,11 +555,14 @@
       "theme": "professional",
       "page": "product",
       "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "dimensions": "1440x1275",
       "size_kb": 93.7,
       "approved_guidance": "structure/design/stitch/product/professional/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -468,11 +570,14 @@
       "theme": "professional",
       "page": "product",
       "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
-      "viewport": { "width": 390, "height": 844 },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "dimensions": "390x1481",
       "size_kb": 72.4,
       "approved_guidance": "structure/design/stitch/product/professional/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     },
     {
@@ -480,11 +585,14 @@
       "theme": "professional",
       "page": "product",
       "route": "/product/9982194b-34bc-4e0b-b3eb-e6bcba928e3a",
-      "viewport": { "width": 768, "height": 1024 },
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
       "dimensions": "768x1112",
       "size_kb": 75.4,
       "approved_guidance": "structure/design/stitch/product/professional/approved-design-guidance.md",
-      "status": "candidate",
+      "status": "approved",
       "reproducibility": "IDENTICAL"
     }
   ]

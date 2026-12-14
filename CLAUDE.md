@@ -4,7 +4,7 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 6 — AI Quality Assurance. **Phase 6 CLOSED 2026-12-14. All steps complete.**
+**Current phase:** Phase 7 — Documentation. **Phase 6 CLOSED 2026-12-14. Step 70 COMPLETE 2026-12-14.**
 
 ### Current state (Phase 6 closure baseline)
 
@@ -14,6 +14,7 @@ PCShop is a computer hardware store (pet project). One React application with th
 - **Backend test suite:** 27/27 (all 3 files simultaneously; TD-17 resolved)
 - **Visual regression:** 36/36 baselines in `__baselines__/` (approved 2026-12-14); 36/36 comparison passes; manifest at `e2e/visual/visual-review-manifest.json`; independent visual review complete
 - **Python validators:** token_resolver exit 0 (0 issues) — validate_contrast exit 0 (0 mandatory failures) — validate_css_tokens PASS — test_validation 33/33 — test_negative 9/9
+- **Step 70 changes:** `README.md` rewritten (portfolio + Mermaid). `AI-ENGINEERING.md`, `ARCHITECTURE.md`, `TESTING.md` created. `backend/README-ua.md`, `frontend/README-ua.md` created (Ukrainian). `docs/screenshots/` — 9 PNG from approved baselines. Visual manifest 36 entries updated `candidate`→`approved`. No production source changes.
 - **Step 69a changes:** Phase 6 CLOSED. Owner approved 36 candidates as baselines. 36/36 visual comparison passes. TD-06 RESOLVED (Gaming 3-col desktop catalog confirmed canonical). TD-14 VERIFIED CLOSED (Dockerfile openssl was already present). TD-13 and backend vulns deferred with no-public-deployment restriction.
 - **Step 69 changes:** Visual spec reproducibility fix: `visual.spec.ts` product `waitForContent` now awaits `waitForLoadState('networkidle')` (related-products race condition). 9 `homepage-*` duplicate candidates removed. 36 canonical candidates recaptured. `visual-review-manifest.json` regenerated. Independent visual review: 3 IMPL_VERIFY overlay N/A CONFIRMED; D-01 false positive; D-02 pre-existing. No new defects. No production source changes.
 - **Step 67b changes:** TD-16 RESOLVED — 8 WebP assets integrated (3 hero + 5 category). `HeroBanner` extended with `backgroundImageWidth/Height` props. `CategoryGrid` refactored: `CategoryTile` with error state + `loading="lazy"` + `width/height` for CLS prevention. `HomePage`: `CATEGORY_IMAGES` slug→path map (keyboard/laptop/monitor/mouse/pc); `HERO_CONFIGS` wired with image URL/alt/dimensions. TD-03 FULLY RESOLVED: 4 PASS (Step 68) + 3 N/A (HeroBanner side-by-side layout, no rgba overlay).
