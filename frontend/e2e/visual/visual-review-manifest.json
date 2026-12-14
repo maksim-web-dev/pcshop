@@ -41,10 +41,17 @@
     "fix_applied": "visual.spec.ts product waitForContent: added waitForLoadState('networkidle') to ensure related products settle before screenshot"
   },
   "approved_guidance_note": "For home/catalog/product pages, approved_guidance points to per-theme stitch guidance (structure/design/stitch/{page}/{theme}/approved-design-guidance.md). For not-found page, no stitch reference was produced; the page specification (structure/design/pages/not-found.md) is the highest-authority artifact and is used directly.",
+  "approval": {
+    "status": "APPROVED",
+    "approved_by": "Max",
+    "approved_date": "2026-12-14",
+    "approval_document": "structure/steps/phase06-ai-quality-assurance/prompt69_human_approval.md",
+    "baselines_promoted": "2026-12-14",
+    "comparison_result": "36/36 passed (51.2s)"
+  },
   "known_limitations": [
     "TD-10: Google Fonts from CDN — screenshots may differ if CDN rendering changes",
-    "Supplementary interactive states (FilterDrawer open, hover states) not in core 36 matrix",
-    "No baseline commits yet — awaiting project-owner human approval"
+    "Supplementary interactive states (FilterDrawer open, hover states) not in core 36 matrix"
   ],
   "total": 36,
   "entries": [

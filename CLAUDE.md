@@ -4,16 +4,17 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 6 — AI Quality Assurance. **Phase 5 APPROVED 2026-12-11. Step 69 COMPLETE 2026-12-14. Awaiting project-owner review.**
+**Current phase:** Phase 6 — AI Quality Assurance. **Phase 6 CLOSED 2026-12-14. All steps complete.**
 
-### Current state (Step 69 baseline)
+### Current state (Phase 6 closure baseline)
 
 - **All 4 pages implemented:** HomePage, CatalogPage, ProductPage, NotFoundPage (Phase 5 done 2026-12-11)
 - **44/44 components implemented** (Phase 4 complete 2026-12-09; SpecBadge added Step 63)
 - **Test suite:** 1048/1048 unit (60 files) + 347/347 E2E — tsc exit 0 — lint 0 errors (77 warnings) — prod build exit 0
 - **Backend test suite:** 27/27 (all 3 files simultaneously; TD-17 resolved)
-- **Visual regression:** 36 canonical candidates in `__candidates__/` (3 themes × 4 pages × 3 viewports); 36/36 reproducible; manifest at `e2e/visual/visual-review-manifest.json`; independent visual review complete
+- **Visual regression:** 36/36 baselines in `__baselines__/` (approved 2026-12-14); 36/36 comparison passes; manifest at `e2e/visual/visual-review-manifest.json`; independent visual review complete
 - **Python validators:** token_resolver exit 0 (0 issues) — validate_contrast exit 0 (0 mandatory failures) — validate_css_tokens PASS — test_validation 33/33 — test_negative 9/9
+- **Step 69a changes:** Phase 6 CLOSED. Owner approved 36 candidates as baselines. 36/36 visual comparison passes. TD-06 RESOLVED (Gaming 3-col desktop catalog confirmed canonical). TD-14 VERIFIED CLOSED (Dockerfile openssl was already present). TD-13 and backend vulns deferred with no-public-deployment restriction.
 - **Step 69 changes:** Visual spec reproducibility fix: `visual.spec.ts` product `waitForContent` now awaits `waitForLoadState('networkidle')` (related-products race condition). 9 `homepage-*` duplicate candidates removed. 36 canonical candidates recaptured. `visual-review-manifest.json` regenerated. Independent visual review: 3 IMPL_VERIFY overlay N/A CONFIRMED; D-01 false positive; D-02 pre-existing. No new defects. No production source changes.
 - **Step 67b changes:** TD-16 RESOLVED — 8 WebP assets integrated (3 hero + 5 category). `HeroBanner` extended with `backgroundImageWidth/Height` props. `CategoryGrid` refactored: `CategoryTile` with error state + `loading="lazy"` + `width/height` for CLS prevention. `HomePage`: `CATEGORY_IMAGES` slug→path map (keyboard/laptop/monitor/mouse/pc); `HERO_CONFIGS` wired with image URL/alt/dimensions. TD-03 FULLY RESOLVED: 4 PASS (Step 68) + 3 N/A (HeroBanner side-by-side layout, no rgba overlay).
 - **Step 68 changes:** TD-17 RESOLVED (prom-client `register.clear()` in setup.ts; query event logging added to PrismaClient). Backend test silent returns replaced with deterministic assertions. N+1 guard: 6 SQL queries for all limits (1/12/50). E2E regression fixed: `getByText('CPU')` → `getByRole('rowheader')`. Security audit: frontend 2 prod vulns (react-router, TD-13); backend 55 prod vulns (fastify ≤5.12.4 + others, owner approval required). IMPL_VERIFY: 4/7 PASS in browser; 3/7 → resolved N/A in Step 67b.
@@ -47,19 +48,16 @@ PCShop is a computer hardware store (pet project). One React application with th
 ### Known limitations
 
 - Facet counts not provided by backend
-- TD-10: Fonts on CDN (self-hosting deferred)
-- TD-13: react-router high vuln (ReDoS + open redirect, prod) + vitest/vite/tinypool (dev-only); major upgrade approval required
+- TD-10: Fonts on CDN (self-hosting deferred to production preparation)
+- TD-13: react-router high vuln (ReDoS + open redirect, prod) + vitest/vite/tinypool (dev-only); **no public deployment** until resolved
 - TD-15: `--color-action-secondary-active` token missing; IconButton ghost active uses surface token fallback
-- Backend Dockerfile: `RUN apk add --no-cache openssl` required for Prisma v5 on node:20-alpine (uncommitted — TD-14)
 
 Detailed step history: `structure/progress.md` and `structure/steps/phase05-page-development/`.
 
 **Known limitations (see `structure/ai/technical-debt.md`):**
-- TD-10: Fonts on CDN (self-hosting deferred)
-- TD-13: Dependency vulnerabilities: react-router high (ReDoS + open redirect, prod) + vitest/vite/tinypool (dev-only); major upgrade approval required
+- TD-10: Fonts on CDN (self-hosting deferred to production preparation)
+- TD-13: Dependency vulnerabilities: react-router high (prod) + vitest/vite/tinypool (dev-only); **no public deployment** until resolved; backend 55 prod vulns (fastify ≤5.12.4); major upgrades require owner approval
 - TD-15: `--color-action-secondary-active` token missing; IconButton ghost active uses surface token (`--color-bg-secondary`) as fallback
-- TD-14: Backend Dockerfile: `RUN apk add --no-cache openssl` required for Prisma v5 on node:20-alpine (uncommitted — apply before next Docker build)
-- TD-06: Gaming ProductGrid 3 vs 4 columns at ≥1280px (catalog.md §9 vs responsive-design.md §4)
 
 **Stack:**
 - Backend: Node.js, Fastify 4, TypeScript, Prisma 5, PostgreSQL 16

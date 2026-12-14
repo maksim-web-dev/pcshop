@@ -1,7 +1,8 @@
 # Step 69 — Final Visual Acceptance — Human Approval
 
 **Date prepared:** 2026-12-14  
-**Status:** AWAITING PROJECT-OWNER REVIEW  
+**Date approved:** 2026-12-14  
+**Status:** ✅ APPROVED — Step 69a authorized  
 **Result document:** `result69.md`
 
 ---
@@ -134,24 +135,26 @@ These items do not block Phase 6 closure but must be resolved before public depl
 
 ### Visual baseline
 
-- [ ] **Approve** all 36 candidate PNG files in `e2e/visual/__candidates__/` as the initial visual regression baseline
-- [ ] **Accept D-01** — "No filters available" in catalog capture is correct behavior (URL has no `categoryId`)
-- [ ] **Accept D-02** — 2-column mobile catalog for professional/gaming is compliant with responsive-design.md §4
-- [ ] **Confirm N/A** for the three IMPL_VERIFY overlay pairs (`impl-transparent-overlay-*`, `impl-text-over-hero-image`)
-- [ ] **Accept AI-generated assets** (hero + category WebP) for visual regression testing purposes
+- [x] **Approve** all 36 candidate PNG files in `e2e/visual/__candidates__/` as the initial visual regression baseline
+- [x] **Accept D-01** — "No filters available" in catalog capture is correct application behavior (URL has no `categoryId`)
+- [x] **Accept D-02** — 2-column mobile catalog for professional/gaming is compliant with responsive-design.md §4
+- [x] **Confirm N/A** for the three IMPL_VERIFY overlay pairs (`impl-transparent-overlay-*`, `impl-text-over-hero-image`)
+- [x] **Accept AI-generated assets** (hero + category WebP) for visual regression testing purposes
+- [x] **Accept deterministic product image placeholders** for visual regression testing
 
-### Technical debt acknowledgements
+### Technical debt decisions
 
-- [ ] Acknowledge **TD-10** (CDN fonts) — self-hosting required before production deployment
-- [ ] **Decision on TD-13** — approve react-router v7 migration + vitest ≥3.2.6 upgrade, OR explicitly defer with no-deploy restriction
-- [ ] **Decision on backend vulns** — approve fastify upgrade, OR explicitly defer with no-deploy restriction
-- [ ] Acknowledge **TD-14** — apply Dockerfile openssl fix before next Docker build
-- [ ] **Decision on TD-06** — Gaming catalog column count at ≥1280px (3 col vs 4 col)
+- [x] **TD-06 RESOLVED** — Gaming desktop catalog retains three columns (`grid-cols-3` at ≥1280px); responsive-design.md §4 three-column baseline confirmed
+- [x] **TD-10 acknowledged** — CDN fonts deferred until production preparation
+- [x] **TD-15 acknowledged** — `--color-action-secondary-active` token missing; deferred until production preparation
+- [x] **TD-13 DEFERRED** — Frontend react-router and vitest upgrades deferred; **no public deployment until resolved**
+- [x] **Backend vulns DEFERRED** — fastify and other backend dependency upgrades deferred; **no public deployment until resolved**
+- [x] **TD-14 VERIFIED** — `RUN apk add --no-cache openssl` confirmed present at line 3 of `backend/Dockerfile`; already in source, not an open debt item
 
 ### Phase closure
 
-- [ ] **Approve Phase 6 closure** — AI Quality Assurance complete
-- [ ] **Authorize Step 69a** — baseline promotion (copy `__candidates__/` → `__baselines__/`, run compare, close Phase 6)
+- [x] **Approve Phase 6 closure** — AI Quality Assurance complete
+- [x] **Authorize Step 69a** — baseline promotion and Phase 6 close
 
 ---
 
@@ -159,16 +162,19 @@ These items do not block Phase 6 closure but must be resolved before public depl
 
 **Decision:**
 
-☐ **APPROVED** — Step 69 accepted. Decisions recorded above. Step 69a authorized.
+☑ **APPROVED** — Step 69 accepted. Decisions recorded above. Step 69a authorized.
 
-☐ **APPROVED WITH CONDITIONS** — Note conditions below:
+☐ **APPROVED WITH CONDITIONS**
 
-☐ **NOT APPROVED** — Issues to resolve before closure:
+☐ **NOT APPROVED**
 
-**Signed by:**  
-**Date:**  
+**Signed by:** Max  
+**Date:** 2026-12-14  
 **Notes:**
+- TD-06: Gaming three-column catalog layout retained as canonical baseline.
+- TD-14: Dockerfile openssl fix was already present — not an open item.
+- Dependency upgrades (TD-13 + backend) deferred with explicit no-public-deployment restriction.
 
 ---
 
-*This approval document was prepared by Claude Code (Sonnet 4.6) on 2026-12-14. Human review and signature required before proceeding to Step 69a.*
+*This approval document was prepared by Claude Code (Sonnet 4.6) on 2026-12-14.*
