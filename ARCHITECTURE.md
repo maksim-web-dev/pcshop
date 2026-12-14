@@ -7,14 +7,16 @@
 ```mermaid
 graph LR
     Browser -->|":3000"| Frontend
-    Browser -->|":4000/api"| Backend
+    Frontend -->|"VITE_API_URL :4000/api"| Backend
     Backend -->|Prisma| DB[(PostgreSQL 16)]
-    Backend -->|OTLP| Collector[OTel Collector]
+    Backend -->|OTLP*| Collector[OTel Collector*]
     Backend -->|"/metrics"| Prometheus
     Prometheus --> Grafana
 ```
 
-All services run in Docker Compose. The frontend Vite dev server proxies API calls to the backend in development; in production both are behind a reverse proxy.
+All services run in Docker Compose. Axios accesses the backend directly using the `VITE_API_URL` environment variable (default `http://localhost:4000`) — there is no Vite proxy configured.
+
+> \* `OTEL_EXPORTER_OTLP_ENDPOINT` is set in docker-compose but no `otel-collector` service is defined. OTel is initialised in the backend but traces are not exported without a running collector.
 
 ---
 
@@ -68,7 +70,7 @@ All routes are prefixed with `/api`.
 | GET | `/health` | `{ "status": "ok" }` |
 | GET | `/metrics` | Prometheus metrics |
 
-`GET /api/products` returns `parameters[]` per product via a batched IN-clause JOIN (2 total queries, constant regardless of page size — no N+1).
+`GET /api/products` returns `parameters[]` per product via a batched IN-clause JOIN. Measured at 6 Prisma query events for any page size (1, 12, or 50): BEGIN + COUNT + SELECT products + parameters IN-clause + COMMIT + status query event. No additional queries per product row — no N+1.
 
 ### Error Handling
 
@@ -186,10 +188,12 @@ Pino structured JSON logger. In development, output is formatted by `pino-pretty
 docker-compose.yaml
   postgres     — PostgreSQL 16
   backend      — Node 20 Alpine + Fastify (npm run dev)
-  frontend     — Node 20 + Vite dev server
-  prometheus   — Prometheus (scrapes /metrics every 15s)
-  grafana      — Grafana (dashboards from observability/)
+  frontend     — Node 24.15.0 Alpine + Vite dev server
+  prometheus   — Prometheus (scrapes backend:4000/metrics every 15s)
+  grafana      — Grafana (provisioning dir mounted; no dashboards committed)
 ```
+
+> `otel-collector` is referenced in backend env (`OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318`) but is not defined as a service in docker-compose. Traces cannot be exported in the current stack.
 
 The backend Dockerfile installs `openssl` for Prisma v5 on Alpine:
 
@@ -220,7 +224,7 @@ sequenceDiagram
     R->>R: Zod validation
     R->>S: productsService.list(filters)
     S->>P: productRepository.findMany(...)
-    P->>DB: SELECT + JOIN (2 queries)
+    P->>DB: 6 Prisma query events (BEGIN/COUNT/SELECT/params JOIN/COMMIT/status)
     DB-->>P: rows
     P-->>S: Product[]
     S-->>R: { data, meta }

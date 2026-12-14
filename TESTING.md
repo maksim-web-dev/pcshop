@@ -71,14 +71,19 @@ cd frontend && npm test
 **Runner:** Playwright 1.65.2 (Firefox, headless)  
 **Files:**
 
-| File | Tests | Coverage |
-|---|---|---|
-| `app.smoke.test.tsx` | 4 | App renders, navigation works |
-| `cart.spec.ts` | — | Cart add/update/limit |
-| `catalog.spec.ts` | ~120 | Filter, sort, pagination, FilterDrawer, URL state, theme switch |
-| `product.spec.ts` | ~80 | Product detail, related products, cart integration |
-| `theme-management.spec.ts` | ~20 | Theme switch without reload, storage fallback, keyboard navigation |
-| `tokens.spec.ts` | ~20 | Token CSS values in browser, component tokens, reduced-motion |
+| File | Coverage |
+|---|---|
+| `app.smoke.spec.ts` | App renders, theme attribute, default theme fallback |
+| `api-inspector.spec.ts` | Live API contract verification |
+| `catalog.spec.ts` | Filter, sort, pagination, FilterDrawer, URL state, theme switch |
+| `primitives.spec.ts` | CSS primitive token values in browser |
+| `product.spec.ts` | Product detail, related products, cart add/limit |
+| `routing.spec.ts` | Route transitions, 404 handling |
+| `showcase.spec.ts` | Component showcase page coverage |
+| `theme-management.spec.ts` | Theme switch without reload, storage fallback, keyboard navigation |
+| `tokens.spec.ts` | Semantic token CSS values, component tokens, reduced-motion |
+
+Total: 347 tests across 9 spec files. No `cart.spec.ts` file — cart E2E behavior is covered within `product.spec.ts`.
 
 **E2E helpers** (`e2e/helpers.ts`):
 - `initTheme(theme)` — sets localStorage + reloads (precondition setup)

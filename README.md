@@ -208,6 +208,8 @@ See [AI-ENGINEERING.md](AI-ENGINEERING.md) for the full workflow.
 | TD-13 | Backend: 55 production vulnerabilities (fastify ≤5.12.4 + OpenTelemetry) |
 | TD-10 | Fonts served from Google Fonts CDN — not self-hosted |
 | TD-15 | `--color-action-secondary-active` token missing; IconButton ghost active state uses surface fallback |
+| — | OTel Collector not in docker-compose — `OTEL_EXPORTER_OTLP_ENDPOINT` is set but no collector service is defined; traces cannot be exported without separately deploying a collector |
+| — | Grafana provisioning directory is mounted but empty — Grafana is accessible but no dashboards are pre-provisioned |
 | — | No facet counts in filter UI |
 | — | Product images are placehold.co placeholders (no backend media storage) |
 

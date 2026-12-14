@@ -89,7 +89,7 @@ Playwright MCP (`@playwright/mcp@0.0.86`, Firefox, headless) enabled browser-bas
 
 **Configuration constraint discovered:** Chrome was absent from this environment. The `.mcp.json` explicitly pins `--browser firefox` to prevent silent fallback failures.
 
-**Foreground vs background subagents:** Explicit allow entries in `settings.local.json` are applied for foreground subagents. Background subagents (`run_in_background: true`) do not inherit these entries — MCP tools and Bash commands require foreground execution for auto-approval.
+**Foreground vs background subagents:** Explicit allow entries in `settings.local.json` are applied for foreground subagents. Background subagent permission propagation was not tested during this project — use foreground subagents for MCP tools and Bash commands to ensure auto-approval.
 
 ---
 
@@ -103,7 +103,7 @@ Three profiles balanced speed vs coverage:
 | STANDARD | Behavioral component or page section | developer + reviewer | Targeted E2E |
 | FULL | Phase/group closure | All agents | Complete regression suite |
 
-Phase 6 steps used FULL profile — every step ran tsc, lint, unit tests, E2E, build, and all Python validators before marking complete.
+Phase 6 mixed STANDARD and FULL profiles. Closure steps (60, 60a, 68, 69, 69a) used FULL — running tsc, lint, unit tests, E2E, build, and all Python validators. Correction steps (63–67b) used STANDARD — targeted tests plus unit suite, without the full E2E run on every iteration.
 
 ---
 
@@ -138,7 +138,7 @@ The visual-reviewer agent compared candidates against `approved-design-guidance.
 
 **N-03 (Step 63) — SpecBadge absent on ProductCard (catalog/homepage)**
 - Root cause: `GET /api/products` returned no `parameters[]`
-- Fix: Extended backend repository with batched IN-clause JOIN (Step 66); 2 queries total regardless of page size
+- Fix: Extended backend repository with batched IN-clause JOIN (Step 66); 6 Prisma query events for any page size (no additional queries per product row)
 
 ### Technical Defects Fixed
 
