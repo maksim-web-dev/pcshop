@@ -4,16 +4,17 @@
 
 PCShop is a computer hardware store (pet project). One React application with three interchangeable visual themes (`premium`, `gaming`, `professional`). All themes share identical business logic, API services, routing, and application state. Theme switching uses the `data-theme` attribute on `<html>`. Theme differences are implemented CSS-first via semantic tokens; structural JSX variants are permitted only when CSS tokens cannot achieve the required result (e.g., Gaming desktop Header renders `SearchOverlay` instead of `SearchInput`).
 
-**Current phase:** Phase 6 — AI Quality Assurance. **Phase 5 APPROVED 2026-12-11. Step 67b COMPLETE 2026-12-14. Awaiting project-owner review.**
+**Current phase:** Phase 6 — AI Quality Assurance. **Phase 5 APPROVED 2026-12-11. Step 69 COMPLETE 2026-12-14. Awaiting project-owner review.**
 
-### Current state (Step 67b baseline)
+### Current state (Step 69 baseline)
 
 - **All 4 pages implemented:** HomePage, CatalogPage, ProductPage, NotFoundPage (Phase 5 done 2026-12-11)
 - **44/44 components implemented** (Phase 4 complete 2026-12-09; SpecBadge added Step 63)
 - **Test suite:** 1048/1048 unit (60 files) + 347/347 E2E — tsc exit 0 — lint 0 errors (77 warnings) — prod build exit 0
 - **Backend test suite:** 27/27 (all 3 files simultaneously; TD-17 resolved)
-- **Visual regression:** 9 updated HomePage candidates in `__candidates__/` (all 3 themes × 3 viewports, recaptured 2026-12-14); 36 total candidates; manifest at `e2e/visual/visual-review-manifest.json`
+- **Visual regression:** 36 canonical candidates in `__candidates__/` (3 themes × 4 pages × 3 viewports); 36/36 reproducible; manifest at `e2e/visual/visual-review-manifest.json`; independent visual review complete
 - **Python validators:** token_resolver exit 0 (0 issues) — validate_contrast exit 0 (0 mandatory failures) — validate_css_tokens PASS — test_validation 33/33 — test_negative 9/9
+- **Step 69 changes:** Visual spec reproducibility fix: `visual.spec.ts` product `waitForContent` now awaits `waitForLoadState('networkidle')` (related-products race condition). 9 `homepage-*` duplicate candidates removed. 36 canonical candidates recaptured. `visual-review-manifest.json` regenerated. Independent visual review: 3 IMPL_VERIFY overlay N/A CONFIRMED; D-01 false positive; D-02 pre-existing. No new defects. No production source changes.
 - **Step 67b changes:** TD-16 RESOLVED — 8 WebP assets integrated (3 hero + 5 category). `HeroBanner` extended with `backgroundImageWidth/Height` props. `CategoryGrid` refactored: `CategoryTile` with error state + `loading="lazy"` + `width/height` for CLS prevention. `HomePage`: `CATEGORY_IMAGES` slug→path map (keyboard/laptop/monitor/mouse/pc); `HERO_CONFIGS` wired with image URL/alt/dimensions. TD-03 FULLY RESOLVED: 4 PASS (Step 68) + 3 N/A (HeroBanner side-by-side layout, no rgba overlay).
 - **Step 68 changes:** TD-17 RESOLVED (prom-client `register.clear()` in setup.ts; query event logging added to PrismaClient). Backend test silent returns replaced with deterministic assertions. N+1 guard: 6 SQL queries for all limits (1/12/50). E2E regression fixed: `getByText('CPU')` → `getByRole('rowheader')`. Security audit: frontend 2 prod vulns (react-router, TD-13); backend 55 prod vulns (fastify ≤5.12.4 + others, owner approval required). IMPL_VERIFY: 4/7 PASS in browser; 3/7 → resolved N/A in Step 67b.
 - **Step 67 changes:** `ProductCard` no longer uses `useThemeStore`. CPU badge visibility moved to CSS token `--spec-badge-cpu-display` (professional: `inline-flex`, premium/gaming: `none`). `SpecBadge` refactored: no `theme` prop; renders GPU/RAM/CPU always; `.spec-badge-cpu` CSS wrapper hides CPU in premium/gaming. `HeroBanner` `onError` guard added. `public/images/hero/` and `categories/` dirs created.

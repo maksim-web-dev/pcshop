@@ -1,0 +1,99 @@
+- generic [ref=f10e2]:
+  - banner [ref=f10e3]:
+    - link "Skip to main content" [ref=f10e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=f10e5]:
+      - link "PCShop — go to home page" [ref=f10e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=f10e9]:
+        - list [ref=f10e10]:
+          - listitem [ref=f10e11]:
+            - link "Home" [ref=f10e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f10e13]:
+            - link "Catalog" [ref=f10e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=f10e15]:
+        - search [ref=f10e17]:
+          - button "Search" [ref=f10e18] [cursor=pointer]
+          - searchbox "Search products" [ref=f10e22]
+        - button "Cart, 0 items" [ref=f10e25] [cursor=pointer]
+        - 'button "Theme: Professional" [ref=f10e31] [cursor=pointer]':
+          - text: Professional
+          - generic [aria-hidden] [ref=f10e32]: ▾
+  - main [ref=f10e35]:
+    - generic [ref=f10e36]:
+      - navigation "Breadcrumb" [ref=f10e38]:
+        - list [ref=f10e39]:
+          - listitem [ref=f10e40]:
+            - link "Home" [ref=f10e41] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f10e42]:
+            - generic [aria-hidden] [ref=f10e43]: /
+            - link "PC" [ref=f10e44] [cursor=pointer]:
+              - /url: /catalog?productTypeId=78ce8e94-ca4e-4586-a57b-788d5ed704d0
+          - listitem [ref=f10e45]:
+            - generic [aria-hidden] [ref=f10e46]: /
+            - generic [ref=f10e47]: ASUS ROG Strix GT35
+      - generic [ref=f10e48]:
+        - img "ASUS ROG Strix GT35" [ref=f10e51]
+        - generic [ref=f10e52]:
+          - heading "ASUS ROG Strix GT35" [level=1] [ref=f10e54]
+          - generic [ref=f10e55]:
+            - generic [ref=f10e56]: "CPU: Intel Core i9"
+            - generic [ref=f10e58]: "RAM: 32 GB"
+            - generic [ref=f10e60]: "GPU: NVIDIA RTX 4090"
+          - region "Purchase ASUS ROG Strix GT35" [ref=f10e62]:
+            - text: $3,499.99
+            - generic [ref=f10e63]: 8 in stock
+            - generic [ref=f10e66]:
+              - button "Decrease quantity" [disabled] [ref=f10e67]:
+                - generic [aria-hidden] [ref=f10e68]: −
+              - spinbutton "Quantity" [ref=f10e69]: "1"
+              - button "Increase quantity" [ref=f10e70] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f10e71]: +
+            - button "Add ASUS ROG Strix GT35 to cart" [ref=f10e72] [cursor=pointer]:
+              - generic [ref=f10e73]: Add to Cart
+      - region "About this product" [ref=f10e74]:
+        - heading "About this product" [level=2] [ref=f10e75]
+        - paragraph [ref=f10e78]: High-end gaming tower with RTX 4090 and liquid cooling.
+      - region "Technical specifications" [ref=f10e79]:
+        - heading "Technical specifications" [level=2] [ref=f10e80]
+        - table [ref=f10e81]:
+          - rowgroup [ref=f10e82]:
+            - row [ref=f10e83]:
+              - rowheader "CPU" [ref=f10e84]
+              - cell "Intel Core i9" [ref=f10e85]
+            - row [ref=f10e86]:
+              - rowheader "RAM" [ref=f10e87]
+              - cell "32 GB" [ref=f10e88]
+            - row [ref=f10e89]:
+              - rowheader "Storage" [ref=f10e90]
+              - cell "2000 GB" [ref=f10e91]
+            - row [ref=f10e92]:
+              - rowheader "GPU" [ref=f10e93]
+              - cell "NVIDIA RTX 4090" [ref=f10e94]
+            - row [ref=f10e95]:
+              - rowheader "Form Factor" [ref=f10e96]
+              - cell "ATX" [ref=f10e97]
+      - region "Related products" [ref=f10e99]:
+        - heading "Related products" [level=2] [ref=f10e100]
+        - list "Loading products" [ref=f10e101]:
+          - listitem [ref=f10e102]:
+            - article "Loading product" [ref=f10e103]
+          - listitem [ref=f10e113]:
+            - article "Loading product" [ref=f10e114]
+          - listitem [ref=f10e124]:
+            - article "Loading product" [ref=f10e125]
+  - contentinfo [ref=f10e135]:
+    - generic [ref=f10e136]:
+      - navigation "Footer navigation" [ref=f10e137]:
+        - list [ref=f10e138]:
+          - listitem [ref=f10e139]:
+            - link "Home" [ref=f10e140] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f10e141]:
+            - link "Catalog" [ref=f10e142] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=f10e143]: © 2026 PCShop. All rights reserved.

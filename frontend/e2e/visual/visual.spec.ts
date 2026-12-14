@@ -43,6 +43,8 @@ const PAGES: PageConfig[] = [
     url: `/product/${VALID_PRODUCT_ID}`,
     waitForContent: async (page) => {
       await page.getByRole('heading', { name: 'ASUS ROG Strix GT35', level: 1 }).waitFor({ timeout: 15_000 });
+      // Related products load in a separate async query; wait for network to settle before screenshot
+      await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
     },
   },
   {

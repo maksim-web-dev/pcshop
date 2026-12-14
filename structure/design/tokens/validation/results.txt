@@ -2,21 +2,146 @@
 PCShop Design Token Contrast Validation Report
 ========================================================================
 
+Theme: premium
+------------------------------------------------------------------------
+ID                             FG        BG        Ratio      Threshold   Status
+------------------------------------------------------------------------
+text-primary on bg-page        #1A1A1A   #FAFAF8   16.65:1    4.5:1       PASS
+text-secondary on bg-page      #5C5C5C   #FAFAF8   6.40:1     4.5:1       PASS
+text-muted on bg-page (decoration only) #9E9E9E   #FAFAF8   2.56:1     4.5:1       ADVISORY_FAIL
+  NOTE: Decoration only — must not be used for readable text
+text-primary on bg-card        #1A1A1A   #FFFFFF   17.40:1    4.5:1       PASS
+text-secondary on bg-card      #5C5C5C   #FFFFFF   6.69:1     4.5:1       PASS
+action-primary-fg on action-primary-bg #FAFAF8   #1A1A1A   16.65:1    4.5:1       PASS
+action-primary-fg on action-hover #FAFAF8   #333333   12.09:1    4.5:1       PASS
+status-success-fg on bg-card   #2D7A4F   #FFFFFF   5.24:1     4.5:1       PASS
+status-error-fg on bg-card     #B91C1C   #FFFFFF   6.47:1     4.5:1       PASS
+text-footer on bg-footer       #FAFAF8   #1A1A1A   16.65:1    4.5:1       PASS
+text-footer-muted on bg-footer #B0B0B0   #1A1A1A   8.03:1     4.5:1       PASS
+focus-ring on bg-page (non-text) #1A1A1A   #FAFAF8   16.65:1    3.0:1       PASS
+border-default on bg-page (non-text) #E5E0DB   #FAFAF8   1.25:1     3.0:1       ADVISORY_FAIL
+  NOTE: Card boundary via shadow mitigation; border alone fails 3:1
+text-muted CORRECTED #5C5C5C on bg-page #5C5C5C   #FAFAF8   6.40:1     4.5:1       PASS
+  NOTE: Corrected per prompt22 §3 — was #9E9E9E = 2.56:1 (decoration only)
+text-muted CORRECTED #5C5C5C on bg-card #5C5C5C   #FFFFFF   6.69:1     4.5:1       PASS
+border-interactive #7A7A7A on input bg #FFFFFF (non-text) #7A7A7A   #FFFFFF   4.29:1     3.0:1       PASS
+  NOTE: WCAG 1.4.11 — input default border must be ≥3:1 on adjacent surface
+action-primary-fg on action-active #000000 #FAFAF8   #000000   20.09:1    4.5:1       PASS
+action-secondary-fg #1A1A1A on bg-page #1A1A1A   #FAFAF8   16.65:1    4.5:1       PASS
+status-success-fg #2D7A4F on bg-page #2D7A4F   #FAFAF8   5.01:1     4.5:1       PASS
+status-error-fg #B91C1C on bg-page #B91C1C   #FAFAF8   6.19:1     4.5:1       PASS
+status-warning-fg #92400E on bg-page #92400E   #FAFAF8   6.78:1     4.5:1       PASS
+status-info-fg #1D4ED8 on bg-page #1D4ED8   #FAFAF8   6.41:1     4.5:1       PASS
+text-link #1A1A1A on bg-page   #1A1A1A   #FAFAF8   16.65:1    4.5:1       PASS
+Text legibility over Premium overlay rgba(26,26,26,0.5) #FFFFFF   #1A1A1A   N/A        4.5:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: rgba overlay blends with content underneath; actual contrast depends on rendered background
+Premium card boundary identification via shadow (non-text, 3:1) #E5E0DB   #FAFAF8   N/A        3.0:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: boundary identification depends on shadow rendering; border alone = 1.25:1; must verify shadow is visible in browser
+
+Theme: gaming
+------------------------------------------------------------------------
+ID                             FG        BG        Ratio      Threshold   Status
+------------------------------------------------------------------------
+text-primary on bg-page        #F0F0FF   #0A0A0F   17.51:1    4.5:1       PASS
+text-primary on bg-card        #F0F0FF   #16161E   15.94:1    4.5:1       PASS
+text-secondary on bg-page      #B0B0CC   #0A0A0F   9.34:1     4.5:1       PASS
+text-muted ORIGINAL #707090 on bg-page #707090   #0A0A0F   4.15:1     4.5:1       ADVISORY_FAIL
+  NOTE: Original value — checking if it passes
+text-muted CORRECTED #8989A5 on bg-page #8989A5   #0A0A0F   5.82:1     4.5:1       PASS
+  NOTE: Proposed correction per prompt21
+text-muted CORRECTED #8989A5 on bg-card #8989A5   #16161E   5.30:1     4.5:1       PASS
+action-fg #F0F0FF on CTA ORIGINAL #8B5CF6 #F0F0FF   #8B5CF6   3.75:1     4.5:1       ADVISORY_FAIL
+  NOTE: Original — fails 4.5:1 normal text
+action-fg #F0F0FF on CTA CORRECTED #7C3AED #F0F0FF   #7C3AED   5.05:1     4.5:1       PASS
+  NOTE: Proposed correction: use #7C3AED as CTA light end
+action-fg on CTA dark gradient end #3B0764 #F0F0FF   #3B0764   13.29:1    4.5:1       PASS
+action-fg on action-hover #6D28D9 #F0F0FF   #6D28D9   6.30:1     4.5:1       PASS
+cyan text #22D3EE on bg-page   #22D3EE   #0A0A0F   10.93:1    4.5:1       PASS
+cyan text #22D3EE on bg-card   #22D3EE   #16161E   9.95:1     4.5:1       PASS
+status-error-fg on bg-page     #F87171   #0A0A0F   7.14:1     4.5:1       PASS
+status-warning-fg on bg-page   #FCD34D   #0A0A0F   13.70:1    4.5:1       PASS
+text-footer on bg-footer       #B0B0CC   #0A0A0F   9.34:1     4.5:1       PASS
+footer-muted ORIGINAL #707090 on bg-footer #707090   #0A0A0F   4.15:1     4.5:1       ADVISORY_FAIL
+  NOTE: Original — checking against footer bg
+focus-ring #22D3EE on bg-page (non-text) #22D3EE   #0A0A0F   10.93:1    3.0:1       PASS
+#707090 on #0A0A0F (prompt21 reference) #707090   #0A0A0F   4.15:1     4.5:1       ADVISORY_FAIL
+  NOTE: Reference value from prompt21: expected ~4.15:1
+#22D3EE on #0A0A0F (prompt21 reference) #22D3EE   #0A0A0F   10.93:1    4.5:1       PASS
+  NOTE: Reference value from prompt21: expected ~10.93:1
+#F0F0FF on #16161E (prompt21 reference) #F0F0FF   #16161E   15.94:1    4.5:1       PASS
+  NOTE: Reference value from prompt21: expected ~15.94:1
+#F0F0FF on #8B5CF6 (prompt21 reference) #F0F0FF   #8B5CF6   3.75:1     4.5:1       ADVISORY_FAIL
+  NOTE: Reference value from prompt21: expected ~3.75:1; original CTA issue
+border-interactive #7070B0 on input bg #1D1D2E (non-text) #7070B0   #1D1D2E   3.66:1     3.0:1       PASS
+  NOTE: WCAG 1.4.11 — corrected from #3A3A5C = 1.53:1
+action-primary-fg on action-active #5B21B6 #F0F0FF   #5B21B6   7.96:1     4.5:1       PASS
+action-secondary-fg #22D3EE on bg-page #22D3EE   #0A0A0F   10.93:1    4.5:1       PASS
+status-instock #22D3EE on bg-card #22D3EE   #16161E   9.95:1     4.5:1       PASS
+status-info-fg #93C5FD on bg-page #93C5FD   #0A0A0F   10.95:1    4.5:1       PASS
+status-error-fg #F87171 on bg-card #F87171   #16161E   6.50:1     4.5:1       PASS
+text-link #22D3EE on bg-page   #22D3EE   #0A0A0F   10.93:1    4.5:1       PASS
+Gaming CTA gradient #7C3AED→#3B0764: text legibility mid-gradient #F0F0FF   #5A1FA5   N/A        4.5:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: gradient mid-point color is browser-rendered; worst-case solid colors already validated separately
+Text legibility over Gaming overlay rgba(10,10,15,0.8) #F0F0FF   #0A0A0F   N/A        4.5:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: rgba overlay blends with content underneath; actual contrast depends on rendered background
+
 Theme: professional
 ------------------------------------------------------------------------
 ID                             FG        BG        Ratio      Threshold   Status
 ------------------------------------------------------------------------
-mandatory pair with nonexistent fg_token N/A       N/A       N/A        4.5:1       TOKEN_ERROR
-  TOKEN_ERROR: MISSING_TOKEN [professional/test-nonexistent-token]: fg_token '--nonexistent-token-xyzzy-99999' not found
+text-primary on bg-page        #111827   #F9FAFB   16.98:1    4.5:1       PASS
+text-secondary on bg-page      #374151   #F9FAFB   9.86:1     4.5:1       PASS
+text-muted ORIGINAL #6B7280 on bg-page #6B7280   #F9FAFB   4.63:1     4.5:1       PASS
+  NOTE: Marginal on page bg — check precise value
+text-muted ORIGINAL #6B7280 on bg-secondary #6B7280   #F3F4F6   4.39:1     4.5:1       ADVISORY_FAIL
+  NOTE: Expected to fail on secondary bg
+text-muted ORIGINAL #6B7280 on bg-card #6B7280   #FFFFFF   4.83:1     4.5:1       PASS
+  NOTE: Expected to pass on white card
+text-muted CORRECTED #4B5563 on bg-page #4B5563   #F9FAFB   7.23:1     4.5:1       PASS
+  NOTE: Proposed correction per prompt21
+text-muted CORRECTED #4B5563 on bg-secondary #4B5563   #F3F4F6   6.87:1     4.5:1       PASS
+text-muted CORRECTED #4B5563 on bg-card #4B5563   #FFFFFF   7.56:1     4.5:1       PASS
+action-fg on action-primary-bg #FFFFFF   #2563EB   5.17:1     4.5:1       PASS
+action-fg on action-hover      #FFFFFF   #1D4ED8   6.70:1     4.5:1       PASS
+text-link on bg-page           #2563EB   #F9FAFB   4.95:1     4.5:1       PASS
+text-link on bg-card           #2563EB   #FFFFFF   5.17:1     4.5:1       PASS
+status-instock ORIGINAL #16A34A on bg-card #16A34A   #FFFFFF   3.30:1     4.5:1       ADVISORY_FAIL
+  NOTE: Original — expected to fail
+status-instock CORRECTED #166534 on bg-card #166534   #FFFFFF   7.13:1     4.5:1       PASS
+  NOTE: Corrected per prompt20
+status-outofstock on bg-card   #B91C1C   #FFFFFF   6.47:1     4.5:1       PASS
+text-footer on bg-footer       #D1D5DB   #111827   12.04:1    4.5:1       PASS
+footer-muted ORIGINAL #6B7280 on bg-footer #6B7280   #111827   3.67:1     4.5:1       ADVISORY_FAIL
+  NOTE: Original — checking against dark footer
+footer-muted CORRECTED #9CA3AF on bg-footer #9CA3AF   #111827   6.99:1     4.5:1       PASS
+  NOTE: Proposed correction per prompt21
+focus-ring on bg-page (non-text) #2563EB   #F9FAFB   4.95:1     3.0:1       PASS
+border-default on bg-card (non-text) #E5E7EB   #FFFFFF   1.24:1     3.0:1       ADVISORY_FAIL
+  NOTE: Card boundary via shadow; border alone fails non-text 3:1
+#6B7280 on #111827 (prompt21 reference) #6B7280   #111827   3.67:1     4.5:1       ADVISORY_FAIL
+  NOTE: Reference value from prompt21: expected ~3.67:1 (footer muted issue)
+#6B7280 on #F3F4F6 (prompt21 reference) #6B7280   #F3F4F6   4.39:1     4.5:1       ADVISORY_FAIL
+  NOTE: Reference value from prompt21: expected ~4.39:1
+border-interactive #6B7280 on input bg #FFFFFF (non-text) #6B7280   #FFFFFF   4.83:1     3.0:1       PASS
+  NOTE: WCAG 1.4.11 — corrected from #9CA3AF = 2.54:1
+action-primary-fg on action-active #1E40AF #FFFFFF   #1E40AF   8.72:1     4.5:1       PASS
+action-secondary-fg #2563EB on bg-page #2563EB   #F9FAFB   4.95:1     4.5:1       PASS
+status-success-fg #166534 on bg-page #166534   #F9FAFB   6.82:1     4.5:1       PASS
+status-warning-fg #854D0E on bg-card #854D0E   #FFFFFF   6.85:1     4.5:1       PASS
+status-info-fg #1D4ED8 on bg-card #1D4ED8   #FFFFFF   6.70:1     4.5:1       PASS
+status-error-fg #B91C1C on bg-page #B91C1C   #F9FAFB   6.19:1     4.5:1       PASS
+Professional card boundary identification via shadow (non-text, 3:1) #E5E7EB   #FFFFFF   N/A        3.0:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: boundary identification depends on shadow rendering; border alone = 1.24:1; must verify shadow is visible in browser
+Focus ring geometry (2px width, 2px offset) — all themes #2563EB   #F9FAFB   N/A        3.0:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: focus ring pixel geometry (2px ring, 2px offset) requires browser rendering to verify WCAG 2.4.11 (Focus Appearance)
+Text over HeroBanner decorative image #FFFFFF   #2563EB   N/A        4.5:1       IMPL_VERIFY
+  IMPL_VERIFY: IMPL_VERIFY: hero text sits over a decorative image; actual contrast depends on the image content at render time
 
 ========================================================================
 Summary
 ========================================================================
-  PASS:         0
+  PASS:         67
   FAIL:         0
-  TOKEN_ERROR:  1  (fatal — mandatory token not resolved)
-  ADVISORY_FAIL:0  (non-mandatory — document restriction)
-  IMPL_VERIFY:  0  (requires browser rendering to verify)
-
-MANDATORY FAILURES — must be corrected before implementation:
-  [test-nonexistent-token] MISSING_TOKEN [professional/test-nonexistent-token]: fg_token '--nonexistent-token-xyzzy-99999' not found
+  TOKEN_ERROR:  0  (fatal — mandatory token not resolved)
+  ADVISORY_FAIL:13  (non-mandatory — document restriction)
+  IMPL_VERIFY:  7  (requires browser rendering to verify)

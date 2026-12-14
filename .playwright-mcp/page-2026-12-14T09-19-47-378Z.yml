@@ -1,0 +1,45 @@
+- generic [ref=f9e2]:
+  - banner [ref=f9e3]:
+    - link "Skip to main content" [ref=f9e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=f9e5]:
+      - link "PCShop — go to home page" [ref=f9e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=f9e9]:
+        - list [ref=f9e10]:
+          - listitem [ref=f9e11]:
+            - link "Home" [ref=f9e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f9e13]:
+            - link "Catalog" [ref=f9e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=f9e15]:
+        - search [ref=f9e17]:
+          - button "Search" [ref=f9e18] [cursor=pointer]
+          - searchbox "Search products" [ref=f9e22]
+        - button "Cart, 0 items" [ref=f9e25] [cursor=pointer]
+        - 'button "Theme: Professional" [ref=f9e31] [cursor=pointer]':
+          - text: Professional
+          - generic [aria-hidden] [ref=f9e32]: ▾
+  - main [ref=f9e35]:
+    - generic [ref=f9e37]:
+      - paragraph [aria-hidden] [ref=f9e38]: "404"
+      - heading "Page Not Found" [level=1] [ref=f9e39]
+      - paragraph [ref=f9e40]: The page you are looking for does not exist.
+      - generic [ref=f9e41]:
+        - link "Browse all products" [ref=f9e42] [cursor=pointer]:
+          - /url: /catalog
+        - link "Go to Home" [ref=f9e43] [cursor=pointer]:
+          - /url: /
+  - contentinfo [ref=f9e44]:
+    - generic [ref=f9e45]:
+      - navigation "Footer navigation" [ref=f9e46]:
+        - list [ref=f9e47]:
+          - listitem [ref=f9e48]:
+            - link "Home" [ref=f9e49] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f9e50]:
+            - link "Catalog" [ref=f9e51] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=f9e52]: © 2026 PCShop. All rights reserved.

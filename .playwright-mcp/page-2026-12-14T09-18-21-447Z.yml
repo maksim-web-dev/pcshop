@@ -1,0 +1,66 @@
+- generic [ref=f4e2]:
+  - banner [ref=f4e3]:
+    - link "Skip to main content" [ref=f4e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - generic [ref=f4e5]:
+      - link "PCShop — go to home page" [ref=f4e7] [cursor=pointer]:
+        - /url: /
+        - text: PCShop
+      - navigation "Main navigation" [ref=f4e9]:
+        - list [ref=f4e10]:
+          - listitem [ref=f4e11]:
+            - link "Home" [ref=f4e12] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f4e13]:
+            - link "Catalog" [ref=f4e14] [cursor=pointer]:
+              - /url: /catalog
+      - generic [ref=f4e15]:
+        - search [ref=f4e17]:
+          - button "Search" [ref=f4e18] [cursor=pointer]
+          - searchbox "Search products" [ref=f4e22]
+        - button "Cart, 0 items" [ref=f4e25] [cursor=pointer]
+        - 'button "Theme: Professional" [ref=f4e31] [cursor=pointer]':
+          - text: Professional
+          - generic [aria-hidden] [ref=f4e32]: ▾
+  - main [ref=f4e35]:
+    - region "Build Your Perfect PC" [ref=f4e36]:
+      - generic [ref=f4e37]:
+        - generic [ref=f4e38]:
+          - heading "Build Your Perfect PC" [level=1] [ref=f4e39]
+          - paragraph [ref=f4e40]: Laptops, components, and peripherals — hardware you can trust, clearly specified.
+          - generic [ref=f4e41]:
+            - link "Shop Now" [ref=f4e42] [cursor=pointer]:
+              - /url: /catalog
+            - link "Browse All Products" [ref=f4e43] [cursor=pointer]:
+              - /url: /catalog
+        - img "High-performance laptop and desktop setup" [ref=f4e45]
+    - generic [ref=f4e46]:
+      - region "Shop by Category" [ref=f4e47]:
+        - heading "Shop by Category" [level=2] [ref=f4e48]
+        - generic "Loading categories" [ref=f4e49]
+      - region "Featured Products" [ref=f4e70]:
+        - heading "Featured Products" [level=2] [ref=f4e71]
+        - list "Loading products" [ref=f4e72]:
+          - listitem [ref=f4e73]:
+            - article "Loading product" [ref=f4e74]
+          - listitem [ref=f4e84]:
+            - article "Loading product" [ref=f4e85]
+          - listitem [ref=f4e95]:
+            - article "Loading product" [ref=f4e96]
+          - listitem [ref=f4e106]:
+            - article "Loading product" [ref=f4e107]
+          - listitem [ref=f4e117]:
+            - article "Loading product" [ref=f4e118]
+          - listitem [ref=f4e128]:
+            - article "Loading product" [ref=f4e129]
+  - contentinfo [ref=f4e139]:
+    - generic [ref=f4e140]:
+      - navigation "Footer navigation" [ref=f4e141]:
+        - list [ref=f4e142]:
+          - listitem [ref=f4e143]:
+            - link "Home" [ref=f4e144] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f4e145]:
+            - link "Catalog" [ref=f4e146] [cursor=pointer]:
+              - /url: /catalog
+      - paragraph [ref=f4e147]: © 2026 PCShop. All rights reserved.
